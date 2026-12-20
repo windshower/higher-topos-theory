@@ -6,6 +6,7 @@ public import HigherToposTheory.Chapter3.MarkedCartesianFibrations
 
 import LeanFormalizations.Quasicategories.CartesianInverseEdges
 import LeanFormalizations.Quasicategories.CategoricalEquivalenceOpposite
+import LeanFormalizations.Quasicategories.FibrationDuality
 import LeanFormalizations.Quasicategories.EquivalenceCoreUniversalProperty
 import all LeanFormalizations.Quasicategories.LastOuterHornFilling
 import LeanFormalizations.Quasicategories.OneSidedFibrationsKanBase
@@ -37,7 +38,8 @@ private theorem categoricalAnodyneExtensions_op {A B : SSet.{u}} {i : A ⟶ B}
   let : Mono i := hi.1
   exact ⟨inferInstanceAs (Mono (opEquivalence.functor.map i)), (categoricalEquivalences_op_iff i).2 hi.2⟩
 
-private theorem categoricalFibrations_op_iff (p : X ⟶ S) :
+/-- Categorical fibrations are preserved and reflected by simplicial opposition. -/
+theorem categoricalFibrations_op_iff (p : X ⟶ S) :
     categoricalFibrations (opFunctor.map p) ↔ categoricalFibrations p := by
   constructor
   · intro hp A B i hi
@@ -46,6 +48,13 @@ private theorem categoricalFibrations_op_iff (p : X ⟶ S) :
   · intro hp A B i hi
     exact (opEquivalence.toAdjunction.hasLiftingProperty_iff i p).1
       (hp _ (categoricalAnodyneExtensions_op hi))
+
+/-- The coCartesian dual of HTT Proposition 3.3.1.7 over a quasicategory base. -/
+theorem IsCocartesianFibration.categoricalFibrations [S.Quasicategory]
+    (hp : IsCocartesianFibration p) : categoricalFibrations p := by
+  let : S.op.Quasicategory := LeanFormalizations.Quasicategories.quasicategory_op
+  exact (categoricalFibrations_op_iff p).1
+    (IsCartesianFibration.categoricalFibrations (show IsCartesianFibration (opFunctor.map p) from hp))
 
 /-- **HTT Proposition 3.3.1.8(2)–(3).** Over a Kan complex, a coCartesian
 fibration is precisely a categorical fibration. -/

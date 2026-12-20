@@ -1,0 +1,13 @@
+module
+
+import HigherToposTheory.Chapter5.CartesianIntervalCorrespondence
+import HigherToposTheory.Chapter3.CartesianCocartesianKanBase
+
+open HigherToposTheory
+open HigherToposTheory.CartesianIntervalCorrespondence
+
+#check categoricalFibrations_op_iff
+#check IsCocartesianFibration.categoricalFibrations
+#check isCocartesianEdge_iff_of_equivalence_over
+#check isAssociatedLeft_iff_of_equivalence
+#check isAssociatedRight_iff_of_equivalence
