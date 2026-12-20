@@ -589,12 +589,15 @@ private theorem lastFace_intersection {n : ℕ} {i : Fin (n + 3)} (hi : i < Fin.
   congr 1
   exact (SimplexCategory.δ_comp_δ (Fin.le_last (j.castPred hjlast))).symm
 
-private theorem hasLift_leftHorn_terminal {n : ℕ} {i : Fin (n + 2)} (hi : i < Fin.last (n + 1))
-    {t : C} (ht : IsTerminal t) [KanComplex (F.obj t)]
+private theorem exists_lift_horn_terminal {n : ℕ} {i : Fin (n + 2)} (hi : i < Fin.last (n + 1))
+    {t : C} (ht : IsTerminal t)
     {b : (Δ[n+1] : SSet.{u}) ⟶ nerve C}
     (hLast : (SSet.yonedaEquiv b).obj (Fin.last (n + 1)) = t)
     {a : (Λ[n+1, i] : SSet.{u}) ⟶ relativeNerve F}
-    (sq : CommSq a Λ[n+1, i].ι (relativeNerveProjection F) b) : sq.HasLift := by
+    (sq : CommSq a Λ[n+1, i].ι (relativeNerveProjection F) b)
+    (v : (Δ[n+1] : SSet.{u}) ⟶ F.obj t)
+    (hv : a ≫ terminalEvaluation F ht = Λ[n+1, i].ι ≫ v) :
+    ∃ l : sq.LiftStruct, l.l ≫ terminalEvaluation F ht = v := by
   let f := SSet.horn.ι i (Fin.last (n + 1)) hi.ne'
   let s := SSet.yonedaEquiv b
   let x := SSet.yonedaEquiv (f ≫ a)
@@ -603,7 +606,6 @@ private theorem hasLift_leftHorn_terminal {n : ℕ} {i : Fin (n + 2)} (hi : i < 
     rfl
   have hx : x.base = (nerve C).map (previousFace n).op s := by
     rw [← projection_comp, Category.assoc, sq.w, ← Category.assoc, hf, ← SSet.yonedaEquiv_naturality]
-  obtain ⟨v, hv⟩ := KanComplex.hornFilling (a ≫ terminalEvaluation F ht)
   let z := v ≫ F.map (eqToHom hLast.symm)
   have hz : SSet.stdSimplex.map (previousFace n) ≫ z =
       x.value (Fin.last n) ≫ F.map (eqToHom (congrArg (fun r : ComposableArrows C n ↦ r.obj (Fin.last n)) hx) ≫
@@ -635,7 +637,7 @@ private theorem hasLift_leftHorn_terminal {n : ℕ} {i : Fin (n + 2)} (hi : i < 
       _ = v := by
         dsimp only [z]
         rw [Category.assoc, ← F.map_comp, eqToHom_trans, eqToHom_refl, F.map_id, Category.comp_id]
-  refine CommSq.HasLift.mk' ⟨l, ?_, hlBase⟩
+  refine ⟨⟨l, ?_, hlBase⟩, hlEval⟩
   apply SSet.horn.hom_ext
   intro j hj
   let g := SSet.horn.ι i j hj
@@ -718,11 +720,23 @@ private theorem liftOrdinalChain_nerve {n : ℕ} (b : (Δ[n] : SSet.{u}) ⟶ ner
   rw [SSet.yonedaEquiv_comp]
   rfl
 
-private theorem hasLift_leftHorn_of_kan {n : ℕ} {i : Fin (n + 2)} (hi : i < Fin.last (n + 1))
-    (hF : ∀ c, (F.obj c).KanComplex)
-    {a : (Λ[n+1, i] : SSet.{u}) ⟶ relativeNerve F}
+private abbrev terminalOrdinalVertex (n : ℕ) : ULift.{u} (Fin (n + 1)) :=
+  ⟨Fin.last n⟩
+
+private def terminalOrdinalVertex_isTerminal (n : ℕ) : IsTerminal (terminalOrdinalVertex.{u} n) :=
+  IsTerminal.ofUniqueHom (fun c ↦ homOfLE (Fin.le_last c.down)) (fun _ _ ↦ Subsingleton.elim _ _)
+
+/-- After reindexing a base simplex along its ordinal, a filler in the last
+diagram value determines the horn filler in the original relative nerve. -/
+private theorem hasLift_horn_of_terminal_filler {n : ℕ} {i : Fin (n + 2)}
+    (hi : i < Fin.last (n + 1)) {a : (Λ[n+1, i] : SSet.{u}) ⟶ relativeNerve F}
     {b : (Δ[n+1] : SSet.{u}) ⟶ nerve C}
-    (sq : CommSq a Λ[n+1, i].ι (relativeNerveProjection F) b) : sq.HasLift := by
+    (sq : CommSq a Λ[n+1, i].ι (relativeNerveProjection F) b)
+    (fill : ∀ a' : (Λ[n+1, i] : SSet.{u}) ⟶ relativeNerve (liftOrdinalChain b ⋙ F),
+      a' ≫ relativeNerveReindex (liftOrdinalChain b) F = a →
+      ∃ v : (Δ[n+1] : SSet.{u}) ⟶ (liftOrdinalChain b ⋙ F).obj (terminalOrdinalVertex (n + 1)),
+        a' ≫ terminalEvaluation _ (terminalOrdinalVertex_isTerminal (n + 1)) = Λ[n+1, i].ι ≫ v) :
+    sq.HasLift := by
   let Q := liftOrdinalChain b
   let e := (stdSimplex.isoNerve.{u} (n + 1)).hom
   let P := isPullback_relativeNerveReindex Q F
@@ -732,15 +746,23 @@ private theorem hasLift_leftHorn_of_kan {n : ℕ} {i : Fin (n + 2)} (hi : i < Fi
   let a' := P.lift a z h
   have sq' : CommSq a' Λ[n+1, i].ι (relativeNerveProjection (Q ⋙ F)) e :=
     ⟨P.lift_snd _ _ _⟩
-  let t : ULift.{u} (Fin (n + 2)) := ⟨Fin.last (n + 1)⟩
-  let ht : IsTerminal t :=
-    IsTerminal.ofUniqueHom (fun c ↦ homOfLE (Fin.le_last c.down)) (fun _ _ ↦ Subsingleton.elim _ _)
-  let : ((Q ⋙ F).obj t).KanComplex := hF (Q.obj t)
-  have hLast : (SSet.yonedaEquiv e).obj (Fin.last (n + 1)) = t := rfl
-  obtain ⟨hL⟩ := (hasLift_leftHorn_terminal hi ht hLast sq').exists_lift
+  have hLast : (SSet.yonedaEquiv e).obj (Fin.last (n + 1)) = terminalOrdinalVertex (n + 1) := rfl
+  obtain ⟨v, hv⟩ := fill a' (P.lift_fst _ _ _)
+  obtain ⟨hL, _⟩ := exists_lift_horn_terminal hi (terminalOrdinalVertex_isTerminal _) hLast sq' v hv
   refine CommSq.HasLift.mk' ⟨hL.l ≫ relativeNerveReindex Q F, ?_, ?_⟩
   · rw [← Category.assoc, hL.fac_left, P.lift_fst]
   · rw [Category.assoc, P.w, ← Category.assoc, hL.fac_right, liftOrdinalChain_nerve b]
+
+private theorem hasLift_leftHorn_of_kan {n : ℕ} {i : Fin (n + 2)} (hi : i < Fin.last (n + 1))
+    (hF : ∀ c, (F.obj c).KanComplex)
+    {a : (Λ[n+1, i] : SSet.{u}) ⟶ relativeNerve F}
+    {b : (Δ[n+1] : SSet.{u}) ⟶ nerve C}
+    (sq : CommSq a Λ[n+1, i].ι (relativeNerveProjection F) b) : sq.HasLift := by
+  apply hasLift_horn_of_terminal_filler hi sq
+  intro a' _
+  let : ((liftOrdinalChain b ⋙ F).obj (terminalOrdinalVertex (n + 1))).KanComplex :=
+    hF ((liftOrdinalChain b).obj (terminalOrdinalVertex (n + 1)))
+  exact KanComplex.hornFilling (a' ≫ terminalEvaluation _ (terminalOrdinalVertex_isTerminal _))
 
 end RelativeNerve
 
