@@ -620,7 +620,7 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 5.2.1.2,Remark,5.2.1,354,336,planned,,
 5.2.1.3,Proposition,5.2.1,354,336,proved,HigherToposTheory.CartesianIntervalCorrespondence.exists_cartesianIntervalCorrespondence | HigherToposTheory.CartesianIntervalCorrespondence.isAssociatedRight_iff_of_equivalence | HigherToposTheory.CartesianIntervalCorrespondence.exists_commonCartesianIntervalCorrespondence,The actual Cartesian correspondence of a functor has isomorphisms to both endpoint fibers. Association is invariant under categorical equivalences over the interval and under both endpoints. Two correspondences associated to the same functor admit a common Cartesian correspondence with two categorical equivalences and the strict comparison triangles.
 5.2.1.4,Proposition,5.2.1,356,338,planned,,
-5.2.1.5,Proposition,5.2.1,357,339,planned,,
+5.2.1.5,Proposition,5.2.1,357,339,proved,HigherToposTheory.IntervalCorrespondence.isAssociatedRight_triangleEdge_comp,The two specified Cartesian cylinders glue on the inner horn of an arbitrary base triangle. The long face of a lift gives the composite associated functor with the original categorical endpoint presentations.
 5.2.1.6,Remark,5.2.1,358,340,planned,,
 5.2.2.1,Definition,5.2.2,358,340,proved,HigherToposTheory.QuasicategoryAdjunction | HigherToposTheory.IsQuasicategoryLeftAdjoint,An adjunction uses one Cartesian and coCartesian fibration over the interval and categorical equivalences to the actual endpoint fibers. The specified functors are associated by actual cylinders with Cartesian and coCartesian cross edges.
 5.2.2.2,Remark,5.2.2,358,340,planned,,
