@@ -386,7 +386,7 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 3.2.5.18,Proposition,3.2.5,221,203,planned,,
 3.2.5.19,Corollary,3.2.5,221,203,planned,,
 3.2.5.20,Corollary,3.2.5,221,203,planned,,
-3.2.5.21,Proposition,3.2.5,222,204,planned,,
+3.2.5.21,Proposition,3.2.5,222,204,planned,,Parts (1) and (2) are proved by RelativeNerve.isCocartesianFibration_relativeNerveProjection and RelativeNerve.isCocartesianEdge_iff_isEquivalenceInTarget. Part (3) still needs the comparison with the classified functor.
 3.3.1.1,Proposition,3.3.1,222,204,planned,,
 3.3.1.2,Corollary,3.3.1,223,205,planned,,
 3.3.1.3,Proposition,3.3.1,223,205,planned,,
