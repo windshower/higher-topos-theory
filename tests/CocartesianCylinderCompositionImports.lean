@@ -1,0 +1,9 @@
+module
+
+import HigherToposTheory.Chapter5.CocartesianCylinderComposition
+
+open HigherToposTheory.IntervalCorrespondence
+
+#check exists_triangleCylinder
+#check exists_cocartesianCylinder_comp
+#check exists_cocartesianCylinder_of_composable
