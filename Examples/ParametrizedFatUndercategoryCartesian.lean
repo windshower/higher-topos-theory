@@ -62,8 +62,6 @@ example : ∃ f : T.{u} ⊗ I.{u} ⟶ I.{u},
   let a := pullback.snd b.{u} H.{u}.ι
   have ha : categoricalEquivalences a := categoricalEquivalences.of_isIso a
   have hb : categoricalEquivalences b.{u} := categoricalEquivalences.of_isIso _
-  let : (T.{u} ⊗ I.{u}).Quasicategory :=
-    quasicategory_of_innerFibration (CartesianMonoidalCategory.snd T.{u} I.{u})
   have hw : a ≫ H.{u}.ι = pullback.fst _ _ ≫ b.{u} := pullback.condition.symm
   have h₀ : SSet.ι₀ ≫ side = H.{u}.ι ≫ e₀.{u} := by
     change SSet.ι₀ ≫ CartesianMonoidalCategory.snd _ _ = _
@@ -324,7 +322,9 @@ example :
         f ≫ (obj q).hom = 𝟙 Base ∧
           HigherToposTheory.IsCartesianEdge (postcomp q p).left f ∧
             HigherToposTheory.IsCartesianEdge p.left (f ≫ (projection q).left) := by
-  let h := isCartesianFibration_postcomp_constantShape Shape q p p_cartesian
+  have hDiagram : HasUniversalMappingSimplexComparisons Diagram :=
+    hasUniversalMappingSimplexComparisons_of_iso_constantShape (Iso.refl Diagram)
+  let h := isCartesianFibration_postcomp_of_universalMappingSimplexComparisons hDiagram q p p_cartesian
   have hy : upperTarget ≫ (postcomp q p).left = stdSimplex.δ 0 ≫ lowerEdge := Category.assoc _ _ _
   obtain ⟨f, htarget, hbase, hcart⟩ := h.1.2 lowerEdge upperTarget hy
   refine ⟨f, htarget, hbase, ?_, hcart, (h.2 f).1 hcart⟩

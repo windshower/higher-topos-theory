@@ -68,14 +68,12 @@ theorem isTruncatedObject_neg_one_of_isInitial
   obtain ⟨hSource, hTarget⟩ := edgeMapEndpoints f
   exact hSource ▸ isInitial_of_edge_to_isInitial hUniv q (hTarget.symm ▸ hz)
 
-/-- The same truncation criterion for the cone-cylinder formulation of
-universal small colimits. An empty diagram gives no pullback-square tests. -/
-theorem HasUniversalSmallColimits.isTruncatedObject_neg_one_of_isInitial
+/-- Under the cone-cylinder criterion for universal small colimits,
+the source of an edge into an initial vertex is initial. -/
+theorem HasUniversalSmallColimits.isInitial_of_edge_to_isInitial
     {X : SSet.{u}} [X.Quasicategory] (hUniv : HasUniversalSmallColimits X)
-    {z : X _⦋0⦌} (hz : LeanFormalizations.Quasicategories.IsInitial X z) :
-    IsTruncatedObject (-1) z := by
-  apply isTruncatedObject_neg_one_of_strict_initial z
-  intro x f
+    {x z : X _⦋0⦌} (f : Edge x z) (hz : LeanFormalizations.Quasicategories.IsInitial X z) :
+    LeanFormalizations.Quasicategories.IsInitial X x := by
   let K := ⊥_ SSet.{u}
   let P := simplicialJoin K (Δ[0] : SSet.{u})
   let e := simplicialJoinLeftUnitIso (initialIsInitial (C := SSet.{u})) (Δ[0] : SSet.{u})
@@ -95,6 +93,14 @@ theorem HasUniversalSmallColimits.isTruncatedObject_neg_one_of_isInitial
     exact ((toEmpty.app (op ⦋0⦌) k).property : False).elim)
   rw [hEnd 0, hSource] at hColimSource
   exact (isInitial_iff_isColimitDiagram_empty x).2 hColimSource
+
+/-- The same truncation criterion for the cone-cylinder formulation of
+universal small colimits. An empty diagram gives no pullback-square tests. -/
+theorem HasUniversalSmallColimits.isTruncatedObject_neg_one_of_isInitial
+    {X : SSet.{u}} [X.Quasicategory] (hUniv : HasUniversalSmallColimits X)
+    {z : X _⦋0⦌} (hz : LeanFormalizations.Quasicategories.IsInitial X z) :
+    IsTruncatedObject (-1) z :=
+  isTruncatedObject_neg_one_of_strict_initial z (fun f ↦ hUniv.isInitial_of_edge_to_isInitial f hz)
 
 end HigherToposTheory
 
