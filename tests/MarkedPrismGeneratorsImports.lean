@@ -87,3 +87,17 @@ example : List Lean.Name := [
 example : List Lean.Name := [
   ``HigherToposTheory.MarkedSSet.markedPrismInclusions_le_relativeMarkedPrismInclusions,
   ``HigherToposTheory.MarkedSSet.isPushout_markedPrism]
+
+-- The attaching map of the cell filtration and the `ℕ`-indexed composition, shared with
+-- HTT Lemma 3.2.1.9.
+example : List Lean.Name := [
+  ``HigherToposTheory.MarkedSSet.skeletonAttach,
+  ``HigherToposTheory.MarkedSSet.skeletonAttach_mem_range_l,
+  ``HigherToposTheory.MarkedSSet.mem_skeletonOfMono_succ,
+  ``HigherToposTheory.MarkedSSet.skeletonAttach_injective,
+  ``HigherToposTheory.MarkedSSet.skeletonAttach_app_mem,
+  ``HigherToposTheory.MarkedSSet.preimage_unionProd_ιSigmaStdSimplex,
+  ``HigherToposTheory.MarkedSSet.range_skeletonAttach_unionProd_le,
+  ``HigherToposTheory.MarkedSSet.range_skeletonAttach_le,
+  ``HigherToposTheory.MarkedSSet.comapHomOfLE_iSup_mem_of_succ,
+  ``HigherToposTheory.MarkedSSet.comapHom_mem_of_iSup_eq_top]

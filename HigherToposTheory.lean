@@ -525,6 +525,7 @@ public import HigherToposTheory.Chapter3.CartesianMappingSimplexOpposite
 public import HigherToposTheory.Chapter3.CartesianMappingSimplexFunctoriality
 public import HigherToposTheory.Chapter3.MarkedMappingPushouts
 public import HigherToposTheory.Chapter3.FinalVertexMarkedPrism
+public import HigherToposTheory.Chapter3.RelativeMarkedPrism
 public import HigherToposTheory.Chapter3.MarkedInternalHom
 public import HigherToposTheory.Chapter3.SharpMappingFibration
 public import HigherToposTheory.Chapter3.SharpMappingBaseRestriction

@@ -38,16 +38,21 @@ the coproduct of the boundary inclusions `∂Δⁿ ⊆ Δⁿ` indexed by the non
 
 * `isPushout_unionProd_attach`: if `G` is obtained from `F` by attaching `Q` along `Q₀ ⊆ Q`, then
   the prism `(G × Y) ∪ (X × T)` is obtained from `(F × Y) ∪ (X × T)` by attaching `Q × Y` along
-  `(Q₀ × Y) ∪ (Q × T)`. The marked version is `MarkedSSet.isPushout_markedPrism_attach`.
+  `(Q₀ × Y) ∪ (Q × T)`. The marked version is `MarkedSSet.isPushout_markedPrism_attach`. The
+  attaching map of the `n`-cells (`MarkedSSet.skeletonAttach`) satisfies its hypotheses.
 * `MarkedSSet.isColimitMarkedCofanRestrict`: the prism on `∐ ∂Δⁿ ⊆ ∐ Δⁿ` is the coproduct of maps
   of type (2′).
 * The ℕ-indexed sequence of prisms on the stages `Fₙ` is a transfinite composition whose
-  composite is the prism inclusion on `A ⊆ B`.
+  composite is the prism inclusion on `A ⊆ B` (`MarkedSSet.comapHom_mem_of_iSup_eq_top`).
+
+The facts about `MarkedSSet.skeletonAttach` concern only the underlying simplicial sets, and the
+transfinite composition holds for any marking. `HigherToposTheory.Chapter3.RelativeMarkedPrism`
+reuses both for HTT Lemma 3.2.1.9.
 
 Colimits of marked simplicial sets are detected by the underlying simplicial sets and the marked
 edges (`MarkedSSet.isColimitOfIsColimitForget`). The proof that an attaching map is injective away
-from the boundary follows Joël Riou's argument in the Mathlib proof of
-`SSet.relativeCellComplexOfMono.isPushout`.
+from the boundary (`MarkedSSet.skeletonAttach_injective`) follows Joël Riou's argument in the
+Mathlib proof of `SSet.relativeCellComplexOfMono.isPushout`.
 -/
 
 @[expose] public section
@@ -373,12 +378,116 @@ abbrev skeletonPrism (n : ℕ) : (X ⊗ Δ[1] : SSet.{u}).Subcomplex :=
 theorem skeletonPrism_mono : Monotone (skeletonPrism A) :=
   fun _ _ h ↦ unionProd_mono_left ((skeletonOfMono A.ι).monotone h) _
 
-/-- The step from `Fₙ` to `Fₙ₊₁` of the prism filtration is a pushout of a coproduct of maps of
-type (2′), one for each nondegenerate `n`-simplex of `X` outside `A`.
+/-- The attaching map `∐ Δᵈ ⟶ X` of the nondegenerate `d`-simplices of `X` outside `A`, the
+bottom map of Mathlib's pushout square `SSet.relativeCellComplexOfMono.isPushout` followed by the
+inclusion of `F_{d+1}`. -/
+noncomputable abbrev skeletonAttach (d : ℕ) : sigmaStdSimplex A.ι d ⟶ X :=
+  b A.ι d ≫ (skeletonOfMono A.ι (d + 1)).ι
 
-The proof that the attaching map is injective away from the boundary (`hc`) adapts Joël Riou's
-Apache-2.0 proof of `SSet.relativeCellComplexOfMono.isPushout` in Mathlib at the pinned revision
-`fc4f59e`. -/
+/-- A simplex of `∐ Δᵈ` whose image lies in `F_d` lies in `∐ ∂Δᵈ`. -/
+theorem skeletonAttach_mem_range_l (d : ℕ) ⦃k⦄ (q : (sigmaStdSimplex A.ι d).obj k)
+    (hq : (skeletonAttach A d).app k q ∈ (skeletonOfMono A.ι d).obj k) :
+    q ∈ (Subcomplex.range (l A.ι d)).obj k := by
+  obtain ⟨x₁, -, hx₁⟩ := Types.exists_of_isPullback ((isPullback A.ι d).map
+    ((evaluation _ _).obj k)) ⟨(skeletonAttach A d).app k q, hq⟩ q rfl
+  exact ⟨x₁, hx₁⟩
+
+/-- A simplex of `F_{d+1}` lies in `F_d` or in the image of the attaching map. -/
+theorem mem_skeletonOfMono_succ (d : ℕ) ⦃k⦄ (x : X.obj k)
+    (hx : x ∈ (skeletonOfMono A.ι (d + 1)).obj k) :
+    x ∈ (skeletonOfMono A.ι d).obj k ∨ ∃ q, (skeletonAttach A d).app k q = x := by
+  have hx' : (⟨x, hx⟩ : (skeletonOfMono A.ι (d + 1) : SSet.{u}).obj k) ∈ Set.univ := trivial
+  rw [← range_r_app_union_range_b_app A.ι d k] at hx'
+  rcases hx' with ⟨y, hy⟩ | ⟨q, hq⟩
+  · left
+    have hy' : y.val = x := congrArg Subtype.val hy
+    rw [← hy']
+    exact y.2
+  · exact Or.inr ⟨q, congrArg Subtype.val hq⟩
+
+/-- The attaching map is injective away from `∐ ∂Δᵈ`.
+
+This adapts Joël Riou's Apache-2.0 proof of `SSet.relativeCellComplexOfMono.isPushout` in Mathlib
+at the pinned revision `fc4f59e`. -/
+theorem skeletonAttach_injective (d : ℕ) ⦃k⦄ (q q' : (sigmaStdSimplex A.ι d).obj k)
+    (hq : q ∉ (Subcomplex.range (l A.ι d)).obj k) (hq' : q' ∉ (Subcomplex.range (l A.ι d)).obj k)
+    (h : (skeletonAttach A d).app k q = (skeletonAttach A d).app k q') : q = q' := by
+  obtain ⟨⟨n⟩⟩ := k
+  obtain ⟨c₁, f₁, _, rfl⟩ := isPushout_aux q hq
+  obtain ⟨c₂, f₂, _, rfl⟩ := isPushout_aux q' hq'
+  replace h : X.map f₁.op c₁.simplex = X.map f₂.op c₂.simplex := by
+    rw [← c₁.b_app_ι_app_objEquiv_symm_val f₁, ← c₂.b_app_ι_app_objEquiv_symm_val f₂]
+    exact h
+  obtain rfl : c₁ = c₂ := by
+    ext
+    exact Subtype.ext_iff.mp
+      (X.unique_nonDegenerate_simplex _ f₁ ⟨_, c₁.nonDegenerate⟩ rfl
+        f₂ ⟨_, c₂.nonDegenerate⟩ h)
+  obtain rfl : f₁ = f₂ :=
+    X.unique_nonDegenerate_map _ f₁ ⟨_, c₁.nonDegenerate⟩ rfl
+      f₂ ⟨_, c₁.nonDegenerate⟩ h
+  rfl
+
+/-- The attaching map carries `∐ ∂Δᵈ` into `F_d`. -/
+theorem skeletonAttach_app_mem (d : ℕ) ⦃k⦄ (q : (sigmaStdSimplex A.ι d).obj k)
+    (hq : q ∈ (Subcomplex.range (l A.ι d)).obj k) :
+    (skeletonAttach A d).app k q ∈ (skeletonOfMono A.ι d).obj k := by
+  obtain ⟨y, rfl⟩ := hq
+  have hlφ : l A.ι d ≫ skeletonAttach A d = t A.ι d ≫ (skeletonOfMono A.ι d).ι := by
+    change l A.ι d ≫ b A.ι d ≫ _ = _
+    rw [← Category.assoc, ← w A.ι d]
+    rfl
+  change ((l A.ι d ≫ skeletonAttach A d).app k y) ∈ _
+  rw [hlφ]
+  exact ((t A.ι d).app k y).2
+
+/-- The prism on the boundary inclusions `∐ ∂Δᵈ ⊆ ∐ Δᵈ` meets each summand in the prism on
+`∂Δᵈ ⊆ Δᵈ`. -/
+theorem preimage_unionProd_ιSigmaStdSimplex (d : ℕ) (c : Cell A.ι d)
+    (T : (Δ[1] : SSet.{u}).Subcomplex) :
+    ((Subcomplex.range (l A.ι d)).unionProd T).preimage (c.ιSigmaStdSimplex ▷ Δ[1]) =
+      (boundary d).unionProd T := by
+  have hQ : IsColimit (Cofan.mk _ fun c : Cell A.ι d ↦ c.ιSigmaStdSimplex) :=
+    coproductIsCoproduct _
+  have hQ' : IsColimit (Cofan.mk (sigmaBoundary A.ι d) fun c : Cell A.ι d ↦ c.ιSigmaBoundary) :=
+    coproductIsCoproduct _
+  ext k z
+  simp only [Subcomplex.preimage_obj, Set.mem_preimage]
+  refine (Subcomplex.mem_unionProd_iff _ _ _).trans
+    (Iff.trans ?_ (Subcomplex.mem_unionProd_iff _ _ _).symm)
+  change (z.2 ∈ T.obj k ∨ c.ιSigmaStdSimplex.app k z.1 ∈ (Subcomplex.range (l A.ι d)).obj k) ↔
+    (z.2 ∈ T.obj k ∨ z.1 ∈ (boundary d).obj k)
+  refine or_congr_right ⟨?_, fun hz ↦ ⟨c.ιSigmaBoundary.app k ⟨z.1, hz⟩,
+    congr($(c.ι_l).app k ⟨z.1, hz⟩)⟩⟩
+  rintro ⟨y, hy⟩
+  obtain ⟨c', y', rfl⟩ := Cofan.inj_jointly_surjective_of_isColimit
+    (isColimitCofanMkObjOfIsColimit ((evaluation _ _).obj k) _ _ hQ') y
+  have e : c'.ιSigmaStdSimplex.app k y'.val = c.ιSigmaStdSimplex.app k z.1 :=
+    (congr($(c'.ι_l).app k y')).symm.trans hy
+  obtain rfl := Cofan.eq_of_inj_apply_eq_of_isColimit
+    (isColimitCofanMkObjOfIsColimit ((evaluation _ _).obj k) _ _ hQ) _ _ e
+  rw [← injective_app_of_isColimit_cofan hQ c' k e]
+  exact y'.2
+
+/-- The attaching map carries the prism on `∐ ∂Δᵈ` into the prism on `F_d`. -/
+theorem range_skeletonAttach_unionProd_le (d : ℕ) (T : (Δ[1] : SSet.{u}).Subcomplex) :
+    Subcomplex.range (((Subcomplex.range (l A.ι d)).unionProd T).ι ≫ skeletonAttach A d ▷ Δ[1]) ≤
+      (skeletonOfMono A.ι d).unionProd T := by
+  rintro k _ ⟨⟨z, hz⟩, rfl⟩
+  change ((skeletonAttach A d).app k z.1, z.2) ∈ _
+  rcases (Subcomplex.mem_unionProd_iff _ _ _).1 hz with h₀ | h₀
+  · exact (Subcomplex.mem_unionProd_iff _ _ _).2 (Or.inl h₀)
+  · exact (Subcomplex.mem_unionProd_iff _ _ _).2 (Or.inr (skeletonAttach_app_mem A d _ h₀))
+
+/-- The attaching map carries the prism on `∐ Δᵈ` into the prism on `F_{d+1}`. -/
+theorem range_skeletonAttach_le (d : ℕ) (T : (Δ[1] : SSet.{u}).Subcomplex) :
+    Subcomplex.range (skeletonAttach A d ▷ Δ[1]) ≤ (skeletonOfMono A.ι (d + 1)).unionProd T := by
+  rintro k _ ⟨z, rfl⟩
+  exact (Subcomplex.mem_unionProd_iff _ _ _).2 (Or.inr ((b A.ι d).app k z.1).2)
+
+/-- The step from `Fₙ` to `Fₙ₊₁` of the prism filtration is a pushout of a coproduct of maps of
+type (2′), one for each nondegenerate `n`-simplex of `X` outside `A`. The attaching map is
+`skeletonAttach`. -/
 theorem weakSaturation_skeletonPrism_step (d : ℕ) :
     weakSaturation.{u} markedPrismInclusions
       ((flat.obj X ⊗ sharp.obj Δ[1]).comapHomOfLE (skeletonPrism_mono A (Nat.le_succ d))) := by
@@ -388,87 +497,16 @@ theorem weakSaturation_skeletonPrism_step (d : ℕ) :
   let Q₀ := Subcomplex.range (l i d)
   let F := skeletonOfMono i d
   let G := skeletonOfMono i (d + 1)
-  let φ : Q ⟶ X := b i d ≫ G.ι
+  let φ : Q ⟶ X := skeletonAttach A d
   have hQ : IsColimit (Cofan.mk Q fun c : Cell i d ↦ c.ιSigmaStdSimplex) :=
     coproductIsCoproduct _
-  have hQ' : IsColimit (Cofan.mk (sigmaBoundary i d) fun c : Cell i d ↦ c.ιSigmaBoundary) :=
-    coproductIsCoproduct _
-  have ha : ∀ ⦃k⦄ (q : Q.obj k), φ.app k q ∈ F.obj k → q ∈ Q₀.obj k := by
-    intro k q hq
-    obtain ⟨x₁, -, hx₁⟩ := Types.exists_of_isPullback ((isPullback i d).map
-      ((evaluation _ _).obj k)) ⟨φ.app k q, hq⟩ q rfl
-    exact ⟨x₁, hx₁⟩
-  have hb : ∀ ⦃k⦄ (x : X.obj k), x ∈ G.obj k → x ∈ F.obj k ∨ ∃ q, φ.app k q = x := by
-    intro k x hx
-    have hx' : (⟨x, hx⟩ : (G : SSet.{u}).obj k) ∈ Set.univ := trivial
-    rw [← range_r_app_union_range_b_app i d k] at hx'
-    rcases hx' with ⟨y, hy⟩ | ⟨q, hq⟩
-    · left
-      have hy' : y.val = x := congrArg Subtype.val hy
-      rw [← hy']
-      exact y.2
-    · exact Or.inr ⟨q, congrArg Subtype.val hq⟩
-  have hc : ∀ ⦃k⦄ (q q' : Q.obj k), q ∉ Q₀.obj k → q' ∉ Q₀.obj k →
-      φ.app k q = φ.app k q' → q = q' := by
-    intro k q q' hq hq' h
-    obtain ⟨⟨n⟩⟩ := k
-    obtain ⟨c₁, f₁, _, rfl⟩ := isPushout_aux q hq
-    obtain ⟨c₂, f₂, _, rfl⟩ := isPushout_aux q' hq'
-    replace h : X.map f₁.op c₁.simplex = X.map f₂.op c₂.simplex := by
-      rw [← c₁.b_app_ι_app_objEquiv_symm_val f₁, ← c₂.b_app_ι_app_objEquiv_symm_val f₂]
-      exact h
-    obtain rfl : c₁ = c₂ := by
-      ext
-      exact Subtype.ext_iff.mp
-        (X.unique_nonDegenerate_simplex _ f₁ ⟨_, c₁.nonDegenerate⟩ rfl
-          f₂ ⟨_, c₂.nonDegenerate⟩ h)
-    obtain rfl : f₁ = f₂ :=
-      X.unique_nonDegenerate_map _ f₁ ⟨_, c₁.nonDegenerate⟩ rfl
-        f₂ ⟨_, c₁.nonDegenerate⟩ h
-    rfl
-  have hlφ : l i d ≫ φ = t i d ≫ F.ι := by
-    change l i d ≫ b i d ≫ G.ι = t i d ≫ F.ι
-    rw [← Category.assoc, ← w i d]
-    rfl
-  have h₁ : Subcomplex.range ((Q₀.unionProd T).ι ≫
-      (flat.map φ ▷ sharp.obj Δ[1]).hom) ≤ F.unionProd T := by
-    rintro k _ ⟨⟨z, hz⟩, rfl⟩
-    change (φ.app k z.1, z.2) ∈ (F.unionProd T).obj k
-    rcases (Subcomplex.mem_unionProd_iff _ _ _).1 hz with h₀ | ⟨y, hy⟩
-    · exact (Subcomplex.mem_unionProd_iff _ _ _).2 (Or.inl h₀)
-    · refine (Subcomplex.mem_unionProd_iff _ _ _).2 (Or.inr ?_)
-      change φ.app k z.1 ∈ F.obj k
-      rw [← hy]
-      change ((l i d ≫ φ).app k y) ∈ F.obj k
-      rw [hlφ]
-      exact ((t i d).app k y).2
-  have h₂ : Subcomplex.range (flat.map φ ▷ sharp.obj Δ[1]).hom ≤ G.unionProd T := by
-    rintro k _ ⟨z, rfl⟩
-    exact (Subcomplex.mem_unionProd_iff _ _ _).2 (Or.inr ((b i d).app k z.1).2)
-  have h₃ : F.unionProd T ≤ G.unionProd T :=
-    unionProd_mono_left ((skeletonOfMono i).monotone (Nat.le_succ d)) _
   refine (weakSaturation.{u} markedPrismInclusions).of_isPushout
-    (isPushout_markedPrism_attach φ Q₀ F G (sharp.obj Δ[1]) T ha hb hc h₁ h₂ h₃) ?_
+    (isPushout_markedPrism_attach φ Q₀ F G (sharp.obj Δ[1]) T (skeletonAttach_mem_range_l A d)
+      (mem_skeletonOfMono_succ A d) (skeletonAttach_injective A d)
+      (range_skeletonAttach_unionProd_le A d T) (range_skeletonAttach_le A d T)
+      (skeletonPrism_mono A (Nat.le_succ d))) ?_
   -- The prism on `Q₀ ⊆ Q` is the coproduct of the prisms on `∂Δᵈ ⊆ Δᵈ`.
-  have hB₁ (c : Cell i d) : (Q₀.unionProd T).preimage (c.ιSigmaStdSimplex ▷ Δ[1]) =
-      (boundary d).unionProd T := by
-    ext k z
-    simp only [Subcomplex.preimage_obj, Set.mem_preimage]
-    refine (Subcomplex.mem_unionProd_iff _ _ _).trans
-      (Iff.trans ?_ (Subcomplex.mem_unionProd_iff _ _ _).symm)
-    change (z.2 ∈ T.obj k ∨ c.ιSigmaStdSimplex.app k z.1 ∈ Q₀.obj k) ↔
-      (z.2 ∈ T.obj k ∨ z.1 ∈ (boundary d).obj k)
-    refine or_congr_right ⟨?_, fun hz ↦ ⟨c.ιSigmaBoundary.app k ⟨z.1, hz⟩,
-      congr($(c.ι_l).app k ⟨z.1, hz⟩)⟩⟩
-    rintro ⟨y, hy⟩
-    obtain ⟨c', y', rfl⟩ := Cofan.inj_jointly_surjective_of_isColimit
-      (isColimitCofanMkObjOfIsColimit ((evaluation _ _).obj k) _ _ hQ') y
-    have e : c'.ιSigmaStdSimplex.app k y'.val = c.ιSigmaStdSimplex.app k z.1 :=
-      (congr($(c'.ι_l).app k y')).symm.trans hy
-    obtain rfl := Cofan.eq_of_inj_apply_eq_of_isColimit
-      (isColimitCofanMkObjOfIsColimit ((evaluation _ _).obj k) _ _ hQ) _ _ e
-    rw [← injective_app_of_isColimit_cofan hQ c' k e]
-    exact y'.2
+  have hB₁ (c : Cell i d) := preimage_unionProd_ιSigmaStdSimplex A d c T
   have hB₂ (c : Cell i d) :
       (⊤ : (Q ⊗ Δ[1] : SSet.{u}).Subcomplex).preimage (c.ιSigmaStdSimplex ▷ Δ[1]) = ⊤ := rfl
   let W := weakSaturation.{u} markedPrismInclusions
@@ -511,15 +549,13 @@ def comapFunctor (Y : MarkedSSet.{u}) : Y.obj.Subcomplex ⥤ MarkedSSet.{u} wher
   obj S := Y.comap S.ι
   map f := Y.comapHomOfLE (leOfHom f)
 
-/-- Each map of type (2″) lies in the weak saturation of the maps of type (2′)
-(HTT Proposition 3.1.1.5). The inclusion `A ⊆ B` is filtered by `A ∪ skₙ B`, and each step
-attaches the prisms on the nondegenerate `n`-simplices of `B` outside `A`. -/
-theorem weakSaturation_markedPrismInclusions_markedPrismInclusion (B : SSet.{u})
-    (A : B.Subcomplex) :
-    weakSaturation.{u} markedPrismInclusions (markedPrismInclusion (flat.obj B) A) := by
-  let W := weakSaturation.{u} markedPrismInclusions
-  let Y := flat.obj B ⊗ sharp.obj Δ[1]
-  let U : ℕ →o (B ⊗ Δ[1] : SSet.{u}).Subcomplex := ⟨skeletonPrism A, skeletonPrism_mono A⟩
+/-- If each step of an `ℕ`-indexed chain `U` of simplicial subsets of a marked simplicial set,
+with the induced markings, lies in a weakly saturated class, so does the inclusion of `U 0` into
+the union. -/
+theorem comapHomOfLE_iSup_mem_of_succ {Y : MarkedSSet.{u}} (W : MorphismProperty MarkedSSet.{u})
+    [IsWeaklySaturated.{u} W] (U : ℕ →o Y.obj.Subcomplex)
+    (hU : ∀ n, W (Y.comapHomOfLE (U.monotone (Nat.le_succ n)))) :
+    W (Y.comapHomOfLE (le_iSup U 0)) := by
   let c : Cocone (U.monotone.functor ⋙ comapFunctor Y) :=
     { pt := Y.comap (⨆ n, U n).ι
       ι := { app n := Y.comapHomOfLE (le_iSup U n) } }
@@ -540,17 +576,33 @@ theorem weakSaturation_markedPrismInclusions_markedPrismInclusion (B : SSet.{u})
       isoBot := Iso.refl _
       incl := c.ι
       isColimit := hc
-      map_mem j _ := weakSaturation_skeletonPrism_step A j }
+      map_mem j _ := hU j }
   have := MorphismProperty.IsStableUnderTransfiniteComposition.shrink₀.{u} W
-  have h₀ := W.transfiniteCompositionsOfShape_le ℕ _ (tc.mem)
-  have key (S S' : (B ⊗ Δ[1] : SSet.{u}).Subcomplex) (h : S ≤ S')
-      (hS : S = A.unionProd terminalEndpoint) (hS' : S' = ⊤) (hW : W (Y.comapHomOfLE h)) :
-      W (markedPrismInclusion (flat.obj B) A) := by
-    subst hS hS'
-    have : IsIso (Y.comapHom (⊤ : (B ⊗ Δ[1] : SSet.{u}).Subcomplex).ι) := isIso_comapHom_top _
-    have h' := W.comp_mem _ _ hW (W.of_isIso (Y.comapHom (⊤ : (B ⊗ Δ[1] : SSet.{u}).Subcomplex).ι))
-    exact h'
-  exact key _ _ _ (skeletonPrism_zero A) (iSup_skeletonPrism A) h₀
+  exact W.transfiniteCompositionsOfShape_le ℕ _ tc.mem
+
+/-- The case of `comapHomOfLE_iSup_mem_of_succ` where the chain starts at `S` and exhausts `Y`:
+the inclusion of `S` into `Y` lies in `W`. -/
+theorem comapHom_mem_of_iSup_eq_top {Y : MarkedSSet.{u}} (W : MorphismProperty MarkedSSet.{u})
+    [IsWeaklySaturated.{u} W] (U : ℕ →o Y.obj.Subcomplex)
+    (hU : ∀ n, W (Y.comapHomOfLE (U.monotone (Nat.le_succ n)))) {S : Y.obj.Subcomplex}
+    (h₀ : U 0 = S) (hU' : ⨆ n, U n = ⊤) : W (Y.comapHom S.ι) := by
+  subst h₀
+  have key (S' : Y.obj.Subcomplex) (h : U 0 ≤ S') (hS' : S' = ⊤) (hW : W (Y.comapHomOfLE h)) :
+      W (Y.comapHom (U 0).ι) := by
+    subst hS'
+    have : IsIso (Y.comapHom (⊤ : Y.obj.Subcomplex).ι) := isIso_comapHom_top _
+    exact W.comp_mem _ _ hW (W.of_isIso (Y.comapHom (⊤ : Y.obj.Subcomplex).ι))
+  exact key _ _ hU' (comapHomOfLE_iSup_mem_of_succ W U hU)
+
+/-- Each map of type (2″) lies in the weak saturation of the maps of type (2′)
+(HTT Proposition 3.1.1.5). The inclusion `A ⊆ B` is filtered by `A ∪ skₙ B`, and each step
+attaches the prisms on the nondegenerate `n`-simplices of `B` outside `A`. -/
+theorem weakSaturation_markedPrismInclusions_markedPrismInclusion (B : SSet.{u})
+    (A : B.Subcomplex) :
+    weakSaturation.{u} markedPrismInclusions (markedPrismInclusion (flat.obj B) A) :=
+  comapHom_mem_of_iSup_eq_top (Y := flat.obj B ⊗ sharp.obj Δ[1]) _
+    ⟨skeletonPrism A, skeletonPrism_mono A⟩ (weakSaturation_skeletonPrism_step A)
+    (skeletonPrism_zero A) (iSup_skeletonPrism A)
 
 /-! ### Proposition 3.1.1.5 -/
 
