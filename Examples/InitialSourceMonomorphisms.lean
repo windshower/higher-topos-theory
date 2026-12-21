@@ -73,4 +73,23 @@ example :
   · exact isMonomorphism_of_strictInitialSource initialInclusion initialBottom strictBottom limitDiagonalCone
   · exact isIso_selfPullbackDiagonal_of_strictInitialSource initialInclusion initialBottom strictBottom _
 
+/-- At the bottom vertex the source mapping space has the identity
+vertex. At the top vertex it is empty. The theorem applies to the original
+postcomposition maps for both tests, along the noninvertible inclusion. -/
+example :
+    Nonempty ((LeanFormalizations.Quasicategories.rightMappingSpace bottom bottom) _⦋0⦌) ∧
+      IsEmpty ((LeanFormalizations.Quasicategories.rightMappingSpace top bottom) _⦋0⦌) ∧
+      IsTruncatedKanMap (-1) (edgePostcompose bottom initialInclusion) ∧
+      IsTruncatedKanMap (-1) (edgePostcompose top initialInclusion) := by
+  have hUniv : HasUniversalSmallColimits (nerve Bool) :=
+    (hasUniversalSmallColimits_nerve_iff_isLocale (fun s ↦ ⟨sSup s, isLUB_sSup s⟩)).2
+      (Order.Frame.isLocale Bool)
+  have h := hUniv.isMonomorphism_of_isInitialSource initialInclusion initialBottom
+  refine ⟨⟨(LeanFormalizations.Quasicategories.rightMappingSpaceVertexEquiv bottom bottom).symm
+    (Edge.id bottom)⟩, ⟨fun v ↦ ?_⟩, h bottom, h top⟩
+  let e := LeanFormalizations.Quasicategories.rightMappingSpaceVertexEquiv top bottom v
+  have hle : true ≤ false := by
+    simpa only [Equiv.apply_symm_apply] using leOfHom (nerve.homEquiv e)
+  exact (by decide : ¬ true ≤ false) hle
+
 end HigherToposTheory.Examples

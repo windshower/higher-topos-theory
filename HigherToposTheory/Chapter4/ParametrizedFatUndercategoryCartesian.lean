@@ -5,11 +5,12 @@ public import HigherToposTheory.Chapter2.CartesianFibrations
 public import HigherToposTheory.Chapter3.MarkedAnodyne
 public import LeanFormalizations.Quasicategories.CovariantMappingSimplex
 public import LeanFormalizations.Quasicategories.CovariantMappingSimplexQuasiEquivalence
+public import LeanFormalizations.Quasicategories.SimplicialPullbackComparisonGluing
 import HigherToposTheory.Chapter3.CovariantMappingSimplexApproximation
 import HigherToposTheory.Chapter3.CovariantMappingSimplexComparisons
 import HigherToposTheory.Chapter2.CartesianOvercategories
 import HigherToposTheory.Chapter4.CartesianPrismExtension
-import HigherToposTheory.Chapter3.CartesianCategoricalFibrations
+import HigherToposTheory.Chapter3.CartesianCategoricalFibrationsArbitraryBase
 import LeanFormalizations.Quasicategories.CategoricalGluing
 import LeanFormalizations.Quasicategories.CategoricalPushoutSpanEquivalences
 import LeanFormalizations.Quasicategories.CovariantMappingSimplexGluing
@@ -31,13 +32,13 @@ states that the postcomposition map is Cartesian and its Cartesian edges are
 detected by the projection to the free edge. The proof uses the categorical
 equivalence theorem for covariant mapping-simplex quasi-equivalences.
 
-We work over the actual pullback of the parameter shape with the free simplex.
-When this pullback is a quasicategory, its prism is a quasicategory. Pulling
-the Cartesian fibration back along the bottom arrow of this cylinder allows
-the categorical lifting argument with no restriction on the original base.
-
-For the constant-shape case of Remark 4.2.2.6, the pullbacks are products.
-The weighted prism lift therefore applies directly to any simplicial shape.
+[HTT Remark 4.2.2.6](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=265)
+allows universal categorical equivalences from covariant
+mapping simplices on the actual parameter pullbacks. The lifting argument
+uses those comparisons on the simplex and its horns, and Proposition 3.3.1.7
+supplies categorical lifting over the original simplicial base. For a
+constant shape, the comparisons can be chosen to be the isomorphisms between
+the mapping simplices of constant diagrams and the parameter pullbacks.
 -/
 
 public section
@@ -49,23 +50,6 @@ open scoped Simplicial
 universe u
 
 namespace HigherToposTheory
-
-private theorem hasLiftingProperty_cartesianFibration_of_categoricalAnodyne
-    {A B X Y : SSet.{u}} {i : A ⟶ B} {q : X ⟶ Y} [B.Quasicategory]
-    (hq : IsCartesianFibration q) (hi : categoricalAnodyneExtensions i) :
-    HasLiftingProperty i q := by
-  constructor
-  intro f g sq
-  let p := pullback.snd q g
-  have hp : IsCartesianFibration p :=
-    isCartesianFibration_of_isPullback (IsPullback.of_hasPullback q g) hq
-  let pb := pullback.lift f i sq.w
-  let sq' : CommSq pb i p (𝟙 B) :=
-    ⟨by rw [pullback.lift_snd, Category.comp_id]⟩
-  obtain ⟨lift⟩ := ((hp.categoricalFibrations i hi).sq_hasLift sq').exists_lift
-  refine CommSq.HasLift.mk' ⟨lift.l ≫ pullback.fst q g, ?_, ?_⟩
-  · rw [← Category.assoc, lift.fac_left, pullback.lift_fst]
-  · rw [Category.assoc, pullback.condition, ← Category.assoc, lift.fac_right, Category.id_comp]
 
 set_option maxHeartbeats 600000 in
 private theorem exists_lift_of_categoricalComparison
@@ -108,35 +92,46 @@ private theorem exists_lift_of_categoricalComparison
   · rw [Category.assoc, lift'.fac_right, ← Category.assoc, sec.fac_right, Category.id_comp]
 
 /-- A lift through a Cartesian fibration descends along categorical
-equivalences of a diagram of monomorphisms whose target is a quasicategory.
-This is the relative cylinder application of HTT Proposition A.2.3.1. -/
+equivalences of a diagram of monomorphisms. This is the relative cylinder
+application of HTT Proposition A.2.3.1. -/
 theorem exists_lift_cartesianFibration_of_categoricalComparison
     {A' A B' B X Y : SSet.{u}} {i' : A' ⟶ B'} [Mono i'] {i : A ⟶ B} [Mono i]
     {a : A' ⟶ A} {b : B' ⟶ B} (w : a ≫ i = i' ≫ b)
     (ha : categoricalEquivalences a) (hb : categoricalEquivalences b)
-    [B.Quasicategory] {q : X ⟶ Y} (hq : IsCartesianFibration q)
+    {q : X ⟶ Y} (hq : IsCartesianFibration q)
     {f : A ⟶ X} {g : B ⟶ Y} (sq : CommSq f i q g)
     (lift : B' ⟶ X) (h₁ : i' ≫ lift = a ≫ f) (h₂ : lift ≫ q = b ≫ g) :
     ∃ l : B ⟶ X, i ≫ l = f ∧ l ≫ q = g := by
-  let p := pullback.snd q g
-  have hp : IsCartesianFibration p :=
-    isCartesianFibration_of_isPullback (IsPullback.of_hasPullback q g) hq
-  let f' := pullback.lift f i sq.w
-  let lift' := pullback.lift lift b h₂
-  let sq' : CommSq f' i p (𝟙 B) := ⟨by rw [pullback.lift_snd, Category.comp_id]⟩
-  have h₁' : i' ≫ lift' = a ≫ f' := by
-    apply pullback.hom_ext
-    · simpa [f', lift', Category.assoc] using h₁
-    · simpa [f', lift', Category.assoc] using w.symm
-  obtain ⟨l, hl, hl'⟩ := exists_lift_of_categoricalComparison w ha hb sq' lift' h₁'
-    (by rw [pullback.lift_snd, Category.comp_id]) hp.categoricalFibrations
-  refine ⟨l ≫ pullback.fst q g, ?_, ?_⟩
-  · rw [← Category.assoc, hl, pullback.lift_fst]
-  · rw [Category.assoc, pullback.condition, ← Category.assoc, hl', Category.id_comp]
+  exact exists_lift_of_categoricalComparison w ha hb sq lift h₁ h₂
+    hq.categoricalFibrations_of_arbitrary_base
 
 noncomputable section
 
 open CartesianMonoidalCategory (lift lift_snd_assoc)
+
+/-- The comparison on each actual parameter pullback is a categorical equivalence
+after pullback along every simplicial set over the standard simplex. -/
+@[expose] def ParametrizedFatUndercategory.HasUniversalMappingSimplexComparisons {S : SSet.{u}}
+    (K : Over S) : Prop :=
+  ∀ (n : ℕ) (β : (Δ[n] : SSet.{u}) ⟶ S),
+    ∃ (D : Fin (n + 1) ⥤ SSet.{u}) (f : covariantMappingSimplex D ⟶
+        RelativeFatJoin.pairs K (Over.mk β))
+      (overBase : f ≫ RelativeFatJoin.second K (Over.mk β) = covariantMappingSimplexProjection D),
+      ∀ T : Over (Δ[n] : SSet.{u}),
+        categoricalEquivalences ((simplicialPullbackComparisonNatTrans f overBase).app T)
+
+private theorem categoricalEquivalences_of_all_baseChanges {X Y Z : SSet.{u}}
+    {p : X ⟶ Z} {r : Y ⟶ Z} {f : X ⟶ Y} {overBase : f ≫ r = p}
+    (h : ∀ T : Over Z, categoricalEquivalences
+      ((simplicialPullbackComparisonNatTrans f overBase).app T)) :
+    categoricalEquivalences f := by
+  let T := Over.mk (𝟙 Z)
+  have hc := categoricalEquivalences.comp_mem _ _ (h T)
+    (categoricalEquivalences.of_isIso (pullback.snd (𝟙 Z) r))
+  change categoricalEquivalences (_ ≫ pullback.snd T.hom r) at hc
+  rw [simplicialPullbackComparisonNatTrans_app_snd f overBase T] at hc
+  exact categoricalEquivalences.of_precomp (pullback.snd (𝟙 Z) p) f
+    (categoricalEquivalences.of_isIso _) hc
 
 namespace RelativeFatJoin
 
@@ -241,7 +236,7 @@ private theorem exists_cylinderLift_of_categoricalComparison
     {A' A B' B X Y : SSet.{u}} {i' : A' ⟶ B'} [Mono i'] {i : A ⟶ B} [Mono i]
     {a : A' ⟶ A} {b : B' ⟶ B} (w : a ≫ i = i' ≫ b)
     (ha : categoricalEquivalences a) (hb : categoricalEquivalences b)
-    [((B ⊗ (Δ[1] : SSet.{u}))).Quasicategory] {q : X ⟶ Y} (hq : IsCartesianFibration q)
+    {q : X ⟶ Y} (hq : IsCartesianFibration q)
     (side : A ⊗ (Δ[1] : SSet.{u}) ⟶ X) (f₀ f₁ : B ⟶ X)
     (g : B ⊗ (Δ[1] : SSet.{u}) ⟶ Y) (hs : side ≫ q = (i ▷ Δ[1]) ≫ g)
     (h₀ : SSet.ι₀ ≫ side = i ≫ f₀) (h₁ : SSet.ι₁ ≫ side = i ≫ f₁)
@@ -296,7 +291,6 @@ private theorem exists_cylinderLift_of_categoricalComparison
       exact hs'
   have : Mono P'.ι := mono_pushoutProduct P'
   have : Mono P.ι := mono_pushoutProduct P
-  let : (((curriedTensor SSet.{u}).obj B).obj Δ[1]).Quasicategory := ‹_›
   obtain ⟨f, hf, hf'⟩ := exists_lift_cartesianFibration_of_categoricalComparison
     (i' := P'.ι) (i := P.ι) wc hc
     (hb.whiskerRight Δ[1]) hq (CommSq.mk wt) f' htop hg'
@@ -509,7 +503,7 @@ theorem exists_cylinderLift_lastHorn_of_covariantMappingSimplexComparison
     (overBase : b ≫ p = covariantMappingSimplexProjection D)
     (w : a ≫ i = pullback.fst _ _ ≫ b)
     (ha : categoricalEquivalences a) (hb : categoricalEquivalences b)
-    [(B ⊗ (Δ[1] : SSet.{u})).Quasicategory] {q : X ⟶ Y} (hq : IsCartesianFibration q)
+    {q : X ⟶ Y} (hq : IsCartesianFibration q)
     (side : A ⊗ (Δ[1] : SSet.{u}) ⟶ X) (f₀ : B ⟶ X) (r : (Δ[n + 1] : SSet.{u}) ⟶ X)
     (g : B ⊗ (Δ[1] : SSet.{u}) ⟶ Y) (hs : side ≫ q = (i ▷ Δ[1]) ≫ g)
     (h₀ : SSet.ι₀ ≫ side = i ≫ f₀) (h₁ : SSet.ι₁ ≫ side = i ≫ p ≫ r)
@@ -605,10 +599,9 @@ private theorem exists_lift_mapRight_with_freeLeg
 
 /-- A lift of the prescribed free right leg extends to a lift on the
 actual relative fat join when the inclusion of parameter pairs is a
-categorical equivalence and its target cylinder is a quasicategory. -/
+categorical equivalence. -/
 theorem exists_lift_mapRight_of_categoricalEquivalence_pairsMapRight
     {S : SSet.{u}} (K : Over S) {A B X Y : Over S} (i : A ⟶ B) [Mono i.left]
-    [((pairs K B) ⊗ (Δ[1] : SSet.{u})).Quasicategory]
     (hi : categoricalEquivalences (pairsMapRight K A i))
     (q : X ⟶ Y) (hq : IsCartesianFibration q.left)
     (a : obj K A ⟶ X) (b : obj K B ⟶ Y) (w : a ≫ q = mapRight K A i ≫ b)
@@ -619,41 +612,15 @@ theorem exists_lift_mapRight_of_categoricalEquivalence_pairsMapRight
   let := mono_pairsMapRight K i
   let P := prismPushout (pairsMapRight K A i)
   have hc := categoricalAnodyneExtensions_pushoutObjObjι P (.inl hi)
-  let : (((curriedTensor SSet.{u}).obj (pairs K B)).obj Δ[1]).Quasicategory := ‹_›
   exact exists_cylinderLift side f₀ _ bottom hs h₀ h₁ hg₀
     (by simpa only [Category.assoc] using hg₁) P
-    (fun _ _ _ w ↦ (hasLiftingProperty_cartesianFibration_of_categoricalAnodyne hq hc).sq_hasLift
-      (CommSq.mk w))
-
-private theorem quasicategory_cylinder_of_cocartesian {S : SSet.{u}}
-    (K : Over S) (hK : IsCocartesianFibration K.hom) {n : ℕ}
-    (β : (Δ[n] : SSet.{u}) ⟶ S) : (cylinder K (Over.mk β)).Quasicategory := by
-  have hp := cocartesianFibrations_of_isPullback (IsPullback.of_hasPullback K.hom β)
-    ((isCocartesianFibration_iff_shared K.hom).1 hK)
-  let : InnerFibration (second K (Over.mk β)) := (innerFibration_iff _).2 hp.1
-  let : (Over.mk β).left.Quasicategory := inferInstanceAs ((Δ[n] : SSet.{u}).Quasicategory)
-  let : (pairs K (Over.mk β)).Quasicategory :=
-    quasicategory_of_innerFibration (second K (Over.mk β))
-  let T := pairs K (Over.mk β)
-  let I := (Δ[1] : SSet.{u})
-  let : T.Quasicategory := ‹_›
-  let : I.Quasicategory := inferInstanceAs ((Δ[1] : SSet.{u}).Quasicategory)
-  constructor
-  intro d i f h₀ hₙ
-  obtain ⟨f₀, hf₀⟩ := SSet.Quasicategory.hornFilling h₀ hₙ
-    (f ≫ CartesianMonoidalCategory.fst T I)
-  obtain ⟨f₁, hf₁⟩ := SSet.Quasicategory.hornFilling h₀ hₙ
-    (f ≫ CartesianMonoidalCategory.snd T I)
-  refine ⟨lift f₀ f₁, ?_⟩
-  apply CartesianMonoidalCategory.hom_ext
-  · simpa [Category.assoc] using hf₀
-  · simpa [Category.assoc] using hf₁
+    (fun _ _ _ w ↦ (hq.categoricalFibrations_of_arbitrary_base _ hc).sq_hasLift (CommSq.mk w))
 
 /-- The last-horn step of HTT 4.2.2.4 on the actual relative fat join, given
 a categorical comparison with a covariant mapping simplex on the parameter
 pairs and their horn pullback. The prescribed Cartesian free leg is retained. -/
-theorem exists_lift_mapRight_lastHorn_of_covariantMappingSimplexComparison
-    {S : SSet.{u}} (K : Over S) (hK : IsCocartesianFibration K.hom)
+private theorem exists_lift_mapRight_lastHorn_of_comparison
+    {S : SSet.{u}} (K : Over S)
     {n : ℕ} (D : Fin (n + 2) ⥤ SSet.{u}) (β : (Δ[n + 1] : SSet.{u}) ⟶ S)
     {A X Y : Over S} (i : A ⟶ Over.mk β) [Mono i.left]
     (compare : covariantMappingSimplex D ⟶ pairs K (Over.mk β))
@@ -669,12 +636,33 @@ theorem exists_lift_mapRight_lastHorn_of_covariantMappingSimplexComparison
     ∃ z : obj K (Over.mk β) ⟶ X,
       mapRight K A i ≫ z = a ∧ z ≫ q = b ∧ inrOver K (Over.mk β) ≫ z = r := by
   let := mono_pairsMapRight K i
-  let : (cylinder K (Over.mk β)).Quasicategory := quasicategory_cylinder_of_cocartesian K hK β
   apply exists_lift_mapRight_with_freeLeg K i q a b w r hr hr'
   intro side f₀ bottom hs h₀ h₁ hg₀ hg₁
   exact exists_cylinderLift_lastHorn_of_covariantMappingSimplexComparison D
     (second K (Over.mk β)) compare compareHorn overBase square hCompareHorn hCompare hq side
     f₀ r.left bottom hs h₀ h₁ hg₀ hg₁ hLast
+
+set_option linter.unusedVariables false in
+/-- The cocartesian specialization of last-horn lifting on the actual relative
+fat join, with its original comparison and prescribed Cartesian free leg. -/
+theorem exists_lift_mapRight_lastHorn_of_covariantMappingSimplexComparison
+    {S : SSet.{u}} (K : Over S) (hK : IsCocartesianFibration K.hom)
+    {n : ℕ} (D : Fin (n + 2) ⥤ SSet.{u}) (β : (Δ[n + 1] : SSet.{u}) ⟶ S)
+    {A X Y : Over S} (i : A ⟶ Over.mk β) [Mono i.left]
+    (compare : covariantMappingSimplex D ⟶ pairs K (Over.mk β))
+    (compareHorn : pullback (covariantMappingSimplexProjection D)
+      (horn (n + 1) (Fin.last (n + 1))).ι ⟶ pairs K A)
+    (overBase : compare ≫ second K (Over.mk β) = covariantMappingSimplexProjection D)
+    (square : compareHorn ≫ pairsMapRight K A i = pullback.fst _ _ ≫ compare)
+    (hCompare : categoricalEquivalences compare) (hCompareHorn : categoricalEquivalences compareHorn)
+    (q : X ⟶ Y) (hq : IsCartesianFibration q.left)
+    (a : obj K A ⟶ X) (b : obj K (Over.mk β) ⟶ Y) (w : a ≫ q = mapRight K A i ≫ b)
+    (r : Over.mk β ⟶ X) (hr : i ≫ r = inrOver K A ≫ a) (hr' : r ≫ q = inrOver K (Over.mk β) ≫ b)
+    (hLast : IsCartesianEdge q.left (MarkedSSet.finalEdge n ≫ r.left)) :
+    ∃ z : obj K (Over.mk β) ⟶ X,
+      mapRight K A i ≫ z = a ∧ z ≫ q = b ∧ inrOver K (Over.mk β) ≫ z = r :=
+  exists_lift_mapRight_lastHorn_of_comparison K D β i compare compareHorn overBase square
+    hCompare hCompareHorn q hq a b w r hr hr' hLast
 
 /-- Use the empty marked family in the mapping-simplex extension theorem,
 since the last-horn argument prescribes no initial parameter values. -/
@@ -717,103 +705,29 @@ private abbrev LastHornLift {S : SSet.{u}} (K : Over S) {X Y : Over S}
         ∃ z : obj K (Over.mk β) ⟶ X,
           mapRight K A i ≫ z = a ∧ z ≫ q = b ∧ inrOver K (Over.mk β) ≫ z = r
 
-/-- Identify the horn and simplex pairs with products, then transport the
-weighted prism lift while keeping the given free endpoint. -/
-private theorem lastHornLift_constantShape {S : SSet.{u}} (K : SSet.{u})
-    {X Y : Over S} (q : X ⟶ Y) (hq : IsCartesianFibration q.left)
-    {n : ℕ} (β : (Δ[n + 1] : SSet.{u}) ⟶ S) :
-    LastHornLift (ParametrizedFatUndercategory.constantShape K S) q β := by
-  unfold LastHornLift
-  intro A i a b w r hr hr' hLast
-  let B := Over.mk β
-  let J := ParametrizedFatUndercategory.constantShape K S
-  let eA := ParametrizedFatUndercategory.pairsConstantIso K A
-  let eB := ParametrizedFatUndercategory.pairsConstantIso K B
-  let I := (Δ[1] : SSet.{u})
-  let cA := whiskerRightIso eA I
-  let cB := whiskerRightIso eB I
-  have hPair : pairsMapRight J A i ≫ eB.hom = eA.hom ≫ (K ◁ i.left) :=
-    ParametrizedFatUndercategory.pairsConstantIso_naturality K i
-  have hPairInv : (K ◁ i.left) ≫ eB.inv = eA.inv ≫ pairsMapRight J A i := by
-    apply (cancel_epi eA.hom).1
-    rw [← Category.assoc, ← hPair, Category.assoc, eB.hom_inv_id, Category.comp_id,
-      eA.hom_inv_id_assoc]
-  have hCyl : pairsMapRight J A i ▷ I ≫ cB.hom = cA.hom ≫ (K ◁ i.left) ▷ I := by
-    change pairsMapRight J A i ▷ I ≫ eB.hom ▷ I = eA.hom ▷ I ≫ (K ◁ i.left) ▷ I
-    rw [← comp_whiskerRight, ← comp_whiskerRight, hPair]
-  have hCylInv : (K ◁ i.left) ▷ I ≫ cB.inv = cA.inv ≫ pairsMapRight J A i ▷ I := by
-    change (K ◁ i.left) ▷ I ≫ eB.inv ▷ I = eA.inv ▷ I ≫ pairsMapRight J A i ▷ I
-    rw [← comp_whiskerRight, ← comp_whiskerRight, hPairInv]
-  apply exists_lift_mapRight_with_freeLeg J i q a b w r hr hr'
-  intro side f₀ bottom hs h₀ h₁ hg₀ hg₁
-  let upper := second J B ≫ r.left
-  have hs' : (cA.inv ≫ side) ≫ q.left = ((K ◁ i.left) ▷ I) ≫ cB.inv ≫ bottom := by
-    rw [Category.assoc, hs, ← Category.assoc _ cB.inv, hCylInv, Category.assoc]
-  have h₀' : SSet.ι₀ ≫ cA.inv ≫ side = (K ◁ i.left) ≫ eB.inv ≫ f₀ := by
-    change SSet.ι₀ ≫ eA.inv ▷ I ≫ side = _
-    rw [SSet.ι₀_comp_assoc, h₀, ← Category.assoc _ eB.inv, hPairInv, Category.assoc]
-  have h₁' : SSet.ι₁ ≫ cA.inv ≫ side = (K ◁ i.left) ≫ eB.inv ≫ upper := by
-    change SSet.ι₁ ≫ eA.inv ▷ I ≫ side = _
-    rw [SSet.ι₁_comp_assoc, h₁, ← Category.assoc _ eB.inv, hPairInv, Category.assoc]
-  have hg₀' : SSet.ι₀ ≫ cB.inv ≫ bottom = (eB.inv ≫ f₀) ≫ q.left := by
-    change SSet.ι₀ ≫ eB.inv ▷ I ≫ bottom = _
-    rw [SSet.ι₀_comp_assoc, hg₀, Category.assoc]
-  have hg₁' : SSet.ι₁ ≫ cB.inv ≫ bottom = (eB.inv ≫ upper) ≫ q.left := by
-    change SSet.ι₁ ≫ eB.inv ▷ I ≫ bottom = _
-    rw [SSet.ι₁_comp_assoc, hg₁]
-    simp only [upper, Category.assoc]
-    rfl
-  have hUpper : eB.inv ≫ upper = CartesianMonoidalCategory.snd K B.left ≫ r.left := by
-    have he : eB.hom ≫ CartesianMonoidalCategory.snd K B.left = second J B :=
-      CartesianMonoidalCategory.lift_snd _ _
-    rw [show upper = second J B ≫ r.left from rfl, ← he, Category.assoc,
-      Iso.inv_hom_id_assoc]
-  obtain ⟨fill, hA, hB, h0, h1⟩ := exists_weightedLastHornCylinderLift hq n
-    (cA.inv ≫ side) (eB.inv ≫ f₀) (eB.inv ≫ upper) (cB.inv ≫ bottom)
-    hs' h₀' h₁' hg₀' hg₁' (fun x ↦ by
-      rw [hUpper]
-      change IsCartesianEdge q.left
-        ((lift (SSet.const x) (MarkedSSet.finalEdge n) ≫
-          CartesianMonoidalCategory.snd K (Δ[n + 1] : SSet.{u})) ≫ r.left)
-      rwa [CartesianMonoidalCategory.lift_snd])
-  have hSide : (K ◁ i.left) ▷ I ≫ fill = cA.inv ≫ side := hA
-  refine ⟨cB.hom ≫ fill, ?_, ?_, ?_, ?_⟩
-  · rw [← Category.assoc, hCyl, Category.assoc, hSide, cA.hom_inv_id_assoc]
-  · rw [Category.assoc, hB, cB.hom_inv_id_assoc]
-  · change SSet.ι₀ ≫ eB.hom ▷ I ≫ fill = _
-    rw [SSet.ι₀_comp_assoc, h0, eB.hom_inv_id_assoc]
-  · change SSet.ι₁ ≫ eB.hom ▷ I ≫ fill = _
-    rw [SSet.ι₁_comp_assoc, h1, eB.hom_inv_id_assoc]
-
-/-- The last-horn cylinder lift on the prescribed free leg follows from
-categorical equivalence of mapping-simplex quasi-equivalences. The comparison
-on the actual horn pairs is induced by base change. -/
-private theorem exists_lift_mapRight_lastHorn_of_quasiEquivalence
-    (hEquiv : ∀ {m : ℕ} (D : Fin (m + 1) ⥤ SSet.{u}) {X : SSet.{u}} {p : X ⟶ Δ[m]}
-      {f : covariantMappingSimplex D ⟶ X},
-      IsCovariantMappingSimplexQuasiEquivalence D p f → categoricalEquivalences f)
-    {S : SSet.{u}} (K : Over S) (hK : IsCocartesianFibration K.hom)
+/-- The universal comparison supplies the last-horn cylinder lift on the
+prescribed free leg via its strict pullback to that horn. -/
+private theorem lastHornLift_of_universalMappingSimplexComparisons
+    {S : SSet.{u}} (K : Over S)
+    (hK : ParametrizedFatUndercategory.HasUniversalMappingSimplexComparisons K)
     {n : ℕ} (β : (Δ[n + 1] : SSet.{u}) ⟶ S)
     {X Y : Over S} (q : X ⟶ Y) (hq : IsCartesianFibration q.left) :
     LastHornLift K q β := by
   unfold LastHornLift
   intro A i a b w r hr hr' hLast
   let p := second K (Over.mk β)
-  have hp : IsCocartesianFibration p := (isCocartesianFibration_iff_shared p).2
-    (cocartesianFibrations_of_isPullback (IsPullback.of_hasPullback K.hom β)
-      ((isCocartesianFibration_iff_shared K.hom).1 hK))
-  obtain ⟨D, f, hf⟩ := exists_quasiEquivalence hp
+  obtain ⟨D, f, overBase, hf⟩ := hK (n + 1) β
   let j := (horn (n + 1) (Fin.last (n + 1))).ι
   let P := covariantMappingSimplexProjection D
   let c : pullback j P ⟶ pullback j p :=
-    (simplicialPullbackComparisonNatTrans f hf.overBase).app (Over.mk j)
+    (simplicialPullbackComparisonNatTrans f overBase).app (Over.mk j)
   let e := pullbackLeftPullbackSndIso K.hom β j
   let g : pullback P j ⟶ pairs K A :=
     (pullbackSymmetry P j).hom ≫ c ≫ (pullbackSymmetry j p).hom ≫ e.hom
   have hc₁ : c ≫ pullback.fst j p = pullback.fst j P :=
-    simplicialPullbackComparisonNatTrans_app_fst f hf.overBase (Over.mk j)
+    simplicialPullbackComparisonNatTrans_app_fst f overBase (Over.mk j)
   have hc₂ : c ≫ pullback.snd j p = pullback.snd j P ≫ f :=
-    simplicialPullbackComparisonNatTrans_app_snd f hf.overBase (Over.mk j)
+    simplicialPullbackComparisonNatTrans_app_snd f overBase (Over.mk j)
   have he₁ : e.hom ≫ first K A = pullback.fst p j ≫ first K (Over.mk β) :=
     pullbackLeftPullbackSndIso_hom_fst K.hom β j
   have he₂ : e.hom ≫ second K A = pullback.snd p j :=
@@ -830,23 +744,21 @@ private theorem exists_lift_mapRight_lastHorn_of_quasiEquivalence
       rw [Category.assoc, pairsMapRight_first, hg₁, Category.assoc]
     · change (g ≫ pairsMapRight K A i) ≫ p = (pullback.fst P j ≫ f) ≫ p
       rw [Category.assoc, pairsMapRight_second, ← Category.assoc, hg₂, Category.assoc,
-        hf.overBase]
+        overBase]
       exact pullback.condition.symm
   have hg : categoricalEquivalences g := categoricalEquivalences.comp_mem _ _
     (categoricalEquivalences.of_isIso _)
     (categoricalEquivalences.comp_mem _ _
-      (categoricalEquivalences_pullback_of_quasiEquivalence hEquiv hf (Over.mk j))
+      (hf (Over.mk j))
       (categoricalEquivalences.comp_mem _ _
         (categoricalEquivalences.of_isIso _) (categoricalEquivalences.of_isIso _)))
   let : Mono i.left := inferInstanceAs (Mono j)
-  exact exists_lift_mapRight_lastHorn_of_covariantMappingSimplexComparison K hK D β i f g
-    hf.overBase square (hEquiv D hf) hg q hq a b w r hr hr' hLast
+  exact exists_lift_mapRight_lastHorn_of_comparison K D β i f g
+    overBase square (categoricalEquivalences_of_all_baseChanges hf) hg q hq a b w r hr hr' hLast
 
 private theorem categoricalEquivalences_pairsMapRight_innerHorn
-    (hEquiv : ∀ {m : ℕ} (D : Fin (m + 1) ⥤ SSet.{u}) {X : SSet.{u}} {p : X ⟶ Δ[m]}
-      {f : covariantMappingSimplex D ⟶ X},
-      IsCovariantMappingSimplexQuasiEquivalence D p f → categoricalEquivalences f)
-    {S : SSet.{u}} (K : Over S) (hK : IsCocartesianFibration K.hom)
+    {S : SSet.{u}} (K : Over S)
+    (hK : ParametrizedFatUndercategory.HasUniversalMappingSimplexComparisons K)
     {n : ℕ} (β : (Δ[n] : SSet.{u}) ⟶ S)
     (k : Fin (n + 1)) (h₀ : 0 < k) (hₙ : k < Fin.last n) :
     let j := (horn n k).ι
@@ -860,10 +772,7 @@ private theorem categoricalEquivalences_pairsMapRight_innerHorn
     let B := Over.mk β
     let i : A ⟶ B := Over.homMk j rfl
     let p := second K B
-    have hp : IsCocartesianFibration p := (isCocartesianFibration_iff_shared p).2
-      (cocartesianFibrations_of_isPullback (IsPullback.of_hasPullback K.hom β)
-        ((isCocartesianFibration_iff_shared K.hom).1 hK))
-    obtain ⟨D, f, hf⟩ := exists_quasiEquivalence hp
+    obtain ⟨D, f, overBase, hf⟩ := hK (n + 1) β
     let e := pullbackLeftPullbackSndIso K.hom β j
     have he : e.hom ≫ pairsMapRight K A i = pullback.fst p j := by
       apply pullback.hom_ext
@@ -879,8 +788,7 @@ private theorem categoricalEquivalences_pairsMapRight_innerHorn
     apply categoricalEquivalences.of_precomp e.hom _ (categoricalEquivalences.of_isIso _)
     rw [he]
     exact categoricalEquivalences_pullback_innerHorn_of_covariantMappingSimplexComparison f
-      hf.overBase k h₀ hₙ (hEquiv D hf)
-      (categoricalEquivalences_pullback_of_quasiEquivalence hEquiv hf (Over.mk j))
+      overBase k h₀ hₙ (categoricalEquivalences_of_all_baseChanges hf) (hf (Over.mk j))
 
 end RelativeFatJoin
 
@@ -956,13 +864,11 @@ private theorem exists_postcomp_lift_of_freeLeg {S A B : SSet.{u}} {K X Y : Over
 
 section
 
-variable (hEquiv : ∀ {m : ℕ} (D : Fin (m + 1) ⥤ SSet.{u}) {X : SSet.{u}} {p : X ⟶ Δ[m]}
-  {f : covariantMappingSimplex D ⟶ X},
-  IsCovariantMappingSimplexQuasiEquivalence D p f → categoricalEquivalences f)
 variable {S : SSet.{u}} {K X Y : Over S}
-  (hK : IsCocartesianFibration K.hom) (f : K ⟶ X) (q : X ⟶ Y) (hq : IsCartesianFibration q.left)
+  (hK : HasUniversalMappingSimplexComparisons K)
+  (f : K ⟶ X) (q : X ⟶ Y) (hq : IsCartesianFibration q.left)
 
-include hEquiv hK hq in
+include hK hq in
 private theorem innerFibration_postcomp :
     InnerFibration (postcomp f q).left := by
   constructor
@@ -974,10 +880,8 @@ private theorem innerFibration_postcomp :
   obtain ⟨r⟩ := (h.sq_hasLift (freeLeg_commSq sq)).exists_lift
   obtain ⟨z, hz, hqz, _⟩ := exists_postcomp_lift_of_freeLeg sq r.fac_left r.fac_right (by
     intro β a' b' r' i' _ eq hr hr'
-    let : (RelativeFatJoin.cylinder K (Over.mk β)).Quasicategory :=
-      RelativeFatJoin.quasicategory_cylinder_of_cocartesian K hK β
     exact RelativeFatJoin.exists_lift_mapRight_of_categoricalEquivalence_pairsMapRight
-      K i' (RelativeFatJoin.categoricalEquivalences_pairsMapRight_innerHorn hEquiv K hK β k h₀ hₙ)
+      K i' (RelativeFatJoin.categoricalEquivalences_pairsMapRight_innerHorn K hK β k h₀ hₙ)
       q hq a' b' eq r' hr hr')
   exact CommSq.HasLift.mk' ⟨z, hz, hqz⟩
 
@@ -1079,6 +983,35 @@ private theorem isCartesianFibration_postcomp_of_lastHornLift
 
 end
 
+/-- **HTT Remark 4.2.2.6.** The original postcomposition map is a Cartesian
+fibration whenever the parameter shape admits universal comparisons from
+covariant mapping simplices. Its Cartesian edges are detected on the original
+free endpoint. -/
+theorem isCartesianFibration_postcomp_of_universalMappingSimplexComparisons
+    {S : SSet.{u}} {K X Y : Over S} (hK : HasUniversalMappingSimplexComparisons K)
+    (f : K ⟶ X) (q : X ⟶ Y) (hq : IsCartesianFibration q.left) :
+    IsCartesianFibration (postcomp f q).left ∧
+      ∀ e : (Δ[1] : SSet.{u}) ⟶ (obj f).left,
+        IsCartesianEdge (postcomp f q).left e ↔ IsCartesianEdge q.left (e ≫ (projection f).left) :=
+  isCartesianFibration_postcomp_of_lastHornLift f q hq
+    (fun β ↦ RelativeFatJoin.lastHornLift_of_universalMappingSimplexComparisons K hK β q hq)
+    (innerFibration_postcomp hK f q hq)
+
+/-- Every cocartesian parameter shape admits comparisons from mapping simplices,
+using the quasi-equivalence on each actual pullback over a standard simplex. -/
+theorem hasUniversalMappingSimplexComparisons_of_isCocartesianFibration {S : SSet.{u}} {K : Over S}
+    (hK : IsCocartesianFibration K.hom) : HasUniversalMappingSimplexComparisons K := by
+  intro n β
+  let p := RelativeFatJoin.second K (Over.mk β)
+  have hp : IsCocartesianFibration p := (isCocartesianFibration_iff_shared p).2
+    (cocartesianFibrations_of_isPullback (IsPullback.of_hasPullback K.hom β)
+      ((isCocartesianFibration_iff_shared K.hom).1 hK))
+  obtain ⟨D, f, hf⟩ := RelativeFatJoin.exists_quasiEquivalence hp
+  refine ⟨D, f, hf.overBase, ?_⟩
+  exact RelativeFatJoin.categoricalEquivalences_pullback_of_quasiEquivalence
+    (fun {n} D {X p g} h ↦ categoricalEquivalence_covariantMappingSimplexQuasiEquivalence
+      (n := n) (A := D) (X := X) (p := p) (q := g) h) hf
+
 /-- **HTT Proposition 4.2.2.4.** Postcomposition by a Cartesian fibration on
 relative fat undercategories with a coCartesian parameter is a Cartesian
 fibration. Its Cartesian edges are precisely those whose free-vertex images
@@ -1089,12 +1022,61 @@ theorem isCartesianFibration_postcomp {S : SSet.{u}} {K X Y : Over S}
     IsCartesianFibration (postcomp f q).left ∧
       ∀ e : (Δ[1] : SSet.{u}) ⟶ (obj f).left,
         IsCartesianEdge (postcomp f q).left e ↔ IsCartesianEdge q.left (e ≫ (projection f).left) :=
-  let comparison := fun {n} D {X p g} h ↦
-    categoricalEquivalence_covariantMappingSimplexQuasiEquivalence
-      (n := n) (A := D) (X := X) (p := p) (q := g) h
-  isCartesianFibration_postcomp_of_lastHornLift f q hq
-    (fun β ↦ RelativeFatJoin.exists_lift_mapRight_lastHorn_of_quasiEquivalence comparison K hK β q hq)
-    (innerFibration_postcomp comparison hK f q hq)
+  isCartesianFibration_postcomp_of_universalMappingSimplexComparisons
+    (hasUniversalMappingSimplexComparisons_of_isCocartesianFibration hK) f q hq
+
+/-- A parameter shape isomorphic over the base to a constant shape admits
+universal comparisons from the mapping simplices of constant diagrams. -/
+theorem hasUniversalMappingSimplexComparisons_of_iso_constantShape
+    {S : SSet.{u}} {K : Over S} {L : SSet.{u}} (e : K ≅ constantShape L S) :
+    HasUniversalMappingSimplexComparisons K := by
+  intro n β
+  let D : Fin (n + 1) ⥤ SSet.{u} := (Functor.const _).obj L
+  let m := covariantMappingSimplexInitialProductMap D
+  have componentIso (d : SimplexCategoryᵒᵖ) : IsIso (m.app d) := by
+    have value (x : L.obj d) (t : (Δ[n] : SSet.{u}).obj d) :
+        m.app d (x, t) = ⟨stdSimplex.objEquiv t, x⟩ := by
+      change (covariantMappingSimplexInitialProductMap D).app d (x, t) = _
+      rw [covariantMappingSimplexInitialProductMap_app]
+      rfl
+    apply (CategoryTheory.isIso_iff_bijective _).2
+    constructor
+    · rintro ⟨x, t⟩ ⟨x', t'⟩ h
+      rw [value, value] at h
+      obtain ⟨ht, hx⟩ := Sigma.mk.inj_iff.mp h
+      exact Prod.ext (eq_of_heq hx) (stdSimplex.objEquiv.injective ht)
+    · rintro ⟨t, x⟩
+      exact ⟨⟨x, stdSimplex.objEquiv.symm t⟩, by
+        rw [value, Equiv.apply_symm_apply]⟩
+  let : IsIso m := NatIso.isIso_of_isIso_app m
+  let A := Over.mk β
+  let b : RelativeFatJoin.pairs (constantShape L S) A ⟶ RelativeFatJoin.pairs K A :=
+    pullback.map (constantShape L S).hom β K.hom β e.inv.left (𝟙 _) (𝟙 _)
+      (by simp) (by simp)
+  let : IsIso e.inv.left := inferInstanceAs (IsIso ((Over.forget S).map e.inv))
+  let : IsIso b := inferInstanceAs (IsIso (pullback.map (constantShape L S).hom β K.hom β
+    e.inv.left (𝟙 _) (𝟙 _) _ _))
+  let c := (pairsConstantIso L A).inv
+  let f := inv m ≫ c ≫ b
+  have hb : b ≫ RelativeFatJoin.second K A = RelativeFatJoin.second (constantShape L S) A := by
+    change b ≫ pullback.snd K.hom β = pullback.snd (constantShape L S).hom β
+    simp [b]
+  have hc : c ≫ RelativeFatJoin.second (constantShape L S) A =
+      CartesianMonoidalCategory.snd L Δ[n] := by
+    simp [c, A, pairsConstantIso, RelativeFatJoin.second]
+  have overBase : f ≫ RelativeFatJoin.second K A = covariantMappingSimplexProjection D := by
+    change (inv m ≫ c ≫ b) ≫ RelativeFatJoin.second K A = _
+    rw [Category.assoc, Category.assoc, hb, hc]
+    change inv m ≫ CartesianMonoidalCategory.snd (D.obj 0) Δ[n] = _
+    rw [← covariantMappingSimplexInitialProductMap_projection D, IsIso.inv_hom_id_assoc]
+  refine ⟨D, f, overBase, fun T ↦ ?_⟩
+  let : IsIso f := inferInstanceAs (IsIso (inv m ≫ c ≫ b))
+  have eq : (simplicialPullbackComparisonNatTrans f overBase).app T =
+      pullback.map T.hom (covariantMappingSimplexProjection D) T.hom
+        (RelativeFatJoin.second K A) (𝟙 _) f (𝟙 _) (by simp) (by simpa using overBase.symm) := by
+    apply pullback.hom_ext <;> simp
+  rw [eq]
+  exact categoricalEquivalences.of_isIso _
 
 /-- The constant-shape case of HTT Remark 4.2.2.6. The shape may be any
 simplicial set. Cartesian edges are detected on the actual free endpoint. -/
@@ -1103,11 +1085,9 @@ theorem isCartesianFibration_postcomp_constantShape {S : SSet.{u}} (K : SSet.{u}
     (hq : IsCartesianFibration q.left) :
     IsCartesianFibration (postcomp f q).left ∧
       ∀ e : (Δ[1] : SSet.{u}) ⟶ (obj f).left,
-        IsCartesianEdge (postcomp f q).left e ↔ IsCartesianEdge q.left (e ≫ (projection f).left) := by
-  let : InnerFibration q.left := hq.innerFibration
-  exact isCartesianFibration_postcomp_of_lastHornLift f q hq
-    (fun β ↦ RelativeFatJoin.lastHornLift_constantShape K q hq β)
-    (innerFibration_postcomp_constantShape K f q)
+        IsCartesianEdge (postcomp f q).left e ↔ IsCartesianEdge q.left (e ≫ (projection f).left) :=
+  isCartesianFibration_postcomp_of_universalMappingSimplexComparisons
+    (hasUniversalMappingSimplexComparisons_of_iso_constantShape (Iso.refl _)) f q hq
 
 end ParametrizedFatUndercategory
 

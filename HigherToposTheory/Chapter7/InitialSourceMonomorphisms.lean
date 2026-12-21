@@ -4,12 +4,17 @@ public import HigherToposTheory.Chapter5.TruncatedMorphisms
 public import HigherToposTheory.Chapter6.UniversalColimits
 
 import HigherToposTheory.Chapter4.InitialObjectDuality
+import all HigherToposTheory.Chapter5.TruncatedMorphisms
+public import HigherToposTheory.Chapter7.StrictInitialTruncation
+import all HigherToposTheory.Chapter7.StrictInitialTruncation
 
 /-!
 # Monomorphisms from initial objects
 
-[HTT Lemma 7.3.2.2](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=776).
-The self-pullback of an edge from a strict initial object has initial apex.
+[HTT Lemma 6.4.4.8](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=670)
+tests the actual postcomposition from a strict initial source on every right
+mapping space. [HTT Lemma 7.3.2.2](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=776)
+also admits a proof through the diagonal into the actual self-pullback.
 -/
 
 public section
@@ -121,6 +126,70 @@ theorem isMonomorphism_of_isInitial_of_universalEmptyColimits
       ← SSet.yonedaEquiv_comp, ← stdSimplex.δ_zero_eq_const,
       e.δ_zero_yonedaEquiv_symm, Equiv.apply_symm_apply]
   exact hSource ▸ isInitial_of_edge_to_isInitial hUniv q (hTarget.symm ▸ hx)
+
+private theorem isTruncatedKanMap_neg_one_of_isEmpty_source
+    {A B : SSet.{u}} [B.KanComplex] [IsEmpty (A _⦋0⦌)] (f : A ⟶ B) :
+    IsTruncatedKanMap (-1) f := by
+  intro R b
+  let : (pullback R.p (SSet.const b : (Δ[0] : SSet.{u}) ⟶ B)).KanComplex :=
+    kanComplex_vertexFiber R.p b
+  obtain ⟨j, _, _⟩ := R.hasSimplicialHomotopyInverse
+  have : IsEmpty ((pullback R.p (SSet.const b : (Δ[0] : SSet.{u}) ⟶ B)) _⦋0⦌) :=
+    ⟨fun v ↦ isEmptyElim ((pullback.fst R.p (SSet.const b) ≫ j).app (op ⦋0⦌) v)⟩
+  exact isHomotopyTruncated_of_isEmpty le_rfl
+
+open LeanFormalizations.Quasicategories (IsInitial) in
+private theorem isHomotopyTruncated_rightMappingSpace_neg_two_of_isInitial
+    {X : SSet.{u}} [X.Quasicategory] {x : X _⦋0⦌} (y : X _⦋0⦌) (hx : IsInitial X x) :
+    IsHomotopyTruncated (-2) (LeanFormalizations.Quasicategories.rightMappingSpace x y) := by
+  let : (LeanFormalizations.Quasicategories.rightMappingSpace x y).KanComplex :=
+    LeanFormalizations.Quasicategories.rightMappingSpace_kanComplex x y
+  rw [isHomotopyTruncated_iff_exists_simplex_extension]
+  intro n _ a
+  exact LeanFormalizations.Quasicategories.rightMappingSpace_boundaryFilling_of_isInitial x y hx n a
+
+/-- An arrow out of a strict initial object is monic. At an initial test
+object both right mapping spaces are contractible. Otherwise the domain of
+the induced map has no vertices, and neither do its homotopy fibers. -/
+theorem isMonomorphism_of_strictInitial
+    {X : SSet.{u}} [X.Quasicategory] {x y : X _⦋0⦌} (f : Edge x y)
+    (hStrict : ∀ {z : X _⦋0⦌}, Edge z x → LeanFormalizations.Quasicategories.IsInitial X z) :
+    IsMonomorphism f := by
+  intro z
+  let A := LeanFormalizations.Quasicategories.rightMappingSpace z x
+  let B := LeanFormalizations.Quasicategories.rightMappingSpace z y
+  let : A.KanComplex := LeanFormalizations.Quasicategories.rightMappingSpace_kanComplex z x
+  let : B.KanComplex := LeanFormalizations.Quasicategories.rightMappingSpace_kanComplex z y
+  by_cases h : Nonempty (A _⦋0⦌)
+  · obtain ⟨v⟩ := h
+    have hz := hStrict (LeanFormalizations.Quasicategories.rightMappingSpaceVertexEquiv z x v)
+    have hA := isHomotopyTruncated_rightMappingSpace_neg_two_of_isInitial x hz
+    have hB := isHomotopyTruncated_rightMappingSpace_neg_two_of_isInitial y hz
+    have hMap := (isHomotopyTruncated_source_iff_isTruncatedKanMap hB (edgePostcompose z f)).1 hA
+    exact hMap.mono (by decide)
+  · let : IsEmpty (A _⦋0⦌) := not_nonempty_iff.mp h
+    exact isTruncatedKanMap_neg_one_of_isEmpty_source (edgePostcompose z f)
+
+/-- **HTT Lemma 6.4.4.8.** An arrow from an initial vertex is monic when
+empty colimits are universal. This is the original mapping-space proof,
+applied directly to postcomposition by the given arrow. -/
+theorem isMonomorphism_of_isInitialSource
+    {X : SSet.{u}} [X.Quasicategory] (hUniv : HasUniversalColimitsOfShape (⊥_ SSet.{u}) X)
+    {x y : X _⦋0⦌} (f : Edge x y) (hx : LeanFormalizations.Quasicategories.IsInitial X x) :
+    IsMonomorphism f := by
+  apply isMonomorphism_of_strictInitial f
+  intro z e
+  let q : (Δ[1] : SSet.{u}) ⟶ X := SSet.yonedaEquiv.symm e.edge
+  obtain ⟨hSource, hTarget⟩ := edgeMapEndpoints e
+  exact hSource ▸ isInitial_of_edge_to_isInitial hUniv q (hTarget.symm ▸ hx)
+
+/-- The initial-source monomorphism criterion in the cone-cylinder
+formulation of universal small colimits. -/
+theorem HasUniversalSmallColimits.isMonomorphism_of_isInitialSource
+    {X : SSet.{u}} [X.Quasicategory] (hUniv : HasUniversalSmallColimits X)
+    {x y : X _⦋0⦌} (f : Edge x y) (hx : LeanFormalizations.Quasicategories.IsInitial X x) :
+    IsMonomorphism f :=
+  isMonomorphism_of_strictInitial f (fun e ↦ hUniv.isInitial_of_edge_to_isInitial e hx)
 
 end HigherToposTheory
 

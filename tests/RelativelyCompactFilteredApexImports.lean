@@ -1,0 +1,7 @@
+module
+
+import HigherToposTheory
+
+#check HigherToposTheory.IsRelativelyKappaCompact
+#check HigherToposTheory.IsKappaCompactObject.exists_triangle_along_filteredConeLeg
+#check HigherToposTheory.isRelativelyKappaCompact_of_filteredConePullbacks

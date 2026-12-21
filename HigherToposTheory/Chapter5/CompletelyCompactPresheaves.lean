@@ -430,22 +430,25 @@ private theorem idEdge_probe {C : SSet.{u}} (x : C _⦋0⦌) :
   rw [Edge.id_edge, ← stdSimplex.σ_comp_yonedaEquiv_symm, SSet.yonedaEquiv_symm_zero,
     SSet.comp_const]
 
-private def underIdentity {C : SSet.{u}} (x : C _⦋0⦌) :
+private def underPointOfEdge {C : SSet.{u}} {x y : C _⦋0⦌} (g : C.Edge x y) :
     (Δ[0] : SSet.{u}) ⟶ simplicialUndercategory (SSet.const (X := Δ[0]) x) :=
-  (underJoin x _).symm ⟨SSet.const x, SSet.comp_const _ _⟩
+  (underJoin x _).symm ⟨(simplicialJoinStdIso 0 0).hom ≫ SSet.yonedaEquiv.symm g.edge, by
+    rw [← Category.assoc, joinPoints_src, stdSimplex.δ_comp_yonedaEquiv_symm, g.src_eq,
+      SSet.yonedaEquiv_symm_zero]⟩
 
-private theorem underIdentity_projection {C : SSet.{u}} (x : C _⦋0⦌) :
-    underIdentity x ≫ underProjection x = (SSet.const x : (Δ[0] : SSet.{u}) ⟶ C) := by
+private theorem underPointOfEdge_projection {C : SSet.{u}} {x y : C _⦋0⦌} (g : C.Edge x y) :
+    underPointOfEdge g ≫ underProjection x = (SSet.const y : (Δ[0] : SSet.{u}) ⟶ C) := by
   rw [simplicialUndercategoryProjection_homEquiv]
   change simplicialJoinInr _ _ ≫ ((underJoin x _) ((underJoin x _).symm _)).val = _
-  rw [Equiv.apply_symm_apply, SSet.comp_const]
+  rw [Equiv.apply_symm_apply, ← Category.assoc, joinPoints_tgt,
+    stdSimplex.δ_comp_yonedaEquiv_symm, g.tgt_eq, SSet.yonedaEquiv_symm_zero]
 
-private theorem underArrow_identity {C : SSet.{u}} (x : C _⦋0⦌) :
-    underArrow (underIdentity x) (underIdentity_projection x) = Edge.id x := by
+private theorem underArrow_pointOfEdge {C : SSet.{u}} {x y : C _⦋0⦌} (g : C.Edge x y) :
+    underArrow (underPointOfEdge g) (underPointOfEdge_projection g) = g := by
   apply Edge.ext
   change SSet.yonedaEquiv ((simplicialJoinStdIso.{u} 0 0).inv ≫
     ((underJoin x _) ((underJoin x _).symm _)).val) = _
-  rw [Equiv.apply_symm_apply, SSet.comp_const, ← idEdge_probe, Equiv.apply_symm_apply]
+  rw [Equiv.apply_symm_apply, Iso.inv_hom_id_assoc, Equiv.apply_symm_apply]
 
 private abbrev coneBase (K : SSet.{u}) := simplicialRightConeDiagram.app K
 private abbrev conePoint (K : SSet.{u}) := simplicialRightConePoint.app K
@@ -481,10 +484,10 @@ private theorem component_surjective {X Y : SSet.{u}} (f : X ⟶ Y)
   ((isIso_iff_bijective (π₀Functor.map f)).1
     (simplicialGeometricWeakEquivalences_invertedBy_components f hf)).surjective
 
-private def apexArrowClass {C V : SSet.{u}} (x : C _⦋0⦌)
+private def apexArrowClass {C V : SSet.{u}} (x y : C _⦋0⦌)
     (f : V ⟶ simplicialUndercategory (SSet.const (X := Δ[0]) x))
-    (hf : f ≫ underProjection x = SSet.const x) :
-    π₀ V → (HomotopyCategory.mk x ⟶ HomotopyCategory.mk x) :=
+    (hf : f ≫ underProjection x = SSet.const y) :
+    π₀ V → (HomotopyCategory.mk x ⟶ HomotopyCategory.mk y) :=
   π₀.lift (fun v ↦ HomotopyCategory.homMk (underArrow (SSet.const v ≫ f)
       (by rw [Category.assoc, hf, SSet.comp_const]))) (by
     intro v w e
@@ -495,7 +498,7 @@ private def apexArrowClass {C V : SSet.{u}} (x : C _⦋0⦌)
     have h₁ : stdSimplex.δ (0 : Fin 2) ≫ l = SSet.const w ≫ f := by
       rw [← Category.assoc, stdSimplex.δ_comp_yonedaEquiv_symm, e.tgt_eq,
         SSet.yonedaEquiv_symm_zero]
-    have h := underArrow_triangle l (Edge.id x)
+    have h := underArrow_triangle l (Edge.id y)
       (by rw [Category.assoc, hf, SSet.comp_const, idEdge_probe])
       (by rw [h₀, Category.assoc, hf, SSet.comp_const])
       (by rw [h₁, Category.assoc, hf, SSet.comp_const])
@@ -503,12 +506,13 @@ private def apexArrowClass {C V : SSet.{u}} (x : C _⦋0⦌)
     simpa only [HomotopyCategory.homMk_id, Category.comp_id, h₀, h₁] using eq)
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem retract_along_cone_leg {K C : SSet.{u}} [C.Quasicategory]
-    {x : C _⦋0⦌} (c : simplicialRightCone K ⟶ C) (hc : conePoint K ≫ c = SSet.const x)
+private theorem factor_along_cone_leg {K C : SSet.{u}} [C.Quasicategory]
+    {x y : C _⦋0⦌} (c : simplicialRightCone K ⟶ C) (hc : conePoint K ≫ c = SSet.const y)
+    (targetEdge : C.Edge x y)
     (hcol : simplicialGeometricWeakEquivalences
       (pullback.fst (pullback.snd (underProjection x) c) (coneBase K))) :
     ∃ (k : K _⦋0⦌) (i : C.Edge x ((coneBase K ≫ c).app (op ⦋0⦌) k)),
-      Nonempty (Edge.CompStruct i (coneLeg c hc k) (Edge.id x)) := by
+      Nonempty (Edge.CompStruct i (coneLeg c hc k) targetEdge) := by
   let p := underProjection x
   let E := pullback p c
   let q : E ⟶ simplicialRightCone K := pullback.snd p c
@@ -528,13 +532,13 @@ private theorem retract_along_cone_leg {K C : SSet.{u}} [C.Quasicategory]
   have vinj : Function.Injective (mapπ₀ v) :=
     ((isIso_iff_bijective (π₀Functor.map v)).1
       (simplicialGeometricWeakEquivalences_invertedBy_components v hApex)).injective
-  let idE : (Δ[0] : SSet.{u}) ⟶ E :=
-    pullback.lift (underIdentity x) (conePoint K) ((underIdentity_projection x).trans hc.symm)
-  have idEq : idE ≫ q = conePoint K := pullback.lift_snd _ _ _
-  let idV : (Δ[0] : SSet.{u}) ⟶ V :=
-    pullback.lift idE (𝟙 _) (idEq.trans (Category.id_comp _).symm)
-  -- Represent the identity component by a vertex over the base of the cone.
-  obtain ⟨cls, hcls⟩ := component_surjective b hcol (π₀.mk (SSet.yonedaEquiv idE))
+  let targetE : (Δ[0] : SSet.{u}) ⟶ E :=
+    pullback.lift (underPointOfEdge targetEdge) (conePoint K) ((underPointOfEdge_projection targetEdge).trans hc.symm)
+  have targetEq : targetE ≫ q = conePoint K := pullback.lift_snd _ _ _
+  let targetV : (Δ[0] : SSet.{u}) ⟶ V :=
+    pullback.lift targetE (𝟙 _) (targetEq.trans (Category.id_comp _).symm)
+  -- Represent the target edge component by a vertex over the base of the cone.
+  obtain ⟨cls, hcls⟩ := component_surjective b hcol (π₀.mk (SSet.yonedaEquiv targetE))
   obtain ⟨z, rfl⟩ := π₀.mk_surjective cls
   let zE : (Δ[0] : SSet.{u}) ⟶ E := SSet.const z ≫ b
   let k := (pullback.snd q (coneBase K)).app (op ⦋0⦌) z
@@ -560,12 +564,12 @@ private theorem retract_along_cone_leg {K C : SSet.{u}} [C.Quasicategory]
     refine Edge.mk (SSet.yonedaEquiv l) ?_ ?_
     · rw [← stdSimplex.yonedaEquiv_δ_comp, hl₀]
     · rw [← stdSimplex.yonedaEquiv_δ_comp]
-  have hvc : π₀.mk (SSet.yonedaEquiv tV) = π₀.mk (SSet.yonedaEquiv idV) := by
+  have hvc : π₀.mk (SSet.yonedaEquiv tV) = π₀.mk (SSet.yonedaEquiv targetV) := by
     apply vinj
     rw [mapπ₀_mk, mapπ₀_mk, ← SSet.yonedaEquiv_comp, ← SSet.yonedaEquiv_comp]
     rw [pullback.lift_fst, pullback.lift_fst, htclass]
     simpa only [zE, SSet.yonedaEquiv_comp, SSet.yonedaEquiv_const, ← mapπ₀_mk] using hcls
-  have ha : (v ≫ a) ≫ p = SSet.const x := by
+  have ha : (v ≫ a) ≫ p = SSet.const y := by
     rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition, Category.assoc]
     simp only [hc, SSet.comp_const]
   have hl : (l ≫ a) ≫ p = SSet.yonedaEquiv.symm (coneLeg c hc k).edge := by
@@ -575,34 +579,34 @@ private theorem retract_along_cone_leg {K C : SSet.{u}} [C.Quasicategory]
       SSet.const ((coneBase K ≫ c).app (op ⦋0⦌) k) := by
     rw [Category.assoc, hl, stdSimplex.δ_comp_yonedaEquiv_symm, (coneLeg c hc k).src_eq,
       SSet.yonedaEquiv_symm_zero]
-  have h₁ : (stdSimplex.δ (0 : Fin 2) ≫ (l ≫ a)) ≫ p = SSet.const x := by
+  have h₁ : (stdSimplex.δ (0 : Fin 2) ≫ (l ≫ a)) ≫ p = SSet.const y := by
     rw [Category.assoc, hl, stdSimplex.δ_comp_yonedaEquiv_symm, (coneLeg c hc k).tgt_eq,
       SSet.yonedaEquiv_symm_zero]
   let i := underArrow (stdSimplex.δ (1 : Fin 2) ≫ (l ≫ a)) h₀
   let g := underArrow (stdSimplex.δ (0 : Fin 2) ≫ (l ≫ a)) h₁
-  have hg : HomotopyCategory.homMk g = HomotopyCategory.homMk (Edge.id x) := by
-    have he := congrArg (apexArrowClass x (v ≫ a) ha) hvc
+  have hg : HomotopyCategory.homMk g = HomotopyCategory.homMk targetEdge := by
+    have he := congrArg (apexArrowClass x y (v ≫ a) ha) hvc
     change HomotopyCategory.homMk (underArrow (SSet.const (SSet.yonedaEquiv tV) ≫ v ≫ a) _) =
-      HomotopyCategory.homMk (underArrow (SSet.const (SSet.yonedaEquiv idV) ≫ v ≫ a) _) at he
+      HomotopyCategory.homMk (underArrow (SSet.const (SSet.yonedaEquiv targetV) ≫ v ≫ a) _) at he
     have hleft : SSet.const (SSet.yonedaEquiv tV) ≫ v ≫ a = stdSimplex.δ (0 : Fin 2) ≫ (l ≫ a) := by
       rw [← SSet.yonedaEquiv_symm_zero (SSet.yonedaEquiv tV), Equiv.symm_apply_apply,
         ← Category.assoc]
       change (tV ≫ pullback.fst q (conePoint K)) ≫ a = _
       rw [pullback.lift_fst, Category.assoc]
-    have hright : SSet.const (SSet.yonedaEquiv idV) ≫ v ≫ a = underIdentity x := by
-      rw [← SSet.yonedaEquiv_symm_zero (SSet.yonedaEquiv idV), Equiv.symm_apply_apply,
+    have hright : SSet.const (SSet.yonedaEquiv targetV) ≫ v ≫ a = underPointOfEdge targetEdge := by
+      rw [← SSet.yonedaEquiv_symm_zero (SSet.yonedaEquiv targetV), Equiv.symm_apply_apply,
         ← Category.assoc]
-      change (idV ≫ pullback.fst q (conePoint K)) ≫ pullback.fst p c = _
+      change (targetV ≫ pullback.fst q (conePoint K)) ≫ pullback.fst p c = _
       rw [pullback.lift_fst, pullback.lift_fst]
     have congrArrow (d e : (Δ[0] : SSet.{u}) ⟶
         simplicialUndercategory (SSet.const (X := Δ[0]) x))
-        (hd : d ≫ p = SSet.const x) (he : e ≫ p = SSet.const x) (h : d = e) :
+        (hd : d ≫ p = SSet.const y) (he : e ≫ p = SSet.const y) (h : d = e) :
         underArrow d hd = underArrow e he := by
       subst e
       rfl
     exact (congrArg HomotopyCategory.homMk (congrArrow _ _ _ h₁ hleft)).symm.trans
       (he.trans (congrArg HomotopyCategory.homMk
-        ((congrArrow _ _ _ (underIdentity_projection x) hright).trans (underArrow_identity x))))
+        ((congrArrow _ _ _ (underPointOfEdge_projection targetEdge) hright).trans (underArrow_pointOfEdge targetEdge))))
   have ht := underArrow_triangle (l ≫ a) (coneLeg c hc k) hl h₀ h₁
   exact ⟨k, i, ArrowHomotopyComparison.compStruct_of_homMk_comp_eq
     ((HomotopyCategory.homMk_comp_homMk ht).trans hg)⟩
@@ -655,7 +659,7 @@ theorem IsCompletelyCompact.exists_printedYonedaDensity_retractTriangle {A : SSe
   have hg := h c (isColimitDiagram_printedYonedaDensityCone A X)
   have hz := (zigzag_pullback c (fixedSource_zigzag_pointUnder X)).geometric_restriction_iff (coneBase K)
   rw [Over.mapPullbackAdj_counit_app, Over.mapPullbackAdj_counit_app] at hz
-  obtain ⟨k, i, ⟨t⟩⟩ := retract_along_cone_leg c (printedYonedaDensityCone_apex A X) (hz.1 hg)
+  obtain ⟨k, i, ⟨t⟩⟩ := factor_along_cone_leg c (printedYonedaDensityCone_apex A X) (Edge.id X) (hz.1 hg)
   refine ⟨k, i.ofEq rfl (densityCone_vertex A X k), ⟨t.ofEq ?_ ?_ rfl⟩⟩ <;> rfl
 
 /-- HTT Proposition 5.1.6.8 for every small simplicial set. A presheaf is
