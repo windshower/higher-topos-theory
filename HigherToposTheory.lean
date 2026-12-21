@@ -64,6 +64,7 @@ public import HigherToposTheory.Chapter1.FunctorSimplicialSets
 public import HigherToposTheory.Chapter5.ColimitDiagramRestriction
 public import HigherToposTheory.Chapter5.CartesianSectionColimits
 public import HigherToposTheory.Chapter1.SimplicialJoin
+public import HigherToposTheory.Chapter1.SimplicialJoinAssociativity
 public import HigherToposTheory.Chapter1.AugmentedOrdinalCuts
 public import HigherToposTheory.Chapter1.SimplicialJoinDegreewise
 public import HigherToposTheory.Chapter1.SimplicialJoinComparison
