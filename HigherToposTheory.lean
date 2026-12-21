@@ -705,6 +705,8 @@ public import HigherToposTheory.Chapter6.AugmentationLeftKanExtension
 public import HigherToposTheory.Chapter6.CoequalizerSimplicialResolution
 public import HigherToposTheory.Chapter6.SplitAugmentedSimplicialColimits
 public import HigherToposTheory.Chapter6.TerminalShiftSimplicialObject
+public import HigherToposTheory.Chapter6.GroupoidObjectLeftHorns
+public import HigherToposTheory.Chapter6.TerminalShiftGroupoidCriterion
 public import HigherToposTheory.Chapter6.SemiSimplexCofinality
 public import HigherToposTheory.Chapter6.SemiSimplexCoskeletal
 public import HigherToposTheory.Chapter6.OrdinarySimplicialObjects
