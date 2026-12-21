@@ -277,7 +277,8 @@ def HasTrivialHomotopyGroup {C : SSet.{u}} (x : C _⦋0⦌) (n : ℕ) : Prop :=
                 IsLocalizationMorphism (truncatedObjectProperty 0 _)
                   (SSet.yonedaEquiv.symm unit.edge)
 
-private theorem HasTrivialHomotopyGroup.map {C D : SSet.{u}} [C.Quasicategory] [D.Quasicategory]
+/-- Triviality of a homotopy group is preserved by categorical equivalences of quasicategories. -/
+theorem HasTrivialHomotopyGroup.map {C D : SSet.{u}} [C.Quasicategory] [D.Quasicategory]
     {F : C ⟶ D} (hF : categoricalEquivalences F)
     {x : C _⦋0⦌} {n : ℕ} (h : HasTrivialHomotopyGroup x n) :
     HasTrivialHomotopyGroup (F.app (op ⦋0⦌) x) n := by
@@ -304,7 +305,9 @@ private theorem HasTrivialHomotopyGroup.map {C D : SSet.{u}} [C.Quasicategory] [
     ⟨unit.map Q, truncationUnit_map hQ 0 unit hu⟩
   exact hv ▸ hm
 
-private theorem hasTrivialHomotopyGroup_iff_of_trivialKanFibration
+/-- A trivial Kan fibration of quasicategories preserves and detects triviality of the homotopy
+groups of an object. -/
+theorem hasTrivialHomotopyGroup_iff_of_trivialKanFibration
     {C D : SSet.{u}} [C.Quasicategory] [D.Quasicategory] {F : C ⟶ D}
     (hF : trivialKanFibrations F) (x : C _⦋0⦌) (n : ℕ) :
     HasTrivialHomotopyGroup x n ↔ HasTrivialHomotopyGroup (F.app (op ⦋0⦌) x) n := by
