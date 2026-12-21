@@ -36,6 +36,7 @@ public import HigherToposTheory.Chapter1.AccessibleSubcategoryCriterion
 public import HigherToposTheory.Chapter1.SmallGenerationIntersection
 public import HigherToposTheory.Chapter1.AccessibleSubcategoryInverseImage
 public import HigherToposTheory.Chapter1.RetractsOfCompactPushouts
+public import HigherToposTheory.Chapter1.OrdinaryCompactness
 public import HigherToposTheory.Chapter1.FilteredCobaseChange
 public import HigherToposTheory.Chapter1.CompactlyGeneratedProducts
 public import HigherToposTheory.Chapter1.TopologicalCategories
