@@ -27,7 +27,8 @@ example {Y : SSet.{u}} [Y.KanComplex] {A : Type u} (χ : Y ⟶ (discreteKan A).o
       Fibration (discreteKanPoint a) :=
   ⟨inferInstance, inferInstance, inferInstance⟩
 
-/-- The remaining step of HTT Example 6.1.6.2, as a statement. -/
+/-- The finality step of HTT Example 6.1.6.2, as a statement. It is proved in
+`SpacesSubobjectClassifierFinality`. -/
 example : Prop :=
   SimplicialMap.IsHFinal spacesTrueVertex.{u}
 

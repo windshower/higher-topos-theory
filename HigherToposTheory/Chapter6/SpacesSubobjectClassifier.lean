@@ -59,7 +59,8 @@ object (`isSubobjectClassifier_of_isHFinal`). Toward that finality:
 The strict square cutting out a union of components has the inclusion of `true` as its right
 edge (`discreteFiberSquare_rightEdge`), and that inclusion is the image of a function of sets
 (`spacesTrueArrow_eq_discreteSpaces`). The homotopy discreteness of the fibers and the bijection
-on components are not proved here.
+on components are proved in `Chapter6/SpacesSubobjectClassifierFinality`, which concludes the
+example (`isSubobjectClassifier_spaces`).
 -/
 
 @[expose] public section
