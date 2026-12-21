@@ -1050,6 +1050,7 @@ public import HigherToposTheory.Chapter5.LocalizationUnitCriterion
 public import HigherToposTheory.Chapter5.CorepresentableDiagramComparison
 public import HigherToposTheory.Chapter5.CorepresentableColimits
 public import HigherToposTheory.Chapter5.CompactLeftFibrationBaseChange
+public import HigherToposTheory.Chapter5.KappaCompactLeftFibrations
 public import HigherToposTheory.Chapter5.CoherentCovariantYoneda
 public import HigherToposTheory.Chapter5.RealizationSingularYoneda
 public import HigherToposTheory.Chapter5.ColimitConeRetracts
