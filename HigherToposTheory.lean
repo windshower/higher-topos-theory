@@ -1108,4 +1108,6 @@ public import HigherToposTheory.Chapter7.RealizedCoveringNerve
 public import HigherToposTheory.Chapter7.RelativeSingularSectionsSheaf
 public import HigherToposTheory.Chapter1.KappaGoodCellTreePresentation
 public import HigherToposTheory.Chapter5.SiftedSimplicialSets
+public import HigherToposTheory.Chapter5.SiftedSimplexCategory
+public import HigherToposTheory.Chapter4.NerveProductComparison
 public import HigherToposTheory.Chapter6.FiberwiseLocalization
