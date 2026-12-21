@@ -64,6 +64,7 @@ public import HigherToposTheory.Chapter1.UniqueHornHomotopyCategory
 public import HigherToposTheory.Chapter1.FreeEndomorphismPresentation
 public import HigherToposTheory.Chapter1.Quasicategories
 public import HigherToposTheory.Chapter1.FunctorSimplicialSets
+public import HigherToposTheory.Chapter1.FunctorSimplicialSetEdges
 public import HigherToposTheory.Chapter5.ColimitDiagramRestriction
 public import HigherToposTheory.Chapter5.CartesianSectionColimits
 public import HigherToposTheory.Chapter1.SimplicialJoin
