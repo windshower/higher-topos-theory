@@ -1,5 +1,6 @@
 module
 
+public import HigherToposTheory.Chapter5.FactorizationSystems
 public import HigherToposTheory.Chapter5.TruncatedMorphisms
 
 import all HigherToposTheory.Chapter1.SimplicialJoin
@@ -28,11 +29,16 @@ right mapping space that represent the two edges lie in one path component. The 
 the lifted internal hom, which has a simplicial homotopy inverse and so is injective on
 components. Evaluating the internal hom at a vertex of `X` then takes the component of `f` to the
 component of its value.
+
+The module also records that an edge of `spaces` is an equivalence exactly when its map is a
+simplicial homotopy equivalence (`isEquivalenceEdge_spacesEdge_iff`), the case `k = -2` of
+Remark 5.5.6.9.
 -/
 
 public section
 
 open CategoryTheory MonoidalCategory MonoidalClosed Opposite SSet
+open LeanFormalizations.Quasicategories (HasSimplicialHomotopyInverse)
 open CartesianMonoidalCategory (fst lift)
 open scoped Simplicial
 
@@ -183,6 +189,24 @@ theorem mapπ₀_eq_of_homMk_spacesEdge_eq {X Y : SSet.{u}} [X.KanComplex] [Y.Ka
     rw [mapπ₀_mk, mapπ₀_mk, ihomEvaluation_app, ihomEvaluation_app] at he
     rw [mapπ₀_mk, mapπ₀_mk]
     exact he.symm
+
+/-- `IsIso` of the class of an edge depends only on its underlying simplex. -/
+private theorem isIso_homMk_mk'_iff {C : SSet.{u}} {a b : C _⦋0⦌} (e : SSet.Edge a b) :
+    IsIso (HomotopyCategory.homMk (Edge.mk' e.edge)) ↔ IsIso (HomotopyCategory.homMk e) := by
+  obtain ⟨edge, rfl, rfl⟩ := e
+  rfl
+
+/-- **Equivalences of spaces are homotopy equivalences.** The edge of `spaces` given by a map of
+Kan complexes is an equivalence exactly when the map is a simplicial homotopy equivalence. This
+is the case `k = -2` of Remark 5.5.6.9 (`isTruncatedMorphism_spacesEdge_iff`), with
+Example 5.5.6.13 (`isTruncatedMorphism_neg_two_iff_isIso`). -/
+theorem isEquivalenceEdge_spacesEdge_iff {X Y : SSet.{u}} [X.KanComplex] [Y.KanComplex]
+    (g : X ⟶ Y) :
+    IsEquivalenceEdge (yonedaEquiv.symm (spacesEdge g).edge) ↔
+      HasSimplicialHomotopyInverse g := by
+  rw [IsEquivalenceEdge, Equiv.apply_symm_apply, isIso_homMk_mk'_iff,
+    ← isTruncatedMorphism_neg_two_iff_isIso, isTruncatedMorphism_spacesEdge_iff,
+    isTruncatedKanMap_neg_two_iff]
 
 end
 

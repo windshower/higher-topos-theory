@@ -4,9 +4,8 @@ public import HigherToposTheory.Chapter6.SpacesSubobjectClassifier
 public import HigherToposTheory.Chapter6.EquivalencePullbackSquares
 public import HigherToposTheory.Chapter6.SpacesEdgeHomotopy
 
-import all HigherToposTheory.Chapter5.TruncatedMorphisms
-import all HigherToposTheory.Chapter6.ClassifyingObjects
 import all HigherToposTheory.Chapter6.PullbackStableArrowClasses
+import all HigherToposTheory.Chapter6.SpacesEdgeHomotopy
 import all HigherToposTheory.Chapter6.SpacesSubobjectClassifier
 import LeanFormalizations.Quasicategories.HomotopyCategoryEdges
 import HigherToposTheory.Chapter6.LeftExactLocalizations.ActualPullbackPrism
@@ -26,8 +25,8 @@ printed p. 566: the two-point discrete space `{0, 1}` is a subobject classifier 
   of `O_C^(mono) → C` over `d` is a `0`-truncated Kan complex
   (`isHomotopyTruncated_zero_monomorphismFiber`). It is the subcomplex of the fiber of target
   evaluation `Fun(Δ¹, C) → C` over `d` spanned by the monomorphisms and the pullback squares.
-  A monomorphism is a `(-1)`-truncated object of that fiber (Remark 5.5.6.10, through
-  `arrowTargetFiberIsoFatOvercategory`), so every boundary of dimension at least two in the
+  A monomorphism is a `(-1)`-truncated object of that fiber (Remarks 5.5.6.10 and 5.5.6.12,
+  through `arrowTargetFiberIsoFatOvercategory`), so every boundary of dimension at least two in the
   subcomplex extends to a simplex of the fiber (Lemma 5.5.6.3), and the extension lies in the
   subcomplex because its vertices and edges do.
 * **The fiber map is surjective on components.** A monomorphism `f : X → Y` of spaces is a
@@ -47,8 +46,9 @@ printed p. 566: the two-point discrete space `{0, 1}` is a subobject classifier 
   equivalence. For the inclusion of the components labelled `true` they are exactly those
   components, by `mapπ₀_eq_of_homMk_spacesEdge_eq`. So the image of a vertex determines `χ`.
 
-The proof follows the source: both conditions express that every monomorphism into `Y` is the
-pullback of `true` along exactly one map `Y → {0, 1}`, up to the equivalences of the fiber.
+HTT states the example without proof; the argument here is the Book's own. Both conditions
+express that every monomorphism into `Y` is the pullback of `true` along exactly one map
+`Y → {0, 1}`, up to the equivalences of the fiber.
 -/
 
 public section
@@ -71,8 +71,8 @@ variable {C : SSet.{u}} [C.Quasicategory]
 
 /-- A vertex of the strict fiber of target evaluation `Fun(Δ¹, C) → C` is a `k`-truncated object
 of that fiber exactly when its arrow is a `k`-truncated morphism of `C`. This is the inner step
-of the proof of `IsLimitDiagram.isTruncatedMorphism_of_pullback`, through the isomorphism of the
-fiber with the fat overcategory and Remark 5.5.6.10. -/
+of the proof of `IsLimitDiagram.isTruncatedMorphism_of_pullback`: the fiber is the fat
+overcategory (Remark 5.5.6.12), and Remark 5.5.6.10 compares the two notions of truncation. -/
 private theorem isTruncatedObject_arrowTargetFiber_iff (k : ℤ) {d : C _⦋0⦌}
     (w : ((ihom (Δ[1] : SSet.{u})).obj C) _⦋0⦌) (hw : (arrowEndpoint C 1).app (op ⦋0⦌) w = d) :
     IsTruncatedObject k (strictFiberVertex (arrowEndpoint C 1) w hw) ↔
@@ -291,18 +291,6 @@ private theorem arrowClassPullback_vertex_ext {S : Set ((Δ[1] : SSet.{u}) ⟶ C
   Subtype.ext (Subtype.ext ((arrowVertexEquiv C).injective h))
 
 omit [C.Quasicategory] in
-/-- Two vertices of a strict fiber of `O_C^(S) → C` with the same arrow are equal. -/
-private theorem arrowClassFiber_vertex_ext {S : Set ((Δ[1] : SSet.{u}) ⟶ C)} {d : C _⦋0⦌}
-    {m m' : (pullback (arrowClassPullbackTarget S) (SSet.const d : (Δ[0] : SSet.{u}) ⟶ C)) _⦋0⦌}
-    (h : arrowVertexEquiv C ((pullback.fst (arrowClassPullbackTarget S)
-        (SSet.const d : (Δ[0] : SSet.{u}) ⟶ C)).app (op ⦋0⦌) m).1.1 =
-      arrowVertexEquiv C ((pullback.fst (arrowClassPullbackTarget S)
-        (SSet.const d : (Δ[0] : SSet.{u}) ⟶ C)).app (op ⦋0⦌) m').1.1) : m = m' := by
-  rw [eq_strictFiberVertex _ m, eq_strictFiberVertex _ m']
-  congr 1
-  exact arrowClassPullback_vertex_ext h
-
-omit [C.Quasicategory] in
 /-- The arrow of the vertex `yonedaEquiv (δ i ≫ E)` of an edge `E` of `O_C^(S)`. -/
 private theorem arrowVertexEquiv_δ_comp_arrowClassPullback {S : Set ((Δ[1] : SSet.{u}) ⟶ C)}
     (E : (Δ[1] : SSet.{u}) ⟶ (arrowClassPullbackSubcategory S : SSet.{u})) (i : Fin 2) :
@@ -351,14 +339,6 @@ private theorem yonedaEquiv_symm_id_edge (x : C _⦋0⦌) :
     SSet.yonedaEquiv.symm (SSet.Edge.id x).edge = SSet.const x := by
   rw [SSet.Edge.id_edge, ← stdSimplex.σ_comp_yonedaEquiv_symm, SSet.yonedaEquiv_symm_zero,
     SSet.comp_const]
-
-omit [C.Quasicategory] in
-/-- `IsIso` of the class of an edge depends only on its underlying simplex. -/
-private theorem isIso_homMk_mk'_iff {a b : C _⦋0⦌} (e : SSet.Edge a b) :
-    IsIso (SSet.HomotopyCategory.homMk (Edge.mk' e.edge)) ↔
-      IsIso (SSet.HomotopyCategory.homMk e) := by
-  obtain ⟨edge, rfl, rfl⟩ := e
-  rfl
 
 /-- **The square of an edge of `Fun(Δ¹, C)` over a degenerate edge, in `hC`.** Let `F` be a
 Cartesian edge of `Fun(Δ¹, C)` for target evaluation whose target component is the degenerate
@@ -517,18 +497,6 @@ private theorem leftCylinderEndpoint_one_strictKanSquareNerve :
     strictKanSquareNerve_edge₃_eq_spacesEdge]
 
 end StrictSquare
-
-/-- **Equivalences of spaces are homotopy equivalences.** The edge of `spaces` given by a map of
-Kan complexes is an equivalence exactly when the map is a simplicial homotopy equivalence. This
-is the case `k = -2` of Remark 5.5.6.9 (`isTruncatedMorphism_spacesEdge_iff`), with
-Example 5.5.6.13 (`isTruncatedMorphism_neg_two_iff_isIso`). -/
-theorem isEquivalenceEdge_spacesEdge_iff {X Y : SSet.{u}} [X.KanComplex] [Y.KanComplex]
-    (g : X ⟶ Y) :
-    IsEquivalenceEdge (SSet.yonedaEquiv.symm (spacesEdge g).edge) ↔
-      HasSimplicialHomotopyInverse g := by
-  rw [IsEquivalenceEdge, Equiv.apply_symm_apply, isIso_homMk_mk'_iff,
-    ← isTruncatedMorphism_neg_two_iff_isIso, isTruncatedMorphism_spacesEdge_iff,
-    isTruncatedKanMap_neg_two_iff]
 
 /-- The arrow of `spaces` given by a monomorphism lies in the class of monomorphisms. -/
 private theorem spacesEdge_mem_monomorphismArrows {X Y : SSet.{u}} [X.KanComplex]
