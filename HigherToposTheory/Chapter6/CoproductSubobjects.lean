@@ -24,7 +24,10 @@ colimit diagram of any shape `K` along which colimits are universal; the coprodu
   of a colimit diagram `d` is the component at the cone point of a Cartesian transformation with
   target `d`. Its source is again a colimit diagram, so `u` is the colimit (for `K = N(A)`, the
   coproduct) of its components `u_k`. Since the transformation is Cartesian, each `u_k` is the base
-  change of `u` along the leg at `k`, and it is a monomorphism.
+  change of `u` along the leg at `k`, and it is a monomorphism. By HTT Corollary 5.1.2.3
+  (`isColimitDiagram_functorSimplicialSet_iff`) a diagram in `Fun(Δ¹, C)` whose two evaluations
+  are colimit diagrams is itself one, so this exhibits `u` as a coproduct in `Fun(Δ¹, C)`; that
+  comparison is not restated here.
 - **Remark 6.2.3.9, the map `θ`**: `InfinitySubobject.pullbackSummands`, which sends a subobject
   of `∐ X_a` to the family of its pullbacks to the summands (for any shape,
   `InfinitySubobject.pullbackLegs`). It reflects the order
@@ -34,14 +37,19 @@ colimit diagram of any shape `K` along which colimits are universal; the coprodu
   `InfinityMonoOver.le_of_forall_pullback_joinConeLeg_le` (Book #1079).
 - **Remark 6.2.3.9, disjoint coproducts**: that `θ` is a bijection when coproducts are disjoint is
   not formalized here.
-- **Corollary 6.2.3.11**: `isEffectiveEpimorphism_of_isCoproductDiagram`. Let `f_a : X_a → Y_a`
-  be effective epimorphisms and `φ : c → ∐ Y_a` a morphism whose composite with some
-  `i_a : X_a → c` is homotopic to `X_a → Y_a → ∐ Y_a` for every `a`. Then `φ` is an effective
-  epimorphism. The induced map `∐ X_a → ∐ Y_a` is such a `φ`, for any choice of it up to
-  homotopy; `c` need not be a coproduct. For any shape `K` this is
-  `isEffectiveEpimorphism_of_forall_comp_joinConeLeg_factors`; with identities for the `f_k` it
-  becomes Lemma 6.2.3.13 (`isEffectiveEpimorphism_of_forall_joinConeLeg_factors`, Book #1079).
-  The forms `isEffectiveEpimorphism_apex_of_isCoproductDiagram` and
+- **Corollary 6.2.3.11, as printed**: `exists_coproductMap_isEffectiveEpimorphism`. For coproduct
+  diagrams of `X_a` and of `Y_a` and effective epimorphisms `f_a : X_a → Y_a`, there is a map
+  `∐ X_a → ∐ Y_a` restricting to `f_a` on every summand in the homotopy category, and it is an
+  effective epimorphism. The map comes from the universal property of the coproduct in the
+  homotopy category (`IsCoproductDiagram.exists_edge_comp_joinConeLeg`), and coproduct diagrams
+  with prescribed summands exist when all `A`-indexed colimits do (`exists_isCoproductDiagram`).
+- **Corollary 6.2.3.11, stronger form**: `isEffectiveEpimorphism_of_isCoproductDiagram`. Let
+  `f_a : X_a → Y_a` be effective epimorphisms and `φ : c → ∐ Y_a` a morphism whose composite with
+  some `i_a : X_a → c` is homotopic to `X_a → Y_a → ∐ Y_a` for every `a`. Then `φ` is an effective
+  epimorphism. So every choice of the induced map is one, and `c` need not be a coproduct. For any
+  shape `K` this is `isEffectiveEpimorphism_of_forall_comp_joinConeLeg_factors`; with identities
+  for the `f_k` it becomes Lemma 6.2.3.13 (`isEffectiveEpimorphism_of_forall_joinConeLeg_factors`,
+  Book #1079). The forms `isEffectiveEpimorphism_apex_of_isCoproductDiagram` and
   `isEffectiveEpimorphism_apex_of_isColimitDiagram` take a transformation
   `α : K ⋆ Δ⁰ ⟶ Fun(Δ¹, C)` onto a colimit diagram whose components at the vertices of `K` are
   effective epimorphisms, and conclude that its component at the cone point is one.
@@ -61,19 +69,22 @@ in the homotopy category (`InfinitySubobject.pullback_comp`). Pulling back along
 epimorphism `f_a` is injective, so `S` and `S'` have the same pullback to every summand `Y_a`. As
 `θ` is injective, `S = S'`. Neither disjointness nor any colimit property of `c` is used.
 
-Private Book declarations reached through `import all`: `IsMonoPullbackSquare`,
-`isMonomorphism_pullbackEdge`, `pullbackEdge_edge`, `isMonomorphism_congr`, `arr_square` and
-`arrowVertexEdge_eq_evaluatedEdge` (`Chapter6/InfinitySubobjects`),
-`CechTruncation.δ_zero_comp_joinEdge` and `CechTruncation.δ_one_comp_joinEdge`
-(`Chapter6/CechMonomorphism`), and `arrowEndpoint_of_point` (`Chapter6/UniversalColimits`).
+Twelve private Book declarations from three modules are reached through `import all`:
+`IsMonoPullbackSquare`, `isMonomorphism_pullbackEdge`, `pullbackEdge_edge`, `isMonomorphism_congr`,
+`arr`, `arr_square` and `arrowVertexEdge_eq_evaluatedEdge` (`Chapter6/InfinitySubobjects`);
+`CechTruncation.δ_zero_comp_joinEdge`, `CechTruncation.δ_one_comp_joinEdge`,
+`CechTruncation.δ_zero_comp_simplicialJoinStdIso_inv` and
+`CechTruncation.δ_one_comp_simplicialJoinStdIso_inv` (`Chapter6/CechMonomorphism`); and
+`arrowEndpoint_of_point` (`Chapter6/UniversalColimits`).
 -/
 
 public section
 
-open CategoryTheory Opposite SSet
-open LeanFormalizations.Quasicategories (arrowEndpoint exists_edge_of_homotopyCategory_hom)
+open CategoryTheory Limits Opposite SSet
+open LeanFormalizations.Quasicategories (arrowEndpoint exists_edge_of_homotopyCategory_hom
+  IsInitial)
 open SSet.HomotopyCategory (homMk)
-open scoped Simplicial
+open scoped CategoryTheory.Prod Simplicial
 
 universe u
 
@@ -146,6 +157,7 @@ protected def pullbackLegs (hp : IsCartesianFibration (arrowEndpoint C 1))
       ((k : K _⦋0⦌) → InfinitySubobject ((simplicialJoinInl K Δ[0] ≫ d).app (op ⦋0⦌) k)) :=
   OrderHom.pi fun k ↦ InfinitySubobject.pullback hp (joinConeLeg d k)
 
+@[simp]
 theorem pullbackLegs_apply (hp : IsCartesianFibration (arrowEndpoint C 1))
     (d : simplicialJoin K (Δ[0] : SSet.{u}) ⟶ C)
     (S : InfinitySubobject (SSet.yonedaEquiv (simplicialJoinInr K Δ[0] ≫ d))) (k : K _⦋0⦌) :
@@ -180,6 +192,7 @@ def pullbackLegsEmbedding (hU : HasUniversalColimitsOfShape K C)
   OrderEmbedding.ofMapLEIff (InfinitySubobject.pullbackLegs hU.1 d)
     fun _ _ ↦ pullbackLegs_le_pullbackLegs_iff hU hColim hd
 
+@[simp]
 theorem pullbackLegsEmbedding_apply (hU : HasUniversalColimitsOfShape K C)
     (hColim : ∀ d : K ⟶ C, ∃ c, IsInfinityColimit d c)
     {d : simplicialJoin K (Δ[0] : SSet.{u}) ⟶ C} (hd : IsColimitDiagram d)
@@ -296,6 +309,7 @@ protected def pullbackSummands (hp : IsCartesianFibration (arrowEndpoint C 1))
   OrderHom.pi fun a ↦
     InfinitySubobject.pullback hp (joinConeLeg d (SSet.yonedaEquiv (discreteNerveVertex A a)))
 
+@[simp]
 theorem pullbackSummands_apply (hp : IsCartesianFibration (arrowEndpoint C 1))
     (d : simplicialJoin (nerve (Discrete A)) (Δ[0] : SSet.{u}) ⟶ C)
     (S : InfinitySubobject (SSet.yonedaEquiv (simplicialJoinInr _ Δ[0] ≫ d))) (a : A) :
@@ -331,6 +345,7 @@ def pullbackSummandsEmbedding (hU : HasUniversalColimitsOfShape (nerve (Discrete
   OrderEmbedding.ofMapLEIff (InfinitySubobject.pullbackSummands hU.1 d)
     fun _ _ ↦ pullbackSummands_le_pullbackSummands_iff hU hColim hd
 
+@[simp]
 theorem pullbackSummandsEmbedding_apply (hU : HasUniversalColimitsOfShape (nerve (Discrete A)) C)
     (hColim : ∀ d : nerve (Discrete A) ⟶ C, ∃ c, IsInfinityColimit d c)
     {d : simplicialJoin (nerve (Discrete A)) (Δ[0] : SSet.{u}) ⟶ C} (hd : IsCoproductDiagram d)
@@ -397,6 +412,209 @@ theorem isEffectiveEpimorphism_apex_of_isCoproductDiagram {A : Type u} {C : SSet
   isEffectiveEpimorphism_apex_of_isColimitDiagram hU hColim hUA hColimA α h₁ fun k ↦ by
     obtain ⟨a, rfl⟩ := exists_yonedaEquiv_discreteNerveVertex k
     exact hA a
+
+/-! ### The induced map of a coproduct -/
+
+/-- The face `δ i` of `Δ²` followed by the inverse of `Δ⁰ ⋆ Δ¹ ≅ Δ²` is `Δ⁰ ⋆ δ i`. -/
+private theorem δ_succ_comp_simplicialJoinStdIso_zero_one_inv (i : Fin 2) :
+    stdSimplex.δ i.succ ≫ (simplicialJoinStdIso.{u} 0 1).inv =
+      (simplicialJoinStdIso 0 0).inv ≫
+        simplicialJoinBifunctor.map (𝟙 (Δ[0] : SSet.{u}) ×ₘ stdSimplex.δ i) := by
+  have h := simplicialJoinStdIso_naturality.{u} (𝟙 ⦋0⦌) (SimplexCategory.δ i)
+  have hδ : stdSimplex.map (AugmentedSimplexCategory.tensorHomOf (𝟙 ⦋0⦌) (SimplexCategory.δ i)) =
+      (stdSimplex.δ i.succ : (Δ[1] : SSet.{u}) ⟶ Δ[2]) := by
+    rw [CosimplicialObject.δ]; congr 1; ext j : 3; fin_cases i <;> fin_cases j <;> rfl
+  rw [CategoryTheory.Functor.map_id, hδ] at h
+  rw [Iso.eq_inv_comp, ← Category.assoc, ← h, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  rfl
+
+/-- The face `δ 0` of `Δ²` followed by the inverse of `Δ⁰ ⋆ Δ¹ ≅ Δ²` is the inclusion of `Δ¹`. -/
+private theorem δ_zero_comp_simplicialJoinStdIso_zero_one_inv :
+    stdSimplex.δ 0 ≫ (simplicialJoinStdIso.{u} 0 1).inv = simplicialJoinInr _ _ := by
+  have hδ : stdSimplex.map (AugmentedSimplexCategory.inr' ⦋0⦌ ⦋1⦌) =
+      (stdSimplex.δ 0 : (Δ[1] : SSet.{u}) ⟶ Δ[2]) := by
+    rw [CosimplicialObject.δ]; congr 1; ext j : 3; fin_cases j <;> rfl
+  rw [← hδ, ← simplicialJoinStdIso_inr, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+
+private theorem simplicialJoin_map_comm {X X' Y Y' : SSet.{u}} (g : X ⟶ X') (f : Y ⟶ Y') :
+    simplicialJoinBifunctor.map (𝟙 X ×ₘ f) ≫ simplicialJoinBifunctor.map (g ×ₘ 𝟙 Y') =
+      simplicialJoinBifunctor.map (g ×ₘ 𝟙 Y) ≫ simplicialJoinBifunctor.map (𝟙 X' ×ₘ f) := by
+  rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
+  congr 1
+
+private theorem simplicialJoin_map_comp_left {X X' X'' Y : SSet.{u}} (g : X ⟶ X')
+    (g' : X' ⟶ X'') :
+    simplicialJoinBifunctor.map (g ×ₘ 𝟙 Y) ≫ simplicialJoinBifunctor.map (g' ×ₘ 𝟙 Y) =
+      simplicialJoinBifunctor.map ((g ≫ g') ×ₘ 𝟙 Y) := by
+  rw [← CategoryTheory.Functor.map_comp]
+  congr 1
+
+/-- An edge `x → z`, read as a map `Δ⁰ ⋆ Δ⁰ ⟶ C`. -/
+private abbrev edgeJoinMap {C : SSet.{u}} {x z : C _⦋0⦌} (g : SSet.Edge x z) :
+    simplicialJoin (Δ[0] : SSet.{u}) Δ[0] ⟶ C :=
+  (simplicialJoinStdIso 0 0).hom ≫ SSet.yonedaEquiv.symm g.edge
+
+private theorem inl_edgeJoinMap {C : SSet.{u}} {x z : C _⦋0⦌} (g : SSet.Edge x z) :
+    simplicialJoinInl _ _ ≫ edgeJoinMap g = SSet.yonedaEquiv.symm x := by
+  rw [← CechTruncation.δ_one_comp_simplicialJoinStdIso_inv, Category.assoc,
+    Iso.inv_hom_id_assoc, stdSimplex.δ_comp_yonedaEquiv_symm, g.src_eq]
+
+private theorem inr_edgeJoinMap {C : SSet.{u}} {x z : C _⦋0⦌} (g : SSet.Edge x z) :
+    simplicialJoinInr _ _ ≫ edgeJoinMap g = SSet.yonedaEquiv.symm z := by
+  rw [← CechTruncation.δ_zero_comp_simplicialJoinStdIso_inv, Category.assoc,
+    Iso.inv_hom_id_assoc, stdSimplex.δ_comp_yonedaEquiv_symm, g.tgt_eq]
+
+/-- **Maps out of a coproduct, in the homotopy category.** Let `d` be a coproduct diagram on a
+set `A` with summands `X_a`, and let `g_a : X_a → z` be morphisms. Then some `φ : ∐ X_a → z`
+restricts to `g_a` along every inclusion, in the homotopy category.
+
+The morphisms `g_a` form a vertex of the undercategory of the diagram on `A`
+(`simplicialUndercategoryCoproductHomEquiv`), and an edge to it from the initial vertex `d`
+restricts, on each summand, to a 2-simplex with faces `ι_a`, `φ` and `g_a`. -/
+theorem IsCoproductDiagram.exists_edge_comp_joinConeLeg {A : Type u} {C : SSet.{u}}
+    [C.Quasicategory] {d : simplicialJoin (nerve (Discrete A)) (Δ[0] : SSet.{u}) ⟶ C}
+    (hd : IsCoproductDiagram d) {z : C _⦋0⦌}
+    (g : ∀ a, SSet.Edge ((simplicialJoinInl _ Δ[0] ≫ d).app _
+      (SSet.yonedaEquiv (discreteNerveVertex A a))) z) :
+    ∃ φ : SSet.Edge (SSet.yonedaEquiv (simplicialJoinInr _ Δ[0] ≫ d)) z,
+      ∀ a, homMk (joinConeLeg d (SSet.yonedaEquiv (discreteNerveVertex A a))) ≫ homMk φ =
+        homMk (g a) := by
+  let p : nerve (Discrete A) ⟶ C := simplicialJoinInl _ Δ[0] ≫ d
+  let q : A → ((Δ[0] : SSet.{u}) ⟶ C) := fun a ↦ discreteNerveVertex A a ≫ p
+  have hq (a : A) : SSet.yonedaEquiv.symm (p.app _ (SSet.yonedaEquiv (discreteNerveVertex A a))) =
+      q a := by
+    rw [← SSet.yonedaEquiv_comp, Equiv.symm_apply_apply]
+  -- The vertex of `C_{q a /}` given by `g a`.
+  let h : ∀ a, (Δ[0] : SSet.{u}) ⟶ simplicialUndercategory (q a) := fun a ↦
+    (simplicialUndercategoryHomEquiv (q a) Δ[0]).symm ⟨edgeJoinMap (g a), by
+      rw [inl_edgeJoinMap, hq]⟩
+  have hhval (a : A) :
+      (simplicialUndercategoryHomEquiv (q a) Δ[0] (h a)).val = edgeJoinMap (g a) := by
+    simp only [h, Equiv.apply_symm_apply]
+  have hcompat (a : A) : h a ≫ simplicialUndercategoryProjection (q a) =
+      SSet.yonedaEquiv.symm z := by
+    rw [simplicialUndercategoryProjection_homEquiv, hhval, inr_edgeJoinMap]
+  -- Together they form a vertex of the undercategory of the diagram on `A`.
+  let s : (Δ[0] : SSet.{u}) ⟶ simplicialUndercategory (Sigma.desc q) :=
+    (simplicialUndercategoryCoproductHomEquiv q Δ[0]).symm
+      ⟨(SSet.yonedaEquiv.symm z, h), hcompat⟩
+  have hs : (simplicialUndercategoryCoproductHomEquiv q Δ[0] s).val =
+      (SSet.yonedaEquiv.symm z, h) := by
+    simp only [s, Equiv.apply_symm_apply]
+  have hpq : (discreteNerveIsoCoproduct A).hom ≫ Sigma.desc q ≫ 𝟙 C = p := by
+    rw [Category.comp_id, ← Iso.eq_inv_comp]
+    apply Sigma.hom_ext
+    intro a
+    rw [Sigma.ι_comp_desc, ← Category.assoc, discreteNerveIsoCoproduct_inv_comp_ι]
+  let t' : (Δ[0] : SSet.{u}) ⟶ simplicialUndercategory p :=
+    s ≫ simplicialUndercategoryChange (Sigma.desc q) (discreteNerveIsoCoproduct A).hom (𝟙 C) hpq
+  -- An edge from the initial vertex `d` to it.
+  let cd := (simplicialUndercategoryVertexEquiv p).symm ⟨d, rfl⟩
+  have hcd : IsInitial (simplicialUndercategory p) cd := hd
+  obtain ⟨e, he₁, he₀⟩ := hcd.exists_hom (SSet.yonedaEquiv t')
+  let m := (simplicialUndercategoryHomEquiv p Δ[1] (SSet.yonedaEquiv.symm e)).val
+  have hmδ (i : Fin 2) : simplicialJoinBifunctor.map (𝟙 _ ×ₘ stdSimplex.δ i) ≫ m =
+      (simplicialUndercategoryHomEquiv p Δ[0]
+        (SSet.yonedaEquiv.symm ((simplicialUndercategory p).δ i e))).val := by
+    rw [← stdSimplex.δ_comp_yonedaEquiv_symm, simplicialUndercategoryHomEquiv_naturality]
+  have hm₁ : simplicialJoinBifunctor.map (𝟙 _ ×ₘ stdSimplex.δ 1) ≫ m = d := by
+    rw [hmδ, he₁, ← simplicialUndercategoryVertexEquiv_apply_val, Equiv.apply_symm_apply]
+  have hm₀ : simplicialJoinBifunctor.map (𝟙 _ ×ₘ stdSimplex.δ 0) ≫ m =
+      simplicialJoinBifunctor.map ((discreteNerveIsoCoproduct A).hom ×ₘ 𝟙 _) ≫
+        (simplicialUndercategoryHomEquiv (Sigma.desc q) Δ[0] s).val := by
+    rw [hmδ, he₀, Equiv.symm_apply_apply, simplicialUndercategoryHomEquiv_change,
+      Category.comp_id]
+  -- The cone-point component of that edge is `φ`.
+  let φ : SSet.Edge (SSet.yonedaEquiv (simplicialJoinInr _ Δ[0] ≫ d)) z :=
+    SSet.Edge.mk (SSet.yonedaEquiv (simplicialJoinInr _ Δ[1] ≫ m)) (by
+      rw [← stdSimplex.yonedaEquiv_δ_comp, ← Category.assoc,
+        ← simplicialJoinInr_naturality (𝟙 (nerve (Discrete A))) (stdSimplex.δ 1),
+        Category.assoc, hm₁]) (by
+      rw [← stdSimplex.yonedaEquiv_δ_comp, ← Category.assoc,
+        ← simplicialJoinInr_naturality (𝟙 (nerve (Discrete A))) (stdSimplex.δ 0),
+        Category.assoc, hm₀, ← Category.assoc, simplicialJoinInr_naturality, Category.id_comp,
+        ← simplicialUndercategoryProjection_homEquiv,
+        ← simplicialUndercategoryCoproductHomEquiv_apply_fst, hs, Equiv.apply_symm_apply])
+  refine ⟨φ, fun a ↦ ?_⟩
+  -- On the summand at `a`, the edge restricts to a 2-simplex with faces `ι_a`, `φ`, `g a`.
+  let v := discreteNerveVertex A a
+  let σ : (Δ[2] : SSet.{u}) ⟶ C :=
+    (simplicialJoinStdIso 0 1).inv ≫ simplicialJoinBifunctor.map (v ×ₘ 𝟙 Δ[1]) ≫ m
+  have h₀ : C.δ 0 (SSet.yonedaEquiv σ) = φ.edge := by
+    rw [← stdSimplex.yonedaEquiv_δ_comp]
+    simp only [σ]
+    rw [← Category.assoc, δ_zero_comp_simplicialJoinStdIso_zero_one_inv, ← Category.assoc,
+      simplicialJoinInr_naturality, Category.id_comp]
+    rfl
+  have h₁ : C.δ 1 (SSet.yonedaEquiv σ) = (g a).edge := by
+    rw [← stdSimplex.yonedaEquiv_δ_comp]
+    simp only [σ]
+    rw [show (1 : Fin 3) = (0 : Fin 2).succ from rfl, ← Category.assoc,
+      δ_succ_comp_simplicialJoinStdIso_zero_one_inv, Category.assoc,
+      ← Category.assoc (simplicialJoinBifunctor.map _), simplicialJoin_map_comm, Category.assoc,
+      hm₀, ← Category.assoc (simplicialJoinBifunctor.map _), simplicialJoin_map_comp_left,
+      discreteNerveVertex_comp_hom]
+    have hc := simplicialUndercategoryHomEquiv_change (Sigma.desc q) (Sigma.ι _ a) (𝟙 C)
+      (by rw [Category.comp_id, Sigma.ι_comp_desc]) s
+    rw [← simplicialUndercategoryCoproductHomEquiv_apply_snd, hs, Category.comp_id] at hc
+    rw [← hc, hhval, edgeJoinMap, Iso.inv_hom_id_assoc, Equiv.apply_symm_apply]
+  have h₂ : C.δ 2 (SSet.yonedaEquiv σ) =
+      (joinConeLeg d (SSet.yonedaEquiv (discreteNerveVertex A a))).edge := by
+    rw [← stdSimplex.yonedaEquiv_δ_comp, joinConeLeg_edge]
+    simp only [σ]
+    rw [show (2 : Fin 3) = (1 : Fin 2).succ from rfl, ← Category.assoc,
+      δ_succ_comp_simplicialJoinStdIso_zero_one_inv, Category.assoc,
+      ← Category.assoc (simplicialJoinBifunctor.map _), simplicialJoin_map_comm, Category.assoc,
+      hm₁]
+    congr 3
+  exact SSet.HomotopyCategory.homMk_comp_homMk
+    (SSet.Edge.CompStruct.mk (SSet.yonedaEquiv σ) h₂ h₀ h₁)
+
+/-- **Coproducts with prescribed summands.** If every `A`-indexed diagram in `C` has a colimit,
+then every family `X : A → C` has a coproduct diagram restricting to `discreteDiagram X`, whose
+summand at `a` is `X a`. -/
+theorem exists_isCoproductDiagram {A : Type u} {C : SSet.{u}}
+    (hColimA : ∀ d : nerve (Discrete A) ⟶ C, ∃ c, IsInfinityColimit d c) (X : A → C _⦋0⦌) :
+    ∃ d : simplicialJoin (nerve (Discrete A)) (Δ[0] : SSet.{u}) ⟶ C,
+      simplicialJoinInl _ Δ[0] ≫ d = discreteDiagram X ∧ IsCoproductDiagram d ∧
+      ∀ a, (simplicialJoinInl _ Δ[0] ≫ d).app _ (SSet.yonedaEquiv (discreteNerveVertex A a)) =
+        X a := by
+  obtain ⟨c, hc⟩ := hColimA (discreteDiagram X)
+  refine ⟨(simplicialUndercategoryVertexEquiv _ c).val, (simplicialUndercategoryVertexEquiv _ c).2,
+    (isInfinityColimit_iff_isColimitDiagram _ c).1 hc, fun a ↦ ?_⟩
+  rw [(simplicialUndercategoryVertexEquiv _ c).2, ← SSet.yonedaEquiv_comp,
+    discreteNerveVertex_comp_discreteDiagram, Equiv.apply_symm_apply]
+
+/-- **HTT Corollary 6.2.3.11, as printed.** Let `C` satisfy the hypotheses of HTT Proposition
+6.2.3.10 and have universal `A`-indexed coproducts and all `A`-indexed coproducts. Let `dX` and
+`dY` be coproduct diagrams on a set `A`, with summands `X_a` and `Y_a`, and let
+`f_a : X_a → Y_a` be effective epimorphisms. Then there is an induced map `∐ X_a → ∐ Y_a`,
+which restricts to `f_a` on every summand in the homotopy category, and it is an effective
+epimorphism. By `isEffectiveEpimorphism_of_isCoproductDiagram`, so is every other map with this
+property. -/
+theorem exists_coproductMap_isEffectiveEpimorphism {A : Type u} {C : SSet.{u}}
+    [C.Quasicategory]
+    (hU : HasUniversalColimitsOfShape (simplexCategoryNerve.{u}).op C)
+    (hColim : ∀ d : (simplexCategoryNerve.{u}).op ⟶ C, ∃ c, IsInfinityColimit d c)
+    (hUA : HasUniversalColimitsOfShape (nerve (Discrete A)) C)
+    (hColimA : ∀ d : nerve (Discrete A) ⟶ C, ∃ c, IsInfinityColimit d c)
+    {dX dY : simplicialJoin (nerve (Discrete A)) (Δ[0] : SSet.{u}) ⟶ C}
+    (hdX : IsCoproductDiagram dX) (hdY : IsCoproductDiagram dY)
+    (f : ∀ a, SSet.Edge
+      ((simplicialJoinInl _ Δ[0] ≫ dX).app _ (SSet.yonedaEquiv (discreteNerveVertex A a)))
+      ((simplicialJoinInl _ Δ[0] ≫ dY).app _ (SSet.yonedaEquiv (discreteNerveVertex A a))))
+    (hf : ∀ a, IsEffectiveEpimorphism (f a)) :
+    ∃ φ : SSet.Edge (SSet.yonedaEquiv (simplicialJoinInr _ Δ[0] ≫ dX))
+        (SSet.yonedaEquiv (simplicialJoinInr _ Δ[0] ≫ dY)),
+      (∀ a, homMk (joinConeLeg dX (SSet.yonedaEquiv (discreteNerveVertex A a))) ≫ homMk φ =
+        homMk (f a) ≫ homMk (joinConeLeg dY (SSet.yonedaEquiv (discreteNerveVertex A a)))) ∧
+      IsEffectiveEpimorphism φ := by
+  choose g hg using fun a ↦ exists_edge_of_homotopyCategory_hom
+    (homMk (f a) ≫ homMk (joinConeLeg dY (SSet.yonedaEquiv (discreteNerveVertex A a))))
+  obtain ⟨φ, hφ⟩ := hdX.exists_edge_comp_joinConeLeg g
+  have hφ' (a : A) := (hφ a).trans (hg a)
+  exact ⟨φ, hφ', isEffectiveEpimorphism_of_isCoproductDiagram hU hColim hUA hColimA hdY φ _ f hf
+    (fun a ↦ homMk (joinConeLeg dX (SSet.yonedaEquiv (discreteNerveVertex A a)))) hφ'⟩
 
 end
 

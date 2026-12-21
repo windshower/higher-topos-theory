@@ -12,10 +12,11 @@ import HigherToposTheory.Chapter6.CoproductSubobjects
   (private helpers of `Examples/ColimitTransformations` and `Examples/UniversalColimits`, reached
   through `import all`), and every diagram in it is a colimit diagram. So for coproducts indexed
   by the two-element set `Bool` all hypotheses of Remark 6.2.3.9 and Corollary 6.2.3.11 are met:
-  monomorphisms into the coproduct decompose, `θ` is an order embedding, the identity of the
-  coproduct satisfies the homotopy-category form of the corollary, and every transformation onto
-  a coproduct diagram (its components are equivalences, hence effective epimorphisms) has an
-  effective epimorphism at the cone point. -/
+  monomorphisms into the coproduct decompose, `θ` is an order embedding, coproduct diagrams with
+  prescribed summands exist, the induced map of two coproducts exists and is an effective
+  epimorphism, the identity of the coproduct satisfies the homotopy-category form of the
+  corollary, and every transformation onto a coproduct diagram (its components are equivalences,
+  hence effective epimorphisms) has an effective epimorphism at the cone point. -/
 
 open CategoryTheory Limits Opposite SSet
 open LeanFormalizations.Quasicategories (arrowEndpoint)
@@ -58,6 +59,30 @@ example (d : simplicialJoin (nerve (Discrete Bool)) (Δ[0] : SSet.{0}) ⟶ Δ[0]
       InfinitySubobject.pullbackSummandsEmbedding (hasUniversalColimitsOfShape_point _)
         exists_isInfinityColimit_point (isCoproductDiagram_point d) S' ↔ S ≤ S' :=
   OrderEmbedding.le_iff_le _
+
+/-- Any two vertices of `Δ[0]` are equal. -/
+private theorem point_eq (x y : (Δ[0] : SSet.{0}) _⦋0⦌) : x = y :=
+  stdSimplex.ext _ _ fun _ ↦ Subsingleton.elim (α := Fin 1) _ _
+
+/-- Corollary 6.2.3.11 in `Δ[0]`, as printed, for coproducts of two objects: the summands are
+joined by equivalences, so the induced map of coproducts exists and is an effective
+epimorphism. -/
+example (dX dY : simplicialJoin (nerve (Discrete Bool)) (Δ[0] : SSet.{0}) ⟶ Δ[0]) :
+    ∃ φ : SSet.Edge (SSet.yonedaEquiv (simplicialJoinInr _ Δ[0] ≫ dX))
+      (SSet.yonedaEquiv (simplicialJoinInr _ Δ[0] ≫ dY)), IsEffectiveEpimorphism φ :=
+  (exists_coproductMap_isEffectiveEpimorphism (hasUniversalColimitsOfShape_point _)
+    exists_isInfinityColimit_point (hasUniversalColimitsOfShape_point _)
+    exists_isInfinityColimit_point (isCoproductDiagram_point dX) (isCoproductDiagram_point dY)
+    (fun _ ↦ (SSet.Edge.id _).ofEq rfl (point_eq _ _))
+    fun _ ↦ isEffectiveEpimorphism_of_isIso _ (isIso_homMk_point _)).imp fun _ h ↦ h.2
+
+/-- In `Δ[0]`, every family indexed by `Bool` has a coproduct diagram with those summands. -/
+example (X : Bool → (Δ[0] : SSet.{0}) _⦋0⦌) :
+    ∃ d : simplicialJoin (nerve (Discrete Bool)) (Δ[0] : SSet.{0}) ⟶ Δ[0],
+      simplicialJoinInl _ Δ[0] ≫ d = discreteDiagram X ∧ IsCoproductDiagram d ∧
+      ∀ a, (simplicialJoinInl _ Δ[0] ≫ d).app _ (SSet.yonedaEquiv (discreteNerveVertex Bool a)) =
+        X a :=
+  exists_isCoproductDiagram exists_isInfinityColimit_point X
 
 /-- Corollary 6.2.3.11 in `Δ[0]`, in the homotopy-category form, for a coproduct of two objects:
 the identity of the coproduct restricts on each summand to the inclusion after the identity, an

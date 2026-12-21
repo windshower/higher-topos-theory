@@ -38,4 +38,6 @@ example : List Lean.Name :=
     ``InfinitySubobject.pullbackSummandsEmbedding,
     ``InfinitySubobject.pullbackSummandsEmbedding_apply,
     ``InfinitySubobject.injective_pullbackSummands, ``isEffectiveEpimorphism_of_isCoproductDiagram,
-    ``isEffectiveEpimorphism_apex_of_isCoproductDiagram]
+    ``isEffectiveEpimorphism_apex_of_isCoproductDiagram,
+    ``IsCoproductDiagram.exists_edge_comp_joinConeLeg, ``exists_isCoproductDiagram,
+    ``exists_coproductMap_isEffectiveEpimorphism]
