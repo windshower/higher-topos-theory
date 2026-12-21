@@ -6,6 +6,11 @@ import HigherToposTheory
 
 open CategoryTheory HigherToposTheory SSet
 
+-- The original pushout and its undercategory mapping comparison
+example : List Lean.Name :=
+  [``PushoutUndercategoryMapping.mappingIso, ``PushoutUndercategoryMapping.top_eq_arrowCone,
+    ``PushoutUndercategoryMapping.left_eq_arrowCone, ``PushoutUndercategoryMapping.bottom_eq_arrowCone]
+
 -- Enriched diagram models and good-cell descent
 example : List Lean.Name := [
   ``EnrichedFunctorCategory.exists_projectiveEnrichedDiagramModel,
@@ -18,6 +23,17 @@ example : List Lean.Name := [
   ``EnrichedFunctorCategory.exists_boundedEnrichedDiagram_pushout,
   ``EnrichedFunctorCategory.exists_enrichedDiagramWeakSaturationGenerators,
   ``EnrichedFunctorCategory.exists_enrichedDiagramModelStructures]
+
+-- FiniteProductExtension
+example : List Lean.Name := [
+  ``FiniteProductEnvelope.fullyFaithfulTheta,
+  ``FiniteProductEnvelope.adjunction,
+  ``FiniteProductEnvelope.fullyFaithfulExtend,
+  ``FiniteProductEnvelope.counit_app_app,
+  ``FiniteProductEnvelope.homEquiv_app_projection,
+  ``FiniteProductEnvelope.homEquiv_symm_app,
+  ``FiniteProductEnvelope.degreewiseEquiv_map,
+  ``FiniteProductEnvelope.degreewiseEquiv_simplicialMap]
 
 -- AccessibleSubcategoryLocalGeneration
 example : List Lean.Name := [
@@ -985,3 +1001,8 @@ example : List Lean.Name := [
   ``compactTestCone,
   ``IsKappaCompactObject,
   ``IsQuasicategoryLeftAdjoint.isKappaCompactObject_image]
+
+-- Raw coherent boundary homotopy
+example : List Lean.Name := [
+  ``CoherentBoundaryHomotopy.nerve_relativeLeftHomotopy_of_endpoint_raw,
+  ``CoherentBoundaryHomotopy.nerve_relativeLeftHomotopy_iff_endpoint_raw]
