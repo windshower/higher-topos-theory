@@ -6,6 +6,7 @@ public import HigherToposTheory.Chapter4.PointwiseKanExtensionUniqueness
 public import HigherToposTheory.Chapter2.OppositeColimitDiagrams
 import all HigherToposTheory.Chapter6.GroupoidObjects
 import all HigherToposTheory.Chapter5.FullFactorizationSystem
+import HigherToposTheory.Chapter5.FactorizationHelpers
 import all HigherToposTheory.Chapter5.FactorizationSystems
 import all HigherToposTheory.Chapter1.UniqueHornHomotopyCategory
 import HigherToposTheory.Chapter5.AdjointColimitPreservation
@@ -47,6 +48,11 @@ only that they are ∞-categories, together with the hypotheses that the proof u
 left exactness at the two objects of `f` and preservation of colimit diagrams indexed by
 `N(Δ)ᵒᵖ`. A left exact functor between presentable ∞-categories that preserves small colimits
 satisfies these hypotheses, so the printed (3) follows from `IsEffectiveEpimorphism.map`.
+
+The helpers `ordinalProductMap`, `intervalMin`, `curry_vertex`, `edgeIso_of_invStruct` and
+`isEquivalenceEdge_iff_pointwise` come from `Chapter5/FactorizationHelpers`. The `import all` of
+`Chapter5/FullFactorizationSystem` stays because `Chapter6/CechMonomorphism` reaches the private
+lean-formalizations lemma `overcategoryConeDiagram_homEquiv` through it.
 -/
 
 public section

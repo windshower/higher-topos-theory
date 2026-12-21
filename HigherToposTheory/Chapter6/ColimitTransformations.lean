@@ -8,7 +8,7 @@ import HigherToposTheory.Chapter2.InitialFinalObjects
 import HigherToposTheory.Chapter2.HomotopicMorphisms
 import HigherToposTheory.Chapter1.SimplicialJoinMonomorphisms
 import all HigherToposTheory.Chapter2.MinimalInnerFibrations
-import all HigherToposTheory.Chapter5.FactorizationSystems
+import HigherToposTheory.Chapter5.FactorizationHelpers
 import LeanFormalizations.Quasicategories.PointwiseIsomorphisms
 import LeanFormalizations.Quasicategories.FunctionSpaceVertices
 import LeanFormalizations.Quasicategories.ConeApexLeftAnodyne
@@ -37,11 +37,9 @@ A transformation of diagrams `K ⋆ Δ⁰ ⟶ C` is a map `K ⋆ Δ⁰ ⟶ Fun(�
   (HTT Proposition 3.1.1.6). With universal colimits of shape `K`, the source is again a colimit
   diagram (`exists_isCartesianTransformation_isColimitDiagram`, through HTT Lemma 6.1.3.3).
 
-The private Book lemmas `stdSimplex_hom_ext` (`Chapter2/MinimalInnerFibrations`) and
-`isIso_homMk_of_edge_eq` (`Chapter5/FactorizationSystems`) are reused through `import all`.
-`curry_vertex` repeats the private lemma of that name in `Chapter5/FullFactorizationSystem`, and
-`intervalMax` specializes its private `ordinalProductMap`. Importing that module would add more
-than forty Book modules to the import closure, so the two are restated here.
+The private Book lemma `stdSimplex_hom_ext` (`Chapter2/MinimalInnerFibrations`) is reused
+through `import all`. The helpers `intervalMax`, `curry_vertex` and `isIso_homMk_of_edge_eq` come
+from the light module `Chapter5/FactorizationHelpers`.
 -/
 
 public section
@@ -60,22 +58,6 @@ namespace ColimitTransformation
 
 /-- The vertex `i` of `Δ[1]`. -/
 private abbrev iv (i : Fin 2) : (Δ[1] : SSet.{u}) _⦋0⦌ := stdSimplex.obj₀Equiv.symm i
-
-/-- The maximum `Δ[1] ⊗ Δ[1] ⟶ Δ[1]`. -/
-private def intervalMax : (Δ[1] : SSet.{u}) ⊗ Δ[1] ⟶ Δ[1] where
-  app d := TypeCat.ofHom fun z : ((Δ[1] : SSet.{u}) ⊗ Δ[1]).obj d ↦
-    stdSimplex.objEquiv.symm (SimplexCategory.Hom.mk
-      ⟨fun i ↦ max ((stdSimplex.objEquiv z.1).toOrderHom i)
-          ((stdSimplex.objEquiv z.2).toOrderHom i),
-        fun _ _ h ↦ max_le_max ((stdSimplex.objEquiv z.1).toOrderHom.monotone h)
-          ((stdSimplex.objEquiv z.2).toOrderHom.monotone h)⟩)
-  naturality _ _ _ := by
-    ext z
-    apply stdSimplex.objEquiv.injective
-    apply SimplexCategory.Hom.ext
-    apply OrderHom.ext
-    funext i
-    rfl
 
 private theorem intervalMax_app_vertex {X : SSet.{u}} (f g : X ⟶ Δ[1]) (v : X _⦋0⦌) :
     (lift f g ≫ intervalMax).app _ v =
@@ -214,19 +196,6 @@ private theorem isIso_homMk_const {C : SSet.{u}} [C.Quasicategory] (x : C _⦋0�
   apply isIso_homMk_of_edge_eq (SSet.Edge.id x) e (by rw [he, hσ])
   rw [SSet.HomotopyCategory.homMk_id]
   infer_instance
-
-private theorem curry_vertex {A K C : SSet.{u}} (F : A ⊗ K ⟶ C) (x : K _⦋0⦌) :
-    (SSet.functionSpaceVertexEquiv A C).symm ((curry F).app (op ⦋0⦌) x) =
-      lift (𝟙 A) (SSet.const x) ≫ F := by
-  have hx : SSet.yonedaEquiv (SSet.const x : (Δ[0] : SSet.{u}) ⟶ K) = x :=
-    SSet.yonedaEquiv_const _
-  apply (SSet.functionSpaceVertexEquiv A C).injective
-  rw [Equiv.apply_symm_apply, ← hx, ← SSet.yonedaEquiv_comp, ← curry_natural_left,
-    SSet.functionSpaceVertexEquiv, Equiv.trans_apply, Equiv.trans_apply,
-    Iso.homCongr_apply, Iso.refl_hom, Category.comp_id, curryHomEquiv'_apply, curry',
-    ← curry_natural_left]
-  rw [hx]
-  congr 2
 
 private theorem arrowVertexEdge_edge {C : SSet.{u}} (v : ((ihom (Δ[1] : SSet.{u})).obj C) _⦋0⦌) :
     (arrowVertexEdge v).edge = SSet.yonedaEquiv (lift (𝟙 (Δ[1] : SSet.{u}))

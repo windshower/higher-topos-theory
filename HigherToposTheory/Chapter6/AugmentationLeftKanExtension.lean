@@ -6,6 +6,7 @@ public import HigherToposTheory.Chapter1.AugmentedOrdinalCuts
 import all HigherToposTheory.Chapter1.AugmentedOrdinalCuts
 import all HigherToposTheory.Chapter2.OrdinaryNerveRightMapping
 import HigherToposTheory.Chapter2.RightMappingComparison
+import HigherToposTheory.Chapter5.FactorizationHelpers
 import all HigherToposTheory.Chapter4.CategoricalIntervals
 public import LeanFormalizations.Quasicategories.PointwiseIsomorphisms
 
@@ -276,16 +277,6 @@ theorem augmentationUnit_component {X : SSet.{u}} {U : index.{u} ⟶ X}
   congr 1
   rw [IntervalCorrespondence.intervalEdge, lift_whiskerRight, SSet.const_comp,
     augmentationIndex_vertex i]
-
-private theorem isIso_homMk_of_edge_eq {X : SSet.{u}} [X.Quasicategory]
-    {a b a' b' : X _⦋0⦌} (e : X.Edge a b) (e' : X.Edge a' b')
-    (h : e.edge = e'.edge) (he : IsIso (SSet.HomotopyCategory.homMk e)) :
-    IsIso (SSet.HomotopyCategory.homMk e') := by
-  have ha : a = a' := by rw [← e.src_eq, h, e'.src_eq]
-  have hb : b = b' := by rw [← e.tgt_eq, h, e'.tgt_eq]
-  subst a'
-  subst b'
-  exact Edge.ext h ▸ he
 
 /-- **HTT Lemma 6.1.4.8.** The given left Kan unit identifies the two original
 augmentation arrows by an equivalence in the arrow quasicategory. A supplied

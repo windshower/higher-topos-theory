@@ -118,23 +118,6 @@ private def collapseOrder : Fin 2 × Fin 2 →o Fin 3 where
       (if b = 1 then 2 else a.castSucc : Fin 3) ≤ (if d = 1 then 2 else c.castSucc) by decide)
       a b c d h.1 h.2
 
-private def ordinalProductMap {a b c : ℕ} (k : Fin (a + 1) × Fin (b + 1) →o Fin (c + 1)) :
-    (Δ[a] : SSet.{u}) ⊗ Δ[b] ⟶ Δ[c] where
-  app d := TypeCat.ofHom fun z : ((Δ[a] : SSet.{u}) ⊗ Δ[b]).obj d ↦
-    stdSimplex.objEquiv.symm (SimplexCategory.Hom.mk
-      ⟨fun i ↦ k ((stdSimplex.objEquiv z.1).toOrderHom i,
-        (stdSimplex.objEquiv z.2).toOrderHom i),
-        fun _ _ h ↦ k.monotone
-          ⟨(stdSimplex.objEquiv z.1).toOrderHom.monotone h,
-            (stdSimplex.objEquiv z.2).toOrderHom.monotone h⟩⟩)
-  naturality _ _ _ := by
-    ext z
-    apply stdSimplex.objEquiv.injective
-    apply SimplexCategory.Hom.ext
-    apply OrderHom.ext
-    funext i
-    rfl
-
 private def collapseSquare : (W : SSet.{u}) ⟶ T :=
   ordinalProductMap collapseOrder
 
@@ -232,21 +215,6 @@ private theorem factorizationTriangleObjects_iso {C : SSet.{u}}
         exact j
       exact ⟨hl ⟨edgeIso 2⟩ hv.1, hr ⟨edgeIso 0⟩ hv.2⟩
 
-private theorem edgeIso_of_invStruct {X : SSet.{u}} [X.Quasicategory]
-    (e : I ⟶ X) (he : Nonempty (Edge.mk' (SSet.yonedaEquiv e)).InvStruct) :
-    Nonempty (HomotopyCategory.mk (edgeSource e) ≅ HomotopyCategory.mk (edgeTarget e)) := by
-  let a := Edge.mk' (SSet.yonedaEquiv e)
-  have h₀ : X.δ 1 (SSet.yonedaEquiv e) = edgeSource e := by
-    rw [← stdSimplex.yonedaEquiv_δ_comp, stdSimplex.δ_one_eq_const, SSet.const_comp,
-      SSet.yonedaEquiv_const]
-  have h₁ : X.δ 0 (SSet.yonedaEquiv e) = edgeTarget e := by
-    rw [← stdSimplex.yonedaEquiv_δ_comp, stdSimplex.δ_zero_eq_const, SSet.const_comp,
-      SSet.yonedaEquiv_const]
-  have : IsIso (HomotopyCategory.homMk a) :=
-    (isIso_homMk_iff_nonempty_invStruct a).2 he
-  exact ⟨eqToIso (congrArg HomotopyCategory.mk h₀.symm) ≪≫
-    asIso (HomotopyCategory.homMk a) ≪≫ eqToIso (congrArg HomotopyCategory.mk h₁)⟩
-
 private theorem longEdge_surjective_exists_factorization {C : SSet.{u}} {SL SR : Edges C}
     (hp : Function.Surjective ((factorizationLongEdge SL SR).app (op ⦋0⦌)))
     (h : I ⟶ C) :
@@ -331,19 +299,6 @@ private theorem rightPrism_collapse :
   apply stdSimplex.ext
   intro i
   fin_cases i <;> (with_unfolding_all rfl)
-
-private theorem curry_vertex {A K C : SSet.{u}} (F : A ⊗ K ⟶ C) (x : K _⦋0⦌) :
-    (functionSpaceVertexEquiv A C).symm ((curry F).app (op ⦋0⦌) x) =
-      lift (𝟙 A) (SSet.const x) ≫ F := by
-  have hx : SSet.yonedaEquiv (SSet.const x : (Δ[0] : SSet.{u}) ⟶ K) = x :=
-    SSet.yonedaEquiv_const _
-  apply (functionSpaceVertexEquiv A C).injective
-  rw [Equiv.apply_symm_apply, ← hx, ← SSet.yonedaEquiv_comp, ← curry_natural_left,
-    functionSpaceVertexEquiv, Equiv.trans_apply, Equiv.trans_apply,
-    Iso.homCongr_apply, Iso.refl_hom, Category.comp_id, curryHomEquiv'_apply, curry',
-    ← curry_natural_left]
-  rw [hx]
-  congr 2
 
 private theorem degeneracy_one_edges {C : SSet.{u}} (f : I ⟶ C) :
     face 2 ≫ stdSimplex.σ (1 : Fin 2) ≫ f = f ∧
@@ -861,21 +816,6 @@ theorem IsFactorizationSystem.categoricalEquivalences_factorizationSquareLeftEdg
 
 /-! ## Deforming the original square onto its factorization triangle -/
 
-private theorem isEquivalenceEdge_iff_pointwise {S C : SSet.{u}} [C.Quasicategory]
-    (a : I ⟶ FunSpace S C) :
-    IsEquivalenceEdge a ↔ ∀ v : S _⦋0⦌,
-      IsEquivalenceEdge (lift (SSet.const v) (𝟙 I) ≫ uncurry a) := by
-  unfold IsEquivalenceEdge
-  rw [PointwiseIsomorphisms.isIso_homMk_iff]
-  refine forall_congr' fun v ↦ ?_
-  have h : lift (SSet.const v) (𝟙 I) ≫ uncurry a = a ≫ PointwiseIsomorphisms.evaluation S C v := by
-    simp [uncurry_eq, PointwiseIsomorphisms.evaluation, ← Category.assoc, lift_whiskerLeft,
-      comp_lift, SSet.comp_const]
-  have eq : ((Edge.mk' (SSet.yonedaEquiv a)).map (PointwiseIsomorphisms.evaluation S C v)).edge =
-      (Edge.mk' (SSet.yonedaEquiv (lift (SSet.const v) (𝟙 I) ≫ uncurry a))).edge := by
-    rw [Edge.map_edge, Edge.mk'_edge, Edge.mk'_edge, h, SSet.yonedaEquiv_comp]
-  exact ⟨isIso_homMk_of_edge_eq _ _ eq, isIso_homMk_of_edge_eq _ _ eq.symm⟩
-
 private def deformationParameter {S D : SSet.{u}} (H : S ⊗ I ⟶ S) :
     S ⊗ (D ⊗ I) ⟶ S ⊗ D :=
   lift (lift (fst S (D ⊗ I)) (snd S (D ⊗ I) ≫ snd D I) ≫ H)
@@ -1004,12 +944,6 @@ private theorem functionSpaceIsoClass_eq_of_diagramDeformation
   obtain ⟨e⟩ := edgeIso_of_invStruct (curry B) ((isIso_homMk_iff_nonempty_invStruct _).1 bIso)
   rw [hb₀, hb₁] at e
   exact Quotient.sound ⟨e⟩
-
-private def intervalMin : (W : SSet.{u}) ⟶ I :=
-  ordinalProductMap ⟨fun p ↦ min p.1 p.2, fun _ _ h ↦ min_le_min h.1 h.2⟩
-
-private def intervalMax : (W : SSet.{u}) ⟶ I :=
-  ordinalProductMap ⟨fun p ↦ max p.1 p.2, fun _ _ h ↦ max_le_max h.1 h.2⟩
 
 /-- At time 1 move the corner opposite the retained triangle along the bottom edge. -/
 private def squareDeformation : (W : SSet.{u}) ⊗ I ⟶ W :=

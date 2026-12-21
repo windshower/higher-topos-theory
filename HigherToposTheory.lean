@@ -1030,6 +1030,7 @@ public import HigherToposTheory.Chapter5.UndercategoryCategoricalFibration
 public import HigherToposTheory.Chapter4.NatSpineCofinality
 public import HigherToposTheory.Chapter5.ArrowLimits
 public import HigherToposTheory.Chapter5.FactorizationLocalization
+public import HigherToposTheory.Chapter5.FactorizationHelpers
 public import HigherToposTheory.Chapter5.FactorizationSystems
 public import HigherToposTheory.Chapter5.ProductJoinPushout
 public import HigherToposTheory.Chapter5.SquareExtensionSpace

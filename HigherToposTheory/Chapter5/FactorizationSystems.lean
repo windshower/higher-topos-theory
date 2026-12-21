@@ -12,6 +12,7 @@ public import HigherToposTheory.Chapter2.HomotopySubcategories
 public import HigherToposTheory.Chapter2.InfinityColimits
 public import HigherToposTheory.Chapter2.OppositeColimitDiagrams
 public import HigherToposTheory.Chapter2.RightMappingSpaces
+public import HigherToposTheory.Chapter5.FactorizationHelpers
 public import HigherToposTheory.Chapter6.ArrowPullbacks
 
 import HigherToposTheory.Chapter1.CategoricalEquivalenceClosure
@@ -58,6 +59,10 @@ import LeanFormalizations.Quasicategories.TriangleLongEdgeAnodyne
 printed pp. 369–373, PDF pp. 387–391): Definition 5.2.8.1, Remark 5.2.8.3, Notation 5.2.8.4,
 Remark 5.2.8.5, Proposition 5.2.8.6, Definition 5.2.8.8, Example 5.2.8.9, Remark 5.2.8.10,
 Proposition 5.2.8.11, Remark 5.2.8.12, Corollary 5.2.8.13, Remark 5.2.8.14, and Example 5.2.8.15.
+
+The edge endpoints `edgeSource` and `edgeTarget`, the predicate `IsEquivalenceEdge` and the
+helper `isIso_homMk_of_edge_eq` live in `Chapter5/FactorizationHelpers`, which this module
+re-exports.
 -/
 
 public section
@@ -77,14 +82,6 @@ namespace HigherToposTheory
 noncomputable section
 
 /-! ### Section 1: Edges, orthogonality (Definition 5.2.8.1), Remark 5.2.8.3, Notation 5.2.8.4 -/
-
-/-- The source vertex `f(0)` of an edge `f : Δ[1] ⟶ C`. -/
-abbrev edgeSource {C : SSet.{u}} (f : (Δ[1] : SSet.{u}) ⟶ C) : C _⦋0⦌ :=
-  f.app (op ⦋0⦌) (stdSimplex.obj₀Equiv.symm 0)
-
-/-- The target vertex `f(1)` of an edge `f : Δ[1] ⟶ C`. -/
-abbrev edgeTarget {C : SSet.{u}} (f : (Δ[1] : SSet.{u}) ⟶ C) : C _⦋0⦌ :=
-  f.app (op ⦋0⦌) (stdSimplex.obj₀Equiv.symm 1)
 
 private theorem delta_one_comp_eq_const_edgeSource {C : SSet.{u}} (f : (Δ[1] : SSet.{u}) ⟶ C) :
     stdSimplex.δ (1 : Fin 2) ≫ f = SSet.const (edgeSource f) := by
@@ -2339,12 +2336,6 @@ theorem mem_llp_of_mem_leftOrthogonal_nerve {𝒜 : Type u} [Category.{u} 𝒜]
 
 /-! ### Proposition 5.2.8.6 (1)–(4): equivalences, retracts, and cancellation -/
 
-/-- An edge `f : Δ[1] ⟶ C` is an equivalence in the ∞-category `C` when its class in the
-homotopy category `hC` is an isomorphism. -/
-@[expose]
-def IsEquivalenceEdge {C : SSet.{u}} (f : (Δ[1] : SSet.{u}) ⟶ C) : Prop :=
-  IsIso (SSet.HomotopyCategory.homMk (SSet.Edge.mk' (SSet.yonedaEquiv f)))
-
 private theorem edgeSource_eq_d1 {C : SSet.{u}} (f : (Δ[1] : SSet.{u}) ⟶ C) :
     edgeSource f = C.δ (1 : Fin 2) (SSet.yonedaEquiv f) := by
   have h := congrArg SSet.yonedaEquiv (delta_one_comp_eq_const_edgeSource f)
@@ -2364,19 +2355,6 @@ private theorem yonedaEquiv_deg_const {C : SSet.{u}} (v : C _⦋0⦌) :
   change SSet.yonedaEquiv (stdSimplex.map (SimplexCategory.σ (0 : Fin 1)) ≫ SSet.const v) = _
   rw [yonedaEquiv_stdSimplex_map_comp_general, SSet.yonedaEquiv_const]
   rfl
-
-/-- Helper: transport `IsIso (homMk e)` along a map of edges with the same underlying 1-simplex. -/
-private theorem isIso_homMk_of_edge_eq {C : SSet.{u}} [C.Quasicategory]
-    {x y x' y' : C _⦋0⦌} (e : C.Edge x y) (e' : C.Edge x' y')
-    (h : e.edge = e'.edge) (he : IsIso (SSet.HomotopyCategory.homMk e)) :
-    IsIso (SSet.HomotopyCategory.homMk e') := by
-  obtain ⟨inv⟩ := (isIso_homMk_iff_nonempty_invStruct e).1 he
-  have hx : x = x' := by rw [← e.src_eq, h, e'.src_eq]
-  have hy : y = y' := by rw [← e.tgt_eq, h, e'.tgt_eq]
-  subst hx; subst hy
-  have hee : e = e' := SSet.Edge.ext h
-  subst hee
-  exact he
 
 /-- Helper: an edge `f : Δ[1] ⟶ C` is an equivalence if and only if its reverse `fᵒᵖ` in `Cᵒᵖ`
 is an equivalence. -/
