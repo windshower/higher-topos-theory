@@ -26,8 +26,10 @@ section `Nonempty ((F.obj (op ⊤)) _⦋0⦌)`.
 
 (Note on scope: bridging from an arbitrary intrinsically `n`-connective object of the ∞-topos
 `Shv(X)` to a projectively fibrant strict simplicial presheaf satisfying sieve descent and
-`IsLocallyConnective` is left as a separate comparison step, so `docs/ledger.csv` keeps row
-`7.2.3.6` as `planned`. Note also on basis separation: `IsRefinableOpenBasis` records only
+`IsLocallyConnective` is a separate comparison step. It is carried out in
+`HigherToposTheory.Chapter7.HomotopyDimensionParacompact`, where HTT Theorem `7.2.3.6` is stated
+for `Shv(X)` and deduced from the results of this file.
+Note also on basis separation: `IsRefinableOpenBasis` records only
 closure under `⊥, ⊤, ⊓` and same-index open-cover refinement — which holds for
 `ParacompactOpenBasis X` on any paracompact normal space, even non-`T₁` spaces such as the
 two-point Sierpiński space where `paracompactOpenBasis = {∅, X}` is NOT a topological basis; when

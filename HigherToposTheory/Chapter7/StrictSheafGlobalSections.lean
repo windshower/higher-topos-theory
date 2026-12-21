@@ -31,12 +31,14 @@ the final sheaf is `n`-connective
 - `nonempty_edge_iff_nonempty_sheafSections_top`: for every sheaf of spaces, morphisms from a final
   sheaf exist exactly when there is a global section.
 
-## What is missing for HTT Theorem 7.2.3.6
+## The rest of HTT Theorem 7.2.3.6
 
 [HTT Theorem 7.2.3.6](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=757) states the last
-conclusion for every `n`-connective object of `Shv(X)`. To deduce it, one has to know that every
-object of `Shv(X)` is equivalent to the object given by some strict sheaf `F`. This is not proved
-here.
+conclusion for every `n`-connective object of `Shv(X)`. This is the theorem
+`hasHomotopyDimensionLE_sheavesOfSpace` of the module
+`HigherToposTheory.Chapter7.HomotopyDimensionParacompact`.
+It follows from the case of strict sheaves treated here, because every object of `Shv(X)` is
+equivalent to the object given by some strict sheaf `F` (`exists_strictSheaf_iso`).
 -/
 
 public section
@@ -187,10 +189,10 @@ theorem IsNConnective.nonempty_obj_top_of_hasCoveringDimLE [NormalSpace X] [Para
   homotopyDim_le_of_hasCoveringDimLE_opens hX F (fun _ ↦ hF _)
     ((isSimplicialPresheafSheaf_iff_isSheaf _ F hF).2 hs) (hf.isLocallyConnective ht)
 
-/-- **HTT Theorem 7.2.3.6 for strict sheaves.** Let `X` be a paracompact normal space, for example a
-paracompact Hausdorff space, of covering dimension at most `n`. Let `F` be a presheaf of Kan
-complexes on `X` whose diagram is a sheaf. If the map from `F` to a final object `t` of `Shv(X)` is
-`n`-connective, then there is a morphism from `t` to `F`. -/
+/-- **Toward HTT Theorem 7.2.3.6: strict sheaves.** Let `X` be a paracompact normal space, for
+example a paracompact Hausdorff space, of covering dimension at most `n`. Let `F` be a presheaf of
+Kan complexes on `X` whose diagram is a sheaf. If the map from `F` to a final object `t` of `Shv(X)`
+is `n`-connective, then there is a morphism from `t` to `F`. -/
 theorem IsNConnective.nonempty_edge_of_hasCoveringDimLE [NormalSpace X] [ParacompactSpace X] {n : ℕ}
     (hX : HasCoveringDimLE X n)
     {t : (sheavesOfSpace (ULift.{u + 1} X) spaces.{u} : SSet.{u + 1}) _⦋0⦌} (ht : IsFinal _ t)
