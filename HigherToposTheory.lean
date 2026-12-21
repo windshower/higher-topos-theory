@@ -1112,4 +1112,6 @@ public import HigherToposTheory.Chapter1.KappaGoodCellTreePresentation
 public import HigherToposTheory.Chapter5.SiftedSimplicialSets
 public import HigherToposTheory.Chapter5.SiftedSimplexCategory
 public import HigherToposTheory.Chapter4.NerveProductComparison
+public import HigherToposTheory.Chapter5.FilteredFiberLifting
+public import HigherToposTheory.Chapter3.CylinderLifting
 public import HigherToposTheory.Chapter6.FiberwiseLocalization
