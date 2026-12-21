@@ -12,12 +12,10 @@ and for HTT Lemma 2.2.5.2.
   equivalence. Every arrow of the homotopy category of a standard simplex goes up in the
   vertex order, so `1` is not isomorphic to `0` there and lies outside the essential image.
   By two-out-of-three, `Δ[1] ⟶ Δ[0]` is not a categorical equivalence either.
-* The example of HTT Remark 2.2.5.3: the inner horn inclusion `Λ[2, 1] ⟶ Δ[2]` is a
-  categorical equivalence, its preimage along the edge `{0, 2}` of `Δ[2]` is `∂Δ[1]`, and the
-  inclusion `∂Δ[1] ⟶ Δ[1]` is not a categorical equivalence. Every arrow of the homotopy
-  category of `∂Δ[1]` joins a vertex to itself, while `Δ[1]` has an edge from `0` to `1`, so
-  the induced functor is not full. The remark's conclusion, that the Joyal model structure is
-  not right proper, needs that model structure (HTT Theorem 2.2.5.1) and is not checked here.
+
+The example of HTT Remark 2.2.5.3, that the Joyal model structure is not right proper, is
+proved in `HigherToposTheory.Chapter2.JoyalNotRightProper` and exercised in
+`Examples/JoyalNotRightProper.lean`.
 -/
 
 open CategoryTheory Opposite HigherToposTheory
@@ -71,69 +69,5 @@ example : ¬ SimplicialMap.IsCategoricalEquivalence (SSet.stdSimplex.{u}.δ (1 :
 example : ¬ SimplicialMap.IsCategoricalEquivalence
     (SSet.stdSimplex.isTerminalObj₀.from (Δ[1] : SSet.{u})) :=
   SimplicialMap.not_isCategoricalEquivalence_stdSimplex_one_toPoint
-
-/-! ### The example of Remark 2.2.5.3 -/
-
-example : SimplicialMap.IsCategoricalEquivalence (Λ[2, 1].ι : (Λ[2, 1] : SSet.{u}) ⟶ Δ[2]) :=
-  SimplicialMap.isCategoricalEquivalence_horn_two_one
-
-/-- The preimage of the inner horn `Λ[2, 1]` along the edge `{0, 2}` of `Δ[2]` is `∂Δ[1]`. -/
-theorem preimage_horn_two_one :
-    (Λ[2, 1] : (Δ[2] : SSet.{u}).Subcomplex).preimage (SSet.stdSimplex.δ 1) = ∂Δ[1] := by
-  ext ⟨m⟩ s
-  induction m using SimplexCategory.rec with
-  | _ d =>
-  simp only [SSet.Subcomplex.preimage_obj, Set.mem_preimage]
-  rw [SSet.mem_horn_iff_notMem_range, SSet.mem_boundary_iff_notMem_range]
-  constructor
-  · rintro ⟨k, hk, hr⟩
-    obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq hk
-    exact ⟨j, fun ⟨i, hi⟩ ↦ hr ⟨i, by rw [← hi]; rfl⟩⟩
-  · rintro ⟨j, hr⟩
-    refine ⟨(1 : Fin 3).succAbove j, Fin.succAbove_ne _ _, fun ⟨i, hi⟩ ↦ hr ⟨i, ?_⟩⟩
-    exact (Fin.succAbove_right_injective (p := (1 : Fin 3))) hi
-
-/-- Every arrow of the homotopy category of `∂Δ[1]` joins a vertex to itself. -/
-theorem eq_of_hom_boundary_one {a b : (∂Δ[1] : SSet.{u}).HomotopyCategory} (φ : a ⟶ b) :
-    (SSet.HomotopyCategory.objEquiv a).1 0 = (SSet.HomotopyCategory.objEquiv b).1 0 := by
-  induction φ using SSet.HomotopyCategory.hom_rec with
-  | @homMk x y e =>
-    have h₀ : ((∂Δ[1] : SSet.{u}).δ 1 e.edge).1 0 = e.edge.1 0 := rfl
-    have h₁ : ((∂Δ[1] : SSet.{u}).δ 0 e.edge).1 0 = e.edge.1 1 := rfl
-    rw [e.src_eq] at h₀
-    rw [e.tgt_eq] at h₁
-    change x.1 0 = y.1 0
-    rw [h₀, h₁]
-    obtain ⟨j, hj⟩ := (SSet.mem_boundary_iff_notMem_range e.edge.1).1 e.edge.2
-    have hle : e.edge.1 0 ≤ e.edge.1 1 :=
-      SSet.stdSimplex.monotone_apply e.edge.1 (Fin.zero_le 1)
-    by_contra hne
-    have h₂ := Fin.lt_def.1 (lt_of_le_of_ne hle hne)
-    have h₃ := (e.edge.1 1).isLt
-    apply hj
-    fin_cases j
-    · exact ⟨0, Fin.ext (by simp; omega)⟩
-    · exact ⟨1, Fin.ext (by simp; omega)⟩
-  | comp _ _ hf hg => exact hf.trans hg
-
-/-- The vertex `i` of `∂Δ[1]`. -/
-abbrev boundaryOneVertex (i : Fin 2) : (∂Δ[1] : SSet.{u}) _⦋0⦌ :=
-  ⟨SSet.stdSimplex.obj₀Equiv.symm i, by
-    rw [SSet.mem_boundary_iff_notMem_range]
-    exact ⟨i + 1, by rintro ⟨j, hj⟩; fin_cases j; revert hj; fin_cases i <;> decide⟩⟩
-
-/-- The inclusion `∂Δ[1] ⟶ Δ[1]` is not a categorical equivalence. -/
-theorem not_isCategoricalEquivalence_boundary_one :
-    ¬ SimplicialMap.IsCategoricalEquivalence (∂Δ[1] : (Δ[1] : SSet.{u}).Subcomplex).ι := by
-  intro h
-  have := h.isEquivalence_mapHomotopyCategory
-  let e : SSet.Edge (SSet.stdSimplex.obj₀Equiv.symm 0 : (Δ[1] : SSet.{u}) _⦋0⦌)
-      (SSet.stdSimplex.obj₀Equiv.symm 1) :=
-    .mk (SSet.stdSimplex.edge 1 0 1 (by decide)) (by decide) (by decide)
-  obtain ⟨φ, -⟩ :=
-    (SSet.mapHomotopyCategory (∂Δ[1] : (Δ[1] : SSet.{u}).Subcomplex).ι).map_surjective
-      (X := SSet.HomotopyCategory.mk (boundaryOneVertex 0))
-      (Y := SSet.HomotopyCategory.mk (boundaryOneVertex 1)) (SSet.HomotopyCategory.homMk e)
-  exact absurd (eq_of_hom_boundary_one φ) (by decide)
 
 end CategoricalEquivalenceClosureTests
