@@ -913,8 +913,8 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 5.5.5.2,Remark,5.5.5,504,486,planned,,
 5.5.5.3,Remark,5.5.5,504,486,proved,HigherToposTheory.IsSaturated.of_retract,Arbitrary homotopy-category arrow retracts give the original walking-idempotent colimit cone. Its base and apex retain the given arrows and the shape is small in the independent indexing universe.
 5.5.5.4,Remark,5.5.5,504,486,planned,,
-5.5.5.5,Example,5.5.5,504,486,planned,,
-5.5.5.6,Example,5.5.5,504,486,planned,,
+5.5.5.5,Example,5.5.5,504,486,proved,HigherToposTheory.LocalEquivalences.IsStronglySaturated.isSaturated | HigherToposTheory.hasInitialObject_of_admitsSmallColimits,"Every strongly saturated class in a quasicategory with an initial object is saturated, with the same smallness bound on the colimit shapes. Presentability is replaced by the initial object, which small colimits supply."
+5.5.5.6,Example,5.5.5,504,486,proved,HigherToposTheory.isSaturated_leftOrthogonal | HigherToposTheory.IsFactorizationSystem.isSaturated_left,"In a quasicategory with small colimits the arrows left orthogonal to an arbitrary class are saturated, and so is the left class of every factorization system. Presentability is replaced by the existence of small colimits."
 5.5.5.7,Proposition,5.5.5,504,486,planned,,
 5.5.5.8,Corollary,5.5.5,504,486,planned,,
 5.5.5.9,Lemma,5.5.5,505,487,planned,,
