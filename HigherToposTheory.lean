@@ -1063,6 +1063,7 @@ public import HigherToposTheory.Chapter6.CechMonomorphism
 public import HigherToposTheory.Chapter6.CechDecalage
 public import HigherToposTheory.Chapter6.SquareShapeComparison
 public import HigherToposTheory.Chapter6.CechShiftedSquares
+public import HigherToposTheory.Chapter6.InfinitySubobjects
 public import HigherToposTheory.Chapter1.CellTreePairDescent
 public import HigherToposTheory.Chapter1.LowerSubtreeUnion
 public import HigherToposTheory.Chapter1.SplitIdempotentColimits
@@ -1092,6 +1093,7 @@ public import HigherToposTheory.Chapter6.BifibrantSliceNerveUniverse
 public import HigherToposTheory.Chapter6.LeftExactAt
 public import HigherToposTheory.Chapter6.EffectiveEpimorphisms
 public import HigherToposTheory.Chapter6.EffectiveEpimorphismBaseChange
+public import HigherToposTheory.Chapter6.CechNerveExistence
 public import HigherToposTheory.Chapter6.GrothendieckTopologies
 public import HigherToposTheory.Chapter6.SubterminalPresheaves
 public import HigherToposTheory.Chapter6.SliceConnectivity
