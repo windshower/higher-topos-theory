@@ -15,6 +15,7 @@ import LeanFormalizations.Quasicategories.EquivalenceCoreKan
 import LeanFormalizations.Quasicategories.EquivalenceCoreInnerFibration
 import LeanFormalizations.Quasicategories.EquivalenceCoreUniversalProperty
 import LeanFormalizations.Quasicategories.LastOuterHornFilling
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-!
 # Marked anodyne maps and Cartesian fibrations
@@ -482,19 +483,16 @@ theorem rlp_markedAnodyne_naturalHom {X S : SSet.{u}} {p : X ⟶ S} (hp : IsCart
     markedAnodyne.rlp (naturalHom p hp) :=
   (cartesianConditions_naturalHom hp).rlp_markedAnodyne
 
-private theorem not_isCartesianEdge_toPoint :
+/-- The nondegenerate edge of `Δ¹` is not Cartesian for the map `Δ¹ ⟶ Δ⁰`: an inverse of it would
+be an edge of `Δ¹` from `1` to `0`. -/
+theorem not_isCartesianEdge_toPoint :
     ¬ IsCartesianEdge (stdSimplex.isTerminalObj₀.from (Δ[1] : SSet.{u})) (𝟙 (Δ[1] : SSet.{u})) := by
   intro h
   let f := Edge.mk' (SSet.yonedaEquiv (𝟙 (Δ[1] : SSet.{u})))
   have hf : SSet.yonedaEquiv.symm f.edge = 𝟙 (Δ[1] : SSet.{u}) := Equiv.symm_apply_apply _ _
   rw [← hf, isCartesianEdge_iff_isIso_homMk_of_isTerminal _ stdSimplex.isTerminalObj₀] at h
   obtain ⟨I⟩ := (isIso_homMk_iff_nonempty_invStruct f).1 h
-  have hs : I.inv.edge 0 = 1 := congrArg (fun z : (Δ[1] : SSet.{u}) _⦋0⦌ ↦ z 0) I.inv.src_eq
-  have ht : I.inv.edge 1 = 0 := congrArg (fun z : (Δ[1] : SSet.{u}) _⦋0⦌ ↦ z 0) I.inv.tgt_eq
-  have le : I.inv.edge 0 ≤ I.inv.edge 1 :=
-    stdSimplex.monotone_apply I.inv.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
+  exact stdSimplex_one_false_of_edge I.inv rfl rfl
 
 /-- The map from a quasicategory `C` to the point is a Cartesian fibration: degenerate edges are
 Cartesian lifts. -/

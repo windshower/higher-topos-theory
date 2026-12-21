@@ -1,6 +1,7 @@
 import HigherToposTheory.Chapter1.FunctorSimplicialSets
 import HigherToposTheory.Chapter2.ArrowBifibrations
 import HigherToposTheory.Chapter2.InnerFibrationsJoyal
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-! HTT Proposition 2.4.7.10 and Corollaries 2.4.7.11 and 2.4.7.12 on concrete witnesses.
 
@@ -128,14 +129,6 @@ theorem isCartesianEdge_cartesianWitness :
   exact (isIso_homMk_iff_nonempty_invStruct _).2
     (nonempty_invStruct_of_isDegenerateEdge ⟨_, rfl⟩)
 
-private theorem noDescendingEdge {a b : (Δ[1] : SSet.{u}) _⦋0⦌} (e : Edge a b)
-    (ha : a 0 = 1) (hb : b 0 = 0) : False := by
-  have hs : e.edge 0 = 1 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.src_eq).trans ha
-  have ht : e.edge 1 = 0 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.tgt_eq).trans hb
-  have le : e.edge 0 ≤ e.edge 1 := stdSimplex.monotone_apply e.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
-
 /-- The edge of `Fun(Δ¹, Δ¹)` from the identity arrow of `0` to the identity arrow of `1`. -/
 def identityEdge : (Δ[1] : SSet.{u}) ⟶ (ihom (Δ[1] : SSet.{u})).obj Δ[1] :=
   MonoidalClosed.curry (snd _ _)
@@ -157,7 +150,7 @@ theorem not_isCartesianEdge_nonCartesianWitness :
   rw [isCartesianEdge_arrowTargetPullbackSource_iff, nonCartesianWitness, pullback.lift_snd]
   intro h
   obtain ⟨I⟩ := (isIso_homMk_iff_nonempty_invStruct _).1 h
-  exact noDescendingEdge I.inv rfl rfl
+  exact stdSimplex_one_false_of_edge I.inv rfl rfl
 
 /-! ### The order of the factors -/
 
@@ -199,7 +192,7 @@ theorem not_isBifibration_sourceTarget :
     apply CartesianMonoidalCategory.hom_ext
     · rw [Category.assoc, lift_fst, Category.comp_id, leftCylinderEndpoint, lift_fst, hij]
     · exact stdSimplex.isTerminalObj₀.hom_ext _ _
-  apply noDescendingEdge (Edge.mk' (yonedaEquiv ψ))
+  apply stdSimplex_one_false_of_edge (Edge.mk' (yonedaEquiv ψ))
   · rw [← stdSimplex.yonedaEquiv_δ_comp, hψ 1 0 stdSimplex.δ_one_eq_const, he₀, Category.comp_id,
       stdSimplex.δ_zero_eq_const, SSet.yonedaEquiv_const]
     rfl

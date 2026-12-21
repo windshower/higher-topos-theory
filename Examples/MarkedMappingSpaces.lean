@@ -1,4 +1,5 @@
 import HigherToposTheory.Chapter3.MarkedMappingSpaces
+import HigherToposTheory.Chapter3.MarkedCartesianFibrations
 
 /-! HTT §3.1.3 (mapping spaces), Remark 3.1.3.1 and the first assertion of Remark 3.1.3.4.
 
@@ -80,23 +81,6 @@ example (K Q : SSet.{u}) [Q.Quasicategory] :
 
 /-! ### An unmarked edge -/
 
--- The nondegenerate edge of `Δ¹` is not Cartesian for `Δ¹ ⟶ Δ⁰`: it is not an equivalence. This
--- repeats the private `not_isCartesianEdge_toPoint` of
--- `HigherToposTheory.Chapter3.MarkedCartesianFibrations`.
-private theorem not_isCartesianEdge_id_toPoint :
-    ¬ IsCartesianEdge (stdSimplex.isTerminalObj₀.from (Δ[1] : SSet.{u})) (𝟙 (Δ[1] : SSet.{u})) := by
-  intro h
-  let f := Edge.mk' (SSet.yonedaEquiv (𝟙 (Δ[1] : SSet.{u})))
-  have hf : SSet.yonedaEquiv.symm f.edge = 𝟙 (Δ[1] : SSet.{u}) := Equiv.symm_apply_apply _ _
-  rw [← hf, isCartesianEdge_iff_isIso_homMk_of_isTerminal _ stdSimplex.isTerminalObj₀] at h
-  obtain ⟨I⟩ := (isIso_homMk_iff_nonempty_invStruct f).1 h
-  have hs : I.inv.edge 0 = 1 := congrArg (fun z : (Δ[1] : SSet.{u}) _⦋0⦌ ↦ z 0) I.inv.src_eq
-  have ht : I.inv.edge 1 = 0 := congrArg (fun z : (Δ[1] : SSet.{u}) _⦋0⦌ ↦ z 0) I.inv.tgt_eq
-  have le : I.inv.edge 0 ≤ I.inv.edge 1 :=
-    stdSimplex.monotone_apply I.inv.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
-
 /-- The transpose `(Δ¹)♭ × (Δ⁰)♭ ⟶ (Δ¹)♮` of the edge `η`: the projection to `Δ¹`. -/
 def ηTranspose : {φ : flat.obj Δ[1] ⊗ (flatOverPoint (Δ[0] : SSet.{u})).left ⟶
     (naturalOverPoint (Δ[1] : SSet.{u})).left //
@@ -132,7 +116,7 @@ private theorem not_sharp : ¬ ∃ g : (Δ[1] : SSet.{u}) ⟶
     erw [Category.id_comp, flatHomEquiv_symm_apply_hom, Category.comp_id] at h'
     exact h'.symm.trans (lift_fst _ _)
   rw [he] at hc
-  exact not_isCartesianEdge_id_toPoint hc
+  exact not_isCartesianEdge_toPoint hc
 
 -- Positive: Remark 3.1.3.1 identifies the marked part with the equivalence core.
 example : sharpMapOver (flatOverPoint (Δ[0] : SSet.{u})) (naturalOverPoint Δ[1]) =

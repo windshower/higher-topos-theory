@@ -20,6 +20,7 @@ import LeanFormalizations.Quasicategories.InitialVertexLeftAnodyne
 import LeanFormalizations.Quasicategories.MappingSpaceDuality
 import LeanFormalizations.Quasicategories.RightMappingSpaceFinal
 import LeanFormalizations.Quasicategories.RightMappingSpaceFinality
+import HigherToposTheory.Chapter1.OppositeTerminal
 
 /-!
 # Initial objects and final objects of nerves
@@ -97,8 +98,7 @@ open LeanFormalizations.Quasicategories (rlp_monomorphisms_op_iff leftMappingSpa
   leftMappingSpaceOpIso)
 
 private def opTerminalIso : SSet.opFunctor.obj (⊤_ SSet.{u}) ≅ ⊤_ SSet.{u} :=
-  letI : SSet.opFunctor.{u}.IsEquivalence := SSet.opEquivalence.isEquivalence_functor
-  (terminalIsTerminal.isTerminalObj SSet.opFunctor).uniqueUpToIso terminalIsTerminal
+  (isTerminalOpOfIsTerminal terminalIsTerminal).uniqueUpToIso terminalIsTerminal
 
 /-- **The dual of HTT Proposition 1.2.12.4.** A vertex of a quasicategory is strongly
 initial exactly when every left mapping space out of it has trivial Kan terminal map. -/

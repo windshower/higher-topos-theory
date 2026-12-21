@@ -3,6 +3,7 @@ import HigherToposTheory.Chapter2.LocallyCartesianFibrations
 import LeanFormalizations.Quasicategories.CoherentCylinder
 import LeanFormalizations.Quasicategories.Isofibrations
 import LeanFormalizations.Quasicategories.MappingSpaceCylinderOpposite
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-! HTT Lemma 2.1.3.4, both of its proofs, and Proposition 2.4.4.3.
 The shared modules providing the trivial fibration from the walking coherent isomorphism
@@ -133,14 +134,6 @@ example (x : (Δ[0] : SSet.{u}) ⟶ coherentIso.{u}) :
     ((isCartesianEdge_iff_isIso_homMk_of_isTerminal _ stdSimplex.isTerminalObj₀ _).2
       ((isIso_homMk_iff_nonempty_invStruct _).2 ⟨coherentIso.invStructHom⟩)) x
 
-private theorem noDescendingEdge {a b : (Δ[1] : SSet.{u}) _⦋0⦌} (e : Edge a b)
-    (ha : a 0 = 1) (hb : b 0 = 0) : False := by
-  have hs : e.edge 0 = 1 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.src_eq).trans ha
-  have ht : e.edge 1 = 0 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.tgt_eq).trans hb
-  have le : e.edge 0 ≤ e.edge 1 := stdSimplex.monotone_apply e.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
-
 -- The nondegenerate edge `0 → 1` of `Δ[1]` has no inverse, so it is not Cartesian
 -- over the point. By the converse direction some `φ_X` is not a homotopy equivalence.
 example : ∃ x : (Δ[0] : SSet.{u}) ⟶ Δ[1], ¬ HasSimplicialHomotopyInverse
@@ -153,7 +146,7 @@ example : ∃ x : (Δ[0] : SSet.{u}) ⟶ Δ[1], ¬ HasSimplicialHomotopyInverse
   rw [← hf] at hc
   obtain ⟨I⟩ := (isIso_homMk_iff_nonempty_invStruct f).1
     ((isCartesianEdge_iff_isIso_homMk_of_isTerminal _ stdSimplex.isTerminalObj₀ f).1 hc)
-  exact noDescendingEdge I.inv rfl rfl
+  exact stdSimplex_one_false_of_edge I.inv rfl rfl
 
 end
 

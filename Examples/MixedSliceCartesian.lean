@@ -3,6 +3,7 @@ module
 import HigherToposTheory.Chapter5.MixedSliceCartesian
 import HigherToposTheory.Chapter2.CartesianBaseChangePreservation
 import HigherToposTheory.Chapter3.MarkedCartesianFibrations
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory SSet HigherToposTheory
 open HigherToposTheory.MixedSliceCartesian
@@ -26,11 +27,7 @@ private theorem not_cartesian_identity : ¬ IsCartesianEdge q (𝟙 I) := by
   have hf : SSet.yonedaEquiv.symm f.edge = 𝟙 I := Equiv.symm_apply_apply _ _
   rw [← hf, isCartesianEdge_iff_isIso_homMk_of_isTerminal _ stdSimplex.isTerminalObj₀] at h
   obtain ⟨inv⟩ := (isIso_homMk_iff_nonempty_invStruct f).1 h
-  have hs : inv.inv.edge 0 = 1 := congrArg (fun v : I _⦋0⦌ ↦ v 0) inv.inv.src_eq
-  have ht : inv.inv.edge 1 = 0 := congrArg (fun v : I _⦋0⦌ ↦ v 0) inv.inv.tgt_eq
-  have hle : inv.inv.edge 0 ≤ inv.inv.edge 1 := stdSimplex.monotone_apply inv.inv.edge (by decide)
-  rw [hs, ht] at hle
-  exact (by decide : ¬ (1 : Fin 2) ≤ 0) hle
+  exact stdSimplex_one_false_of_edge inv.inv rfl rfl
 
 -- For the product of two walking arrows, a constant first-coordinate edge
 -- is final in its mixed slice, while the diagonal edge fails finality in its

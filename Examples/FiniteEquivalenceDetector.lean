@@ -1,6 +1,7 @@
 module
 
 import HigherToposTheory.Chapter3.FiniteEquivalenceDetector
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 open CategoryTheory SSet
 open HigherToposTheory.FiniteEquivalenceDetector SSet.HomotopyCategory
@@ -35,14 +36,6 @@ example : ¬ ∃ g : shape.{0} ⟶ (Δ[1] : SSet.{0}), edge ≫ g = 𝟙 _ := by
   have he : ((Edge.mk' (SSet.yonedaEquiv edge.{0})).map g).edge = f.edge := by
     rw [Edge.map_edge, Edge.mk'_edge, ← SSet.yonedaEquiv_comp, hg]
     rfl
-  let I := (edgeInvStruct.map g).ofEq he
-  have hs : I.inv.edge 0 = 1 :=
-    congrArg (fun z : (Δ[1] : SSet.{0}) _⦋0⦌ ↦ z 0) I.inv.src_eq
-  have ht : I.inv.edge 1 = 0 :=
-    congrArg (fun z : (Δ[1] : SSet.{0}) _⦋0⦌ ↦ z 0) I.inv.tgt_eq
-  have h : I.inv.edge 0 ≤ I.inv.edge 1 :=
-    stdSimplex.monotone_apply I.inv.edge (show (0 : Fin 2) ≤ 1 by decide)
-  rw [hs, ht] at h
-  exact (by decide : ¬ (1 : Fin 2) ≤ 0) h
+  exact stdSimplex_one_false_of_edge ((edgeInvStruct.map g).ofEq he).inv rfl rfl
 
 end HigherToposTheory.Examples.FiniteEquivalenceDetector

@@ -3,6 +3,7 @@ module
 import HigherToposTheory.Chapter2.NonpositiveCategoryReflection
 import HigherToposTheory.Chapter2.Bifibrations
 import HigherToposTheory.Chapter2.LocallyCartesianFibrations
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 open CategoryTheory MonoidalCategory HigherToposTheory Opposite SSet
 open CartesianMonoidalCategory (snd)
@@ -38,12 +39,6 @@ example : a ≠ b ∧
     (zeroCategoryReflectionUnit_vertex_eq_iff square a b).2 ⟨⟨f⟩, ⟨g⟩⟩, ?_⟩
   intro h
   obtain ⟨p⟩ := ((zeroCategoryReflectionUnit_vertex_eq_iff square a c).1 h).2
-  let q := p.map (snd coherentIso (Δ[1] : SSet.{0}))
-  have h₀ : q.edge 0 = 1 := congrArg (fun v : (Δ[1] : SSet.{0}) _⦋0⦌ ↦ v 0) q.src_eq
-  have h₁ : q.edge 1 = 0 := congrArg (fun v : (Δ[1] : SSet.{0}) _⦋0⦌ ↦ v 0) q.tgt_eq
-  have hh := stdSimplex.monotone_apply q.edge (by decide : (0 : Fin 2) ≤ 1)
-  change q.edge (0 : Fin 2) ≤ q.edge (1 : Fin 2) at hh
-  rw [h₀, h₁] at hh
-  exact (by decide : ¬ (1 : Fin 2) ≤ 0) hh
+  exact stdSimplex_one_false_of_edge (p.map (snd coherentIso (Δ[1] : SSet.{0}))) rfl rfl
 
 end NonpositiveCategoryReflectionExamples

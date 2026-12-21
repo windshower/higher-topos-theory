@@ -56,6 +56,8 @@ public import HigherToposTheory.Chapter1.KanComplexes
 public import HigherToposTheory.Chapter1.SingularKanComplex
 public import HigherToposTheory.Chapter7.RelativeSingularPresheaf
 public import HigherToposTheory.Chapter1.NerveHornFillers
+public import HigherToposTheory.Chapter1.StandardSimplexEdges
+public import HigherToposTheory.Chapter1.OppositeTerminal
 public import HigherToposTheory.Chapter1.NerveOuterHorns
 public import HigherToposTheory.Chapter1.UniqueHornComparison
 public import HigherToposTheory.Chapter1.UniqueHornHomotopyCategory
