@@ -1064,7 +1064,9 @@ public import HigherToposTheory.Chapter5.PrintedYonedaStrictSectionEndpoint
 public import HigherToposTheory.Chapter5.PrintedYonedaStrictSectionEquivalence
 public import HigherToposTheory.Chapter5.PresheafUniversalProperty
 public import HigherToposTheory.Chapter5.PresheafAmbient
+public import HigherToposTheory.Chapter5.CoherentHomotopyFibers
 public import HigherToposTheory.Chapter5.FreeCocompletionProperty
+public import HigherToposTheory.Chapter5.FreeCocompletionUniqueness
 public import HigherToposTheory.Chapter5.YonedaValueUniverse
 public import HigherToposTheory.Chapter5.PrintedOppositeYonedaRestriction
 public import HigherToposTheory.Chapter5.LocalizationColimits
