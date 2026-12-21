@@ -24,7 +24,7 @@ open scoped Simplicial SSet.modelCategoryQuillen
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
-universe u
+universe v u
 
 namespace HigherToposTheory
 
@@ -38,13 +38,14 @@ local instance : simplicialGeometricWeakEquivalences.{u}.HasTwoOutOfThreePropert
   rw [simplicialGeometricWeakEquivalences_eq_inverseImage_isomorphisms]
   infer_instance
 
-section Preorder
+section Diagram
 
-variable {B : Type u} [Preorder B]
+variable {C : Type u} [Category.{v} C]
 
-/-- The actual simplicial mapping complex of presheaves, using the same
-objectwise tensor as covering-nerve evaluation. -/
-@[expose] def simplicialPresheafMappingSpace (P F : Bᵒᵖ ⥤ SSet.{u}) : SSet.{u} where
+/-- The actual simplicial mapping complex of simplicial diagrams, using the same
+objectwise tensor as covering-nerve evaluation. The sheaf condition uses it for
+presheaves, with `C = Bᵒᵖ`. -/
+@[expose] def simplicialPresheafMappingSpace (P F : C ⥤ SSet.{u}) : SSet.{u} where
   obj n := presheafTensor P (stdSimplex.obj n.unop) ⟶ F
   map f := TypeCat.ofHom (fun α ↦
     presheafTensorMapRight P (stdSimplex.map f.unop) ≫ α)
@@ -63,7 +64,7 @@ objectwise tensor as covering-nerve evaluation. -/
     simp [presheafTensorMapRight, whiskerLeft_comp, Category.assoc]
 
 /-- A natural transformation acts on the presheaf coordinate of the objectwise tensor. -/
-@[expose] def presheafTensorMapLeft {P Q : Bᵒᵖ ⥤ SSet.{u}} (f : P ⟶ Q) (K : SSet.{u}) :
+@[expose] def presheafTensorMapLeft {P Q : C ⥤ SSet.{u}} (f : P ⟶ Q) (K : SSet.{u}) :
     presheafTensor P K ⟶ presheafTensor Q K where
   app V := f.app V ▷ K
   naturality V W w := by
@@ -71,7 +72,7 @@ objectwise tensor as covering-nerve evaluation. -/
     rw [← comp_whiskerRight, ← comp_whiskerRight, f.naturality]
 
 /-- Precomposition by the actual map of presheaves. -/
-@[expose] def simplicialPresheafMappingPrecomp (F : Bᵒᵖ ⥤ SSet.{u}) {P Q : Bᵒᵖ ⥤ SSet.{u}}
+@[expose] def simplicialPresheafMappingPrecomp (F : C ⥤ SSet.{u}) {P Q : C ⥤ SSet.{u}}
     (f : P ⟶ Q) : simplicialPresheafMappingSpace Q F ⟶ simplicialPresheafMappingSpace P F where
   app n := TypeCat.ofHom (fun α ↦ presheafTensorMapLeft f (stdSimplex.obj n.unop) ≫ α)
   naturality m n g := by
@@ -82,6 +83,12 @@ objectwise tensor as covering-nerve evaluation. -/
     change f.app V ▷ stdSimplex.obj n.unop ≫ (Q.obj V ◁ stdSimplex.map g.unop) ≫ α.app V =
       P.obj V ◁ stdSimplex.map g.unop ≫ f.app V ▷ stdSimplex.obj m.unop ≫ α.app V
     exact (whisker_exchange_assoc _ _ _).symm
+
+end Diagram
+
+section Preorder
+
+variable {B : Type u} [Preorder B]
 
 private theorem simplicialPresheafMappingPrecomp_comp (F : Psh B) {P Q R : Psh B}
     (f : P ⟶ Q) (g : Q ⟶ R) :
