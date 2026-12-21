@@ -1464,7 +1464,7 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 7.3.2.11,Lemma,7.3.2,779,761,planned,,
 7.3.2.12,Proposition,7.3.2,780,762,planned,,
 7.3.2.13,Corollary,7.3.2,781,763,planned,,
-7.3.3.1,Definition,7.3.3,781,763,planned,,
+7.3.3.1,Definition,7.3.3,781,763,proved,HigherToposTheory.IsCoveringSieve | HigherToposTheory.IsSheaf | HigherToposTheory.isSheaf_iff_rightCommaCone | HigherToposTheory.sheafObjects | HigherToposTheory.sheavesOfSpace | HigherToposTheory.mem_sheavesOfSpace_vertex,Sheaves Shv(X; C) on a topological space with values in a quasicategory C
 7.3.3.2,Remark,7.3.3,782,764,planned,,
 7.3.3.3,Remark,7.3.3,782,764,planned,,
 7.3.3.4,Lemma,7.3.3,782,764,planned,,
@@ -1486,8 +1486,8 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 7.3.4.11,Corollary,7.3.4,792,774,planned,,
 7.3.4.12,Corollary,7.3.4,794,776,planned,,
 7.3.4.13,Remark,7.3.4,795,777,planned,,
-7.3.5.1,Lemma,7.3.5,795,777,planned,,
-7.3.5.2,Theorem,7.3.5,796,778,planned,,
+7.3.5.1,Lemma,7.3.5,795,777,proved,HigherToposTheory.CompactOpen | HigherToposTheory.IsCompactOpenSheaf | HigherToposTheory.isLimitDiagram_of_compactOpenCover_at | HigherToposTheory.isPointwiseRightKanExtension_of_compactOpenCover,"Pointwise right Kan extension of compact-open sheaves from any compact-open cover (with corrected contravariant pullback arrows in (2), Hub #3322)"
+7.3.5.2,Theorem,7.3.5,796,778,proved,HigherToposTheory.compactOpensInclusion | HigherToposTheory.isSheaf_iff_rightKanExtension_and_isCompactOpenSheaf | HigherToposTheory.compactOpenSheaves | HigherToposTheory.coherentSheafRestriction | HigherToposTheory.trivialKanFibrations_coherentSheafRestriction | HigherToposTheory.categoricalEquivalences_coherentSheafRestriction | HigherToposTheory.isFullyFaithful_coherentSheafRestriction_comp_ι | HigherToposTheory.mem_essImage_coherentSheafRestriction_iff,"Characterization of Shv(X; C) on coherent/locally coherent spaces via compact opens (trivial Kan fibration, categorical equivalence, full faithfulness, and essential image; corrected arrows in (2), Hub #3322)"
 7.3.5.3,Corollary,7.3.5,798,780,planned,,
 7.3.5.4,Corollary,7.3.5,798,780,planned,,
 7.3.6.1,Definition,7.3.6,798,780,planned,,
