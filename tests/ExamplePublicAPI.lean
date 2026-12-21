@@ -6,10 +6,44 @@ import HigherToposTheory
 
 open CategoryTheory HigherToposTheory SSet
 
+-- The original pushout and its undercategory mapping comparison
+example : List Lean.Name :=
+  [``PushoutUndercategoryMapping.mappingIso, ``PushoutUndercategoryMapping.top_eq_arrowCone,
+    ``PushoutUndercategoryMapping.left_eq_arrowCone, ``PushoutUndercategoryMapping.bottom_eq_arrowCone]
+
+-- Enriched diagram models and good-cell descent
+example : List Lean.Name := [
+  ``EnrichedFunctorCategory.exists_projectiveEnrichedDiagramModel,
+  ``EnrichedFunctorCategory.exists_boundedEnrichedDiagramGenerators,
+  ``EnrichedFunctorCategory.exists_enrichedPresentabilityRank,
+  ``EnrichedFunctorCategory.exists_enrichedStageActions,
+  ``EnrichedFunctorCategory.GoodCellSlice.fromSource_toTarget,
+  ``EnrichedFunctorCategory.exists_goodCellSlice,
+  ``EnrichedFunctorCategory.exists_goodCellSlice_intersection,
+  ``EnrichedFunctorCategory.exists_boundedEnrichedDiagram_pushout,
+  ``EnrichedFunctorCategory.exists_enrichedDiagramWeakSaturationGenerators,
+  ``EnrichedFunctorCategory.exists_enrichedDiagramModelStructures]
+
+-- FiniteProductExtension
+example : List Lean.Name := [
+  ``FiniteProductEnvelope.fullyFaithfulTheta,
+  ``FiniteProductEnvelope.adjunction,
+  ``FiniteProductEnvelope.fullyFaithfulExtend,
+  ``FiniteProductEnvelope.counit_app_app,
+  ``FiniteProductEnvelope.homEquiv_app_projection,
+  ``FiniteProductEnvelope.homEquiv_symm_app,
+  ``FiniteProductEnvelope.degreewiseEquiv_map,
+  ``FiniteProductEnvelope.degreewiseEquiv_simplicialMap]
+
 -- AccessibleSubcategoryLocalGeneration
 example : List Lean.Name := [
   ``IsKappaAccessibleSubcategory.eventually_containsSmallFilteredSubcolimits,
   ``isKappaAccessibleSubcategory_iff_eventually_containsSmallFilteredSubcolimits]
+-- AccessibleSubcategoryInverseImage
+example : List Lean.Name := [
+  ``IsKappaAccessibleSubcategory.inverseImage,
+  ``ContainsSmallFilteredSubcolimits.inverseImage,
+  ``CellTree.restrictCompColimitIso, ``CellTree.ι_restrictCompColimitIso_hom]
 -- EffectiveIdempotentRestriction
 example : List Lean.Name := [
   ``Idempotent.IsEffective,
@@ -47,12 +81,27 @@ example : List Lean.Name := [
   ``smallLeftFibration_classification,
   ``smallLeftFibrationOppositeAmbientComparison]
 
+-- CatInfinity
+example : List Lean.Name := [
+  ``catInfinity.vertexEquiv,
+  ``catInfinity.edgeEquiv,
+  ``catInfinity.homInclusion,
+  ``catInfinity.range_homInclusion,
+  ``catInfinity.exists_twoSimplex_iff,
+  ``mem_equivalenceCore_uliftFunctor_iff]
+
 -- Full factorization systems
 example : List Lean.Name := [
   ``factorizationLongEdge,
   ``factorizationTriangleToSquare_comp_leftEdge,
   ``IsFactorizationSystem.categoricalEquivalences_factorizationSquareLeftEdge,
   ``isFactorizationSystem_iff_trivialKanFibrations_factorizationLongEdge]
+
+-- EffectiveIdempotents
+example : List Lean.Name := [
+  ``effectiveIdempotent_tfae,
+  ``idempotent_extends_iff_hasColimit,
+  ``idempotent_extends_iff_hasLimit]
 
 -- SourceWeakSaturation
 example : List Lean.Name := [
@@ -926,3 +975,43 @@ example : List Lean.Name := [
   ``RelativeNerve.strictFiberToLeftAdjointValueNatTrans,
   ``RelativeNerve.simplicialGeometricWeakEquivalences_strictFiberToLeftAdjointValue,
   ``RelativeNerve.simplicialGeometricWeakEquivalences_counit_app]
+
+-- KappaCofinalUndercategoryMap
+example : List Lean.Name := [
+  ``kappaCofinal_simplicialUndercategoryPostcomp,
+  ``IsKappaCofinal.simplicialUndercategoryPostcomp,
+  ``simplicialUndercategoryIteratedPostcompIso,
+  ``simplicialUndercategoryIteratedIso_postcomp,
+  ``simplicialUndercategoryJoinRightRestrict_commSq,
+  ``exists_edge_lift_of_trivialKanFibrations]
+
+-- HomotopyLimitRestriction
+example : List Lean.Name := [
+  ``IsHomotopyLimit,
+  ``isHomotopyLimit_limitMap_iff_of_lowerRetraction]
+-- FiberwiseLocalization
+example : List Lean.Name := [
+  ``IsCartesianFibration.isLocalizationMorphism_of_strictFiber,
+  ``IsCartesianFibration.isReflectiveSubcategory_of_strictFiber]
+
+-- AdjointCompactObjects
+example : List Lean.Name := [
+  ``HasSmallKappaFilteredColimits,
+  ``IsSmallKappaContinuous,
+  ``compactTestCone,
+  ``IsKappaCompactObject,
+  ``IsQuasicategoryLeftAdjoint.isKappaCompactObject_image]
+
+-- Raw coherent boundary homotopy
+example : List Lean.Name := [
+  ``CoherentBoundaryHomotopy.nerve_relativeLeftHomotopy_of_endpoint_raw,
+  ``CoherentBoundaryHomotopy.nerve_relativeLeftHomotopy_iff_endpoint_raw]
+
+-- IdempotentCompletion
+example : List Lean.Name :=
+  [ ``HigherToposTheory.IsIdempotentCompletion,
+    ``HigherToposTheory.idempotentCompletion,
+    ``HigherToposTheory.printedYonedaToIdempotentCompletion,
+    ``HigherToposTheory.printedYonedaToIdempotentCompletion_ι,
+    ``HigherToposTheory.printedYonedaToIdempotentCompletion_isIdempotentCompletion,
+    ``HigherToposTheory.exists_idempotentCompletion]

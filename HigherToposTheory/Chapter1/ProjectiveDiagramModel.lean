@@ -41,6 +41,14 @@ variable [HasCoproducts.{u} A]
 def projectiveGenerators (G : MorphismProperty A) : MorphismProperty (J ⥤ A) :=
   ofHoms (fun a : J × G.toSet ↦ (evaluationLeftAdjoint A a.1).map (G.homFamily a.2))
 
+/-- Identify the original free diagram maps in a generating family. -/
+theorem projectiveGenerators_eq_ofHoms (G : MorphismProperty A) :
+    projectiveGenerators J G =
+      ofHoms (fun a : J × G.toSet ↦
+        (evaluationLeftAdjoint A a.1).map (G.homFamily a.2)) := by
+  unfold projectiveGenerators
+  rfl
+
 instance (G : MorphismProperty A) [IsSmall.{u} G] :
     IsSmall.{u} (projectiveGenerators J G) := by
   unfold projectiveGenerators

@@ -1,11 +1,17 @@
 module
 
-import HigherToposTheory.Chapter5.CoherentNerveBoundaryFillers
+import HigherToposTheory.Chapter2.CoherentNerveEdge
+import HigherToposTheory.Chapter4.IdempotentCoherence
+import HigherToposTheory.Chapter5.RawCoherentBoundaryHomotopy
 import all HigherToposTheory.Chapter1.CubicalBoundaryLifting
 
-open CategoryTheory EnrichedCategory Opposite SSet
+open CategoryTheory EnrichedCategory HomotopicalAlgebra Limits MonoidalCategory MorphismProperty Opposite SSet
+open CartesianMonoidalCategory (fst snd lift)
 open HigherToposTheory HigherToposTheory.CoherentBoundary
+open HigherToposTheory.CoherentBoundaryHomotopy
 open HigherToposTheory.CoherentNerveBoundaryFillers HigherToposTheory.RealizedCoherentBoundary
+open LeanFormalizations.Quasicategories
+open LeanFormalizations.Quasicategories.SimplicialWalkingArrow (asSCat)
 open scoped Simplicial
 
 namespace CoherentNerveBoundaryFillerExamples
@@ -105,6 +111,141 @@ example :
   refine ⟨fun h ↦ twoCubeFillers ((fillerEquiv fixedBoundary).symm.injective h), ?_, ?_⟩
   · rw [← fillerEquiv_apply, Equiv.apply_symm_apply]
   · rw [← fillerEquiv_apply, Equiv.apply_symm_apply]
+
+private abbrev triangleTarget := asSCat Idem.{0}
+
+private def markedEdge : CoherentNerveEdge (C := triangleTarget) .source .target :=
+  (coherentNerveEdgeEquiv (C := triangleTarget) .source .target).symm
+    (nerveEquiv.symm (SingleObj.star _))
+
+private def triangleBoundaryFunctor : coherentRealization.obj (∂Δ[2] : SSet.{0}) ⟶ triangleTarget :=
+  coherentBoundaryToThickening 1 ≫ cosimplicialThickening.map (SimplexCategory.σ (0 : Fin 2)) ≫
+    SSet.yonedaEquiv markedEdge.val
+
+private def triangleBoundary : (∂Δ[2] : SSet.{0}) ⟶ simplicialNerveFunctor.obj triangleTarget :=
+  coherentRealizationAdjunction.homEquiv _ _ triangleBoundaryFunctor
+
+private theorem triangleBoundary_first :
+    (boundaryAdjunct triangleBoundary).obj (boundaryVertex 1 0) = .source := by
+  have h : boundaryAdjunct triangleBoundary = triangleBoundaryFunctor :=
+    (coherentRealizationAdjunction.homEquiv _ _).symm_apply_apply _
+  rw [h]
+  change (SSet.yonedaEquiv markedEdge.val).obj (SimplicialThickening.mk
+    ((cosimplicialThickening.map (SimplexCategory.σ (0 : Fin 2))).obj
+      ((coherentBoundaryToThickening 1).obj (boundaryVertex 1 0))).as) = _
+  rw [boundaryVertex_label]
+  change (SSet.yonedaEquiv markedEdge.val).obj coherentIntervalSource = _
+  exact (coherentNerveEdge_source markedEdge.val).symm.trans markedEdge.prop.1
+
+private theorem triangleBoundary_last :
+    (boundaryAdjunct triangleBoundary).obj (boundaryVertex 1 2) = .target := by
+  have h : boundaryAdjunct triangleBoundary = triangleBoundaryFunctor :=
+    (coherentRealizationAdjunction.homEquiv _ _).symm_apply_apply _
+  rw [h]
+  change (SSet.yonedaEquiv markedEdge.val).obj (SimplicialThickening.mk
+    ((cosimplicialThickening.map (SimplexCategory.σ (0 : Fin 2))).obj
+      ((coherentBoundaryToThickening 1).obj (boundaryVertex 1 2))).as) = _
+  rw [boundaryVertex_label]
+  change (SSet.yonedaEquiv markedEdge.val).obj coherentIntervalTarget = _
+  exact (coherentNerveEdge_target markedEdge.val).symm.trans markedEdge.prop.2
+
+private def triangleEndpointIso : Idem.{0} ≅ endpointHom triangleBoundary :=
+  eqToIso (congrArg₂ (fun x y : triangleTarget ↦ x ⟶[SSet.{0}] y)
+    triangleBoundary_first.symm triangleBoundary_last.symm)
+
+private def idemInterval (a : WalkingIdempotentEnd) : (Δ[1] : SSet.{0}) ⟶ Idem :=
+  SSet.yonedaEquiv.symm (ComposableArrows.mk₁ (X₀ := SingleObj.star _) (X₁ := SingleObj.star _) (ULift.up a))
+
+private def idemCube (a : WalkingIdempotentEnd) : simplicialCube.{0} 1 ⟶ Idem :=
+  simplicialIntervalCubeIso.inv ≫ idemInterval a
+
+private def triangleCubeFiller (a : WalkingIdempotentEnd) : CubeFillers triangleBoundary := by
+  refine ⟨idemCube a ≫ triangleEndpointIso.hom, ?_⟩
+  apply (cancel_mono triangleEndpointIso.inv).1
+  apply (cancel_epi simplicialIntervalCubeBoundaryIso.hom).1
+  apply boundary.hom_ext
+  intro j
+  apply SSet.yonedaEquiv.injective
+  exact nerveEquiv.injective (Subsingleton.elim (α := WalkingIdempotent.{0}) _ _)
+
+private theorem idemCube_distinct : idemCube .identity ≠ idemCube .idempotent := by
+  intro h
+  have hI := SSet.yonedaEquiv.congr_arg ((cancel_epi simplicialIntervalCubeIso.inv).1 h)
+  simp only [idemInterval] at hI
+  have he := congrArg (fun s : Idem.{0} _⦋1⦌ ↦ (s.map' 0 1 : ULift.{0} WalkingIdempotentEnd)) hI
+  exact WalkingIdempotentEnd.noConfusion (congrArg ULift.down he)
+
+private def triangleCubeCylinder : Precylinder (simplicialCube.{0} 1) where
+  I := simplicialCube.{0} 1 ⊗ Idem.{0}
+  i₀ := lift (𝟙 _) (idemCube .identity)
+  i₁ := lift (𝟙 _) (idemCube .idempotent)
+  π := fst _ _
+  i₀_π := CartesianMonoidalCategory.lift_fst _ _
+  i₁_π := CartesianMonoidalCategory.lift_fst _ _
+
+private theorem triangleCubeCylinder_weakEquivalence :
+    simplicialGeometricWeakEquivalences triangleCubeCylinder.π := by
+  let hU := SemiCartesianMonoidalCategory.isTerminalTensorUnit (C := SSet.{0})
+  let e := stdSimplex.isTerminalObj₀.uniqueUpToIso hU
+  have hK : simplicialGeometricWeakEquivalences (hU.from Idem.{0}) := by
+    rw [hU.hom_ext (hU.from _) (stdSimplex.isTerminalObj₀.from _ ≫ e.hom)]
+    exact simplicialGeometricWeakEquivalences.comp_mem _ _ isWeaklyContractible_idem
+      (simplicialGeometricWeakEquivalences.of_isIso _)
+  change simplicialGeometricWeakEquivalences (fst (simplicialCube.{0} 1) Idem.{0})
+  rw [SemiCartesianMonoidalCategory.fst_def]
+  exact simplicialGeometricWeakEquivalences.comp_mem _ _
+    (simplicialGeometricWeakEquivalences_tensor (𝟙 _) _ (simplicialGeometricWeakEquivalences.id_mem _) hK)
+    (simplicialGeometricWeakEquivalences.of_isIso _)
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem triangleCubeFillers_homotopic : RelativeLeftHomotopy simplicialGeometricWeakEquivalences
+    (simplicialCubeBoundary 1).ι (endpointBoundaryMap triangleBoundary)
+    (triangleCubeFiller .identity).val (triangleCubeFiller .idempotent).val := by
+  let i := (simplicialCubeBoundary.{0} 1).ι
+  let H : triangleCubeCylinder.I ⟶ endpointHom triangleBoundary :=
+    snd (simplicialCube.{0} 1) Idem.{0} ≫ triangleEndpointIso.hom
+  have h₀ : triangleCubeCylinder.i₀ ≫ H = (triangleCubeFiller .identity).val := by
+    exact CartesianMonoidalCategory.lift_snd_assoc _ _ _
+  have h₁ : triangleCubeCylinder.i₁ ≫ H = (triangleCubeFiller .idempotent).val := by
+    exact CartesianMonoidalCategory.lift_snd_assoc _ _ _
+  refine ⟨triangleCubeCylinder, i ≫ triangleCubeCylinder.i₀, ⟨H, h₀, h₁⟩,
+    triangleCubeCylinder_weakEquivalence, rfl, ?_, ?_⟩
+  · apply CartesianMonoidalCategory.hom_ext
+    · change i ≫ triangleCubeCylinder.i₁ ≫ triangleCubeCylinder.π =
+        i ≫ triangleCubeCylinder.i₀ ≫ triangleCubeCylinder.π
+      rw [triangleCubeCylinder.i₁_π, triangleCubeCylinder.i₀_π]
+    · apply (cancel_mono triangleEndpointIso.hom).1
+      simp only [Category.assoc]
+      change i ≫ triangleCubeCylinder.i₁ ≫ H = i ≫ triangleCubeCylinder.i₀ ≫ H
+      rw [h₀, h₁, (triangleCubeFiller .identity).prop,
+        (triangleCubeFiller .idempotent).prop]
+  · rw [Category.assoc, h₀]
+    exact (triangleCubeFiller .identity).prop
+
+-- The identity and absorbing idempotent give distinct triangle fillers
+-- of one fixed boundary. Their relative homotopy fixes both cube vertices.
+example :
+    let f := (fillerEquiv triangleBoundary).symm (triangleCubeFiller .identity)
+    let g := (fillerEquiv triangleBoundary).symm (triangleCubeFiller .idempotent)
+    let k := cgEnrichmentAdjunction.unit.app triangleTarget
+    f ≠ g ∧
+      RelativeLeftHomotopy JoyalBergner.bergnerWeakEquivalences (inclusion 1)
+        (boundaryAdjunct triangleBoundary) (realizationFiller f.val) (realizationFiller g.val) ∧
+      RelativeLeftHomotopy SSet.categoricalEquivalences (boundary 2).ι triangleBoundary f.val g.val ∧
+      RelativeLeftHomotopy SSet.categoricalEquivalences (boundary 2).ι
+        (triangleBoundary ≫ simplicialNerveFunctor.map k)
+        (mapFiller k triangleBoundary f).val (mapFiller k triangleBoundary g).val := by
+  dsimp only
+  have h : RelativeLeftHomotopy simplicialGeometricWeakEquivalences (simplicialCubeBoundary 1).ι
+      (endpointBoundaryMap triangleBoundary)
+      (endpointFiller triangleBoundary ((fillerEquiv triangleBoundary).symm (triangleCubeFiller .identity))).val
+      (endpointFiller triangleBoundary ((fillerEquiv triangleBoundary).symm (triangleCubeFiller .idempotent))).val := by
+    simpa only [← fillerEquiv_apply, Equiv.apply_symm_apply] using triangleCubeFillers_homotopic
+  refine ⟨fun e ↦ idemCube_distinct ((cancel_mono triangleEndpointIso.hom).1
+    (congrArg Subtype.val ((fillerEquiv triangleBoundary).symm.injective e))),
+    (realization_relativeLeftHomotopy_iff_endpoint triangleBoundary _ _).2 h,
+    (nerve_relativeLeftHomotopy_iff_endpoint_raw triangleBoundary _ _).2 h,
+    (nerve_relativeLeftHomotopy_afterKanReplacement_iff_endpoint triangleBoundary _ _).2 h⟩
 
 end
 

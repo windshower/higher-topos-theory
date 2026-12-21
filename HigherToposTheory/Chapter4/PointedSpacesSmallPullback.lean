@@ -26,13 +26,27 @@ namespace HigherToposTheory
 noncomputable section
 
 /-- A degreewise small simplicial set is isomorphic to the universe lift of
-its degreewise shrinking. -/
-def simplicialShrinkLiftIso (X : SSet.{u + 1}) [FunctorToTypes.Small.{u} X] :
-    (SSet.uliftFunctor.{u + 1, u}).obj (FunctorToTypes.shrink.{u} X) ≅ X :=
+its degreewise shrinking, for any ambient universe `max u v`. -/
+def simplicialShrinkLiftIsoMax (X : SSet.{max u v}) [FunctorToTypes.Small.{u} X] :
+    (SSet.uliftFunctor.{v, u}).obj (FunctorToTypes.shrink.{u} X) ≅ X :=
   NatIso.ofComponents (fun d ↦ (Equiv.ulift.trans (equivShrink (X.obj d)).symm).toIso) (by
     intro d e f
     ext x
     exact (Equiv.symm_apply_apply (equivShrink (X.obj e)) _))
+
+/-- Shrink-and-lift comparison when the ambient universe is `u + 1`. -/
+def simplicialShrinkLiftIso (X : SSet.{u + 1}) [FunctorToTypes.Small.{u} X] :
+    (SSet.uliftFunctor.{u + 1, u}).obj (FunctorToTypes.shrink.{u} X) ≅ X :=
+  simplicialShrinkLiftIsoMax.{u, u + 1} X
+
+/-- The shrink-and-lift comparison commutes with the original simplicial map. -/
+@[reassoc]
+theorem simplicialShrinkLiftIsoMax_naturality {X Y : SSet.{max u v}}
+    [FunctorToTypes.Small.{u} X] [FunctorToTypes.Small.{u} Y] (f : X ⟶ Y) :
+    (SSet.uliftFunctor.{v, u}).map (FunctorToTypes.shrinkMap.{u} f) ≫
+      (simplicialShrinkLiftIsoMax.{u, v} Y).hom = (simplicialShrinkLiftIsoMax.{u, v} X).hom ≫ f := by
+  ext d x
+  exact (equivShrink (Y.obj d)).symm_apply_apply _
 
 private theorem small_of_fixed_objects {C : Type u} {D : Type v}
     [EnrichedCategory SSet.{u} C] [EnrichedCategory SSet.{u} D]
