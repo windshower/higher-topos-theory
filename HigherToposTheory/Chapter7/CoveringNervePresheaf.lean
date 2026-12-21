@@ -54,7 +54,7 @@ open MorphismProperty Opposite SSet
 open scoped Simplicial
 open LeanFormalizations.Quasicategories
 
-universe u
+universe v u
 
 namespace HigherToposTheory
 
@@ -952,11 +952,11 @@ theorem diagramWeakEquivalence_coveringNerveToSieve {B : Type u} [Preorder B]
 
 /-! ### Section 5: Simplicial evaluation `F(U) = Map_A(N_U, F)` (HTT Notation 7.1.3.10 & Remark 7.1.3.11) -/
 
-/-- Objectwise tensor product `(P ⊗ K)(V) = P(V) ⊗ K` of a simplicial presheaf `P : Bᵒᵖ ⥤ SSet.{u}`
-with a simplicial set `K : SSet.{u}`. -/
+/-- Objectwise tensor product `(P ⊗ K)(V) = P(V) ⊗ K` of a diagram `P : C ⥤ SSet.{u}` with a
+simplicial set `K : SSet.{u}`. For the simplicial presheaves of HTT §7.1.3 take `C = Bᵒᵖ`. -/
 @[expose]
-def presheafTensor {B : Type u} [Preorder B] (P : Bᵒᵖ ⥤ SSet.{u}) (K : SSet.{u}) :
-    Bᵒᵖ ⥤ SSet.{u} where
+def presheafTensor {C : Type u} [Category.{v} C] (P : C ⥤ SSet.{u}) (K : SSet.{u}) :
+    C ⥤ SSet.{u} where
   obj V := P.obj V ⊗ K
   map f := P.map f ▷ K
   map_id V := by simp
@@ -964,7 +964,7 @@ def presheafTensor {B : Type u} [Preorder B] (P : Bᵒᵖ ⥤ SSet.{u}) (K : SSe
 
 /-- Action on the simplicial-set factor of `presheafTensor`. -/
 @[expose]
-def presheafTensorMapRight {B : Type u} [Preorder B] (P : Bᵒᵖ ⥤ SSet.{u}) {K L : SSet.{u}}
+def presheafTensorMapRight {C : Type u} [Category.{v} C] (P : C ⥤ SSet.{u}) {K L : SSet.{u}}
     (g : K ⟶ L) :
     presheafTensor P K ⟶ presheafTensor P L where
   app V := P.obj V ◁ g
