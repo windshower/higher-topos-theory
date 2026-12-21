@@ -1097,8 +1097,9 @@ public import HigherToposTheory.Chapter6.RelativelyCompactFilteredApex
 public import HigherToposTheory.Chapter6.BifibrantSliceNerveUniverse
 public import HigherToposTheory.Chapter6.LeftExactAt
 public import HigherToposTheory.Chapter6.EffectiveEpimorphisms
-public import HigherToposTheory.Chapter6.EffectiveEpimorphismBaseChange
 public import HigherToposTheory.Chapter6.CechNerveExistence
+public import HigherToposTheory.Chapter6.EffectiveEpimorphismBaseChange
+public import HigherToposTheory.Chapter6.EffectiveEpimorphismPullbacks
 public import HigherToposTheory.Chapter6.GrothendieckTopologies
 public import HigherToposTheory.Chapter6.SubterminalPresheaves
 public import HigherToposTheory.Chapter6.SliceConnectivity
