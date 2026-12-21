@@ -764,10 +764,10 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 5.3.5.14,Proposition,5.3.5,427,409,planned,,
 5.3.5.15,Proposition,5.3.5,428,410,planned,,
 5.3.5.16,Warning,5.3.5,428,410,planned,,
-5.3.6.1,Notation,5.3.6,430,412,planned,,
+5.3.6.1,Notation,5.3.6,430,412,proved,HigherToposTheory.CarriesToColimits | HigherToposTheory.functorsCarryingToColimits | HigherToposTheory.AdmitsColimitsIndexedBy | HigherToposTheory.PreservesColimitsIndexedBy | HigherToposTheory.functorsPreservingColimits,"A collection of diagrams is a set of right cones, each with its own shape, and a collection of simplicial sets is a predicate. Both functor categories are the full simplicial subsets of the actual internal Hom. The shapes and the two quasicategories lie in one arbitrary universe, so small shapes in a large quasicategory are expressed by a predicate."
 5.3.6.2,Proposition,5.3.6,430,412,planned,,
 5.3.6.3,Remark,5.3.6,430,412,planned,,
-5.3.6.4,Example,5.3.6,431,413,planned,,
+5.3.6.4,Example,5.3.6,431,413,proved,HigherToposTheory.isFreeCocompletion_yoneda | HigherToposTheory.isFullyFaithful_ambientYoneda | HigherToposTheory.isFreeCocompletion_printedYonedaEmbedding | HigherToposTheory.printedYonedaEmbedding_isFullyFaithful | HigherToposTheory.IsFreeCocompletion | HigherToposTheory.IsFreeCocompletion.empty_iff,"IsFreeCocompletion states conditions (1) and (2) of Proposition 5.3.6.2 for a given map. The Yoneda embedding of a simplicial set in universe u satisfies it for all u-small shapes and no relations, and condition (3) is its full faithfulness. The targets D range over all quasicategories with u-small colimits in the ambient universe max (u + 1) w for arbitrary w, where the presheaves are lifted. The unlifted map has targets in universe u + 1. A target in a lower universe is covered only after lifting it to such a universe. Existence in general is Proposition 5.3.6.2 and is not used."
 5.3.6.5,Definition,5.3.6,433,415,planned,,
 5.3.6.6,Example,5.3.6,433,415,planned,,
 5.3.6.7,Example,5.3.6,433,415,planned,,
