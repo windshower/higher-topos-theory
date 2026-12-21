@@ -1,9 +1,11 @@
 module
 
+public import HigherToposTheory.Chapter4.PushoutPasting
 public import HigherToposTheory.Chapter5.FactorizationSystems
-public import HigherToposTheory.Chapter6.LeftExactLocalizations.ActualPullbackPrism
 import all HigherToposTheory.Chapter4.PushoutPasting
-import all HigherToposTheory.Chapter6.DisjointCoproductPullback
+import all HigherToposTheory.Chapter5.FactorizationSystems
+import HigherToposTheory.Chapter6.LeftExactLocalizations.ActualPullbackPrism
+import LeanFormalizations.Quasicategories.PointwiseIsomorphisms
 
 /-!
 # Squares with two parallel equivalences
@@ -32,6 +34,11 @@ For pushouts the given equivalence is the edge starting at `(0, 0)`:
 * `isPushoutSquare_of_isEquivalenceEdge_ι` and
   `isPushoutSquare_of_isEquivalenceEdge_leftCylinderEndpoint`.
 
+The edge-level form is `isCartesianEdge_arrowTarget_iff_isEquivalenceEdge`. Let `F` be an edge of
+`Fun(Δ¹, C)` whose target component is an equivalence. Then `F` is Cartesian for evaluation at
+the target exactly when its source component is an equivalence. No hypothesis that target
+evaluation is a Cartesian fibration is needed.
+
 ## Route
 
 Read the square as an edge `F` of `Fun(Δ¹, C)` whose components are the two edges of the pair
@@ -51,8 +58,11 @@ edges of each pair and reverses each edge (`edgeOp`), and an edge is an equivale
 its reverse is (`isEquivalenceEdge_op_iff`).
 
 The private Book declarations `isLimitDiagram_iff_postcomp_iso` and `nerve_poset_hom_ext` of
-`Chapter4/PushoutPasting` and `isEquivalence_arrow_iff_eval` and `isEquivalenceEdge_map_iff` of
-`Chapter6/DisjointCoproductPullback` are reused through `import all`.
+`Chapter4/PushoutPasting` and `isIso_homMk_of_edge_eq` of `Chapter5/FactorizationSystems` are
+reused through `import all`. The private helpers `isEquivalenceEdge_map_iff` and
+`isEquivalence_arrow_iff_eval` moved here from `Chapter6/DisjointCoproductPullback`, which now
+uses `isCartesianEdge_arrowTarget_iff_isEquivalenceEdge` instead of its own copy of the
+argument.
 -/
 
 public section
@@ -70,9 +80,40 @@ noncomputable section
 
 /-! ### Edges of `Fun(Δ¹, C)` -/
 
-/-- An edge `F` of `Fun(Δ¹, C)` whose target component is an equivalence is Cartesian for
-evaluation at the target exactly when its source component is an equivalence. -/
-private theorem isCartesianEdge_arrowTarget_iff_isEquivalenceEdge {C : SSet.{u}}
+/-- The image of an edge `e` under `p` is an equivalence exactly when the edge `e ≫ p` is. -/
+private theorem isEquivalenceEdge_map_iff {X Y : SSet.{u}} [Y.Quasicategory]
+    (p : X ⟶ Y) (e : (Δ[1] : SSet.{u}) ⟶ X) :
+    IsEquivalenceEdge (e ≫ p) ↔
+      IsIso (SSet.HomotopyCategory.homMk ((SSet.Edge.mk' (SSet.yonedaEquiv e)).map p)) := by
+  let a := (SSet.Edge.mk' (SSet.yonedaEquiv e)).map p
+  let b := SSet.Edge.mk' (SSet.yonedaEquiv (e ≫ p))
+  have h : a.edge = b.edge := by
+    dsimp only [a, b]
+    rw [SSet.Edge.map_edge, SSet.Edge.mk'_edge, SSet.Edge.mk'_edge, SSet.yonedaEquiv_comp]
+  exact ⟨isIso_homMk_of_edge_eq b a h.symm, isIso_homMk_of_edge_eq a b h⟩
+
+/-- An edge of `Fun(Δ¹, X)` is an equivalence exactly when its two endpoint components are. -/
+private theorem isEquivalence_arrow_iff_eval {X : SSet.{u}} [X.Quasicategory]
+    (e : (Δ[1] : SSet.{u}) ⟶ (ihom Δ[1]).obj X) :
+    IsEquivalenceEdge e ↔ ∀ i : Fin 2, IsEquivalenceEdge (e ≫ arrowEndpoint X i) := by
+  rw [IsEquivalenceEdge, LeanFormalizations.Quasicategories.PointwiseIsomorphisms.isIso_homMk_iff]
+  constructor
+  · intro h i
+    exact (isEquivalenceEdge_map_iff (arrowEndpoint X i) e).2 (h (stdSimplex.obj₀Equiv.symm i))
+  · intro h j
+    obtain ⟨i, rfl⟩ := stdSimplex.obj₀Equiv.symm.surjective j
+    exact (isEquivalenceEdge_map_iff (arrowEndpoint X i) e).1 (h i)
+
+/-- **Cartesian edges of `Fun(Δ¹, C)` over an equivalence.** Let `C` be an ∞-category and `F`
+an edge of `Fun(Δ¹, C)`, that is, a map between two arrows of `C`, whose target component
+`F ≫ arrowEndpoint C 1` is an equivalence. Then `F` is Cartesian for evaluation at the target
+exactly when its source component `F ≫ arrowEndpoint C 0` is an equivalence.
+
+By HTT Proposition 2.4.1.5, `F` is Cartesian exactly when `F` is an equivalence, because its
+image is one. An edge of `Fun(Δ¹, C)` is an equivalence exactly when both components are. Target
+evaluation is an inner fibration for every ∞-category `C` (`arrowTarget_innerFibration`). It
+need not be a Cartesian fibration. -/
+theorem isCartesianEdge_arrowTarget_iff_isEquivalenceEdge {C : SSet.{u}}
     [C.Quasicategory] (F : (Δ[1] : SSet.{u}) ⟶ (ihom (Δ[1] : SSet.{u})).obj C)
     (h₁ : IsEquivalenceEdge (F ≫ arrowEndpoint C 1)) :
     IsCartesianEdge (arrowEndpoint C 1) F ↔ IsEquivalenceEdge (F ≫ arrowEndpoint C 0) := by
@@ -81,9 +122,8 @@ private theorem isCartesianEdge_arrowTarget_iff_isEquivalenceEdge {C : SSet.{u}}
     rw [IsEquivalenceEdge,
       isIso_homMk_iff_isPCartesianEdge_and_isIso_homMk_map (arrowEndpoint C 1),
       Edge.mk'_edge, Equiv.symm_apply_apply]
-    exact and_iff_left
-      ((DisjointCoproductPullback.isEquivalenceEdge_map_iff (arrowEndpoint C 1) F).1 h₁)
-  rw [← he, DisjointCoproductPullback.isEquivalence_arrow_iff_eval]
+    exact and_iff_left ((isEquivalenceEdge_map_iff (arrowEndpoint C 1) F).1 h₁)
+  rw [← he, isEquivalence_arrow_iff_eval]
   refine ⟨fun h ↦ h 0, fun h i ↦ ?_⟩
   match i with
   | 0 => exact h

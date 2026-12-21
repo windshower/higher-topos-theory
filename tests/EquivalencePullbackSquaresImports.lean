@@ -16,7 +16,8 @@ universe u
 namespace EquivalencePullbackSquaresImportTests
 
 example : List Lean.Name :=
-  [``isPullbackSquare_iff_isEquivalenceEdge_ι₀, ``isPullbackSquare_of_isEquivalenceEdge_ι,
+  [``isCartesianEdge_arrowTarget_iff_isEquivalenceEdge,
+    ``isPullbackSquare_iff_isEquivalenceEdge_ι₀, ``isPullbackSquare_of_isEquivalenceEdge_ι,
     ``isPullbackSquare_iff_isEquivalenceEdge_leftCylinderEndpoint_zero,
     ``isPullbackSquare_of_isEquivalenceEdge_leftCylinderEndpoint,
     ``isPushoutSquare_iff_isPullbackSquare_op, ``isPushoutSquare_iff_isEquivalenceEdge_ι₁,
