@@ -42,7 +42,7 @@ private def valueToIndex (X : MarkedSSetOver (nerve C)) (c : C) :
 private theorem valuePullback (X : MarkedSSetOver (nerve C)) (c : C) :
     IsPullback (valueToInput X c) (valueToIndex X c) X.hom
       (sharp.map (nerveMap (Over.forget c))) := by
-  apply isPullback_of_marked_iff (isPullback_leftAdjointValue ((forgetOver _).obj X) c)
+  apply MarkedSSet.isPullback_of_marked_iff (isPullback_leftAdjointValue ((forgetOver _).obj X) c)
   intro e
   exact ⟨fun h ↦ ⟨h, mem_sharp_marked _ _⟩, And.left⟩
 

@@ -87,7 +87,10 @@ structure Simplex (F : C ⥤ SSet.{u}) (n : ℕ) where
 
 variable {F : C ⥤ SSet.{u}}
 
-private theorem Simplex.ext_value {n : ℕ} {x y : Simplex F n} (h : x.base = y.base)
+/-- Two relative simplices are equal when their base chains are equal and, for each index, their
+maps from the initial segment are heterogeneously equal. The targets of these maps depend on the
+base chain, hence `HEq`. -/
+theorem Simplex.ext_value {n : ℕ} {x y : Simplex F n} (h : x.base = y.base)
     (hv : ∀ j, HEq (x.value j) (y.value j)) : x = y := by
   cases x
   cases y
@@ -200,12 +203,16 @@ def relativeNerveFunctor : (C ⥤ SSet.{u}) ⥤ Over (nerve C) where
 
 namespace RelativeNerve
 
-private theorem prefixInclusion_comp {i j k : ℕ} (h : i ≤ j) (h' : j ≤ k) :
+/-- The composite of the initial-segment inclusions `⦋i⦌ ⟶ ⦋j⦌ ⟶ ⦋k⦌` is the inclusion
+`⦋i⦌ ⟶ ⦋k⦌`. -/
+theorem prefixInclusion_comp {i j k : ℕ} (h : i ≤ j) (h' : j ≤ k) :
     prefixInclusion h ≫ prefixInclusion h' = prefixInclusion (h.trans h') := by
   ext j₀ : 3
   rfl
 
-private theorem prefixRestriction_comp_inclusion {d e : SimplexCategory}
+/-- Restricting `a` to the initial segment ending at `j` and then including the target segment
+agrees with including the segment ending at `j` and then applying `a`. -/
+theorem prefixRestriction_comp_inclusion {d e : SimplexCategory}
     (a : d ⟶ e) (j : Fin (d.len + 1)) :
     prefixRestriction a j ≫ prefixInclusion ((a.toOrderHom j).isLt |> Nat.le_of_lt_succ) =
       prefixInclusion (j.isLt |> Nat.le_of_lt_succ) ≫ a := by

@@ -268,26 +268,20 @@ open MarkedSSet LeanFormalizations.Quasicategories Limits MorphismProperty
 
 set_option backward.isDefEq.respectTransparency false
 
-private theorem isPullback_of_marked_iff {A B D E : MarkedSSet.{u}}
+/-- The old name of `MarkedSSet.isPullback_of_marked_iff`, which now lives in
+`Chapter3/MarkedLimits` next to its converse `MarkedSSet.mem_marked_iff_of_isPullback`. A square
+of marked simplicial sets is a pullback when its underlying square is a pullback and an edge of
+the corner is marked exactly when both of its projections are.
+
+The old name was private. This public copy keeps open Book #1192, which reaches the old name
+through `import all`, building in either merge order. It can be removed once #1192 lands. -/
+theorem isPullback_of_marked_iff {A B D E : MarkedSSet.{u}}
     {i : A ⟶ B} {j : A ⟶ D} {p : B ⟶ E} {q : D ⟶ E}
     (h : IsPullback i.hom j.hom p.hom q.hom)
     (hm : ∀ e : (Δ[1] : SSet.{u}) ⟶ A.obj,
       e ∈ A.marked ↔ e ≫ i.hom ∈ B.marked ∧ e ≫ j.hom ∈ D.marked) :
-    IsPullback i j p q := by
-  refine IsPullback.of_isLimit' ⟨MarkedSSet.hom_ext h.w⟩ (PullbackCone.isLimitAux' _ fun s ↦ ?_)
-  have hs : s.fst.hom ≫ p.hom = s.snd.hom ≫ q.hom := congrArg Hom.hom s.condition
-  let l : s.pt ⟶ A :=
-    { hom := h.lift s.fst.hom s.snd.hom hs
-      map_mem := fun {e} he ↦ (hm _).2 ⟨by
-        rw [Category.assoc, h.lift_fst]
-        exact s.fst.map_mem he, by
-        rw [Category.assoc, h.lift_snd]
-        exact s.snd.map_mem he⟩ }
-  refine ⟨l, MarkedSSet.hom_ext (h.lift_fst _ _ _), MarkedSSet.hom_ext (h.lift_snd _ _ _), ?_⟩
-  intro m hm₁ hm₂
-  apply MarkedSSet.hom_ext
-  exact h.hom_ext ((congrArg Hom.hom hm₁).trans (h.lift_fst _ _ _).symm)
-    ((congrArg Hom.hom hm₂).trans (h.lift_snd _ _ _).symm)
+    IsPullback i j p q :=
+  MarkedSSet.isPullback_of_marked_iff h hm
 
 private theorem rlp_op_markedRelativeNerveProjection (F : C ⥤ MarkedSSet.{u})
     (hF : ∀ c, (F.obj c).obj.Quasicategory)
@@ -371,7 +365,8 @@ private theorem markedAnodyne_markedRelativeNerveFiberToLeftAdjointValue
     (sharpHomEquiv V _).symm (leftAdjointValueToOverNerve X c)
   let i := markedRelativeNerveFiberToLeftAdjointValue F c
   let u : F.obj c ⟶ sharp.obj (Δ[0] : SSet.{u}) := isTerminalSharpPoint.from _
-  have hV : IsPullback v a b p := isPullback_of_marked_iff (isPullback_leftAdjointValue X c).flip
+  have hV : IsPullback v a b p :=
+    MarkedSSet.isPullback_of_marked_iff (isPullback_leftAdjointValue X c).flip
     (fun _ ↦ ⟨fun h ↦ ⟨trivial, h⟩, And.right⟩)
   have hInput : (i ≫ a).hom = relativeNerveFiberInclusion G c := by
     change ((relativeNerveFiberIso G c).inv ≫ strictFiberToLeftAdjointValue X c) ≫
@@ -386,7 +381,7 @@ private theorem markedAnodyne_markedRelativeNerveFiberToLeftAdjointValue
     congr 1
     exact SSet.stdSimplex.isTerminalObj₀.hom_ext _ _
   have hF' : IsPullback u (i ≫ a) (j ≫ b) p := by
-    apply isPullback_of_marked_iff
+    apply MarkedSSet.isPullback_of_marked_iff
     · change IsPullback u.hom (i ≫ a).hom
         (terminalIdentity c ≫ nerveMap (Over.forget c)) (relativeNerveProjection G)
       rw [hInput, terminalIdentity_forget]
