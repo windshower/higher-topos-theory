@@ -208,7 +208,7 @@ private theorem homOfLE_cellStage_insert {n m : ℕ} {i r : Fin (n + 1)}
 private theorem cellStage_mem {n : ℕ} {i r : Fin (n + 1)}
     (hir : i ≠ r) (W : MorphismProperty SSet.{u}) [W.ContainsIdentities] [W.RespectsIso]
     [W.IsStableUnderComposition] [W.IsStableUnderCobaseChange]
-    (hW : ∀ m, 2 ≤ m → m < n → ∀ j, W (horn m j).ι)
+    (hW : ∀ m, 2 ≤ m → m < n → ∀ j : Fin (m + 1), (i < r → j < Fin.last m) → W (horn m j).ι)
     (A : Finset (Finset (Fin (n + 1))))
     (hA : ∀ T ∈ A, T.Nonempty ∧ T ⊂ otherVertices i r)
     (hdown : ∀ T ∈ A, ∀ S ⊂ T, S.Nonempty → S ∈ A) :
@@ -251,8 +251,11 @@ private theorem cellStage_mem {n : ℕ} {i r : Fin (n + 1)}
         monoEquivOfFin (cellVertices i r T) ((Fintype.card_coe _).trans hCard)
       let j := e.symm ⟨i, by simp⟩
       have hj : (e j).val = i := by simp [j]
+      have hjLast (h : i < r) : j < Fin.last (T.card + 1) :=
+        (e.symm.lt_iff_lt.2 (show (⟨i, by simp⟩ : cellVertices i r T) < ⟨r, by simp⟩ from
+          h)).trans_le (Fin.le_last _)
       have hlast := homOfLE_cellStage_insert hir hT hTi hTr e hj (Finset.notMem_erase T A)
-        (fun S hSB ↦ hmax S (Finset.mem_erase.mp hSB).2) hfaces W (hW _ hd' hd j)
+        (fun S hSB ↦ hmax S (Finset.mem_erase.mp hSB).2) hfaces W (hW _ hd' hd j hjLast)
       let P (L : (Δ[n] : SSet.{u}).Subcomplex) :=
         ∃ hL : initialWedge.{u} i r ≤ L, W (Subcomplex.homOfLE hL)
       have hcomp : P (cellStage i r (insert T B)) :=
@@ -314,14 +317,12 @@ private theorem cellStage_allCells_eq_horn {n : ℕ} (i r : Fin (n + 3)) (hir : 
     · exact Or.inr (Or.inl (fun a ↦ by
         simpa [Finset.not_nonempty_iff_eq_empty.mp he] using hx a))
 
-/-- The inclusion of the face opposite `r` and the edge on `i,r` into the
-horn opposite `i` belongs to every class stable under pushouts and composition
-that contains the horns of dimensions between two and `n + 1`. -/
-theorem faceWedge_compl_edge_to_horn_mem {n : ℕ} (i r : Fin (n + 3)) (hir : i ≠ r)
+private theorem initialWedge_to_horn_mem {n : ℕ} (i r : Fin (n + 3)) (hir : i ≠ r)
     (W : MorphismProperty SSet.{u}) [W.ContainsIdentities] [W.RespectsIso]
     [W.IsStableUnderComposition] [W.IsStableUnderCobaseChange]
-    (hW : ∀ m, 2 ≤ m → m < n + 2 → ∀ j, W (horn m j).ι)
-    (h : stdSimplex.face.{u} {r}ᶜ ⊔ stdSimplex.face {i, r} ≤ horn (n + 2) i) :
+    (hW : ∀ m, 2 ≤ m → m < n + 2 → ∀ j : Fin (m + 1),
+      (i < r → j < Fin.last m) → W (horn m j).ι)
+    (h : initialWedge.{u} i r ≤ horn (n + 2) i) :
     W (Subcomplex.homOfLE h) := by
   have hp : ∀ T ∈ allCells i r, T.Nonempty ∧ T ⊂ otherVertices i r :=
     fun _ hT ↦ mem_allCells.1 hT
@@ -333,6 +334,28 @@ theorem faceWedge_compl_edge_to_horn_mem {n : ℕ} (i r : Fin (n + 3)) (hir : i 
   have hs : P (cellStage i r (allCells i r)) := ⟨_, hcell⟩
   obtain ⟨_, hHorn⟩ := Eq.mp (congrArg P (cellStage_allCells_eq_horn i r hir)) hs
   exact hHorn
+
+/-- The inclusion of the face opposite `r` and the edge on `i,r` into the
+horn opposite `i` belongs to every class stable under pushouts and composition
+that contains the horns of dimensions between two and `n + 1`. -/
+theorem faceWedge_compl_edge_to_horn_mem {n : ℕ} (i r : Fin (n + 3)) (hir : i ≠ r)
+    (W : MorphismProperty SSet.{u}) [W.ContainsIdentities] [W.RespectsIso]
+    [W.IsStableUnderComposition] [W.IsStableUnderCobaseChange]
+    (hW : ∀ m, 2 ≤ m → m < n + 2 → ∀ j, W (horn m j).ι)
+    (h : stdSimplex.face.{u} {r}ᶜ ⊔ stdSimplex.face {i, r} ≤ horn (n + 2) i) :
+    W (Subcomplex.homOfLE h) :=
+  initialWedge_to_horn_mem i r hir W (fun m hm hmn j _ ↦ hW m hm hmn j) h
+
+/-- When `i < r`, all horns attached in passing from the face opposite `r` and the edge on
+`i,r` to the horn opposite `i` have the form `Λᵐ_j` with `j < m`, so a class containing only
+those horns suffices. -/
+theorem faceWedge_compl_edge_to_horn_mem_of_lt {n : ℕ} (i r : Fin (n + 3)) (hir : i < r)
+    (W : MorphismProperty SSet.{u}) [W.ContainsIdentities] [W.RespectsIso]
+    [W.IsStableUnderComposition] [W.IsStableUnderCobaseChange]
+    (hW : ∀ m, 2 ≤ m → m < n + 2 → ∀ j : Fin (m + 1), j < Fin.last m → W (horn m j).ι)
+    (h : stdSimplex.face.{u} {r}ᶜ ⊔ stdSimplex.face {i, r} ≤ horn (n + 2) i) :
+    W (Subcomplex.homOfLE h) :=
+  initialWedge_to_horn_mem i r hir.ne W (fun m hm hmn j hj ↦ hW m hm hmn j (hj hir)) h
 
 end
 

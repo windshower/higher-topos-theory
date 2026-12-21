@@ -412,10 +412,12 @@ theorem terminalShift_augmentationVertex (U : SimplicialObjectIn C) :
   rw [hp]
   rfl
 
-private theorem terminalShift_vertex_cartesian [C.Quasicategory] {U : SimplicialObjectIn C}
-    (hU : IsGroupoidObject U) (n : ℕ) (j : Fin (n + 1)) :
+private theorem terminalShift_vertex_cartesian_iff [C.Quasicategory] (U : SimplicialObjectIn C)
+    (n : ℕ) (j : Fin (n + 1)) :
     IsCartesianEdge (arrowEndpoint C 1)
-      (edge (vertex n j) ≫ curry (arrow ≫ TerminalShift.indexIso.hom ≫ U)) := by
+        (edge (vertex n j) ≫ curry (arrow ≫ TerminalShift.indexIso.hom ≫ U)) ↔
+      IsLimitDiagram (SimplicialObjectRestriction.faceSquareDiagram U
+        (CechShiftedSquares.initialFace n) (vertexFace j) j.castSucc (vertexFace_inter j)) := by
   rw [isCartesianEdge_arrowTarget_iff_isLimitDiagram_faceSquareShapeIso,
     uncurry_natural_left, uncurry_curry]
   have h := congrArg (· ≫ TerminalShift.indexIso.hom ≫ U) (square_eq (vertex n j))
@@ -423,8 +425,14 @@ private theorem terminalShift_vertex_cartesian [C.Quasicategory] {U : Simplicial
   rw [← Category.assoc (faceSquareShapeIso.hom), Category.assoc,
     h, ← faceVertexFunctor_eq, ← faceFunctor_eq_diagram,
     isLimitDiagram_mySquare_iff_faceSquareDiagram U _ _ _ (vertexFace_inter j)]
-  exact (isGroupoidObject_iff_faceSquare U).1 hU (n + 1) _ _ _ (vertexFace_union j)
-    (vertexFace_inter j)
+
+private theorem terminalShift_vertex_cartesian [C.Quasicategory] {U : SimplicialObjectIn C}
+    (hU : IsGroupoidObject U) (n : ℕ) (j : Fin (n + 1)) :
+    IsCartesianEdge (arrowEndpoint C 1)
+      (edge (vertex n j) ≫ curry (arrow ≫ TerminalShift.indexIso.hom ≫ U)) :=
+  (terminalShift_vertex_cartesian_iff U n j).2
+    ((isGroupoidObject_iff_faceSquare U).1 hU (n + 1) _ _ _ (vertexFace_union j)
+      (vertexFace_inter j))
 
 set_option backward.isDefEq.respectTransparency false in
 /-- HTT Lemma 6.1.3.17(2). The inclusion-induced transformation of a shifted
