@@ -668,6 +668,7 @@ public import HigherToposTheory.Chapter5.CartesianIntervalCorrespondence
 public import HigherToposTheory.Chapter5.AssociatedIntervalComposition
 public import HigherToposTheory.Chapter5.AdjunctionUnitCriterion
 public import HigherToposTheory.Chapter5.AdjointFunctorCategories
+public import HigherToposTheory.Chapter5.RightAdjointUniqueness
 public import HigherToposTheory.Chapter5.AdjointKanExtension
 public import HigherToposTheory.Chapter5.CartesianCorrespondenceRepresentability
 public import HigherToposTheory.Chapter5.EnrichedHomotopyAdjunction
