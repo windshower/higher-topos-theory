@@ -9,6 +9,7 @@ public import HigherToposTheory.Chapter1.ModelCategoryHomotopyCharacterizations
 public import HigherToposTheory.Chapter1.MappingCategory
 public import HigherToposTheory.Chapter1.ClosedSelfEnrichment
 public import HigherToposTheory.Chapter1.CartesianMonoidalChoices
+public import HigherToposTheory.Chapter1.LaxMonoidalPoints
 public import HigherToposTheory.Chapter1.FunctorCategory
 public import HigherToposTheory.Chapter1.BisimplicialDiagonalHomotopyColimit
 public import HigherToposTheory.Chapter1.DiagramModelMorphismClasses

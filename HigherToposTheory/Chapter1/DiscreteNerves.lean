@@ -7,6 +7,7 @@ import all HigherToposTheory.Chapter1.TopologicalNerve
 import all HigherToposTheory.Chapter1.TopologicalCategories
 import all HigherToposTheory.Chapter1.CompactlyGeneratedProducts
 import HigherToposTheory.Chapter1.GeometricHomotopyEnrichment
+import HigherToposTheory.Chapter1.LaxMonoidalPoints
 import LeanFormalizations.Quasicategories.EnrichedJoinExtension
 import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 
@@ -45,15 +46,6 @@ noncomputable section
 local notation "S" => cgSingular
 local notation "V" => CompactlyGeneratedWeakHausdorff
 
-/-- The lax monoidal laws of the singular functor on composites of points. -/
-private theorem singular_comp {A B T : CompactlyGeneratedWeakHausdorff.{u}}
-    (p : 𝟙_ V ⟶ A) (q : 𝟙_ V ⟶ B) (m : A ⊗ B ⟶ T) :
-    ε S ≫ (S).map ((λ_ (𝟙_ V)).inv ≫ (p ⊗ₘ q) ≫ m) =
-      (λ_ (𝟙_ SSet.{u})).inv ≫ ((ε S ≫ (S).map p) ⊗ₘ (ε S ≫ (S).map q)) ≫
-        μ S A B ≫ (S).map m := by
-  rw [← tensorHom_comp_tensorHom, Category.assoc, μ_natural_assoc, ε_tensorHom_comp_μ_assoc,
-    leftUnitor_naturality_assoc, Iso.inv_hom_id_assoc, Functor.map_comp, Functor.map_comp]
-
 variable (C : Type u) [SmallCategory C]
 
 /-- Each arrow of `C`, regarded as the vertex of the singular complex of its discrete hom space
@@ -74,7 +66,7 @@ at the point given by that arrow. -/
     congr 1
     change _ = (λ_ _).inv ≫ (_ ⊗ₘ _) ≫ μ S _ _ ≫ (S).map
       (eComp V (show discreteTopologicalCategory C from x) y z)
-    rw [← singular_comp]
+    rw [unitPoint_tensorHom_comp_μ_assoc, ← Functor.map_comp, Category.assoc]
     congr 2
 
 /-- The simplicial functor from the constant enrichment to the singular enrichment of the

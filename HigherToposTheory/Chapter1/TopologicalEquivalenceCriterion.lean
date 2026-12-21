@@ -6,6 +6,7 @@ public import LeanFormalizations.Quasicategories.EnrichedEquivalence
 import all HigherToposTheory.Chapter1.TopologicalHomotopyCategory
 import all HigherToposTheory.Chapter1.TopologicalCategories
 import all HigherToposTheory.Chapter1.CompactlyGeneratedProducts
+import HigherToposTheory.Chapter1.LaxMonoidalPoints
 
 /-!
 # The topological equivalence criterion
@@ -26,7 +27,6 @@ tensor comparison laws show that this identification respects composition.
 public section
 
 open CategoryTheory MonoidalCategory EnrichedCategory
-open Functor.LaxMonoidal
 open LeanFormalizations.Quasicategories
 
 universe u v w
@@ -62,14 +62,6 @@ theorem pathComponentFunctor_map {x y : C} (f : homSpace x y) :
     (pathComponentFunctor F).map (classOf f) =
       classOf (C := D) (x := F.obj x) (y := F.obj y) (cgContinuousMap (F.map x y) f) := rfl
 
-private theorem localized_comp {A B T : CompactlyGeneratedWeakHausdorff.{u}}
-    (p : cgPoint ⟶ A) (q : cgPoint ⟶ B) (m : A ⊗ B ⟶ T) :
-    ε L ≫ (L).map ((λ_ (𝟙_ V)).inv ≫ (p ⊗ₘ q) ≫ m) =
-      (λ_ (𝟙_ H)).inv ≫ ((ε L ≫ (L).map p) ⊗ₘ (ε L ≫ (L).map q)) ≫
-        μ L A B ≫ (L).map m := by
-  rw [← tensorHom_comp_tensorHom, Category.assoc, μ_natural_assoc, ε_tensorHom_comp_μ_assoc,
-    leftUnitor_naturality_assoc, Iso.inv_hom_id_assoc, Functor.map_comp, Functor.map_comp]
-
 /-- Compare the path-component category with the underlying category of the actual geometric
 enrichment. It keeps the objects and sends a path component of a hom space to the corresponding
 map from the unit of H. -/
@@ -87,10 +79,11 @@ map from the unit of H. -/
     let q := cgPointMap (X := (show C from y) ⟶[V] (show C from z)) b
     let m := eComp V (show C from x) (show C from y) (show C from z)
     exact (geometricUnitHomEquiv_apply ((λ_ (𝟙_ V)).inv ≫ (p ⊗ₘ q) ≫ m)).trans
-      ((localized_comp p q m).trans (by
-        rw [← geometricUnitHomEquiv_apply p, ← geometricUnitHomEquiv_apply q]
+      (by
+        rw [← Category.assoc _ (p ⊗ₘ q), Functor.map_comp, ← unitPoint_tensorHom_comp_μ_assoc,
+          ← geometricUnitHomEquiv_apply p, ← geometricUnitHomEquiv_apply q]
         exact ForgetEnrichment.homOf_comp H (C := geometricHomotopyEnrichment C)
-          (X := x) (Y := y) (Z := z) _ _))
+          (X := x) (Y := y) (Z := z) _ _)
 
 /-- The comparison is fully faithful: on each hom set it is the canonical bijection
 between path components and maps out of the unit of H. -/
