@@ -223,17 +223,6 @@ def prefixGenerator (x : X.left.obj (op d)) (σ : ComposableArrows C d.len)
   over := (X.hom.naturality_apply _ x).trans (congrArg (fun t ↦ (nerve C).map _ t) hx)
   hom := 𝟙 _
 
-private theorem prefixInclusion_comp {i j k : ℕ} (h : i ≤ j) (h' : j ≤ k) :
-    prefixInclusion h ≫ prefixInclusion h' = prefixInclusion (h.trans h') := by
-  ext l : 3
-  rfl
-
-private theorem prefixRestriction_comp_inclusion (a : d ⟶ e) (j : Fin (d.len + 1)) :
-    prefixRestriction a j ≫ prefixInclusion (Nat.le_of_lt_succ (a.toOrderHom j).isLt) =
-      prefixInclusion (Nat.le_of_lt_succ j.isLt) ≫ a := by
-  ext l : 3
-  rfl
-
 private theorem prefixInclusion_self (n : ℕ) : prefixInclusion (le_refl n) = 𝟙 ⦋n⦌ := by
   ext l : 3
   rfl
@@ -275,20 +264,12 @@ def unitSimplex (x : X.left.obj (op d)) (σ : ComposableArrows C d.len)
     erw [SSet.yonedaEquiv_symm_naturality_left, SSet.yonedaEquiv_symm_comp]
     exact congrArg SSet.yonedaEquiv.symm (prefixGenerator_compatible X x σ hx h)
 
-private theorem relativeSimplex_ext {F : C ⥤ SSet.{u}} {n : ℕ} {s t : Simplex F n}
-    (h : s.base = t.base) (hv : ∀ j, HEq (s.value j) (t.value j)) : s = t := by
-  cases s
-  cases t
-  cases h
-  congr
-  exact funext fun j ↦ eq_of_heq (hv j)
-
 private theorem unitSimplex_restrict (a : d ⟶ e) (x : X.left.obj (op e))
     (σ : ComposableArrows C e.len) (hx : X.hom.app (op e) x = σ) :
     unitSimplex X (X.left.map a.op x) ((nerve C).map a.op σ)
         ((X.hom.naturality_apply a.op x).trans (congrArg (fun t ↦ (nerve C).map a.op t) hx)) =
       (unitSimplex X x σ hx).restrict a := by
-  refine relativeSimplex_ext rfl fun j ↦ heq_of_eq ?_
+  refine Simplex.ext_value rfl fun j ↦ heq_of_eq ?_
   change SSet.yonedaEquiv.symm _ = SSet.stdSimplex.map (prefixRestriction a j) ≫
     SSet.yonedaEquiv.symm _
   erw [SSet.yonedaEquiv_symm_naturality_left]
@@ -340,7 +321,7 @@ def leftAdjointUnit :
     have h := congrArg (fun g : X.left ⟶ nerve C ↦ g.app d x) (Over.w f)
     change Y.hom.app d (f.left.app d x) = X.hom.app d x at h
     refine (unitSimplex_congr Y _ rfl h h).trans ?_
-    refine relativeSimplex_ext rfl fun j ↦ heq_of_eq ?_
+    refine Simplex.ext_value rfl fun j ↦ heq_of_eq ?_
     change SSet.yonedaEquiv.symm _ = SSet.yonedaEquiv.symm _ ≫
       (leftAdjointFunctor.map f).app _
     erw [SSet.yonedaEquiv_symm_comp]
@@ -482,7 +463,7 @@ def adjunction : leftAdjointFunctor (C := C) ⊣ relativeNerveFunctor where
     funext d
     apply ConcreteCategory.hom_ext
     intro s
-    refine relativeSimplex_ext rfl fun j ↦ heq_of_eq ?_
+    refine Simplex.ext_value rfl fun j ↦ heq_of_eq ?_
     change SSet.yonedaEquiv.symm
         (prefixGenerator (relativeNerveFunctor.obj F) s s.base rfl j) ≫ (counitMap F).app _ =
       s.value j

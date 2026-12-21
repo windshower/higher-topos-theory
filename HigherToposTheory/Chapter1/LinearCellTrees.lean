@@ -78,4 +78,44 @@ theorem pushouts_stageDesc (T : CellTree S X A) (a : A)
   (pushouts_latchingMap_iff T.diagram a hs).1
     (S.pushouts_mk (T.isPushout a).flip (T.cell_mem a))
 
+/-- In a pushout-stable generating class, the actual map from a colimit of a
+strict prefix to the corresponding vertex belongs to the original class. -/
+theorem stageDesc_mem [S.IsStableUnderCobaseChange] (T : CellTree S X A) (a : A)
+    {s : Cocone (earlierStages T.diagram a)} (hs : IsColimit s) :
+    S (hs.desc ((Set.principalSegIio a).cocone T.diagram)).right :=
+  pushouts_le _ (T.pushouts_stageDesc a hs)
+
+/-- Corrected HTT Example A.1.5.4. The actual prefix maps of all linear `S`-trees
+belong to `S` exactly when `S` is pushout-stable. Necessity tests a one-vertex
+tree for an arbitrary pushout of a generator, under the new base of the pushout. -/
+theorem isStableUnderCobaseChange_iff_linearStageDesc_mem (S : MorphismProperty C) :
+    S.IsStableUnderCobaseChange ↔
+      ∀ (I : Type w) [LinearOrder I] [WellFoundedLT I] {X : C}
+        (T : CellTree S X I) (i : I) {s : Cocone (earlierStages T.diagram i)} (hs : IsColimit s),
+        S (hs.desc ((Set.principalSegIio i).cocone T.diagram)).right := by
+  constructor
+  · intro h I _ _ X T i s hs
+    exact T.stageDesc_mem i hs
+  · intro h
+    apply (isStableUnderCobaseChange_iff_pushouts_le (P := S)).2
+    intro X Y f hf
+    let I := ULift.{w} (Fin 1)
+    let F : I ⥤ Under X := (Functor.const I).obj (Under.mk f)
+    let (i : I) : IsEmpty (Set.Iio i) :=
+      ⟨fun j ↦ ((show j.val < i from j.property).ne (Subsingleton.elim j.val i)).elim⟩
+    let s (i : I) : Cocone (earlierStages F i) :=
+      { pt := Under.mk (𝟙 X)
+        ι.app j := isEmptyElim j
+        ι.naturality j := isEmptyElim j }
+    let hs (i : I) : IsColimit (s i) :=
+      { desc t := Under.mkIdInitial.to t.pt
+        fac _ j := isEmptyElim j
+        uniq _ _ _ := Under.mkIdInitial.hom_ext _ _ }
+    have stageMap (i : I) : ((hs i).desc ((Set.principalSegIio i).cocone F)).right = f := by
+      simpa [s, F] using Under.w ((hs i).desc ((Set.principalSegIio i).cocone F))
+    let T := ofPushoutStages F s hs (fun i ↦ by rw [stageMap]; exact hf)
+    have hm := h I T (ULift.up 0) (hs (ULift.up 0))
+    change S ((hs (ULift.up 0)).desc ((Set.principalSegIio (ULift.up 0)).cocone F)).right at hm
+    rwa [stageMap] at hm
+
 end HigherToposTheory.CellTree

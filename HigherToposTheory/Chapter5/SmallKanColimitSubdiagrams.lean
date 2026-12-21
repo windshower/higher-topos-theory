@@ -10,6 +10,7 @@ import Mathlib.CategoryTheory.Limits.Comma
 import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 import HigherToposTheory.Chapter1.RealizedKanComparison
 import all HigherToposTheory.Chapter1.CubicalBoundaryLifting
+import HigherToposTheory.Chapter1.KanFibrationComponentLifting
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
 import Mathlib.AlgebraicTopology.SimplicialSet.Presentable
 import LeanFormalizations.Quasicategories.KanQuillenCriterion
@@ -300,60 +301,6 @@ private theorem hasCardinalLT_restrictionFiberComponents_of_colimit
     (Functor.whiskerLeft (Under.forget j ⋙ F) (pre i)) (underDiagramPoints F j b)))
   exact (hasCardinalLT_iff_of_equiv e.toEquiv κ).mpr
     (hasCardinalLT_restrictionFiberComponents_of_model i (b ≫ F.map k.hom) a ha hκ hM)
-
--- The endpoint argument uses the actual lifted 1-simplex. Retaining its class
--- in the source is needed when counting fiber representatives.
-private theorem endpointLiftInComponent {X Y : SSet.{u}} (p : X ⟶ Y) [Fibration p]
-    (e : Y _⦋1⦌) (i j : Fin 2) (x : X _⦋0⦌) (h : p.app (op ⦋0⦌) x = Y.δ i e) :
-    ∃ y : X _⦋0⦌, p.app (op ⦋0⦌) y = Y.δ j e ∧ π₀.mk y = π₀.mk x := by
-  let a : (Δ[0] : SSet.{u}) ⟶ X := SSet.yonedaEquiv.symm x
-  let b : (Δ[1] : SSet.{u}) ⟶ Y := SSet.yonedaEquiv.symm e
-  have face {Z : SSet.{u}} (k : Fin 2) (t : (Δ[1] : SSet.{u}) ⟶ Z) :
-      SSet.yonedaEquiv (stdSimplex.δ k ≫ t) = Z.δ k (SSet.yonedaEquiv t) := by
-    change SSet.yonedaEquiv (stdSimplex.map (SimplexCategory.δ k) ≫ t) = _
-    exact (SSet.yonedaEquiv_naturality _ _).symm
-  let sq : CommSq a (stdSimplex.δ i) p b := ⟨by
-    apply SSet.yonedaEquiv.injective
-    rw [SSet.yonedaEquiv_comp, face]
-    simpa only [a, b, Equiv.apply_symm_apply] using h⟩
-  have hi := endpoint_isAnodyne.{u} i
-  have hl := hi p (HomotopicalAlgebra.mem_fibrations p)
-  obtain ⟨l⟩ := (hl.sq_hasLift sq).exists_lift
-  let z := SSet.yonedaEquiv l.l
-  refine ⟨X.δ j z, ?_, ?_⟩
-  · rw [← face j, ← SSet.yonedaEquiv_comp, Category.assoc, l.fac_right, face]
-    exact congrArg (Y.δ j) (Equiv.apply_symm_apply _ _)
-  have hx : X.δ i z = x := by
-    rw [← face i, l.fac_left]
-    exact Equiv.apply_symm_apply _ _
-  have hclass := π₀.sound (Edge.mk' z)
-  rw [← hx]
-  fin_cases i <;> fin_cases j
-  · rfl
-  · exact hclass
-  · exact hclass.symm
-  · rfl
-
-private theorem liftVertexInComponent {X Y : SSet.{u}} (p : X ⟶ Y) [Fibration p]
-    (x : π₀ X) {y : Y _⦋0⦌} (h : mapπ₀ p x = π₀.mk y) :
-    ∃ v : X _⦋0⦌, p.app (op ⦋0⦌) v = y ∧ π₀.mk v = x := by
-  let inImage : π₀ Y → Prop := π₀.lift
-    (fun y ↦ ∃ z, p.app (op ⦋0⦌) z = y ∧ π₀.mk z = x) (by
-      intro a b e
-      apply propext
-      constructor
-      · rintro ⟨z, hz, hzx⟩
-        obtain ⟨v, hv, hvz⟩ := endpointLiftInComponent p e.edge 1 0 z (hz.trans e.src_eq.symm)
-        exact ⟨v, hv.trans e.tgt_eq, hvz.trans hzx⟩
-      · rintro ⟨z, hz, hzx⟩
-        obtain ⟨v, hv, hvz⟩ := endpointLiftInComponent p e.edge 0 1 z (hz.trans e.tgt_eq.symm)
-        exact ⟨v, hv.trans e.src_eq, hvz.trans hzx⟩)
-  have hm : inImage (mapπ₀ p x) := by
-    obtain ⟨z, rfl⟩ := π₀.mk_surjective x
-    rw [mapπ₀_mk]
-    exact ⟨z, rfl, rfl⟩
-  rw [h] at hm
-  exact hm
 
 private theorem hasCardinalLT_components_of_fibration {X Y : SSet.{u}} (p : X ⟶ Y)
     [Fibration p] {κ : Cardinal.{q}} [Fact κ.IsRegular] (hY : HasCardinalLT (π₀ Y) κ)

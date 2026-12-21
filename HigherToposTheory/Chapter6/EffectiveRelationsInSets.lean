@@ -2,6 +2,7 @@ module
 
 public import Mathlib.CategoryTheory.EffectiveEpi.Comp
 public import Mathlib.CategoryTheory.EquivalenceRelation
+import HigherToposTheory.Chapter6.OrdinaryEffectiveEpimorphisms
 
 /-!
 # Effective relations in sets
@@ -53,11 +54,8 @@ theorem isKernelPair_quotientOfTypeEquivalenceRelation (e : EquivalenceRelation 
     exact (quotientOfTypeEquivalenceRelation_eq_iff e _ _).1 h
 
 private theorem relationPushoutCocone_inl_eq_inr (e : EquivalenceRelation p₁ p₂)
-    (c : PushoutCocone p₁ p₂) : c.inl = c.inr := by
-  calc
-    c.inl = e.r ≫ p₁ ≫ c.inl := by simp
-    _ = e.r ≫ p₂ ≫ c.inr := congrArg (e.r ≫ ·) c.condition
-    _ = c.inr := by simp
+    (c : PushoutCocone p₁ p₂) : c.inl = c.inr :=
+  pushoutCocone_inl_eq_inr_of_section e.reflexivity₁ e.reflexivity₂ c
 
 /-- The original relation has its ordinary quotient as a coequalizer, presented as a pushout. -/
 theorem isPushout_quotientOfTypeEquivalenceRelation (e : EquivalenceRelation p₁ p₂) :

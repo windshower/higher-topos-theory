@@ -161,12 +161,9 @@ theorem mixedHomPrefix_toFull {n : ℕ} (i : Fin (n + 1)) :
 
 private theorem opPrefix_comp {k m n : ℕ} (h : k ≤ m) (h' : m ≤ n) :
     opPrefixInclusion.{u} h ≫ opPrefixInclusion h' = opPrefixInclusion (h.trans h') := by
-  have e : prefixInclusion h ≫ prefixInclusion h' = prefixInclusion (h.trans h') := by
-    ext j : 3
-    rfl
   change opFunctor.map (stdSimplex.map (prefixInclusion h)) ≫
     opFunctor.map (stdSimplex.map (prefixInclusion h')) = opFunctor.map (stdSimplex.map (prefixInclusion _))
-  rw [← Functor.map_comp, ← Functor.map_comp, e]
+  rw [← Functor.map_comp, ← Functor.map_comp, prefixInclusion_comp]
 
 private theorem prefixRestriction_toFull {m n : ℕ} (a : ⦋m⦌ ⟶ ⦋n⦌) (i : Fin (m + 1)) :
     opFunctor.map (stdSimplex.{u}.map (prefixRestriction a i)) ≫ toFull (a.toOrderHom i) =

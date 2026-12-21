@@ -13,6 +13,7 @@ public import LeanFormalizations.Quasicategories.QuasicategoryReplacement
 import HigherToposTheory.Chapter1.RealizedLiftingTests
 import LeanFormalizations.Quasicategories.CoherentInnerAnodyneHoms
 import LeanFormalizations.Quasicategories.InnerAnodyneVertices
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-!
 # Closure properties of categorical equivalences
@@ -148,14 +149,7 @@ theorem le_of_hom_homotopyCategory_stdSimplex {n : ℕ}
     {a b : (Δ[n] : SSet.{u}).HomotopyCategory} (φ : a ⟶ b) :
     SSet.HomotopyCategory.objEquiv a 0 ≤ SSet.HomotopyCategory.objEquiv b 0 := by
   induction φ using SSet.HomotopyCategory.hom_rec with
-  | @homMk x y e =>
-    have h₀ : (Δ[n] : SSet.{u}).δ 1 e.edge 0 = e.edge 0 := rfl
-    have h₁ : (Δ[n] : SSet.{u}).δ 0 e.edge 0 = e.edge 1 := rfl
-    rw [e.src_eq] at h₀
-    rw [e.tgt_eq] at h₁
-    change x 0 ≤ y 0
-    rw [h₀, h₁]
-    exact stdSimplex.monotone_apply e.edge (Fin.zero_le 1)
+  | @homMk x y e => exact stdSimplex_le_of_edge e
   | comp _ _ hf hg => exact hf.trans hg
 
 namespace SimplicialMap

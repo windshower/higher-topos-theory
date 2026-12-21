@@ -92,7 +92,7 @@ structure EnrichedModelTensors where
     (tensorHom X).homEquiv (𝟙_ V) Y (unitIso.hom.app X ≫ f) = eHomEquiv V f
 
 
-private theorem leftCofibrant {A : Type u₁} {B : Type u₂} [Category.{v₁} A]
+theorem IsQuillenAdjunction.isCofibrant_obj {A : Type u₁} {B : Type u₂} [Category.{v₁} A]
     [Category.{v₂} B] [ModelCategory A] [ModelCategory B] {L : A ⥤ B} {R : B ⥤ A}
     {a : L ⊣ R} (q : IsQuillenAdjunction a) (X : A) [IsCofibrant X] :
     IsCofibrant (L.obj X) := by
@@ -104,7 +104,7 @@ private theorem leftCofibrant {A : Type u₁} {B : Type u₂} [Category.{v₁} A
     from initialIsInitial.hom_ext _ _]
   infer_instance
 
-private theorem rightFibrant {A : Type u₁} {B : Type u₂} [Category.{v₁} A]
+theorem IsQuillenAdjunction.isFibrant_obj {A : Type u₁} {B : Type u₂} [Category.{v₁} A]
     [Category.{v₂} B] [ModelCategory A] [ModelCategory B] {L : A ⥤ B} {R : B ⥤ A}
     {a : L ⊣ R} (q : IsQuillenAdjunction a) (Y : B) [IsFibrant Y] :
     IsFibrant (R.obj Y) := by
@@ -123,7 +123,7 @@ private theorem rightFibrant {A : Type u₁} {B : Type u₂} [Category.{v₁} A]
     from terminalIsTerminal.hom_ext _ _]
   infer_instance
 
-private theorem QuillenLeftMapWeakEquivalence {A : Type u₁} {B : Type u₂}
+theorem IsQuillenAdjunction.map_weakEquivalence_of_cofibrant {A : Type u₁} {B : Type u₂}
     [Category.{v₁} A] [Category.{v₂} B] [ModelCategory A] [ModelCategory B]
     {L : A ⥤ B} {R : B ⥤ A} {a : L ⊣ R} (q : IsQuillenAdjunction a)
     {X X' : A} [IsCofibrant X] [IsCofibrant X'] (f : X ⟶ X') [WeakEquivalence f] :
@@ -154,25 +154,25 @@ private theorem isIso_of_cofibrant_test {M : Type u₀} [Category.{v₀} M] [Mod
 variable {V C} (M : EnrichedModelTensors V C)
 
 include M in
-private theorem hom_fibrant {X Y : C} [IsCofibrant X] [IsFibrant Y] :
+theorem EnrichedModelTensors.hom_isFibrant {X Y : C} [IsCofibrant X] [IsFibrant Y] :
     IsFibrant (X ⟶[V] Y) :=
-  rightFibrant (M.tensorHomQuillen X) Y
+  IsQuillenAdjunction.isFibrant_obj (M.tensorHomQuillen X) Y
 
 include M in
 private theorem precomposition_weakEquivalence {X X' Y : C}
     [IsCofibrant X] [IsCofibrant X'] [IsFibrant Y] (f : X ⟶ X') [WeakEquivalence f] :
     WeakEquivalence (eHomWhiskerRight V f Y) := by
-  let := hom_fibrant M (X := X) (Y := Y)
-  let := hom_fibrant M (X := X') (Y := Y)
+  let := EnrichedModelTensors.hom_isFibrant M (X := X) (Y := Y)
+  let := EnrichedModelTensors.hom_isFibrant M (X := X') (Y := Y)
   apply (weakEquivalence_iff_localization_isIso _).2
   apply isIso_of_cofibrant_test
   intro S _
   let q := M.tensorHomQuillen X
   let q' := M.tensorHomQuillen X'
-  let := leftCofibrant q S
-  let := leftCofibrant q' S
+  let := IsQuillenAdjunction.isCofibrant_obj q S
+  let := IsQuillenAdjunction.isCofibrant_obj q' S
   obtain ⟨R, a, ha⟩ := M.cotensorQuillen S
-  have hf := QuillenLeftMapWeakEquivalence ha f
+  have hf := IsQuillenAdjunction.map_weakEquivalence_of_cofibrant ha f
   let : IsIso ((Q[C]).map ((M.tensor.obj S).map f)) :=
     (weakEquivalence_iff_localization_isIso _).1 hf
   let e := ((localizedHomEquiv q' S Y).symm.trans
@@ -294,12 +294,68 @@ theorem enrichedTensorMate_comp_homEquiv (X : C) (Y : D) (S : V)
   rw [← homTest_eq]
   simp [homTest]
 
+/-- The tensor mate is natural in the enriching parameter. -/
+@[expose] def enrichedTensorMateNatTrans (X : C) :
+    M.tensor.flip.obj X ⋙ F ⟶ N.tensor.flip.obj (F.obj X) where
+  app S := enrichedTensorMate M adj N X S
+  naturality {S T} f := by
+    let Y := (N.tensor.obj T).obj (F.obj X)
+    apply ((adj.homEquiv ((M.tensor.obj S).obj X) Y).trans
+      ((M.tensorHom X).homEquiv S (G.obj Y))).injective
+    simp only [Equiv.trans_apply]
+    change ((M.tensorHom X).homEquiv S (G.obj Y))
+      ((adj.homEquiv _ Y) (F.map ((M.tensor.flip.obj X).map f) ≫
+        enrichedTensorMate M adj N X T)) = _
+    refine Eq.trans ?_ (enrichedTensorMate_comp_homEquiv M adj N X Y S
+      ((N.tensor.flip.obj _).map f)).symm
+    rw [adj.homEquiv_naturality_left, Adjunction.homEquiv_naturality_left]
+    have h := enrichedTensorMate_comp_homEquiv M adj N X Y T (𝟙 Y)
+    rw [Category.comp_id] at h
+    have hh := congrArg (f ≫ ·) h
+    refine hh.trans ?_
+    have k := (N.tensorHom (F.obj X)).homEquiv_naturality_left f (𝟙 Y)
+    have kc : (N.tensor.flip.obj (F.obj X)).map f ≫ 𝟙 Y =
+      (N.tensor.flip.obj (F.obj X)).map f := Category.comp_id _
+    rw [kc] at k
+    rw [k, Category.assoc]
+
+@[simp]
+theorem enrichedTensorMateNatTrans_app (X : C) (S : V) :
+    (enrichedTensorMateNatTrans M adj N X).app S = enrichedTensorMate M adj N X S := rfl
+
+
+/-- At the tensor unit the mate is the canonical comparison of the unit tensors. -/
+theorem enrichedTensorMate_unit (X : C) :
+    enrichedTensorMate M adj N X (𝟙_ V) =
+      F.map (M.unitIso.hom.app X) ≫ N.unitIso.inv.app (F.obj X) := by
+  let Y := (N.tensor.obj (𝟙_ V)).obj (F.obj X)
+  apply ((adj.homEquiv ((M.tensor.obj (𝟙_ V)).obj X) Y).trans
+    ((M.tensorHom X).homEquiv (𝟙_ V) (G.obj Y))).injective
+  simp only [Equiv.trans_apply]
+  have h := enrichedTensorMate_comp_homEquiv M adj N X Y (𝟙_ V) (𝟙 Y)
+  rw [Category.comp_id] at h
+  refine h.trans ?_
+  rw [adj.homEquiv_naturality_left]
+  refine Eq.trans ?_ (M.unit_homEquiv
+    (adj.homEquiv X Y (N.unitIso.inv.app (F.obj X)))).symm
+  have h' := N.unit_homEquiv (N.unitIso.inv.app (F.obj X))
+  change ((N.tensorHom (F.obj X)).homEquiv (𝟙_ V) Y)
+    (N.unitIso.hom.app (F.obj X) ≫ N.unitIso.inv.app (F.obj X)) = _ at h'
+  rw [Iso.hom_inv_id_app] at h'
+  change ((N.tensorHom (F.obj X)).homEquiv (𝟙_ V) Y (𝟙 Y)) ≫
+      (G.map _ _ ≫ eHomWhiskerRight V (adj.unit.app X) _) = _
+  rw [h', Adjunction.homEquiv_unit, eHomEquiv_comp]
+  have hm := enrichedUnderlying_map (G := G) (N.unitIso.inv.app (F.obj X))
+  erw [hm]
+  simp only [eHomWhiskerRight, Category.assoc, tensorHom_def', ← leftUnitor_inv_naturality_assoc]
+  rfl
+
 variable (q : IsQuillenAdjunction adj) (unitCofibrant : IsCofibrant (𝟙_ V))
   (allCofibrant : ∀ X : C, IsCofibrant X)
 
 /-- Local weak equivalences and essential surjectivity on the homotopy category of
 the full subcategory of bifibrant objects. -/
-def IsBifibrantEnrichedWeakEquivalence : Prop :=
+@[expose] def IsBifibrantEnrichedWeakEquivalence : Prop :=
   (∀ X Y : BifibrantObject D, WeakEquivalence (G.map X.1 Y.1)) ∧
   (∀ X : BifibrantObject C, ∃ Y : BifibrantObject D,
     Nonempty ((Q[C]).obj (G.obj Y.1) ≅ (Q[C]).obj X.1))
@@ -310,17 +366,17 @@ private theorem mixedMap_weakEquivalence
       WeakEquivalence (enrichedTensorMate M adj N X S))
     (X : C) (Y : D) [IsCofibrant X] [IsFibrant Y] :
     WeakEquivalence (enrichedAdjunctionHom adj X Y) := by
-  let := leftCofibrant q X
-  let : IsFibrant (G.obj Y) := rightFibrant q Y
-  let := hom_fibrant N (X := F.obj X) (Y := Y)
-  let := hom_fibrant M (X := X) (Y := G.obj Y)
+  let := IsQuillenAdjunction.isCofibrant_obj q X
+  let : IsFibrant (G.obj Y) := IsQuillenAdjunction.isFibrant_obj q Y
+  let := EnrichedModelTensors.hom_isFibrant N (X := F.obj X) (Y := Y)
+  let := EnrichedModelTensors.hom_isFibrant M (X := X) (Y := G.obj Y)
   apply (weakEquivalence_iff_localization_isIso _).2
   apply isIso_of_cofibrant_test
   intro S _
   let qD := N.tensorHomQuillen (F.obj X)
   let qC := M.tensorHomQuillen X
-  let : IsCofibrant ((N.tensor.obj S).obj (F.obj X)) := leftCofibrant qD S
-  let : IsCofibrant ((M.tensor.obj S).obj X) := leftCofibrant qC S
+  let : IsCofibrant ((N.tensor.obj S).obj (F.obj X)) := IsQuillenAdjunction.isCofibrant_obj qD S
+  let : IsCofibrant ((M.tensor.obj S).obj X) := IsQuillenAdjunction.isCofibrant_obj qC S
   have hb := mateWE X S
   let : IsIso ((Q[D]).map (enrichedTensorMate M adj N X S)) :=
     (weakEquivalence_iff_localization_isIso _).1 hb
@@ -356,9 +412,9 @@ private theorem enrichedWE_of_quillen
     IsBifibrantEnrichedWeakEquivalence (V := V) (G := G) := by
   constructor
   · intro X Y
-    let : IsFibrant (G.obj Y.1) := rightFibrant q Y.1
+    let : IsFibrant (G.obj Y.1) := IsQuillenAdjunction.isFibrant_obj q Y.1
     let := allCofibrant (G.obj X.1)
-    let := leftCofibrant q (G.obj X.1)
+    let := IsQuillenAdjunction.isCofibrant_obj q (G.obj X.1)
     let c : F.obj (G.obj X.1) ⟶ X.1 := adj.counit.app X.1
     let h : WeakEquivalence c := by
       have hh := (hc (G.obj X.1) X.1 (𝟙 _)).1 inferInstance
@@ -381,7 +437,7 @@ private theorem enrichedWE_of_quillen
     rw [← he]
     infer_instance
   · intro X
-    let := leftCofibrant q X.1
+    let := IsQuillenAdjunction.isCofibrant_obj q X.1
     let Z := FibrantObject.HoCat.resolutionObj (F.obj X.1)
     let i := FibrantObject.HoCat.iResolutionObj (F.obj X.1)
     let : IsCofibrant Z := isCofibrant_of_cofibration i
@@ -395,15 +451,15 @@ private theorem enrichedWE_of_quillen
     exact ⟨(asIso ((Q[C]).map j)).symm⟩
 
 
-private noncomputable def unitLocalizedHomEquiv (X Y : C) [IsCofibrant X] [IsFibrant Y]
+noncomputable def EnrichedModelTensors.unitLocalizedHomEquiv (X Y : C) [IsCofibrant X] [IsFibrant Y]
     [IsCofibrant (𝟙_ V)] :
     ((Q[C]).obj X ⟶ (Q[C]).obj Y) ≃ ((Q[V]).obj (𝟙_ V) ⟶ (Q[V]).obj (X ⟶[V] Y)) :=
   (Iso.homCongr ((Q[C]).mapIso (M.unitIso.app X)).symm (Iso.refl _)).trans
     (localizedHomEquiv (M.tensorHomQuillen X) _ Y)
 
-private theorem unitLocalizedHomEquiv_map {X Y : C} [IsCofibrant X] [IsFibrant Y]
+theorem EnrichedModelTensors.unitLocalizedHomEquiv_map {X Y : C} [IsCofibrant X] [IsFibrant Y]
     [IsCofibrant (𝟙_ V)] (f : X ⟶ Y) :
-    unitLocalizedHomEquiv M X Y ((Q[C]).map f) = (Q[V]).map (eHomEquiv V f) := by
+    EnrichedModelTensors.unitLocalizedHomEquiv M X Y ((Q[C]).map f) = (Q[V]).map (eHomEquiv V f) := by
   change localizedHomEquiv (M.tensorHomQuillen X) (𝟙_ V) Y
     ((Q[C]).map (M.unitIso.hom.app X) ≫ (Q[C]).map f ≫ 𝟙 _) = _
   rw [Category.comp_id, ← Functor.map_comp]
@@ -420,12 +476,12 @@ private theorem rightDerived_bijective_on_bifibrants
       (q.rightDerived.obj ((Q[D]).obj X.1) ⟶ q.rightDerived.obj ((Q[D]).obj Y.1))) := by
   let : IsCofibrant (𝟙_ V) := unitCofibrant
   let : IsCofibrant (G.obj X.1) := allCofibrant _
-  let : IsFibrant (G.obj Y.1) := rightFibrant q Y.1
+  let : IsFibrant (G.obj Y.1) := IsQuillenAdjunction.isFibrant_obj q Y.1
   let : IsIso ((Q[V]).map (G.map X.1 Y.1)) :=
     (weakEquivalence_iff_localization_isIso _).1 (h.1 X Y)
-  let e := (((unitLocalizedHomEquiv N X.1 Y.1).trans
+  let e := (((EnrichedModelTensors.unitLocalizedHomEquiv N X.1 Y.1).trans
     (Iso.homCongr (Iso.refl _) (asIso ((Q[V]).map (G.map X.1 Y.1))))).trans
-      (unitLocalizedHomEquiv M (G.obj X.1) (G.obj Y.1)).symm).trans
+      (EnrichedModelTensors.unitLocalizedHomEquiv M (G.obj X.1) (G.obj Y.1)).symm).trans
         (Iso.homCongr (asIso (q.rightComparison.app X.1)) (asIso (q.rightComparison.app Y.1)))
   suffices eq : (q.rightDerived.map :
       ((Q[D]).obj X.1 ⟶ (Q[D]).obj Y.1) →
@@ -433,9 +489,9 @@ private theorem rightDerived_bijective_on_bifibrants
     eq ▸ e.bijective
   funext f
   obtain ⟨k, rfl⟩ := map_surjective_of_isLocalization (Q[D]) X.1 Y.1 f
-  simp only [e, Equiv.trans_apply, unitLocalizedHomEquiv_map, Iso.homCongr_apply, Iso.refl_inv,
+  simp only [e, Equiv.trans_apply, EnrichedModelTensors.unitLocalizedHomEquiv_map, Iso.homCongr_apply, Iso.refl_inv,
     Category.id_comp, asIso_hom, ← Functor.map_comp]
-  rw [← enrichedUnderlying_map, ← unitLocalizedHomEquiv_map, Equiv.symm_apply_apply]
+  rw [← enrichedUnderlying_map, ← EnrichedModelTensors.unitLocalizedHomEquiv_map, Equiv.symm_apply_apply]
   have hn := q.rightComparison.naturality k
   change (Q[C]).map ((enrichedUnderlying G).map k) ≫ q.rightComparison.app Y.1 =
     q.rightComparison.app X.1 ≫ q.rightDerived.map ((Q[D]).map k) at hn

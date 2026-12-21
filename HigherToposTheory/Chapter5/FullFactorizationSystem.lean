@@ -27,6 +27,12 @@ import LeanFormalizations.Quasicategories.IsofibrationCategoricalFibration
 
 [HTT Proposition 5.2.8.17](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=391),
 April 2017, printed pp. 373–379.
+
+The orthogonality part of the converse goes through
+`isOrthogonal_of_contractible_squareExtensionFiber`, the direction of
+[HTT Remark 5.2.8.2](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=388) from contractible
+spaces of fillers to orthogonality. `Chapter5/OrthogonalityFillerSpaces` proves the other
+direction.
 -/
 
 public section
@@ -117,23 +123,6 @@ private def collapseOrder : Fin 2 × Fin 2 →o Fin 3 where
     exact (show ∀ a b c d : Fin 2, a ≤ c → b ≤ d →
       (if b = 1 then 2 else a.castSucc : Fin 3) ≤ (if d = 1 then 2 else c.castSucc) by decide)
       a b c d h.1 h.2
-
-private def ordinalProductMap {a b c : ℕ} (k : Fin (a + 1) × Fin (b + 1) →o Fin (c + 1)) :
-    (Δ[a] : SSet.{u}) ⊗ Δ[b] ⟶ Δ[c] where
-  app d := TypeCat.ofHom fun z : ((Δ[a] : SSet.{u}) ⊗ Δ[b]).obj d ↦
-    stdSimplex.objEquiv.symm (SimplexCategory.Hom.mk
-      ⟨fun i ↦ k ((stdSimplex.objEquiv z.1).toOrderHom i,
-        (stdSimplex.objEquiv z.2).toOrderHom i),
-        fun _ _ h ↦ k.monotone
-          ⟨(stdSimplex.objEquiv z.1).toOrderHom.monotone h,
-            (stdSimplex.objEquiv z.2).toOrderHom.monotone h⟩⟩)
-  naturality _ _ _ := by
-    ext z
-    apply stdSimplex.objEquiv.injective
-    apply SimplexCategory.Hom.ext
-    apply OrderHom.ext
-    funext i
-    rfl
 
 private def collapseSquare : (W : SSet.{u}) ⟶ T :=
   ordinalProductMap collapseOrder
@@ -232,21 +221,6 @@ private theorem factorizationTriangleObjects_iso {C : SSet.{u}}
         exact j
       exact ⟨hl ⟨edgeIso 2⟩ hv.1, hr ⟨edgeIso 0⟩ hv.2⟩
 
-private theorem edgeIso_of_invStruct {X : SSet.{u}} [X.Quasicategory]
-    (e : I ⟶ X) (he : Nonempty (Edge.mk' (SSet.yonedaEquiv e)).InvStruct) :
-    Nonempty (HomotopyCategory.mk (edgeSource e) ≅ HomotopyCategory.mk (edgeTarget e)) := by
-  let a := Edge.mk' (SSet.yonedaEquiv e)
-  have h₀ : X.δ 1 (SSet.yonedaEquiv e) = edgeSource e := by
-    rw [← stdSimplex.yonedaEquiv_δ_comp, stdSimplex.δ_one_eq_const, SSet.const_comp,
-      SSet.yonedaEquiv_const]
-  have h₁ : X.δ 0 (SSet.yonedaEquiv e) = edgeTarget e := by
-    rw [← stdSimplex.yonedaEquiv_δ_comp, stdSimplex.δ_zero_eq_const, SSet.const_comp,
-      SSet.yonedaEquiv_const]
-  have : IsIso (HomotopyCategory.homMk a) :=
-    (isIso_homMk_iff_nonempty_invStruct a).2 he
-  exact ⟨eqToIso (congrArg HomotopyCategory.mk h₀.symm) ≪≫
-    asIso (HomotopyCategory.homMk a) ≪≫ eqToIso (congrArg HomotopyCategory.mk h₁)⟩
-
 private theorem longEdge_surjective_exists_factorization {C : SSet.{u}} {SL SR : Edges C}
     (hp : Function.Surjective ((factorizationLongEdge SL SR).app (op ⦋0⦌)))
     (h : I ⟶ C) :
@@ -331,19 +305,6 @@ private theorem rightPrism_collapse :
   apply stdSimplex.ext
   intro i
   fin_cases i <;> (with_unfolding_all rfl)
-
-private theorem curry_vertex {A K C : SSet.{u}} (F : A ⊗ K ⟶ C) (x : K _⦋0⦌) :
-    (functionSpaceVertexEquiv A C).symm ((curry F).app (op ⦋0⦌) x) =
-      lift (𝟙 A) (SSet.const x) ≫ F := by
-  have hx : SSet.yonedaEquiv (SSet.const x : (Δ[0] : SSet.{u}) ⟶ K) = x :=
-    SSet.yonedaEquiv_const _
-  apply (functionSpaceVertexEquiv A C).injective
-  rw [Equiv.apply_symm_apply, ← hx, ← SSet.yonedaEquiv_comp, ← curry_natural_left,
-    functionSpaceVertexEquiv, Equiv.trans_apply, Equiv.trans_apply,
-    Iso.homCongr_apply, Iso.refl_hom, Category.comp_id, curryHomEquiv'_apply, curry',
-    ← curry_natural_left]
-  rw [hx]
-  congr 2
 
 private theorem degeneracy_one_edges {C : SSet.{u}} (f : I ⟶ C) :
     face 2 ≫ stdSimplex.σ (1 : Fin 2) ≫ f = f ∧
@@ -861,21 +822,6 @@ theorem IsFactorizationSystem.categoricalEquivalences_factorizationSquareLeftEdg
 
 /-! ## Deforming the original square onto its factorization triangle -/
 
-private theorem isEquivalenceEdge_iff_pointwise {S C : SSet.{u}} [C.Quasicategory]
-    (a : I ⟶ FunSpace S C) :
-    IsEquivalenceEdge a ↔ ∀ v : S _⦋0⦌,
-      IsEquivalenceEdge (lift (SSet.const v) (𝟙 I) ≫ uncurry a) := by
-  unfold IsEquivalenceEdge
-  rw [PointwiseIsomorphisms.isIso_homMk_iff]
-  refine forall_congr' fun v ↦ ?_
-  have h : lift (SSet.const v) (𝟙 I) ≫ uncurry a = a ≫ PointwiseIsomorphisms.evaluation S C v := by
-    simp [uncurry_eq, PointwiseIsomorphisms.evaluation, ← Category.assoc, lift_whiskerLeft,
-      comp_lift, SSet.comp_const]
-  have eq : ((Edge.mk' (SSet.yonedaEquiv a)).map (PointwiseIsomorphisms.evaluation S C v)).edge =
-      (Edge.mk' (SSet.yonedaEquiv (lift (SSet.const v) (𝟙 I) ≫ uncurry a))).edge := by
-    rw [Edge.map_edge, Edge.mk'_edge, Edge.mk'_edge, h, SSet.yonedaEquiv_comp]
-  exact ⟨isIso_homMk_of_edge_eq _ _ eq, isIso_homMk_of_edge_eq _ _ eq.symm⟩
-
 private def deformationParameter {S D : SSet.{u}} (H : S ⊗ I ⟶ S) :
     S ⊗ (D ⊗ I) ⟶ S ⊗ D :=
   lift (lift (fst S (D ⊗ I)) (snd S (D ⊗ I) ≫ snd D I) ≫ H)
@@ -1004,12 +950,6 @@ private theorem functionSpaceIsoClass_eq_of_diagramDeformation
   obtain ⟨e⟩ := edgeIso_of_invStruct (curry B) ((isIso_homMk_iff_nonempty_invStruct _).1 bIso)
   rw [hb₀, hb₁] at e
   exact Quotient.sound ⟨e⟩
-
-private def intervalMin : (W : SSet.{u}) ⟶ I :=
-  ordinalProductMap ⟨fun p ↦ min p.1 p.2, fun _ _ h ↦ min_le_min h.1 h.2⟩
-
-private def intervalMax : (W : SSet.{u}) ⟶ I :=
-  ordinalProductMap ⟨fun p ↦ max p.1 p.2, fun _ _ h ↦ max_le_max h.1 h.2⟩
 
 /-- At time 1 move the corner opposite the retained triangle along the bottom edge. -/
 private def squareDeformation : (W : SSet.{u}) ⊗ I ⟶ W :=
@@ -2276,56 +2216,83 @@ private theorem doubleSliceSquareIso_vertex {C : SSet.{u}} (a : C _⦋0⦌)
   have hv : SSet.yonedaEquiv c = (if i = 0 then v else w) := SSet.yonedaEquiv_const _
   rw [← hv, ← SSet.yonedaEquiv_comp, hc, he]
 
-set_option maxHeartbeats 1500000 in
-/-- The converse orthogonality test uses the two original triangles of each square.
-The mounted square-extension comparison lands in the other order of the same
-iterated slice, and both mapping-space conventions compare to the cylinder fiber. -/
+/-- For a square read from two vertices `v`, `w` of the Book's iterated slice `(C_{a/})_{/y}`,
+the right mapping space from `v` to `w` is contractible exactly when the strict fiber over the
+square is. The mounted square-extension comparison lands in the other order of the same iterated
+slice, and both mapping-space conventions compare to the cylinder fiber. -/
+private theorem rightMappingSpace_contractible_iff_squareExtensionFiber
+    {C : SSet.{u}} [C.Quasicategory] (a : C _⦋0⦌) (y : (underPoint a) _⦋0⦌)
+    (v w : (underOverPoint y) _⦋0⦌) :
+    HasSimplicialHomotopyInverse
+        (stdSimplex.isTerminalObj₀.from (HigherToposTheory.rightMappingSpace v w)) ↔
+      HasSimplicialHomotopyInverse
+        (stdSimplex.isTerminalObj₀.from (squareExtensionFiber (doubleSliceSquare a y v w))) := by
+  let σ := doubleSliceSquare a y v w
+  obtain ⟨hcmp, hkan⟩ := squareExtensionFiber_comparison σ
+  let : (squareExtensionFiber σ).KanComplex := hkan
+  let : (squareExtensionSlice σ).Quasicategory := squareExtensionSlice_quasicategory σ
+  let : (squareExtensionMappingSpace σ).KanComplex := leftMappingSpace_kanComplex _ _
+  let v' := squareExtensionSliceVertex σ 0
+  let w' := squareExtensionSliceVertex σ 1
+  let : (cylinderMappingFiber v' w').KanComplex := cylinderMappingFiber_kanComplex _ _
+  let : (LeanFormalizations.Quasicategories.rightMappingSpace v' w').KanComplex :=
+    LeanFormalizations.Quasicategories.rightMappingSpace_kanComplex _ _
+  let : (underPoint a).Quasicategory := quasicategory_simplicialUndercategory _
+  let : (underOverPoint y).Quasicategory := quasicategory_simplicialOvercategory _
+  let : (HigherToposTheory.rightMappingSpace v w).KanComplex :=
+    HigherToposTheory.rightMappingSpace_kanComplex _ _
+  let : (HigherToposTheory.rightMappingSpace v' w').KanComplex :=
+    HigherToposTheory.rightMappingSpace_kanComplex _ _
+  let e := doubleSliceSquareIso a y v w
+  let r : HigherToposTheory.rightMappingSpace v w ≅ HigherToposTheory.rightMappingSpace v' w' :=
+    rightMappingSpaceIso_of_iso e (doubleSliceSquareIso_vertex a y v w 0)
+      (doubleSliceSquareIso_vertex a y v w 1)
+  let R := r ≪≫ HigherToposTheory.rightMappingSpaceIso v' w'
+  rw [hasSimplicialHomotopyInverse_terminal_from_iff_of_simplicialHomotopyEquiv
+      (hasSimplicialHomotopyInverse_of_isIso R.hom),
+    hasSimplicialHomotopyInverse_terminal_from_iff_of_simplicialHomotopyEquiv
+      (hasSimplicialHomotopyInverse_rightMappingSpaceToCylinderFiber v' w'),
+    ← hasSimplicialHomotopyInverse_terminal_from_iff_of_simplicialHomotopyEquiv
+      (hasSimplicialHomotopyInverse_leftMappingSpaceToCylinderFiber v' w'),
+    ← hasSimplicialHomotopyInverse_terminal_from_iff_of_simplicialHomotopyEquiv
+      ((categoricalEquivalences_iff_hasSimplicialHomotopyInverse_of_kan _).1 hcmp)]
+
+/-- **HTT Remark 5.2.8.2**, from fillers to orthogonality. If every square from `f` to `g` has a
+contractible space of fillers, then `f` is left orthogonal to `g`. The orthogonality test uses
+the square built from the two original triangles over each pair of vertices of the iterated
+slice. The converse and the equivalence are in `Chapter5/OrthogonalityFillerSpaces`. -/
+theorem isOrthogonal_of_contractible_squareExtensionFiber {C : SSet.{u}} [C.Quasicategory]
+    {f g : (Δ[1] : SSet.{u}) ⟶ C}
+    (h : ∀ σ : (squareExtensionBoundary : SSet.{u}) ⟶ C,
+      SSet.ι₀ ≫ squareExtensionBoundaryIso.hom ≫ σ = f →
+      SSet.ι₁ ≫ squareExtensionBoundaryIso.hom ≫ σ = g →
+      HasSimplicialHomotopyInverse (stdSimplex.isTerminalObj₀.from (squareExtensionFiber σ))) :
+    IsOrthogonal f g := by
+  intro y v w hv hw
+  let a := edgeSource f
+  let σ := doubleSliceSquare a y v w
+  have h₀ : SSet.ι₀ ≫ squareExtensionBoundaryIso.hom ≫ σ = f := by
+    rw [show σ = doubleSliceSquare a y v w from rfl, doubleSliceSquare,
+      Iso.hom_inv_id_assoc, horizontal0_glue, doubleSliceSquareTriangle, underOverFrame_leftEdge,
+      hv, edgeToUndercategoryVertex, Equiv.apply_symm_apply, Iso.inv_hom_id_assoc]
+  have h₁ : SSet.ι₁ ≫ squareExtensionBoundaryIso.hom ≫ σ = g := by
+    rw [show σ = doubleSliceSquare a y v w from rfl, doubleSliceSquare,
+      Iso.hom_inv_id_assoc, horizontal1_glue, doubleSliceSquareTriangle, underOverFrame_rightEdge,
+      hw]
+  exact (rightMappingSpace_contractible_iff_squareExtensionFiber a y v w).2 (h σ h₀ h₁)
+
+/-- The converse orthogonality test: every square from an edge in the left class to an edge in
+the right class has a contractible strict extension fiber. -/
 theorem orthogonal_of_trivialKanFibrations_factorizationLongEdge
     {C : SSet.{u}} [C.Quasicategory] {SL SR : Edges C}
     (sL : EdgeClassStableUnderEquivalence SL) (sR : EdgeClassStableUnderEquivalence SR)
     (hL : ∀ e : I ⟶ C, IsEquivalenceEdge e → e ∈ SL)
     (hR : ∀ e : I ⟶ C, IsEquivalenceEdge e → e ∈ SR)
     (hp : trivialKanFibrations (factorizationLongEdge SL SR))
-    {f g : I ⟶ C} (hf : f ∈ SL) (hg : g ∈ SR) : IsOrthogonal f g := by
-  intro y v w hv hw
-  let a := edgeSource f
-  let σ := doubleSliceSquare a y v w
-  have h₀ : squareTop ≫ squareExtensionBoundaryIso.hom ≫ σ = f := by
-    rw [show σ = doubleSliceSquare a y v w from rfl, doubleSliceSquare,
-      Iso.hom_inv_id_assoc, horizontal0_glue, doubleSliceSquareTriangle, underOverFrame_leftEdge,
-      hv, edgeToUndercategoryVertex, Equiv.apply_symm_apply, Iso.inv_hom_id_assoc]
-  have h₁ : squareBottom ≫ squareExtensionBoundaryIso.hom ≫ σ = g := by
-    rw [show σ = doubleSliceSquare a y v w from rfl, doubleSliceSquare,
-      Iso.hom_inv_id_assoc, horizontal1_glue, doubleSliceSquareTriangle, underOverFrame_rightEdge, hw]
-  have h := contractible_squareExtensionFiber_of_factorizationLongEdge sL sR hL hR hp σ
-    (h₀.symm ▸ hf) (h₁.symm ▸ hg)
-  obtain ⟨hcmp, hkan⟩ := squareExtensionFiber_comparison σ
-  let : (squareExtensionFiber σ).KanComplex := hkan
-  let : (squareExtensionSlice σ).Quasicategory := squareExtensionSlice_quasicategory σ
-  let : (squareExtensionMappingSpace σ).KanComplex := leftMappingSpace_kanComplex _ _
-  have hmap : HasSimplicialHomotopyInverse (stdSimplex.isTerminalObj₀.from (squareExtensionMappingSpace σ)) :=
-    (hasSimplicialHomotopyInverse_terminal_from_iff_of_simplicialHomotopyEquiv
-      ((categoricalEquivalences_iff_hasSimplicialHomotopyInverse_of_kan _).1 hcmp)).1 h
-  let v' := squareExtensionSliceVertex σ 0
-  let w' := squareExtensionSliceVertex σ 1
-  let : (cylinderMappingFiber v' w').KanComplex := cylinderMappingFiber_kanComplex _ _
-  let : (LeanFormalizations.Quasicategories.rightMappingSpace v' w').KanComplex :=
-    LeanFormalizations.Quasicategories.rightMappingSpace_kanComplex _ _
-  have hc := (hasSimplicialHomotopyInverse_terminal_from_iff_of_simplicialHomotopyEquiv
-    (hasSimplicialHomotopyInverse_leftMappingSpaceToCylinderFiber v' w')).1 hmap
-  have hr := (hasSimplicialHomotopyInverse_terminal_from_iff_of_simplicialHomotopyEquiv
-    (hasSimplicialHomotopyInverse_rightMappingSpaceToCylinderFiber v' w')).2 hc
-  let : (underPoint a).Quasicategory := quasicategory_simplicialUndercategory _
-  let : (underOverPoint y).Quasicategory := quasicategory_simplicialOvercategory _
-  let : (HigherToposTheory.rightMappingSpace v w).KanComplex := HigherToposTheory.rightMappingSpace_kanComplex _ _
-  let : (HigherToposTheory.rightMappingSpace v' w').KanComplex := HigherToposTheory.rightMappingSpace_kanComplex _ _
-  let e := doubleSliceSquareIso a y v w
-  let r : HigherToposTheory.rightMappingSpace v w ≅ HigherToposTheory.rightMappingSpace v' w' :=
-    rightMappingSpaceIso_of_iso e (doubleSliceSquareIso_vertex a y v w 0)
-      (doubleSliceSquareIso_vertex a y v w 1)
-  let R := r ≪≫ HigherToposTheory.rightMappingSpaceIso v' w'
-  exact (hasSimplicialHomotopyInverse_terminal_from_iff_of_simplicialHomotopyEquiv
-    (hasSimplicialHomotopyInverse_of_isIso R.hom)).2 hr
+    {f g : I ⟶ C} (hf : f ∈ SL) (hg : g ∈ SR) : IsOrthogonal f g :=
+  isOrthogonal_of_contractible_squareExtensionFiber fun σ hσf hσg ↦
+    contractible_squareExtensionFiber_of_factorizationLongEdge sL sR hL hR hp σ
+      (hσf.symm ▸ hf) (hσg.symm ▸ hg)
 
 /-- **HTT Proposition 5.2.8.17.** For classes stable under equivalence in the arrow
 quasicategory and containing all equivalence edges, the factorization-system condition

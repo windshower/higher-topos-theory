@@ -3,7 +3,8 @@ module
 import HigherToposTheory.Chapter1.CategoricalEquivalenceClosure
 import HigherToposTheory.Chapter2.Bifibrations
 import HigherToposTheory.Chapter2.MinimalInnerFibrations
-import HigherToposTheory.Chapter3.CartesianCocartesianKanBase
+import HigherToposTheory.Chapter3.CartesianModelOppositeKanBase
+import HigherToposTheory.Chapter4.CategoricalEquivalenceApplications
 import LeanFormalizations.Quasicategories.EquivalenceCoreUniversalProperty
 
 open CategoryTheory CartesianMonoidalCategory HomotopicalAlgebra MonoidalCategory
@@ -88,6 +89,38 @@ example : fiberEdge ≫ projection = SSet.const coherentIso.x₀ ∧
     fun hm ↦ fiberEdge_not_equivalence ((isCartesianEdge_iff_invStruct_of_kanBase projection _).1 hm)
   exact ⟨lift_snd _ _, h, fun hc ↦ h
     ((mem_natural_iff_isCocartesianEdge_of_kanBase projection_cartesian _).2 hc)⟩
+
+private abbrev markedBaseEdge : MarkedSSetOver J :=
+  Over.mk ((sharpHomEquiv _ _).symm baseEdge : stdSimplexFinalEdgeMarked 0 ⟶ sharp.obj J)
+
+private abbrev markedEndpoint : MarkedSSetOver J :=
+  Over.mk (lastHornInclusion 0 ≫ markedBaseEdge.hom)
+
+private def markedEndpointInclusion : markedEndpoint ⟶ markedBaseEdge :=
+  Over.homMk (lastHornInclusion 0) rfl
+
+private abbrev finalHornVertex :
+    (Δ[0] : SSet.{0}) ⟶ (Λ[1, (1 : Fin 2)] : SSet.{0}) :=
+  SSet.horn.ι (1 : Fin 2) 0 (by decide)
+
+-- The original marked endpoint map is a weak equivalence after opposition
+-- over the nonterminal Kan base. The actual opposite map fails the marked
+-- anodyne test, and its source lies over the specified opposed endpoint.
+example :
+    IsCartesianEquivalence ((oppositeOver J).map markedEndpointInclusion) ∧
+      ¬ markedAnodyne (((oppositeOver J).map markedEndpointInclusion).left) ∧
+      SSet.opFunctor.map finalHornVertex ≫ ((oppositeOver J).obj markedEndpoint).hom.hom =
+        SSet.opFunctor.map (SSet.const coherentIso.x₁) := by
+  refine ⟨(isCartesianEquivalence_oppositeOver_iff_of_kanComplex markedEndpointInclusion).2
+    (isCartesianEquivalence_of_markedAnodyne _ (markedAnodyne_lastHornInclusion 0)),
+    not_markedAnodyne_oppositeFunctor_map_lastHornInclusion_zero, ?_⟩
+  change SSet.opFunctor.map finalHornVertex ≫
+    (SSet.opFunctor.map (Λ[1, (1 : Fin 2)].ι ≫ baseEdge) ≫ 𝟙 J.op) = _
+  rw [Category.comp_id, ← SSet.opFunctor.map_comp, ← Category.assoc, SSet.horn.ι_ι]
+  congr 1
+  apply SSet.yonedaEquiv.injective
+  rw [baseEdge, stdSimplex.δ_comp_yonedaEquiv_symm, coherentIso.hom.tgt_eq,
+    SSet.yonedaEquiv_const, Equiv.apply_symm_apply]
 
 end
 

@@ -81,16 +81,18 @@ private theorem uncurry_app_vertex {B C D : SSet.{u+1}} (f : C ⟶ (ihom B).obj 
   rw [ht] at h
   exact h.symm
 
-private theorem small_fixed_presheaf_cones (A : SSet.{u}) (X : (printedPresheaves A) _⦋0⦌)
-    (n : ℕ) (b : (Δ[n] : SSet.{u+1}) ⟶ (SSet.uliftFunctor.{u+1,u}).obj A) :
+/-- Presheaf cones with both restrictions fixed have small types of labels,
+even though the collection of all presheaves occupies the successor universe. -/
+theorem small_fixed_presheaf_cones (A : SSet.{u}) (X : (printedPresheaves A) _⦋0⦌)
+    (n : ℕ) (b : (Δ[n] : SSet.{u+1}) ⟶ printedPresheaves A) :
     Small.{u} {c : simplicialRightCone (Δ[n] : SSet.{u+1}) ⟶ printedPresheaves A //
-      simplicialRightConeDiagram.app (Δ[n] : SSet.{u+1}) ≫ c = b ≫ printedYonedaEmbedding A ∧
+      simplicialRightConeDiagram.app (Δ[n] : SSet.{u+1}) ≫ c = b ∧
       simplicialRightConePoint.app (Δ[n] : SSet.{u+1}) ≫ c = SSet.const X} := by
   classical
   let K := simplicialRightCone (Δ[n] : SSet.{u+1})
   let O := (SSet.uliftFunctor.{u+1,u}).obj A.op
   let Q := {c : K ⟶ printedPresheaves A //
-    simplicialRightConeDiagram.app (Δ[n] : SSet.{u+1}) ≫ c = b ≫ printedYonedaEmbedding A ∧
+    simplicialRightConeDiagram.app (Δ[n] : SSet.{u+1}) ≫ c = b ∧
     simplicialRightConePoint.app (Δ[n] : SSet.{u+1}) ≫ c = SSet.const X}
   by_cases hQ : Nonempty Q
   · let c₀ := Classical.choice hQ
@@ -137,7 +139,7 @@ theorem printedYonedaDensityIndex_degreewiseSmall (A : SSet.{u}) (X : (printedPr
   let : Small.{u} (U _⦋n⦌) :=
     small_of_injective (ULift.down_injective : Function.Injective
       (ULift.down : ULift.{u+1} (A _⦋n⦌) → A _⦋n⦌))
-  let (b : U _⦋n⦌) : Small.{u} (E b) := small_fixed_presheaf_cones A X n (SSet.yonedaEquiv.symm b)
+  let (b : U _⦋n⦌) : Small.{u} (E b) := small_fixed_presheaf_cones A X n (SSet.yonedaEquiv.symm b ≫ J)
   let encode (z : K _⦋n⦌) : Σ b, E b := by
     let az : Q ⟶ K := SSet.yonedaEquiv.symm z
     let b := (pullback.snd π J).app (op ⦋n⦌) z

@@ -10,6 +10,7 @@ import Mathlib.CategoryTheory.WithTerminal.FinCategory
 import HigherToposTheory.Chapter1.RebasedArrowColimits
 import all HigherToposTheory.Chapter1.RelativeCellTree
 import HigherToposTheory.Chapter1.RetractsOfCompactPushouts
+import HigherToposTheory.Chapter1.RootedSingleCellPresentation
 import all HigherToposTheory.Chapter1.SmallObjectPreservation
 import Mathlib.CategoryTheory.Presentable.Comma
 
@@ -302,22 +303,15 @@ theorem exists_compactPushoutSequence [IsCardinalAccessibleCategory.{w} C κ]
     Nonempty (CompactPushoutSequence S κ (Under.mk f)) := by
   have hA (a : G.toSet) : IsCardinalPresentable a.val.left κ := (hcompact _ a.property).2.1
   have hB (a : G.toSet) : IsCardinalPresentable a.val.right κ := (hcompact _ a.property).2.2
-  let data := smallObjectFactorization G κ hA
-  let a := Arrow.mk f
-  let sq : CommSq (data.i.app a) f (data.p.app a) (𝟙 Y) :=
-    ⟨(data.fac_app (f := a)).trans (Category.comp_id f).symm⟩
   rw [← hG] at hf
-  let := weakSaturation_le_llp_rlp G _ hf _ (data.hp a)
-  let P := smallObjectPresentation G κ hA hB a
-  let sectionMap : Under.mk f ⟶ Under.mk (data.i.app a) := Under.homMk sq.lift sq.fac_left
-  let retraction : Under.mk (data.i.app a) ⟶ Under.mk f :=
-    Under.homMk (data.p.app a) (data.fac_app (f := a))
+  let baseRetract := smallObjectUnderRetract G κ hA hf
+  let P := smallObjectPresentation G κ hA hB (Arrow.mk f)
   let r : Retract (Under.mk f) (colimit (restrict P.tree.diagram Set.univ)) :=
-    { i := sectionMap ≫ P.iso.inv
-      r := P.iso.hom ≫ retraction
+    { i := baseRetract.i ≫ P.iso.inv
+      r := P.iso.hom ≫ baseRetract.r
       retract := by
         rw [Category.assoc, Iso.inv_hom_id_assoc]
-        exact Under.UnderMorphism.ext sq.fac_right }
+        exact baseRetract.retract }
   let e := r.r ≫ r.i
   have he : e ≫ e = e := by
     change (r.r ≫ r.i) ≫ r.r ≫ r.i = _

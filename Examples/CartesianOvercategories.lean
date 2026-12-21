@@ -1,5 +1,6 @@
 import HigherToposTheory.Chapter2.CartesianOvercategories
 import HigherToposTheory.Chapter2.CocartesianEdges
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-! HTT Propositions 2.4.3.1 and 2.4.3.2 on concrete witnesses. The
 shared module `CocartesianInverseEdges`, used for the coCartesian fibration `Δ[1] ⟶ Δ[0]`, is not
@@ -40,14 +41,6 @@ theorem isCocartesianFibration_toPoint : IsCocartesianFibration toPoint.{u} :=
     (LeanFormalizations.Quasicategories.cocartesianFibrations_of_isTerminal _
       stdSimplex.isTerminalObj₀)
 
-private theorem noDescendingEdge {a b : (Δ[1] : SSet.{u}) _⦋0⦌} (e : Edge a b)
-    (ha : a 0 = 1) (hb : b 0 = 0) : False := by
-  have hs : e.edge 0 = 1 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.src_eq).trans ha
-  have ht : e.edge 1 = 0 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.tgt_eq).trans hb
-  have le : e.edge 0 ≤ e.edge 1 := stdSimplex.monotone_apply e.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
-
 -- The edge `0 ⟶ 1` is not an equivalence, so it is not Cartesian over the point
 -- (Remark 2.4.1.4 (∗)).
 theorem not_isCartesianEdge_toPoint_id : ¬ IsCartesianEdge toPoint.{u} (𝟙 (Δ[1] : SSet.{u})) := by
@@ -56,7 +49,7 @@ theorem not_isCartesianEdge_toPoint_id : ¬ IsCartesianEdge toPoint.{u} (𝟙 (�
   have hf : yonedaEquiv.symm f.edge = 𝟙 (Δ[1] : SSet.{u}) := Equiv.symm_apply_apply _ _
   rw [← hf, isCartesianEdge_iff_isIso_homMk_of_isTerminal _ stdSimplex.isTerminalObj₀] at h
   obtain ⟨I⟩ := (isIso_homMk_iff_nonempty_invStruct f).1 h
-  exact noDescendingEdge I.inv rfl rfl
+  exact stdSimplex_one_false_of_edge I.inv rfl rfl
 
 -- The edge `0 ⟶ 1` is not coCartesian over the point: the first outer horn with edges `0 ⟶ 1`
 -- and the degenerate edge at `0` has no filler in `Δ[1]`.

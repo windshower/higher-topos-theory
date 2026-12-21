@@ -60,11 +60,28 @@ example (a : Fin 1) :
       ((prefixIsColimit a).desc ((Set.principalSegIio a).cocone tree.diagram)).right :=
   tree.pushouts_stageDesc a (prefixIsColimit a)
 
-example : ¬ generators rootLeg := by
+private theorem rootLeg_not_mem : ¬ generators rootLeg := by
   intro h
   obtain ⟨i, hi⟩ := (MorphismProperty.ofHoms_iff _ _).1 h
   have hDomain : Bool = PEmpty.{1} := congrArg Arrow.left hi
   exact (hDomain ▸ false : PEmpty.{1}).elim
+
+/-- The actual strict-prefix map of the one-vertex tree is outside the generators. -/
+example (a : Fin 1) :
+    ¬ generators ((prefixIsColimit a).desc ((Set.principalSegIio a).cocone tree.diagram)).right := by
+  change ¬ generators ((prefixIsColimit a).desc ((Set.principalSegIio a).cocone diagram)).right
+  rw [stageDesc]
+  exact rootLeg_not_mem
+
+/-- The same tree obstructs pushout stability of the original class. -/
+example : ¬ generators.IsStableUnderCobaseChange := by
+  intro h
+  have hall := (CellTree.isStableUnderCobaseChange_iff_linearStageDesc_mem generators).1 h
+  have hm := hall (Fin 1) tree 0 (prefixIsColimit 0)
+  change generators
+    ((prefixIsColimit 0).desc ((Set.principalSegIio (0 : Fin 1)).cocone diagram)).right at hm
+  rw [stageDesc] at hm
+  exact rootLeg_not_mem hm
 
 example (b : Bool) : rootLeg b ≠ Sum.inr PUnit.unit := by
   simp [rootLeg]

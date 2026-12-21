@@ -143,7 +143,8 @@ def atPoint (X : SSet.{u}) {P : SSet.{u}} (a : point ⟶ P) : X ⟶ X ⊗ P :=
     atPoint X a ≫ (X ◁ j) = atPoint X (a ≫ j) := by
   simp only [atPoint, lift_whiskerLeft, Category.assoc]
 
-private def opPoint : point.{u} ⟶ point.{u}.op := (stdSimplex.opIso ⦋0⦌).inv
+/-- The isomorphism from the point `Δ[0]` to its opposite, as a map. -/
+def opPoint : point.{u} ⟶ point.{u}.op := (stdSimplex.opIso ⦋0⦌).inv
 
 private theorem twistedPoint_src : twistedPoint.{u} ≫ src point = opPoint :=
   (stdSimplex.isTerminalObj₀.isTerminalObj opFunctor).hom_ext _ _

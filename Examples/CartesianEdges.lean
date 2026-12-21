@@ -1,4 +1,5 @@
 import HigherToposTheory.Chapter2.LocallyCartesianFibrations
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-! Cartesian edges of HTT Definition 2.4.1.1. -/
 
@@ -74,14 +75,6 @@ example (i : Fin 2) :
     ((LeanFormalizations.Quasicategories.isCartesianEdge_iff_invStruct_of_isTerminal
       _ stdSimplex.isTerminalObj₀ _).2 ⟨Edge.InvStruct.invStructId _⟩)
 
-private theorem noDescendingEdge {a b : (Δ[1] : SSet.{u}) _⦋0⦌} (e : Edge a b)
-    (ha : a 0 = 1) (hb : b 0 = 0) : False := by
-  have hs : e.edge 0 = 1 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.src_eq).trans ha
-  have ht : e.edge 1 = 0 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.tgt_eq).trans hb
-  have le : e.edge 0 ≤ e.edge 1 := stdSimplex.monotone_apply e.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
-
 -- The nondegenerate edge `0 → 1` is not Cartesian: it has no inverse.
 example : ¬ IsPCartesianEdge toPoint.{u} (𝟙 (Δ[1] : SSet.{u})) := by
   intro h
@@ -90,7 +83,7 @@ example : ¬ IsPCartesianEdge toPoint.{u} (𝟙 (Δ[1] : SSet.{u})) := by
   rw [← hf] at h
   obtain ⟨I⟩ := (LeanFormalizations.Quasicategories.isCartesianEdge_iff_invStruct_of_isTerminal
     _ stdSimplex.isTerminalObj₀ f).1 ((isCartesianEdge_iff_shared _ _).1 h)
-  exact noDescendingEdge I.inv rfl rfl
+  exact stdSimplex_one_false_of_edge I.inv rfl rfl
 
 end
 

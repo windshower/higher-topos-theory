@@ -1,5 +1,6 @@
 import HigherToposTheory.Chapter2.LocallyCartesianConsequences
 import LeanFormalizations.Quasicategories.CartesianTriangleCounterexample
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-! HTT Corollary 2.4.2.10, Proposition 2.4.2.11 and Remarks 2.4.2.13 and 2.4.2.14 on concrete
 witnesses. The shared counterexample module is not imported by the
@@ -40,14 +41,6 @@ theorem isCartesianFibration_toPoint : IsCartesianFibration toPoint.{u} := by
 private abbrev hpLoc : IsLocallyCartesianFibration toPoint.{u} :=
   isCartesianFibration_toPoint.isLocallyCartesianFibration
 
-private theorem noDescendingEdge {a b : (Δ[1] : SSet.{u}) _⦋0⦌} (e : Edge a b)
-    (ha : a 0 = 1) (hb : b 0 = 0) : False := by
-  have hs : e.edge 0 = 1 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.src_eq).trans ha
-  have ht : e.edge 1 = 0 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.tgt_eq).trans hb
-  have le : e.edge 0 ≤ e.edge 1 := stdSimplex.monotone_apply e.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
-
 -- The nondegenerate edge `0 ⟶ 1` is not an equivalence, so it is not Cartesian over the point
 -- (Remark 2.4.1.4 (∗)), and not locally Cartesian (Proposition 2.4.2.8 (1) ⇒ (3)).
 theorem not_isLocallyCartesianEdge_toPoint_id :
@@ -58,7 +51,7 @@ theorem not_isLocallyCartesianEdge_toPoint_id :
   have hf : yonedaEquiv.symm f.edge = 𝟙 (Δ[1] : SSet.{u}) := Equiv.symm_apply_apply _ _
   rw [← hf, isCartesianEdge_iff_isIso_homMk_of_isTerminal _ stdSimplex.isTerminalObj₀] at h
   obtain ⟨I⟩ := (isIso_homMk_iff_nonempty_invStruct f).1 h
-  exact noDescendingEdge I.inv rfl rfl
+  exact stdSimplex_one_false_of_edge I.inv rfl rfl
 
 /-! ### Corollary 2.4.2.10 -/
 

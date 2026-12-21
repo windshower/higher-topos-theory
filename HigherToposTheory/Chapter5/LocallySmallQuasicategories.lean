@@ -521,7 +521,9 @@ private theorem essentiallySmallSpace_iso {X Y : SSet.{u}} (i : X ≅ Y)
   exact ⟨K, hs, hk, f ≫ i.hom, simplicialGeometricWeakEquivalences.comp_mem _ _ hf
     (simplicialGeometricWeakEquivalences.of_isIso i.hom)⟩
 
-private theorem essentiallySmall_rightMappingSpace
+/-- Every right mapping space in an essentially small quasicategory admits a
+small Kan model at the same universe bound. -/
+theorem essentiallySmall_rightMappingSpace
     (hC : IsEssentiallySmallQuasicategory.{v} C) (x y : C _⦋0⦌) :
     IsEssentiallySmallSpace.{v} (rightMappingSpace x y) := by
   obtain ⟨D, hd, hq, f, hf⟩ := hC

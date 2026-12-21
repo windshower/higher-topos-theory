@@ -102,7 +102,8 @@ private theorem range_le_arrowClassFullSubcategory {X : SSet.{u}}
   · exact (congrArg (arrowVertexEquiv X) (stdSimplex.yonedaEquiv_δ_comp e 0)) ▸ h 0
   · exact (congrArg (arrowVertexEquiv X) (stdSimplex.yonedaEquiv_δ_comp e 1)) ▸ h 1
 
-private theorem arrowClassTarget_innerFibration {X : SSet.{u}} [X.Quasicategory]
+/-- Target evaluation on the full subcategory spanned by the class is an inner fibration. -/
+theorem arrowClassTarget_innerFibration {X : SSet.{u}} [X.Quasicategory]
     (S : Set ((Δ[1] : SSet.{u}) ⟶ X)) : InnerFibration (arrowClassTarget S) :=
   (innerFibration_iff _).2 (SSet.innerFibrations.comp_mem _ _
     ((innerFibration_iff _).1 (innerFibration_fullSubcategory_ι _))

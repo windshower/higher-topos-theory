@@ -2,6 +2,7 @@ module
 
 public import HigherToposTheory.Chapter1.SimplicialGeometricEnrichment
 public import HigherToposTheory.Chapter1.SimplicialOrdinaryAction
+import HigherToposTheory.Chapter1.LaxMonoidalPoints
 
 /-!
 # Ordinary action of geometric simplicial enrichment
@@ -12,7 +13,7 @@ The image of the standard point `Δ[0]` is canonically isomorphic to the
 monoidal unit of the geometric localization. Under this isomorphism, the
 pairing from the component category agrees with the pairing defined by the
 localization's monoidal structure. The unit and tensor coherence calculation
-uses the proof pattern of the [topological criterion](https://github.com/higher-category-formalization/higher-topos-theory/pull/116).
+is `unitPoint_tensorHom_comp_μ`.
 -/
 
 public section
@@ -54,13 +55,6 @@ private theorem const_pair {X Y : SSet.{u}} (x : X _⦋0⦌) (y : Y _⦋0⦌) :
   · simp only [Category.assoc, tensorHom_snd, leftUnitor_inv_snd_assoc]
     rfl
 
-private theorem localized_monoidal_pair {X Y : SSet.{u}} (p : 𝟙_ SSet.{u} ⟶ X)
-    (q : 𝟙_ SSet.{u} ⟶ Y) :
-    (λ_ (𝟙_ H)).inv ≫ ((ε L ≫ (L).map p) ⊗ₘ (ε L ≫ (L).map q)) ≫ μ L X Y =
-      ε L ≫ (L).map ((λ_ (𝟙_ SSet.{u})).inv ≫ (p ⊗ₘ q)) := by
-  rw [← tensorHom_comp_tensorHom, Category.assoc, μ_natural, ε_tensorHom_comp_μ_assoc,
-    leftUnitor_naturality_assoc, Iso.inv_hom_id_assoc, Functor.map_comp]
-
 /-- Transporting the point pairing across the localization's unit comparison
 gives the pairing defined by its tensor comparison. -/
 theorem simplicialGeometricUnitPointEquiv_pair {X Y : SSet.{u}} (p : (L).obj Δ[0] ⟶ (L).obj X)
@@ -75,7 +69,7 @@ theorem simplicialGeometricUnitPointEquiv_pair {X Y : SSet.{u}} (p : (L).obj Δ[
   rw [localizedSimplexProduct_symm_mk, localizedSimplexEquiv_mk L ⦋0⦌ (X := X ⊗ Y) (x, y),
     unitPointEquiv_const (X := X ⊗ Y) (x, y)]
   simp only [localizedSimplexEquiv_mk, unitPointEquiv_const]
-  rw [localized_monoidal_pair, const_pair x y]
+  rw [unitPoint_tensorHom_comp_μ, const_pair x y]
 
 private theorem unitPointEquiv_postcomp {X Y : SSet.{u}} (p : (L).obj Δ[0] ⟶ (L).obj X)
     (f : X ⟶ Y) :
@@ -92,6 +86,12 @@ variable {C : Type v} {D : Type w} [EnrichedCategory SSet.{u} C] [EnrichedCatego
 def geometricHomEquiv (x y : C) :
     (of.{u} x ⟶ of.{u} y) ≃ (𝟙_ H ⟶ (L).obj (x ⟶[SSet.{u}] y)) :=
   (localizedHomEquiv L x y).trans (simplicialGeometricUnitPointEquiv _)
+
+/-- An original vertex compares to its actual localized map from the tensor unit. -/
+theorem geometricHomEquiv_homMk {x y : C} (a : (x ⟶[SSet.{u}] y) _⦋0⦌) :
+    geometricHomEquiv x y (homMk a) = ε L ≫ (L).map (SSet.const a) := by
+  change simplicialGeometricUnitPointEquiv _ (localizedHomEquiv L x y (homMk a)) = _
+  rw [localizedHomEquiv_homMk, SSet.yonedaEquiv_symm_zero, unitPointEquiv_const]
 
 /-- The ordinary identity maps to the identity of the transported enrichment. -/
 theorem geometricHomEquiv_id (x : C) :

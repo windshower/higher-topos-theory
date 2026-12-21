@@ -3,6 +3,7 @@ module
 import all HigherToposTheory.Chapter5.FunctorFactorizationSystem
 import all HigherToposTheory.Chapter5.FullFactorizationSystem
 import LeanFormalizations.Quasicategories.CategoricalInverses
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 open CategoryTheory MonoidalClosed CartesianMonoidalCategory SSet
 open LeanFormalizations.Quasicategories HigherToposTheory
@@ -43,11 +44,7 @@ private theorem not_equivalence_id_interval : ¬ IsEquivalenceEdge (𝟙 I) := b
   intro h
   let f := Edge.mk' (SSet.yonedaEquiv (𝟙 I))
   obtain ⟨i⟩ := (isIso_homMk_iff_nonempty_invStruct f).1 h
-  have hs : i.inv.edge 0 = 1 := congrArg (fun z : I _⦋0⦌ ↦ z 0) i.inv.src_eq
-  have ht : i.inv.edge 1 = 0 := congrArg (fun z : I _⦋0⦌ ↦ z 0) i.inv.tgt_eq
-  have le : i.inv.edge 0 ≤ i.inv.edge 1 := stdSimplex.monotone_apply i.inv.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
+  exact stdSimplex_one_false_of_edge i.inv rfl rfl
 
 /-- On the interval, the edge from the constant zero diagram to the identity diagram
 evaluates to an equivalence at zero and to the noninvertible interval edge at one.

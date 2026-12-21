@@ -1,5 +1,6 @@
 import HigherToposTheory.Chapter2.Bifibrations
 import HigherToposTheory.Chapter2.BifibrationOpposite
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-! HTT Definition 2.4.7.2, Remark 2.4.7.4 and Lemma 2.4.7.5 on concrete witnesses.
 
@@ -95,14 +96,6 @@ example {L R S T : SSet.{u}} [S.Quasicategory] [T.Quasicategory] {f : L ⟶ S} {
 
 /-! ### A non-Cartesian edge -/
 
-private theorem noDescendingEdge {a b : (Δ[1] : SSet.{u}) _⦋0⦌} (e : Edge a b)
-    (ha : a 0 = 1) (hb : b 0 = 0) : False := by
-  have hs : e.edge 0 = 1 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.src_eq).trans ha
-  have ht : e.edge 1 = 0 := (congrArg (fun z : Δ[1] _⦋0⦌ ↦ z 0) e.tgt_eq).trans hb
-  have le : e.edge 0 ≤ e.edge 1 := stdSimplex.monotone_apply e.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
-
 /-- The edge `(0 ⟶ 1, id)` of `Δ¹ × Δ⁰`. -/
 abbrev edgeOneZero : (Δ[1] : SSet.{u}) ⟶ Δ[1] ⊗ Δ[0] :=
   lift (𝟙 _) (stdSimplex.isTerminalObj₀.from _)
@@ -114,7 +107,7 @@ theorem not_isCartesianEdge_edgeOneZero :
   rw [(isBifibration_id _ _).isCartesianEdge_snd_iff, Category.id_comp, lift_fst]
   intro h
   obtain ⟨I⟩ := (isIso_homMk_iff_nonempty_invStruct _).1 h
-  exact noDescendingEdge I.inv rfl rfl
+  exact stdSimplex_one_false_of_edge I.inv rfl rfl
 
 -- The degenerate edge at the vertex `(0, ∗)` is Cartesian, being quasi-Cartesian.
 example : IsCartesianEdge (𝟙 ((Δ[1] : SSet.{u}) ⊗ Δ[0]) ≫ snd _ _)

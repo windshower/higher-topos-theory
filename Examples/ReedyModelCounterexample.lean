@@ -1,7 +1,8 @@
 module
 
 import HigherToposTheory.Chapter1.ModelCategoryAxioms
-import HigherToposTheory.Chapter1.ReedyCategory
+import HigherToposTheory.Chapter1.ReedyOpposite
+import HigherToposTheory.Chapter1.ReedySieveColimitComparison
 import Mathlib.CategoryTheory.Comma.Over.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
@@ -336,6 +337,172 @@ theorem not_injective_fibration :
   ⟨matchingByArrow_epi, matchingByEndpoint_epi,
     fun h ↦ noLiftingProperty (h emptyToTerminal
       (fun j ↦ ⟨emptyToTerminal_objectwiseMono j, emptyToTerminal_printedW j⟩))⟩
+
+section SieveComparison
+
+open Opposite
+
+private abbrev rightReedy : ReedyCategory Jᵒᵖ := reedy.op
+private abbrev RightSlice := rightReedy.RightSlice (op star)
+
+private def sliceDegree (a : RightSlice) : ℕ := Multiplicative.toAdd a.hom.hom.unop
+
+private def sliceVertex (n : ℕ) : RightSlice :=
+  Over.mk ⟨Quiver.Hom.op (X := star) (Y := star) (Multiplicative.ofAdd n), trivial⟩
+
+private theorem sliceHom_degree {a b : RightSlice} (g : a ⟶ b) :
+    sliceDegree b + Multiplicative.toAdd g.left.hom.unop = sliceDegree a := by
+  have e := congrArg (fun m ↦ Multiplicative.toAdd m.hom.unop) (Over.w g)
+  change Multiplicative.toAdd g.left.hom.unop + sliceDegree b = sliceDegree a at e
+  simpa only [Nat.add_comm] using e
+
+private def sliceHomOfLE {a b : RightSlice} (h : sliceDegree b ≤ sliceDegree a) : a ⟶ b := by
+  let f : a.left ⟶ b.left :=
+    ⟨(show b.left.obj.unop ⟶ a.left.obj.unop from
+      Multiplicative.ofAdd (sliceDegree a - sliceDegree b)).op, trivial⟩
+  refine Over.homMk f (WideSubcategory.hom_ext rightReedy.right ?_)
+  apply Quiver.Hom.unop_inj
+  apply Multiplicative.toAdd.injective
+  change (sliceDegree a - sliceDegree b) + sliceDegree b = sliceDegree a
+  exact Nat.sub_add_cancel h
+
+private theorem sliceHom_eq {a b : RightSlice} (g g' : a ⟶ b) : g = g' := by
+  apply Over.OverMorphism.ext
+  apply WideSubcategory.hom_ext rightReedy.right
+  apply Quiver.Hom.unop_inj
+  apply Multiplicative.toAdd.injective
+  have h := sliceHom_degree g
+  have h' := sliceHom_degree g'
+  omega
+
+private abbrev allRight : ObjectProperty RightSlice := ⊤
+private def positiveRight : ObjectProperty RightSlice := fun a ↦ 0 < sliceDegree a
+private theorem positiveRight_sieve : ReedyCategory.IsRightSieve positiveRight := by
+  intro a b g hb
+  have e := sliceHom_degree g
+  change 0 < sliceDegree b at hb
+  change 0 < sliceDegree a
+  omega
+
+private abbrev zeroRight : allRight.FullSubcategory := ⟨sliceVertex 0, trivial⟩
+private abbrev oneRight : positiveRight.FullSubcategory := ⟨sliceVertex 1, Nat.zero_lt_one⟩
+private theorem inclusionPositive (a : RightSlice) (_ : positiveRight a) : allRight a := trivial
+
+private def positiveTerminal : IsTerminal oneRight :=
+  IsTerminal.ofUniqueHom
+    (fun a ↦ ObjectProperty.homMk (sliceHomOfLE a.property))
+    (fun _a _g ↦ ObjectProperty.hom_ext _ (sliceHom_eq _ _))
+
+private def constantGeneratorAction : Jᵒᵖ ⥤ Type where
+  obj _ := Bool
+  map f := ↾fun b ↦ if Multiplicative.toAdd f.unop = 0 then b else false
+  map_id _ := rfl
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro b
+    change (if Multiplicative.toAdd f.unop + Multiplicative.toAdd g.unop = 0 then b else false) =
+      (if Multiplicative.toAdd g.unop = 0 then
+        (if Multiplicative.toAdd f.unop = 0 then b else false) else false)
+    by_cases hf : Multiplicative.toAdd f.unop = 0 <;>
+      by_cases hg : Multiplicative.toAdd g.unop = 0 <;> simp [hf, hg]
+
+private abbrev emptyRight : Jᵒᵖ ⥤ Type := (Functor.const _).obj PEmpty
+private def emptyToAction : emptyRight ⟶ constantGeneratorAction where
+  app _ := ↾PEmpty.elim
+  naturality _ _ _ := Types.isInitialPEmpty.hom_ext _ _
+
+private def emptyCocone (I : ObjectProperty RightSlice) :
+    Cocone (ReedyCategory.rightSieveDiagram emptyRight I) :=
+  { pt := PEmpty
+    ι :=
+      { app := fun _ ↦ 𝟙 _
+        naturality := fun _ _ _ ↦ Types.isInitialPEmpty.hom_ext _ _ } }
+
+private def emptyCoconeIsColimit (I : ObjectProperty RightSlice) :
+    IsColimit (emptyCocone I) :=
+  { desc := fun _ ↦ ↾PEmpty.elim
+    fac := fun _ _ ↦ Types.isInitialPEmpty.hom_ext _ _
+    uniq := fun _ _ _ ↦ Types.isInitialPEmpty.hom_ext _ _ }
+
+private noncomputable def emptyColimit (I : ObjectProperty RightSlice) :
+    IsInitial (colimit (ReedyCategory.rightSieveDiagram emptyRight I)) :=
+  Types.isInitialPEmpty.ofIso
+    ((emptyCoconeIsColimit I).coconePointUniqueUpToIso (colimit.isColimit _))
+
+private theorem allRelativeLatchingTrivial (x : Jᵒᵖ) :
+    trivialCofibrations Type (rightReedy.relativeLatchingMap emptyToAction x) := by
+  have hx : x = op star := Subsingleton.elim _ _
+  subst x
+  let T := rightReedy.latchingObjects (op star)
+  let g : colimit (ReedyCategory.rightSieveDiagram constantGeneratorAction T) ⟶ PEmpty :=
+    colimit.desc _
+      { pt := PEmpty
+        ι :=
+          { app := fun a ↦ (a.property (Subsingleton.elim _ _)).elim
+            naturality := fun a _ _ ↦ (a.property (Subsingleton.elim _ _)).elim } }
+  let toEmpty : pushout (rightReedy.latchingMap emptyRight (op star))
+      (ReedyCategory.rightSieveColimitMap emptyToAction T) ⟶ PEmpty :=
+    pushout.desc (𝟙 _) g ((emptyColimit T).hom_ext _ _)
+  exact ⟨(mono_iff_injective _).2 (fun a _ _ ↦ (toEmpty a).elim), trivial⟩
+
+private noncomputable def oneLeg :
+    Bool ⟶ pushout (ReedyCategory.rightSieveInclusionMap emptyRight inclusionPositive)
+      (ReedyCategory.rightSieveColimitMap emptyToAction positiveRight) :=
+  colimit.ι (ReedyCategory.rightSieveDiagram constantGeneratorAction positiveRight) oneRight ≫ pushout.inr _ _
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem oneLeg_injective : Function.Injective oneLeg := by
+  let Q := ReedyCategory.rightSieveDiagram constantGeneratorAction positiveRight
+  let positiveDesc : colimit Q ⟶ Q.obj oneRight :=
+    colimit.desc Q
+      { pt := Q.obj oneRight
+        ι :=
+          { app := fun a ↦ Q.map (positiveTerminal.from a)
+            naturality := fun a b g ↦
+              (Q.map_comp g (positiveTerminal.from b)).symm.trans
+                ((congrArg Q.map (positiveTerminal.hom_ext _ _)).trans (Category.comp_id _).symm) } }
+  have hleg : colimit.ι Q oneRight ≫ positiveDesc = 𝟙 (Q.obj oneRight) := by
+    have hh : colimit.ι Q oneRight ≫ positiveDesc = Q.map (positiveTerminal.from oneRight) :=
+      colimit.ι_desc _ _
+    rw [hh, positiveTerminal.hom_ext (positiveTerminal.from oneRight) (𝟙 _), Q.map_id]
+  let r : pushout (ReedyCategory.rightSieveInclusionMap emptyRight inclusionPositive)
+      (ReedyCategory.rightSieveColimitMap emptyToAction positiveRight) ⟶ Bool :=
+    pushout.desc ((emptyColimit allRight).to Bool) positiveDesc
+      ((emptyColimit positiveRight).hom_ext _ _)
+  have h : oneLeg ≫ r = 𝟙 Bool := by
+    rw [oneLeg, Category.assoc, pushout.inr_desc, hleg]
+    rfl
+  exact fun a b e ↦ (types_congr_hom h a).symm.trans
+    ((congrArg r e).trans (types_congr_hom h b))
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem comparison_constant_on_one :
+    oneLeg ≫ ReedyCategory.rightSieveComparison emptyToAction inclusionPositive =
+      (↾fun _ : Bool ↦ false) ≫ colimit.ι (ReedyCategory.rightSieveDiagram constantGeneratorAction allRight) zeroRight := by
+  let Q := ReedyCategory.rightSieveDiagram constantGeneratorAction allRight
+  let g : (⟨sliceVertex 1, trivial⟩ : allRight.FullSubcategory) ⟶ zeroRight :=
+    ObjectProperty.homMk (sliceHomOfLE (show 0 ≤ 1 from Nat.zero_le 1))
+  have hg : Q.map g = (↾fun _ : Bool ↦ false) := rfl
+  rw [oneLeg, Category.assoc, ReedyCategory.rightSieveComparison, pushout.inr_desc,
+    ReedyCategory.rightSieveInclusionMap_ι, ← hg, colimit.w]
+
+/-- The original relative latching maps satisfy (WC), but the literal
+sieve comparison in the printed Lemma A.2.9.20 fails even to be a cofibration.
+The two distinguishable points contributed at the object 1 have the same
+image under the leg to the object 0. -/
+theorem printed_rightSieveComparison_counterexample :
+    ReedyCategory.IsRightSieve positiveRight ∧ ReedyCategory.IsRightSieve allRight ∧
+    (∀ a : RightSlice, allRight a →
+      trivialCofibrations Type (rightReedy.relativeLatchingMap emptyToAction a.left.obj)) ∧
+    ¬ cofibrations Type (ReedyCategory.rightSieveComparison emptyToAction inclusionPositive) := by
+  refine ⟨positiveRight_sieve, (fun {_ _} _ _ ↦ trivial), (fun a _ ↦ allRelativeLatchingTrivial a.left.obj), ?_⟩
+  intro h
+  have mono := (mono_iff_injective _).1 h
+  have same := (types_congr_hom comparison_constant_on_one true).trans
+    (types_congr_hom comparison_constant_on_one false).symm
+  exact Bool.noConfusion (oneLeg_injective (mono same))
+
+end SieveComparison
 
 end SetModel
 

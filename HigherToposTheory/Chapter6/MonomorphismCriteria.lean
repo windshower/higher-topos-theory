@@ -43,14 +43,12 @@ Vertices of `Fun(Δ¹, C)` are read as arrows through `arrowVertexEquiv`. The he
 `isEquivalenceEdge_comp_arrowEndpoint_zero` reads the square of an edge of `Fun(Δ¹, C)` in the
 homotopy category through its two triangles.
 
-The minimum map `MonomorphismCriteria.squareMin` restates the private `intervalMin` of
-`Chapter5/FullFactorizationSystem`, which a public definition cannot use. The two triangles of the
+The minimum map `MonomorphismCriteria.squareMin` is the shared `intervalMin` of
+`Chapter5/FactorizationHelpers` (`squareMin_eq_intervalMin`, by `rfl`). The two triangles of the
 square are compared with those of `selfPullbackCone` through the private triangle lemmas of
 `Chapter6/ArrowPullbacks`. These, `uncurry_arrowVertexEquiv_symm` (`Chapter6/UniversalColimits`),
 `isEquivalenceEdge_of_arrowEndpoints` (`Chapter5/FullFactorizationSystem`) and
-`stdSimplex_hom_ext` (`Chapter2/MinimalInnerFibrations`) are reused through `import all`. The
-private `isIso_homMk_of_edge_eq` (`Chapter5/FactorizationSystems`) is also used; it is visible
-because a module in the import closure imports that file with `import all`.
+`stdSimplex_hom_ext` (`Chapter2/MinimalInnerFibrations`) are reused through `import all`.
 -/
 
 public section
@@ -68,8 +66,7 @@ noncomputable section
 namespace MonomorphismCriteria
 
 /-- The minimum `Δ¹ ⊗ Δ¹ ⟶ Δ¹`, defined on simplices as the pointwise minimum of the two
-coordinates. It is the private `intervalMin` of `Chapter5/FullFactorizationSystem`, restated here
-because `minSquare` is a public definition. -/
+coordinates. It agrees with the shared `intervalMin` by `rfl` (`squareMin_eq_intervalMin`). -/
 @[expose] def squareMin : (Δ[1] : SSet.{u}) ⊗ Δ[1] ⟶ Δ[1] where
   app d := TypeCat.ofHom fun z : ((Δ[1] : SSet.{u}) ⊗ Δ[1]).obj d ↦
     stdSimplex.objEquiv.symm (SimplexCategory.Hom.mk
@@ -84,6 +81,10 @@ because `minSquare` is a public definition. -/
     apply OrderHom.ext
     funext i
     rfl
+
+/-- `squareMin` is the shared minimum `intervalMin` of `Chapter5/FactorizationHelpers`. -/
+theorem squareMin_eq_intervalMin : squareMin.{u} = intervalMin :=
+  rfl
 
 private theorem braiding_squareMin :
     (β_ (Δ[1] : SSet.{u}) Δ[1]).hom ≫ squareMin = squareMin := by

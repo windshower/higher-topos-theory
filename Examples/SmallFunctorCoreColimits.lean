@@ -5,6 +5,7 @@ import HigherToposTheory.Chapter5.SmallFunctorCoreColimits
 import Mathlib.CategoryTheory.Limits.Shapes.Preorder.Fin
 import Mathlib.SetTheory.Cardinal.Regular
 import LeanFormalizations.Quasicategories.Isofibrations
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-! An edge of the walking arrow becomes an equivalence at the next stage. -/
 
@@ -52,12 +53,7 @@ example :
   · change SSet.yonedaEquiv forward = _
     exact Equiv.apply_symm_apply _ _
   · rintro ⟨i⟩
-    have h₀ : i.inv.edge 0 = 1 := congrArg (fun z : (Δ[1] : SSet.{0}) _⦋0⦌ ↦ z 0) i.inv.src_eq
-    have h₁ : i.inv.edge 1 = 0 := congrArg (fun z : (Δ[1] : SSet.{0}) _⦋0⦌ ↦ z 0) i.inv.tgt_eq
-    have h := SSet.stdSimplex.monotone_apply i.inv.edge (show (0 : Fin 2) ≤ 1 by decide)
-    change i.inv.edge 0 ≤ i.inv.edge 1 at h
-    rw [h₀, h₁] at h
-    exact (by decide : ¬ (1 : Fin 2) ≤ 0) h
+    exact stdSimplex_one_false_of_edge i.inv rfl rfl
 
 -- The edge at the terminal stage lies in the core of the actual cotensor.
 private def terminalCoreEdge :

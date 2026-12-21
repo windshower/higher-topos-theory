@@ -3,7 +3,7 @@ module
 public import HigherToposTheory.Chapter1.SmallObjectPreservation
 public import HigherToposTheory.Chapter3.SourceWeakSaturation
 
-import HigherToposTheory.Chapter3.MarkedCofibrations
+import HigherToposTheory.Chapter1.SourceWeakSaturationIntersections
 import Mathlib.CategoryTheory.MorphismProperty.RetractArgument
 
 /-!
@@ -36,10 +36,7 @@ is the least source-weakly-saturated class containing the generators. -/
 public theorem isLeast_sourceWeaklySaturated_llp_rlp
     (G : MorphismProperty C) [IsSmall.{w} G] :
     IsLeast {W : MorphismProperty C | G ≤ W ∧ IsSourceWeaklySaturated.{w} W} G.rlp.llp := by
-  refine ⟨⟨le_llp_rlp G, (isWeaklySaturated_iff_sourceWeaklySaturated _).1 inferInstance⟩, ?_⟩
-  intro W hW
-  let := (isWeaklySaturated_iff_sourceWeaklySaturated W).2 hW.2
   rw [← weakSaturation_eq_llp_rlp_of_isLocallyPresentable G]
-  exact weakSaturation_le hW.1
+  exact isLeast_sourceWeaklySaturated_weakSaturation G
 
 end HigherToposTheory

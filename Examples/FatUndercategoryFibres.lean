@@ -9,14 +9,17 @@ Examples for HTT Corollaries 4.2.1.7 and 4.2.1.8 (hub issue #2026).
 * The vertex case `K = Δ⁰`, which the printed proof of Corollary 4.2.1.8 uses: `Hom^L_C(a, b)` is
   homotopy equivalent to the fibre of `C^{a/}` over `b`, through the Book identification of
   `Hom^L_C(a, b)` with the fibre of `C_{a/}`.
-* Remark 1.2.2.5: `Hom^R_C(x, y)` and `Hom^L_C(x, y)` are homotopy equivalent, through
-  `Hom_C(x, y)` and Corollary 4.2.1.8.
+
+The consequence for Remark 1.2.2.5, that `Hom^R_C(x, y)` and `Hom^L_C(x, y)` are homotopy
+equivalent through `Hom_C(x, y)`, is the theorem
+`HigherToposTheory.exists_hasSimplicialHomotopyInverse_rightMappingSpace_leftMappingSpace` in
+`HigherToposTheory.Chapter1.MappingSpaces`.
 -/
 
 open CategoryTheory Limits SSet HigherToposTheory
 open LeanFormalizations.Quasicategories (HasSimplicialHomotopyInverse KanHomotopyCategory
-  leftMappingSpace leftMappingSpace_kanComplex cylinderMappingFiber_kanComplex
-  kanComplex_standardPoint isIso_kanHomotopyClass_of_isIso)
+  leftMappingSpace leftMappingSpace_kanComplex kanComplex_standardPoint
+  isIso_kanHomotopyClass_of_isIso)
 open LeanFormalizations.Quasicategories.KanHomotopyCategory (classOf classOf_comp
   isIso_classOf_iff_hasSimplicialHomotopyInverse)
 open scoped Simplicial
@@ -58,23 +61,6 @@ example {C : SSet.{u}} [C.Quasicategory] (a b : C _⦋0⦌) :
   refine ⟨e.inv ≫ fatUndercategoryFiberComparison a' b',
     (isIso_classOf_iff_hasSimplicialHomotopyInverse (X := L) (Y := B) _).1 ?_⟩
   rw [classOf_comp (Y := A)]
-  infer_instance
-
--- Remark 1.2.2.5: over an ∞-category, `Hom^R_C(x, y)` and `Hom^L_C(x, y)` are homotopy
--- equivalent. Follow the right inclusion by a homotopy inverse of the left one.
-example {C : SSet.{u}} [C.Quasicategory] (x y : C _⦋0⦌) :
-    ∃ f : rightMappingSpace x y ⟶ leftMappingSpace x y, HasSimplicialHomotopyInverse f := by
-  obtain ⟨hR, t, hL₁, hL₂⟩ := hasSimplicialHomotopyInverse_mappingSpaceCylinderInclusions x y
-  let R : KanHomotopyCategory.{u} := ⟨_, rightMappingSpace_kanComplex x y⟩
-  let L : KanHomotopyCategory.{u} := ⟨_, leftMappingSpace_kanComplex x y⟩
-  let H : KanHomotopyCategory.{u} := ⟨_, cylinderMappingFiber_kanComplex x y⟩
-  have : IsIso (classOf (X := R) (Y := H) (rightMappingSpaceCylinderInclusion x y)) :=
-    (isIso_classOf_iff_hasSimplicialHomotopyInverse _).2 hR
-  have : IsIso (classOf (X := H) (Y := L) t) :=
-    (isIso_classOf_iff_hasSimplicialHomotopyInverse _).2 ⟨_, hL₂, hL₁⟩
-  refine ⟨rightMappingSpaceCylinderInclusion x y ≫ t,
-    (isIso_classOf_iff_hasSimplicialHomotopyInverse (X := R) (Y := L) _).1 ?_⟩
-  rw [classOf_comp (Y := H)]
   infer_instance
 
 end FatUndercategoryFibresTests

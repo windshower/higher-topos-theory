@@ -38,14 +38,6 @@ variable {C : Type u} [SmallCategory C] {F : C ⥤ SSet.{u}}
 
 namespace RelativeNerve
 
-private theorem relativeSimplex_ext {n : ℕ} {x y : Simplex F n}
-    (h : x.base = y.base) (hv : ∀ j, HEq (x.value j) (y.value j)) : x = y := by
-  cases x
-  cases y
-  cases h
-  congr
-  exact funext fun j ↦ eq_of_heq (hv j)
-
 private abbrev stageMap {m : ℕ} (c : ComposableArrows (DiagramSimplices F) m)
     {i j : Fin (m + 1)} (h : i ≤ j) : ⦋(c.obj i).dim⦌ ⟶ ⦋(c.obj j).dim⦌ :=
   stdSimplex.fullyFaithful.preimage (DiagramSimplices.homLeft (c.map (homOfLE h)))
@@ -116,7 +108,7 @@ def diagramSimplicesToRelativeNerve (F : C ⥤ SSet.{u}) :
   app _ := ↾fun c ↦ RelativeNerve.ofStageChain c
   naturality {d e} a := by
     ext c
-    refine RelativeNerve.relativeSimplex_ext rfl (fun j ↦ heq_of_eq ?_)
+    refine Simplex.ext_value rfl (fun j ↦ heq_of_eq ?_)
     change stdSimplex.map (RelativeNerve.stageFlag ((nerve (DiagramSimplices F)).map a c) j) ≫ _ =
       stdSimplex.map (prefixRestriction a.unop j) ≫ stdSimplex.map (RelativeNerve.stageFlag c _) ≫ _
     exact (congrArg (fun f ↦ stdSimplex.{u}.map f ≫ (c.obj (a.unop.toOrderHom j)).simplex)
@@ -493,7 +485,7 @@ theorem relativeNerveToDiagramSimplices_lastVertex (F : C ⥤ SSet.{u}) :
   ext d c
   rcases d with ⟨⟨n⟩⟩
   let c : ComposableArrows (CategoryOfSimplices (relativeNerve F)) n := c
-  refine RelativeNerve.relativeSimplex_ext ?_ (fun j ↦ ?_)
+  refine Simplex.ext_value ?_ (fun j ↦ ?_)
   · exact ConcreteCategory.congr_hom
       (NatTrans.congr_app (comparison_lastVertex_projection F) (op ⦋n⦌)) c
   · let a := CategoryOfSimplices.ordinalMap (CategoryOfSimplices.toLast c j)

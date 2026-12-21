@@ -2235,8 +2235,9 @@ private def isTerminal_simplicialOvercategoryFiber_of_isInitial
 private theorem isHomotopyTruncated_simplicialOvercategoryFiber_stdSimplex
     {C : SSet.{u}} [C.Quasicategory] {k : ℤ} {n : ℕ}
     (p : (Δ[n] : SSet.{u}) ⟶ C)
-    (hp : ∀ v : (Δ[n] : SSet.{u}) _⦋0⦌, IsTruncatedObject k (p.app (op ⦋0⦌) v))
-    (d : C _⦋0⦌) :
+    (d : C _⦋0⦌)
+    (hp : ∀ v : (Δ[n] : SSet.{u}) _⦋0⦌,
+      IsHomotopyTruncated k (rightMappingSpace d (p.app (op ⦋0⦌) v))) :
     IsHomotopyTruncated k (simplicialOvercategoryFiber p (SSet.const d)) := by
   let v0 : (Δ[0] : SSet.{u}) ⟶ Δ[n] := stdSimplex.map (SimplexCategory.const ⦋0⦌ ⦋n⦌ 0)
   have hv0 : leftAnodyneExtensions v0 := leftAnodyneExtensions_initialVertex n
@@ -2256,12 +2257,12 @@ private theorem isHomotopyTruncated_simplicialOvercategoryFiber_stdSimplex
     apply SSet.yonedaEquiv.injective; rw [SSet.yonedaEquiv_const]
   let e : simplicialOvercategoryFiber (v0 ≫ p) (SSet.const d) ≅ rightMappingSpace d c0 :=
     simplicialOvercategoryFiberCongr heq rfl
-  have htr : IsTruncatedObject k c0 := by
+  have htr : IsHomotopyTruncated k (rightMappingSpace d c0) := by
     have hc0 : c0 = p.app (op ⦋0⦌) (SSet.yonedaEquiv v0) := SSet.yonedaEquiv_comp v0 p
     rw [hc0]
     exact hp (SSet.yonedaEquiv v0)
   exact (isHomotopyTruncated_iff_of_geometricWeakEquivalence
-    (simplicialGeometricWeakEquivalences.of_isIso e.hom) k).2 (htr d)
+    (simplicialGeometricWeakEquivalences.of_isIso e.hom) k).2 htr
 
 private theorem isHomotopyTruncated_simplicialOvercategoryFiber_sigma
     {C : SSet.{u}} [C.Quasicategory] {k : ℤ} {I : Type u} (A : I → SSet.{u})
@@ -2315,9 +2316,9 @@ open SSet.relativeCellComplexOfMono in
 private theorem isHomotopyTruncated_simplicialOvercategoryFiber_skeleton
     {C : SSet.{u}} [C.Quasicategory] {k : ℤ} (n : ℕ) (K : SSet.{u})
     (p : (skeletonOfMono (emptyInclusion K) n : SSet.{u}) ⟶ C)
+    (d : C _⦋0⦌)
     (hp : ∀ v : (skeletonOfMono (emptyInclusion K) n : SSet.{u}) _⦋0⦌,
-      IsTruncatedObject k (p.app (op ⦋0⦌) v))
-    (d : C _⦋0⦌) :
+      IsHomotopyTruncated k (rightMappingSpace d (p.app (op ⦋0⦌) v))) :
     IsHomotopyTruncated k (simplicialOvercategoryFiber p (SSet.const d)) := by
   induction n generalizing K with
   | zero =>
@@ -2335,7 +2336,7 @@ private theorem isHomotopyTruncated_simplicialOvercategoryFiber_skeleton
     let eD : (skeletonOfMono (emptyInclusion D) n : SSet.{u}) ≅ D :=
       Subcomplex.eqToIso ht ≪≫ Subcomplex.topIso D
     have hBoundary : ∀ (q : D ⟶ C),
-        (∀ v : D _⦋0⦌, IsTruncatedObject k (q.app (op ⦋0⦌) v)) →
+        (∀ v : D _⦋0⦌, IsHomotopyTruncated k (rightMappingSpace d (q.app (op ⦋0⦌) v))) →
         IsHomotopyTruncated k (simplicialOvercategoryFiber q (SSet.const d)) := by
       intro q hq
       have hSk := ih D (eD.hom ≫ q) (fun v ↦ hq (eD.hom.app (op ⦋0⦌) v))
@@ -2392,7 +2393,7 @@ private theorem isHomotopyTruncated_simplicialOvercategoryFiber_skeleton
         pStd d fun j ↦
         isHomotopyTruncated_simplicialOvercategoryFiber_stdSimplex
           (Sigma.ι (fun _ : Cell m n ↦ (Δ[n] : SSet.{u})) j ≫ pStd)
-          (fun v ↦ hp (((Sigma.ι (fun _ : Cell m n ↦ (Δ[n] : SSet.{u})) j ≫ b m n).app (op ⦋0⦌)) v)) d
+          d (fun v ↦ hp ((Sigma.ι (fun _ : Cell m n ↦ (Δ[n] : SSet.{u})) j ≫ b m n).app (op ⦋0⦌) v))
     have hTrBdry : IsHomotopyTruncated k (simplicialOvercategoryFiber pBdry (SSet.const d)) :=
       isHomotopyTruncated_simplicialOvercategoryFiber_sigma (fun _ : Cell m n ↦ D) pBdry d fun j ↦
         hBoundary (Sigma.ι (fun _ : Cell m n ↦ D) j ≫ pBdry)
@@ -2401,12 +2402,12 @@ private theorem isHomotopyTruncated_simplicialOvercategoryFiber_skeleton
       ih K pSk (fun v ↦ hp ((r m n).app (op ⦋0⦌) v))
     exact isHomotopyTruncated_pullback_of_fibration hpb hTrStd hTrSk hTrBdry
 
-/-- If every vertex of `p : K ⟶ C` is `k`-truncated in an ∞-category `C`, then for every vertex
-`d : C _⦋0⦌`, the strict overcategory fiber `C_{/p} ×_C {d}` is a `k`-truncated Kan complex. -/
+/-- If the mapping spaces out of `d` to the vertices of `p` are `k`-truncated,
+so is the space of cones over `p` with vertex `d`. -/
 private theorem isHomotopyTruncated_simplicialOvercategoryFiber
     {K C : SSet.{u}} [C.Quasicategory] {k : ℤ} (p : K ⟶ C)
-    (hp : ∀ v : K _⦋0⦌, IsTruncatedObject k (p.app (op ⦋0⦌) v))
-    (d : C _⦋0⦌) :
+    (d : C _⦋0⦌)
+    (hp : ∀ v : K _⦋0⦌, IsHomotopyTruncated k (rightMappingSpace d (p.app (op ⦋0⦌) v))) :
     IsHomotopyTruncated k (simplicialOvercategoryFiber p (SSet.const d)) := by
   let S := SSet.relativeCellComplex K
   let cS : Cocone S.F := ⟨K, S.incl⟩
@@ -2420,8 +2421,8 @@ private theorem isHomotopyTruncated_simplicialOvercategoryFiber
     kanComplex_simplicialOvercategoryFiber _ (SSet.const d)
   have hTr : ∀ n : ℕ, IsHomotopyTruncated k
       ((simplicialOvercategoryFiberDiagram S.F cS p d).obj (op n)) := fun n ↦
-    isHomotopyTruncated_simplicialOvercategoryFiber_skeleton n K (cS.ι.app n ≫ p)
-      (fun v ↦ hp ((cS.ι.app n).app (op ⦋0⦌) v)) d
+    isHomotopyTruncated_simplicialOvercategoryFiber_skeleton n K (cS.ι.app n ≫ p) d
+      (fun v ↦ hp ((cS.ι.app n).app (op ⦋0⦌) v))
   have : (simplicialOvercategoryFiberCone S.F cS p d).pt.KanComplex :=
     kanComplex_simplicialOvercategoryFiber p (SSet.const d)
   have hFib : ∀ n : ℕ, Fibration
@@ -2576,14 +2577,15 @@ private theorem iteratedOvercategoryIso_hom_restrict {K C : SSet.{u}}
     exact (mapInl_joinAssoc X Δ[0] K).symm
   rw [← Category.assoc, hMap]
 
-/-- **HTT Proposition 5.5.6.5 (cone vertex).** Let `C` be an ∞-category, `k : ℤ` (in particular
-`k ≥ -2`), and `pBar : Δ[0] ⋆ K ⟶ C` a limit diagram whose restriction `p = inr ≫ pBar : K ⟶ C`
-takes values in `k`-truncated objects. Then the limit vertex `pBar(0)` is `k`-truncated in `C`. -/
-theorem IsLimitDiagram.isTruncatedObject {K C : SSet.{u}} [C.Quasicategory] {k : ℤ}
+/-- Truncation of the mapping spaces out of a fixed probe is stable under limits. -/
+theorem IsLimitDiagram.isHomotopyTruncated_rightMappingSpace {K C : SSet.{u}}
+    [C.Quasicategory] {k : ℤ} {d : C _⦋0⦌}
     {pBar : simplicialJoin (Δ[0] : SSet.{u}) K ⟶ C}
     (hLim : IsLimitDiagram pBar)
-    (hp : ∀ v : K _⦋0⦌, IsTruncatedObject k ((simplicialJoinInr Δ[0] K ≫ pBar).app (op ⦋0⦌) v)) :
-    IsTruncatedObject k (SSet.yonedaEquiv (simplicialJoinInl Δ[0] K ≫ pBar)) := by
+    (hp : ∀ v : K _⦋0⦌, IsHomotopyTruncated k
+      (rightMappingSpace d ((simplicialJoinInr Δ[0] K ≫ pBar).app (op ⦋0⦌) v))) :
+    IsHomotopyTruncated k (rightMappingSpace d
+      (SSet.yonedaEquiv (simplicialJoinInl Δ[0] K ≫ pBar))) := by
   let p : K ⟶ C := simplicialJoinInr Δ[0] K ≫ pBar
   let c0 := (simplicialOvercategoryVertexEquiv p).symm ⟨pBar, rfl⟩
   let c : C _⦋0⦌ := SSet.yonedaEquiv (simplicialJoinInl Δ[0] K ≫ pBar)
@@ -2598,7 +2600,6 @@ theorem IsLimitDiagram.isTruncatedObject {K C : SSet.{u}} [C.Quasicategory] {k :
     exact (trivialKanFibrations.arrow_mk_iso_iff
       (Arrow.isoMk (iteratedOvercategoryIso pBar) (Iso.refl _)
         (he.trans (Category.comp_id _).symm))).1 hProjTriv
-  intro d
   have hFibInrTriv : trivialKanFibrations
       (simplicialOvercategoryFiberRestrict (p := pBar) (r := p)
         (simplicialJoinInr Δ[0] K) rfl (SSet.const d)) := by
@@ -2627,7 +2628,7 @@ theorem IsLimitDiagram.isTruncatedObject {K C : SSet.{u}} [C.Quasicategory] {k :
   have : (simplicialOvercategoryFiber (simplicialJoinInl Δ[0] K ≫ pBar) (SSet.const d)).KanComplex :=
     kanComplex_simplicialOvercategoryFiber (simplicialJoinInl Δ[0] K ≫ pBar) (SSet.const d)
   have hTrP : IsHomotopyTruncated k (simplicialOvercategoryFiber p (SSet.const d)) :=
-    isHomotopyTruncated_simplicialOvercategoryFiber p hp d
+    isHomotopyTruncated_simplicialOvercategoryFiber p d hp
   have hTrBar : IsHomotopyTruncated k (simplicialOvercategoryFiber pBar (SSet.const d)) :=
     (isHomotopyTruncated_iff_of_geometricWeakEquivalence
       (simplicialGeometricWeakEquivalences_of_trivialKanFibrations hFibInrTriv) k).2 hTrP
@@ -2640,6 +2641,15 @@ theorem IsLimitDiagram.isTruncatedObject {K C : SSet.{u}} [C.Quasicategory] {k :
     simplicialOvercategoryFiberCongr hcEq rfl
   exact (isHomotopyTruncated_iff_of_geometricWeakEquivalence
     (simplicialGeometricWeakEquivalences.of_isIso e.hom) k).1 hTrInl
+
+/-- **HTT Proposition 5.5.6.5 (cone vertex).** A limit of a diagram of
+`k`-truncated objects is `k`-truncated. -/
+theorem IsLimitDiagram.isTruncatedObject {K C : SSet.{u}} [C.Quasicategory] {k : ℤ}
+    {pBar : simplicialJoin (Δ[0] : SSet.{u}) K ⟶ C}
+    (hLim : IsLimitDiagram pBar)
+    (hp : ∀ v : K _⦋0⦌, IsTruncatedObject k ((simplicialJoinInr Δ[0] K ≫ pBar).app (op ⦋0⦌) v)) :
+    IsTruncatedObject k (SSet.yonedaEquiv (simplicialJoinInl Δ[0] K ≫ pBar)) :=
+  fun d ↦ hLim.isHomotopyTruncated_rightMappingSpace (fun v ↦ hp v d)
 
 /-- **HTT Proposition 5.5.6.5 (cone range).** Under the hypotheses of `IsLimitDiagram.isTruncatedObject`,
 the entire limit cone `pBar : Δ[0] ⋆ K ⟶ C` factors through the full subcategory `τ≤k C`. -/

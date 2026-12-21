@@ -5,6 +5,7 @@ import LeanFormalizations.Quasicategories.CocartesianBaseChange
 import LeanFormalizations.Quasicategories.CocartesianInverseEdges
 import LeanFormalizations.Quasicategories.CylinderMappingFiberEquivalence
 import LeanFormalizations.Quasicategories.FunctionSpaceVertices
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 /-!
 The projection onto the first coordinate of the square poset gives a factorization
@@ -76,14 +77,7 @@ private theorem rightFactor : g ∈ R := by
 private theorem interval_not_equivalence : ¬ IsEquivalenceEdge (𝟙 I) := by
   intro hi
   obtain ⟨inv⟩ := (isIso_homMk_iff_nonempty_invStruct _).1 hi
-  have hm := stdSimplex.monotone_apply inv.inv.edge (show (0 : Fin 2) ≤ 1 by decide)
-  have hs := congrArg (fun x : I _⦋0⦌ ↦ x (0 : Fin 1)) inv.inv.src_eq
-  have ht := congrArg (fun x : I _⦋0⦌ ↦ x (0 : Fin 1)) inv.inv.tgt_eq
-  change inv.inv.edge 0 = 1 at hs
-  change inv.inv.edge 1 = 0 at ht
-  change inv.inv.edge 0 ≤ inv.inv.edge 1 at hm
-  rw [hs, ht] at hm
-  exact (by decide : ¬ (1 : Fin 2) ≤ 0) hm
+  exact stdSimplex_one_false_of_edge inv.inv rfl rfl
 
 /-- Both chosen factors are nonconstant, and the original long edge is outside the
 right class. Restricting the actual partially degenerate square recovers that long edge. -/

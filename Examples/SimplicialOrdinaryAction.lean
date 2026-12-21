@@ -1,8 +1,11 @@
 import HigherToposTheory.Chapter1.GeometricFunctorInvariance
+import HigherToposTheory.Chapter2.BergnerEquivalenceLifting
+import HigherToposTheory.Chapter4.SingularGroupoidCompletion
 
 open CategoryTheory EnrichedCategory MonoidalCategory SSet Simplicial HigherToposTheory
 open LeanFormalizations.Quasicategories
 open LeanFormalizations.Quasicategories.SimplicialComponents
+open scoped SSet.modelCategoryQuillen
 
 namespace SimplicialOrdinaryActionTests
 noncomputable section
@@ -53,10 +56,12 @@ private def F : EnrichedFunctor SSet.{0} Bool Bool where
   map_id _ := rfl
   map_comp _ _ _ := rfl
 
-private theorem segment : Joined (realizedVertex (v 1)) (realizedVertex (v 0)) := by
-  let e : I.Edge (v 0) (v 1) := Edge.mk (stdSimplex.edge 1 0 1 (by decide))
+private def standardEdge : I.Edge (v 0) (v 1) :=
+  Edge.mk (stdSimplex.edge 1 0 1 (by decide))
     (stdSimplex.obj₀Equiv.injective rfl) (stdSimplex.obj₀Equiv.injective rfl)
-  have h := congrArg (realizationComponentEquiv I) (π₀.sound e).symm
+
+private theorem segment : Joined (realizedVertex (v 1)) (realizedVertex (v 0)) := by
+  have h := congrArg (realizationComponentEquiv I) (π₀.sound standardEdge).symm
   rw [realizationComponentEquiv_mk, realizationComponentEquiv_mk] at h
   exact Quotient.exact h
 
@@ -125,6 +130,70 @@ example (G : EnrichedFunctor SSet.{0} Bool Bool) :
       (IsEssentiallySurjective (G.comp SSet.{0} F) ↔ IsEssentiallySurjective G)) :=
   ⟨precomp_geometricEquivalence_iff F G collapse_geometricEquivalence,
     postcomp_geometricEquivalence_iff G F collapse_geometricEquivalence⟩
+
+-- Both endpoint horns are needed to move a chosen vertex in its component.
+example :
+    (∃ a : I _⦋0⦌, (𝟙 I : I ⟶ I).app _ a = v 1 ∧ π₀.mk a = π₀.mk (v 0)) ∧
+    (∃ a : I _⦋0⦌, (𝟙 I : I ⟶ I).app _ a = v 0 ∧ π₀.mk a = π₀.mk (v 1)) := by
+  constructor
+  · obtain ⟨a, ha, hc⟩ := liftEndpointInComponent (𝟙 I) standardEdge.edge 1 0 (v 0)
+      standardEdge.src_eq.symm
+    exact ⟨a, ha.trans standardEdge.tgt_eq, hc⟩
+  · obtain ⟨a, ha, hc⟩ := liftEndpointInComponent (𝟙 I) standardEdge.edge 0 1 (v 1)
+      standardEdge.tgt_eq.symm
+    exact ⟨a, ha.trans standardEdge.src_eq, hc⟩
+
+private theorem vertexComponent (a : I _⦋0⦌) : π₀.mk a = π₀.mk (v 0) := by
+  obtain ⟨i, rfl⟩ := stdSimplex.obj₀Equiv.symm.surjective a
+  fin_cases i
+  · rfl
+  · exact (π₀.sound standardEdge).symm
+
+private instance : Subsingleton (π₀ I) where
+  allEq x y := by
+    obtain ⟨a, rfl⟩ := π₀.mk_surjective x
+    obtain ⟨b, rfl⟩ := π₀.mk_surjective y
+    exact (vertexComponent a).trans (vertexComponent b).symm
+
+private theorem vertexIso (x y : Bool) (a : (x ⟶[SSet.{0}] y) _⦋0⦌) : IsIso (homMk a) := by
+  have he (z : Bool) (f g : of.{0} z ⟶ of.{0} z) : f = g :=
+    (homEquiv z z).injective (Subsingleton.elim (α := π₀ I) _ _)
+  let i : of.{0} x ≅ of.{0} y := ⟨homMk a, homMk (v 0), he x _ _, he y _ _⟩
+  exact i.isIso_hom
+
+-- Swapping objects gives an original homwise Kan fibration with non-Kan target
+-- homs. The equivalences between different objects have no strict inverses.
+private def swap : EnrichedFunctor SSet.{0} Bool Bool where
+  obj x := !x
+  map _ _ := 𝟙 I
+  map_id _ := rfl
+  map_comp x y z := by cases x <;> cases y <;> cases z <;> rfl
+
+private theorem swapKan (x y : Bool) : HomotopicalAlgebra.Fibration (swap.map x y) :=
+  inferInstanceAs (HomotopicalAlgebra.Fibration (𝟙 I))
+
+private theorem swapLifts : StrictEquivalenceLifting swap := by
+  intro x y a _
+  cases y
+  · exact ⟨true, rfl, a, vertexIso x true a, rfl⟩
+  · exact ⟨false, rfl, a, vertexIso x false a, rfl⟩
+
+example : ¬ ((true ⟶[SSet.{0}] false)).KanComplex := not_kanComplex_stdSimplex_one
+
+-- The original arrow is arbitrary. Its image equation holds in the non-Kan
+-- hom itself and both distinct objects occur in the lift.
+example (a : (true ⟶[SSet.{0}] false) _⦋0⦌) :
+    ∃ b : (false ⟶[SSet.{0}] true) _⦋0⦌,
+      IsIso (localizedVertex b) ∧ (swap.map false true).app _ b = a := by
+  have h := (componentIsoLifting_iff_strictEquivalenceLifting swap swapKan).2 swapLifts
+  obtain ⟨x', hx', b, hb, he⟩ :=
+    (componentIsoLifting_iff_localizedVertexLifting swap swapKan).1 h false false a
+      ((isIso_homMk_iff_isIso_localizedVertex a).1 (vertexIso true false a))
+  change (!x') = false at hx'
+  have ht : x' = true :=
+    (Bool.not_not x').symm.trans (congrArg Bool.not hx')
+  subst x'
+  exact ⟨b, hb, he⟩
 
 end
 end SimplicialOrdinaryActionTests

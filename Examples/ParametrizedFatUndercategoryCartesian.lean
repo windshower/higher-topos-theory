@@ -6,6 +6,7 @@ import HigherToposTheory.Chapter2.LocallyCartesianFibrations
 import LeanFormalizations.Quasicategories.CocartesianInverseEdges
 import LeanFormalizations.Quasicategories.PointUndercategoryLeftFibration
 import LeanFormalizations.Quasicategories.PointUndercategoryYoneda
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 open CategoryTheory Limits MorphismProperty SSet MonoidalCategory
 open HigherToposTheory LeanFormalizations.Quasicategories
@@ -62,8 +63,6 @@ example : ∃ f : T.{u} ⊗ I.{u} ⟶ I.{u},
   let a := pullback.snd b.{u} H.{u}.ι
   have ha : categoricalEquivalences a := categoricalEquivalences.of_isIso a
   have hb : categoricalEquivalences b.{u} := categoricalEquivalences.of_isIso _
-  let : (T.{u} ⊗ I.{u}).Quasicategory :=
-    quasicategory_of_innerFibration (CartesianMonoidalCategory.snd T.{u} I.{u})
   have hw : a ≫ H.{u}.ι = pullback.fst _ _ ≫ b.{u} := pullback.condition.symm
   have h₀ : SSet.ι₀ ≫ side = H.{u}.ι ≫ e₀.{u} := by
     change SSet.ι₀ ≫ CartesianMonoidalCategory.snd _ _ = _
@@ -155,12 +154,7 @@ example :
   let : interval.{u}.left.Quasicategory := inferInstanceAs (I.{u}.Quasicategory)
   rw [← hf, isCartesianEdge_iff_isIso_homMk_of_isTerminal _ terminalIsTerminal] at h'
   obtain ⟨inv⟩ := (isIso_homMk_iff_nonempty_invStruct f).1 h'
-  have hs : inv.inv.edge 0 = 1 := congrArg (fun z : I.{u} _⦋0⦌ ↦ z 0) inv.inv.src_eq
-  have ht : inv.inv.edge 1 = 0 := congrArg (fun z : I.{u} _⦋0⦌ ↦ z 0) inv.inv.tgt_eq
-  have hOrder : inv.inv.edge 0 ≤ inv.inv.edge 1 :=
-    stdSimplex.monotone_apply inv.inv.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at hOrder
-  exact (by decide : ¬ (1 : Fin 2) ≤ 0) hOrder
+  exact stdSimplex_one_false_of_edge inv.inv rfl rfl
 
 open CartesianMonoidalCategory (fst snd lift tensorProductIsBinaryProduct)
 
@@ -324,7 +318,9 @@ example :
         f ≫ (obj q).hom = 𝟙 Base ∧
           HigherToposTheory.IsCartesianEdge (postcomp q p).left f ∧
             HigherToposTheory.IsCartesianEdge p.left (f ≫ (projection q).left) := by
-  let h := isCartesianFibration_postcomp_constantShape Shape q p p_cartesian
+  have hDiagram : HasUniversalMappingSimplexComparisons Diagram :=
+    hasUniversalMappingSimplexComparisons_of_iso_constantShape (Iso.refl Diagram)
+  let h := isCartesianFibration_postcomp_of_universalMappingSimplexComparisons hDiagram q p p_cartesian
   have hy : upperTarget ≫ (postcomp q p).left = stdSimplex.δ 0 ≫ lowerEdge := Category.assoc _ _ _
   obtain ⟨f, htarget, hbase, hcart⟩ := h.1.2 lowerEdge upperTarget hy
   refine ⟨f, htarget, hbase, ?_, hcart, (h.2 f).1 hcart⟩

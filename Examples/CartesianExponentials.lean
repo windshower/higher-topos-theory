@@ -1,5 +1,6 @@
 import HigherToposTheory.Chapter1.FunctorSimplicialSets
 import HigherToposTheory.Chapter3.CartesianExponentials
+import HigherToposTheory.Chapter3.MarkedCartesianFibrations
 
 /-! HTT Proposition 3.1.2.1.
 
@@ -20,23 +21,6 @@ universe u
 namespace CartesianExponentialsTests
 
 noncomputable section
-
--- The nondegenerate edge of `Δ¹` is not Cartesian for `Δ¹ ⟶ Δ⁰`: it is not an equivalence. This
--- repeats the private `not_isCartesianEdge_toPoint` of
--- `HigherToposTheory.Chapter3.MarkedCartesianFibrations`.
-private theorem not_isCartesianEdge_id_toPoint :
-    ¬ IsCartesianEdge (stdSimplex.isTerminalObj₀.from (Δ[1] : SSet.{u})) (𝟙 (Δ[1] : SSet.{u})) := by
-  intro h
-  let f := Edge.mk' (SSet.yonedaEquiv (𝟙 (Δ[1] : SSet.{u})))
-  have hf : SSet.yonedaEquiv.symm f.edge = 𝟙 (Δ[1] : SSet.{u}) := Equiv.symm_apply_apply _ _
-  rw [← hf, isCartesianEdge_iff_isIso_homMk_of_isTerminal _ stdSimplex.isTerminalObj₀] at h
-  obtain ⟨I⟩ := (isIso_homMk_iff_nonempty_invStruct f).1 h
-  have hs : I.inv.edge 0 = 1 := congrArg (fun z : (Δ[1] : SSet.{u}) _⦋0⦌ ↦ z 0) I.inv.src_eq
-  have ht : I.inv.edge 1 = 0 := congrArg (fun z : (Δ[1] : SSet.{u}) _⦋0⦌ ↦ z 0) I.inv.tgt_eq
-  have le : I.inv.edge 0 ≤ I.inv.edge 1 :=
-    stdSimplex.monotone_apply I.inv.edge (by decide : (0 : Fin 2) ≤ 1)
-  rw [hs, ht] at le
-  exact absurd le (by decide)
 
 /-- The edge `η` of `(Δ¹)^{Δ¹}` from the constant functor at `0` to the constant functor at `1`. -/
 abbrev η : (Δ[1] : SSet.{u}) ⟶ (ihom (Δ[1] : SSet.{u})).obj Δ[1] :=
@@ -91,7 +75,7 @@ example : ¬ IsCartesianEdge
   intro h
   have h₀ := h (stdSimplex.obj₀Equiv.symm 0)
   rw [η_evalAtVertex] at h₀
-  exact not_isCartesianEdge_id_toPoint h₀
+  exact not_isCartesianEdge_toPoint h₀
 
 -- Positive over the point: the values of `ι₁` are degenerate.
 example : IsCartesianEdge

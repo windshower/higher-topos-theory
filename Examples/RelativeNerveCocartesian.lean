@@ -2,6 +2,7 @@ module
 
 import HigherToposTheory.Chapter3.RelativeNerveCocartesian
 import HigherToposTheory.Chapter2.LocallyCartesianFibrations
+import HigherToposTheory.Chapter1.StandardSimplexEdges
 
 open CategoryTheory Limits Opposite SSet HigherToposTheory HigherToposTheory.RelativeNerve
 open scoped Simplicial
@@ -56,9 +57,4 @@ example : ¬ IsCocartesianEdge (relativeNerveProjection F) (relativeNerveFiberIn
   have hInv : Nonempty (Edge.mk' (SSet.yonedaEquiv (𝟙 I))).InvStruct :=
     (isEquivalenceInTarget_fiberInclusion_iff _ _).1 h'
   obtain ⟨J⟩ := hInv
-  have hs : J.inv.edge 0 = 1 := congrArg (fun z : I _⦋0⦌ ↦ z 0) J.inv.src_eq
-  have ht : J.inv.edge 1 = 0 := congrArg (fun z : I _⦋0⦌ ↦ z 0) J.inv.tgt_eq
-  have hle := stdSimplex.monotone_apply J.inv.edge (by decide : (0 : Fin 2) ≤ 1)
-  change J.inv.edge 0 ≤ J.inv.edge 1 at hle
-  rw [hs, ht] at hle
-  exact (by decide : ¬ (1 : Fin 2) ≤ 0) hle
+  exact stdSimplex_one_false_of_edge J.inv rfl rfl

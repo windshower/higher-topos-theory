@@ -1,6 +1,7 @@
 module
 
 import HigherToposTheory.Chapter5.DerivedQuillenAdjunction
+import HigherToposTheory.Chapter5.DerivedQuillenReplacementComparison
 import HigherToposTheory.Chapter1.DiscreteSimplicialCategory
 import Mathlib.CategoryTheory.Limits.Lattice
 import Mathlib.CategoryTheory.Limits.Shapes.Preorder.Fin
@@ -251,3 +252,89 @@ example :
     IsCartesianEdge (nerveProjection left) (coherentNerveEdgeOfPoint (rightPoint quillen enrichedAdj y)).val :=
   ⟨leftEdge_isCocartesian quillen sourceAxiom targetAxiom x,
     rightEdge_isCartesian quillen sourceAxiom targetAxiom enrichedAdj y⟩
+
+local notation "Q[" T "]" => MorphismProperty.Q (weakEquivalences T)
+
+private def cofibrantInput : CofibrantObject (Underlying (Fin 2)) :=
+  ⟨ForgetEnrichment.of SSet.{0} x.val, x.property.1⟩
+
+private def fibrantInput : FibrantObject (Underlying Bool) :=
+  ⟨ForgetEnrichment.of SSet.{0} y.val, y.property.2⟩
+
+-- The ordinary comparison uses the very arrow whose enriched point gives the
+-- cocartesian transition. This arrow goes from false to true before localization.
+example :
+    quillen.leftReplacementIso.hom.app cofibrantInput =
+      quillen.leftComparison.app cofibrantInput.obj ≫
+        (Q[Underlying Bool]).map (leftReplacement quillen x) :=
+  quillen.leftReplacementIso_hom_app cofibrantInput
+
+-- The right-hand comparison uses the noninvertible 0-to-1 replacement arrow.
+example :
+    quillen.rightReplacementIso.inv.app fibrantInput =
+      (Q[Underlying (Fin 2)]).map (rightReplacement quillen y) ≫
+        quillen.rightComparison.app fibrantInput.obj :=
+  quillen.rightReplacementIso_inv_app fibrantInput
+
+-- The derived Hom bijection applies to the image of this specific mixed edge,
+-- with moving endpoints given by the original source and the left replacement.
+example :
+    quillen.derivedAdjunction.homEquiv
+        ((Q[Underlying (Fin 2)]).obj cofibrantInput.obj)
+        ((Q[Underlying Bool]).obj (ForgetEnrichment.of SSet.{0} (leftObj quillen x).val))
+        (quillen.leftReplacementIso.hom.app cofibrantInput) =
+      (Q[Underlying (Fin 2)]).map
+        (ordinaryAdj.homEquiv _ _ (leftReplacement quillen x)) ≫
+        quillen.rightComparison.app (ForgetEnrichment.of SSet.{0} (leftObj quillen x).val) := by
+  rw [quillen.leftReplacementIso_hom_app]
+  exact quillen.derived_homEquiv (leftReplacement quillen x)
+
+example :
+    let leftTarget : FibrantObject (Underlying Bool) :=
+      ⟨ForgetEnrichment.of SSet.{0} (leftObj quillen x).val, (leftObj quillen x).property.2⟩
+    quillen.derivedAdjunction.unit.app ((Q[Underlying (Fin 2)]).obj cofibrantInput.obj) ≫
+        quillen.rightDerived.map (quillen.leftReplacementIso.hom.app cofibrantInput) ≫
+        quillen.rightReplacementIso.hom.app leftTarget =
+      (Q[Underlying (Fin 2)]).map
+          (ordinaryAdj.unit.app cofibrantInput.obj ≫ right.forget.map (leftReplacement quillen x)) ≫
+        (IsQuillenAdjunction.localizedWeakEquivalenceIso
+          (rightReplacement quillen (leftObj quillen x))).inv :=
+  quillen.transportedReplacementUnit cofibrantInput
+
+-- Keep the ordinary and enriched counits of this fixture aligned on the
+-- original target, so the localized formula uses the same right mixed point.
+example :
+    simplicialCounitMate left right (rightObj quillen y).val (enrichedAdj.counit.app y.val) =
+      simplicialCounitMate left right (rightObj quillen y).val
+        (ForgetEnrichment.homTo SSet.{0} (ordinaryAdj.counit.app fibrantInput.obj)) := by
+  congr 1
+
+example :
+    let rightSource : CofibrantObject (Underlying (Fin 2)) :=
+      ⟨ForgetEnrichment.of SSet.{0} (rightObj quillen y).val, (rightObj quillen y).property.1⟩
+    quillen.leftReplacementIso.inv.app rightSource ≫
+        quillen.leftDerived.map (quillen.rightReplacementIso.inv.app fibrantInput) ≫
+        quillen.derivedAdjunction.counit.app ((Q[Underlying Bool]).obj fibrantInput.obj) =
+      (IsQuillenAdjunction.localizedWeakEquivalenceIso
+          (leftReplacement quillen (rightObj quillen y))).inv ≫
+        (Q[Underlying Bool]).map
+          (left.forget.map (rightReplacement quillen y) ≫ ordinaryAdj.counit.app fibrantInput.obj) :=
+  quillen.transportedReplacementCounit fibrantInput
+
+-- The all-cofibrant side also tests naturality on the walking arrow itself.
+private def walkingCofibrant (b : Bool) : CofibrantObject (Underlying Bool) :=
+  ⟨ForgetEnrichment.of SSet.{0} (b : Disc Bool), ⟨by trivial⟩⟩
+
+private def walkingArrow : walkingCofibrant false ⟶ walkingCofibrant true :=
+  ⟨(originalInverse Bool).map (homOfLE (show false ≤ true from bot_le))⟩
+
+example :
+    (IsQuillenAdjunction.localizedLeftReplacement (𝟭 (Underlying Bool))).map walkingArrow =
+      (Q[Underlying Bool]).map (FibrantObject.HoCat.resolutionMap walkingArrow.hom) :=
+  IsQuillenAdjunction.localizedLeftReplacement_map _ _ (FibrantObject.HoCat.resolutionMap_fac _)
+
+example : ¬ IsIso walkingArrow.hom := by
+  intro h
+  let f := (original Bool).map walkingArrow.hom
+  let : IsIso f := (original Bool).map_isIso _
+  exact (by decide : ¬ true ≤ false) (leOfHom (inv f))

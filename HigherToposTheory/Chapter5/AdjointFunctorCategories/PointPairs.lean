@@ -23,14 +23,18 @@ variable {C D : SSet.{u}}
 
 abbrev Pt : SSet.{u} := Δ[0]
 
-private def δ₀ (X : SSet.{u}) : X ⟶ X ⊗ Pt := atPoint X (𝟙 _)
+/-- The map `X ⟶ X ⊗ Δ[0]` that pairs each simplex of `X` with the unique simplex of the point
+in the same degree. It is inverse to the first projection. -/
+def δ₀ (X : SSet.{u}) : X ⟶ X ⊗ Pt := atPoint X (𝟙 _)
 
 private theorem fst_δ₀ (X : SSet.{u}) : fst X Pt ≫ δ₀ X = 𝟙 _ := by
   apply CartesianMonoidalCategory.hom_ext
   · rw [δ₀, Category.assoc, atPoint_fst, Category.comp_id, Category.id_comp]
   · exact stdSimplex.isTerminalObj₀.hom_ext _ _
 
-private theorem vert_decode {X Y : SSet.{u}} (p : Pt ⟶ functorSimplicialSet X Y) :
+/-- The functor `X ⟶ Y` named by a vertex `p` of `functorSimplicialSet X Y` is the uncurried map
+`X ⊗ Δ[0] ⟶ Y` precomposed with `δ₀ X`. -/
+theorem vert_decode {X Y : SSet.{u}} (p : Pt ⟶ functorSimplicialSet X Y) :
     functorSimplicialSetVertexEquiv X Y (SSet.yonedaEquiv p) = δ₀ X ≫ uncurry p := by
   let e := stdSimplex.isTerminalObj₀.uniqueUpToIso
     (CartesianMonoidalCategory.isTerminalTensorUnit (C := SSet.{u}))
@@ -46,10 +50,13 @@ private theorem vert_decode {X Y : SSet.{u}} (p : Pt ⟶ functorSimplicialSet X 
   rw [CartesianMonoidalCategory.fst_def]
   rfl
 
-private def embed {X Y : SSet.{u}} (f : X ⟶ Y) : Pt ⟶ functorSimplicialSet X Y :=
+/-- The vertex of `functorSimplicialSet X Y` named by a map `f : X ⟶ Y`, as a map from the point:
+the curried form of the first projection `X ⊗ Δ[0] ⟶ X` followed by `f`. -/
+def embed {X Y : SSet.{u}} (f : X ⟶ Y) : Pt ⟶ functorSimplicialSet X Y :=
   curry (fst X Pt ≫ f)
 
-private theorem vert_embed {X Y : SSet.{u}} (f : X ⟶ Y) :
+/-- The vertex `embed f` names the map `f`. -/
+theorem vert_embed {X Y : SSet.{u}} (f : X ⟶ Y) :
     functorSimplicialSetVertexEquiv X Y (SSet.yonedaEquiv (embed f)) = f := by
   rw [vert_decode, embed, uncurry_curry, δ₀, ← Category.assoc, atPoint_fst, Category.id_comp]
 
@@ -61,7 +68,8 @@ private def leftPoint {f : C ⟶ D} {g : D ⟶ C} (h : IsQuasicategoryLeftAdjoin
         (functorSimplicialSetVertexEquiv C D (SSet.yonedaEquiv (embed f))) g
       rwa [vert_embed]⟩⟩
 
-private def rightPointUnop {f : C ⟶ D} {g : D ⟶ C} (h : IsQuasicategoryLeftAdjoint f g) :
+/-- The right adjoint `g` of an adjoint pair `f ⊣ g`, as a vertex of `FunRight D C`. -/
+def rightPointUnop {f : C ⟶ D} {g : D ⟶ C} (h : IsQuasicategoryLeftAdjoint f g) :
     Pt ⟶ (FunRight D C : SSet) :=
   SSet.yonedaEquiv.symm ⟨SSet.yonedaEquiv (embed g),
     (mem_fullSubcategory_obj_zero _ _).2 ⟨f, by
@@ -69,7 +77,10 @@ private def rightPointUnop {f : C ⟶ D} {g : D ⟶ C} (h : IsQuasicategoryLeftA
         (functorSimplicialSetVertexEquiv D C (SSet.yonedaEquiv (embed g)))
       rwa [vert_embed]⟩⟩
 
-private def rightPoint {f : C ⟶ D} {g : D ⟶ C} (h : IsQuasicategoryLeftAdjoint f g) :
+/-- The right adjoint `g` of an adjoint pair `f ⊣ g`, as a vertex of the opposite of
+`FunRight D C`: the opposite of `rightPointUnop h`, precomposed with the isomorphism from the point
+to its opposite. -/
+def rightPoint {f : C ⟶ D} {g : D ⟶ C} (h : IsQuasicategoryLeftAdjoint f g) :
     Pt ⟶ (FunRight D C : SSet).op :=
   (stdSimplex.opIso ⦋0⦌).inv ≫ opFunctor.map (rightPointUnop h)
 
@@ -79,7 +90,8 @@ private theorem leftPoint_inclusion {f : C ⟶ D} {g : D ⟶ C} (h : IsQuasicate
   rw [SSet.yonedaEquiv_comp, leftPoint, Equiv.apply_symm_apply]
   rfl
 
-private theorem rightPointUnop_inclusion {f : C ⟶ D} {g : D ⟶ C}
+/-- Including the vertex `rightPointUnop h` into `functorSimplicialSet D C` gives `embed g`. -/
+theorem rightPointUnop_inclusion {f : C ⟶ D} {g : D ⟶ C}
     (h : IsQuasicategoryLeftAdjoint f g) :
     rightPointUnop h ≫ (FunRight D C).ι = embed g := by
   apply SSet.yonedaEquiv.injective
@@ -158,7 +170,9 @@ theorem lift_adjoint_pair {f : C ⟶ D} {g : D ⟶ C} (h : IsQuasicategoryLeftAd
     leftPoint_inclusion h, rfl⟩
 
 omit [C.Quasicategory] [D.Quasicategory] in
-private theorem rightPoint_vertex {f : C ⟶ D} {g : D ⟶ C}
+/-- Under the identification of the vertices of an opposite simplicial set with those of the
+original, the vertex `rightPoint h` is `rightPointUnop h`. -/
+theorem rightPoint_vertex {f : C ⟶ D} {g : D ⟶ C}
     (h : IsQuasicategoryLeftAdjoint f g) :
     SSet.opObjEquiv (SSet.yonedaEquiv (rightPoint h)) = SSet.yonedaEquiv (rightPointUnop h) := by
   rw [rightPoint, SSet.yonedaEquiv_comp, opFunctor_map, Equiv.apply_symm_apply]

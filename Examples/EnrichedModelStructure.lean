@@ -1,12 +1,14 @@
 module
 
-import HigherToposTheory.Chapter3.EnrichedModel.FullModel
+import HigherToposTheory.Chapter3.EnrichedModel.EnrichedHomHomotopyLimitRecognition
 import HigherToposTheory.Chapter1.TrivialModelStructure
 import HigherToposTheory.Chapter1.WeakSaturationMinimality
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Preorder.Fin
 import Mathlib.CategoryTheory.Monoidal.Closed.Types
 import Mathlib.CategoryTheory.Presentable.Type
 
-open CategoryTheory Limits MonoidalCategory HomotopicalAlgebra MorphismProperty
+open CategoryTheory Category Limits MonoidalCategory HomotopicalAlgebra MorphismProperty
 open HigherToposTheory
 open HigherToposTheory.EnrichedModel
 
@@ -133,6 +135,90 @@ example :
     have hfalse : (false : Bool) = true :=
       ((CategoryTheory.isIso_iff_bijective _).1 hiso).1 (by rfl)
     cases hfalse
+
+private abbrev neg : Bool ⟶ Bool := ↾Bool.not
+private abbrev walkingBool : Enr (V := Type 0) := walkingArrow Bool
+private abbrev flip : walkingBool ⟶ walkingBool := walkingArrowMap neg
+private abbrev movingDiagram := ComposableArrows.mk₁ flip
+private abbrev fromZero := coneOfDiagramInitial (Fin.isInitialZero 2) movingDiagram
+private abbrev testedCone := fromZero.extend flip
+
+private theorem flip_comp_flip : flip ≫ flip = 𝟙 _ := by
+  change walkingArrowFunctor.map neg ≫ walkingArrowFunctor.map neg = _
+  rw [← walkingArrowFunctor.map_comp]
+  have h : neg ≫ neg = 𝟙 Bool := by
+    ext b
+    cases b <;> rfl
+  rw [h, walkingArrowFunctor.map_id]
+  rfl
+
+private theorem testedCone_leg_zero : testedCone.π.app 0 = flip := by
+  change flip ≫ movingDiagram.map ((Fin.isInitialZero 2).to 0) = flip
+  rw [Subsingleton.elim ((Fin.isInitialZero 2).to 0) (𝟙 _), movingDiagram.map_id]
+  exact comp_id flip
+
+private theorem testedCone_leg_one : testedCone.π.app 1 = 𝟙 _ := by
+  change flip ≫ movingDiagram.map ((Fin.isInitialZero 2).to 1) = _
+  exact flip_comp_flip
+
+/-- The diagram transition, the comparison leg at zero, and the supplied
+functor each move the actual forward Hom element. The composite cone fixes
+it at zero, moves it at one, and presents a homotopy limit. The criterion
+recovers both the original Hom cones and the homotopy limit of the given cone. -/
+example :
+    ∃ M : ModelCategory (EnrichedCat.{0,1,0} (Type 0)), letI := M
+      letI := hasLimitsOfShape_enrichedCat (J := Fin 2) (V := Type 0)
+      IsHomotopyLimit (testedCone.extend flip) ∧ IsHomotopyLimit testedCone ∧
+      IsHomotopyLimit (originalHomCone testedCone WalkingArrow.Obj.source WalkingArrow.Obj.target) ∧
+      (movingDiagram.map ((Fin.isInitialZero 2).to 1)).map
+        WalkingArrow.Obj.source WalkingArrow.Obj.target false = true ∧
+      (testedCone.π.app 0).map WalkingArrow.Obj.source WalkingArrow.Obj.target false = true ∧
+      flip.map WalkingArrow.Obj.source WalkingArrow.Obj.target false = true ∧
+      ((testedCone.extend flip).π.app 0).map WalkingArrow.Obj.source WalkingArrow.Obj.target false =
+        false ∧
+      ((testedCone.extend flip).π.app 1).map WalkingArrow.Obj.source WalkingArrow.Obj.target false =
+        true := by
+  let := weakEquivalences_isMonoidal_of_pushoutProduct allCofibrant
+    (fun P Q _ _ ↦ pushoutProduct_weak_left P Q)
+    (fun P Q _ _ ↦ pushoutProduct_weak_right P Q)
+  obtain ⟨hPresentable, hSmall, M, _, hcof, hweak, _, G, hGsmall, hG⟩ :=
+    exists_enrichedModelCategory generator ⊥ generates_cofibrations
+      empty_generates_trivialCofibrations allCofibrant (fun P Q _ _ ↦ pushoutProduct_cofibration P Q)
+      (fun P Q _ _ ↦ pushoutProduct_weak_left P Q)
+      (fun P Q _ _ ↦ pushoutProduct_weak_right P Q)
+  let := M
+  let := hasLimitsOfShape_enrichedCat (J := Fin 2) (V := Type 0)
+  have hI : (sourceCofibrationGenerators generator).rlp =
+      trivialFibrations (Enr (V := Type 0)) := by
+    rw [← rlp_weakSaturation.{0}, ← hcof, cofibrations_rlp]
+  have hG' : G.rlp = fibrations (Enr (V := Type 0)) := by
+    rw [← rlp_weakSaturation.{0}, ← hG, trivialCofibrations_rlp]
+  obtain ⟨R⟩ := exists_injectiveFibrantReplacement hI hG' movingDiagram
+  have comparison_at_zero (c : Cone movingDiagram) :
+      R.comparison c ≫ limit.π R.diagram 0 = c.π.app 0 ≫ R.hom.app 0 :=
+    limit.lift_π _ _
+  let : IsIso (limit.π R.diagram 0) :=
+    (limit.isLimit R.diagram).isIso_π_app_of_isInitial 0 (Fin.isInitialZero 2)
+  have hβα : IsHomotopyLimit (testedCone.extend flip) := by
+    refine ⟨R, (weakEquivalence_iff _).2 ?_⟩
+    apply ((weakEquivalences (Enr (V := Type 0))).cancel_right_of_respectsIso
+      _ (limit.π R.diagram 0)).1
+    rw [comparison_at_zero]
+    change weakEquivalences _ ((flip ≫ testedCone.π.app 0) ≫ R.hom.app 0)
+    rw [testedCone_leg_zero, flip_comp_flip, id_comp]
+    exact R.weakEquivalence 0
+  have hα : IsHomotopyLimit testedCone := by
+    refine ⟨R, (weakEquivalence_iff _).2 ?_⟩
+    apply ((weakEquivalences (Enr (V := Type 0))).cancel_right_of_respectsIso
+      _ (limit.π R.diagram 0)).1
+    rw [comparison_at_zero, testedCone_leg_zero]
+    let : IsIso flip := ⟨flip, flip_comp_flip, flip_comp_flip⟩
+    exact (weakEquivalences (Enr (V := Type 0))).comp_mem _ _
+      ((weakEquivalences (Enr (V := Type 0))).of_isIso flip) (R.weakEquivalence 0)
+  have recognition := isHomotopyLimit_iff_originalHomCones ⊥ generates_cofibrations
+    empty_generates_trivialCofibrations hcof.symm hweak testedCone flip hβα
+  have hHoms := recognition.1 hα
+  exact ⟨M, hβα, recognition.2 hHoms, hHoms _ _, rfl, rfl, rfl, rfl, rfl⟩
 
 end
 
