@@ -186,17 +186,6 @@ namespace HigherToposTheory
 
 noncomputable section
 
-/-- The diagonal `d : C ⟶ Fun(K, C)` of HTT Proposition 5.3.1.22. It is the transpose of the
-projection `K × C ⟶ C` and sends an object of `C` to the constant diagram at it. -/
-@[expose]
-def functorDiagonal (K C : SSet.{u}) : C ⟶ (ihom K).obj C :=
-  curry (snd K C)
-
-/-- The diagonal transposes to the projection `K × C ⟶ C`. -/
-@[simp]
-theorem uncurry_functorDiagonal (K C : SSet.{u}) : uncurry (functorDiagonal K C) = snd K C :=
-  uncurry_curry _
-
 /-- The diagonal sends a vertex `c` to the constant diagram `K ⟶ C` at `c`. -/
 theorem functorSimplicialSetVertexEquiv_functorDiagonal (K C : SSet.{u}) (c : C _⦋0⦌) :
     functorSimplicialSetVertexEquiv K C ((functorDiagonal K C).app (op ⦋0⦌) c) =
