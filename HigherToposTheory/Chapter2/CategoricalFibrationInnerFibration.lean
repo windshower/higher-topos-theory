@@ -24,6 +24,7 @@ universe u
 namespace HigherToposTheory.SimplicialMap
 
 /-- The categorical-fibration lifting test of HTT for the Book's categorical equivalences. -/
+@[expose]
 def IsCategoricalFibration {X S : SSet.{u}} (p : X ⟶ S) : Prop :=
   ∀ {A B : SSet.{u}} (i : A ⟶ B) [Mono i], IsCategoricalEquivalence i → HasLiftingProperty i p
 
