@@ -924,6 +924,7 @@ public import HigherToposTheory.Chapter4.RelativeInitialProductBoundary
 public import HigherToposTheory.Chapter4.FatUndercategory
 public import HigherToposTheory.Chapter4.FatUndercategoryEquivalence
 public import HigherToposTheory.Chapter4.FatUndercategoryFibres
+public import HigherToposTheory.Chapter1.MappingSpaces
 public import HigherToposTheory.Chapter4.JoinRealizationEquivalence
 public import HigherToposTheory.Chapter4.FatOvercategory
 public import HigherToposTheory.Chapter4.FatSliceEndpointPullbacks
