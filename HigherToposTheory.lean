@@ -1046,6 +1046,7 @@ public import HigherToposTheory.Chapter5.SaturatedArrowRetracts
 public import HigherToposTheory.Chapter5.StronglySaturatedPreimages
 public import HigherToposTheory.Chapter5.StronglySaturatedSpaceTensor
 public import HigherToposTheory.Chapter5.StronglySaturatedUndercategories
+public import HigherToposTheory.Chapter5.StronglySaturatedEquivalences
 public import HigherToposTheory.Chapter5.LocalizationUnitCriterion
 public import HigherToposTheory.Chapter5.CorepresentableDiagramComparison
 public import HigherToposTheory.Chapter5.CorepresentableColimits
