@@ -23,6 +23,11 @@ example : List Lean.Name := [
   ``nerveLeftCone_nerveMap,
   ``simplicialLeftConeDiagram_sieveCone,
   ``sieveCone_vertex,
+  ``sieveIndexCone_comp,
+  ``simplicialLeftConePoint_sieveIndexCone,
+  ``simplicialLeftConeDiagram_sieveIndexCone,
+  ``sieveCone_edge,
+  ``exists_sieveCone_edge,
   ``isLocalAtCoveringSieve_iff_isLimitDiagram,
   ``isSimplicialPresheafSheaf_iff_isLimitDiagram]
 
