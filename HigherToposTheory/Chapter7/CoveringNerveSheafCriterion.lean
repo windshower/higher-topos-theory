@@ -84,13 +84,8 @@ presheaves, with `C = Bᵒᵖ`. -/
       P.obj V ◁ stdSimplex.map g.unop ≫ f.app V ▷ stdSimplex.obj m.unop ≫ α.app V
     exact (whisker_exchange_assoc _ _ _).symm
 
-end Diagram
-
-section Preorder
-
-variable {B : Type u} [Preorder B]
-
-private theorem simplicialPresheafMappingPrecomp_comp (F : Psh B) {P Q R : Psh B}
+/-- Precomposition is contravariantly functorial. -/
+theorem simplicialPresheafMappingPrecomp_comp (F : C ⥤ SSet.{u}) {P Q R : C ⥤ SSet.{u}}
     (f : P ⟶ Q) (g : Q ⟶ R) :
     simplicialPresheafMappingPrecomp F (f ≫ g) =
       simplicialPresheafMappingPrecomp F g ≫ simplicialPresheafMappingPrecomp F f := by
@@ -103,7 +98,8 @@ private theorem simplicialPresheafMappingPrecomp_comp (F : Psh B) {P Q R : Psh B
   change (f.app V ≫ g.app V) ▷ _ ≫ α.app V = f.app V ▷ _ ≫ g.app V ▷ _ ≫ α.app V
   rw [comp_whiskerRight, Category.assoc]
 
-private theorem simplicialPresheafMappingPrecomp_id (F P : Psh B) :
+/-- Precomposition with the identity is the identity. -/
+theorem simplicialPresheafMappingPrecomp_id (F P : C ⥤ SSet.{u}) :
     simplicialPresheafMappingPrecomp F (𝟙 P) = 𝟙 _ := by
   apply NatTrans.ext
   funext n
@@ -114,6 +110,12 @@ private theorem simplicialPresheafMappingPrecomp_id (F P : Psh B) :
   change (𝟙 (P.obj V)) ▷ _ ≫ _ = _
   rw [id_whiskerRight, Category.id_comp]
   rfl
+
+end Diagram
+
+section Preorder
+
+variable {B : Type u} [Preorder B]
 
 private abbrev simplexId (n : SimplexCategoryᵒᵖ) :
     (stdSimplex.{u}.obj n.unop).obj n :=
@@ -314,7 +316,10 @@ private theorem weakEquivalence_mappingPrecomp_of_trivialCofibration {F P Q : Ps
   rw [← modelCategoryQuillen.cofibrations_eq, cofibrations_rlp] at h
   exact h.2
 
-private theorem weakEquivalence_mappingPrecomp {F P Q : Psh B} (hF : ∀ V, (F.obj V).KanComplex)
+/-- For an objectwise Kan presheaf, precomposition with a projective weak equivalence
+between projectively cofibrant presheaves is a weak equivalence of mapping complexes. -/
+theorem weakEquivalence_mappingPrecomp {F P Q : Bᵒᵖ ⥤ SSet.{u}}
+    (hF : ∀ V, (F.obj V).KanComplex)
     [IsCofibrant P] [IsCofibrant Q] (f : P ⟶ Q) [WeakEquivalence f] :
     simplicialGeometricWeakEquivalences (simplicialPresheafMappingPrecomp F f) := by
   obtain ⟨h⟩ := (inferInstance : Nonempty (CofibrantBrownFactorization f))
@@ -429,6 +434,60 @@ def coveringNerveRestriction {I : Type u} [LinearOrder I] (F : Bᵒᵖ ⥤ SSet.
   (coveringNerveEval_punit_iso F U).inv ≫
     simplicialPresheafMappingPrecomp F (coveringNerveToSingleton h)
 
+/-- Locality at the original sieve inclusion, computed with projectively
+cofibrant trivial-fibration replacements of the characteristic presheaf. -/
+@[expose] def IsLocalAtCoveringSieve (F : Bᵒᵖ ⥤ SSet.{u}) {U : B} {S : Set B}
+    (hS : IsLowerSet S) (hU : ∀ V ∈ S, V ≤ U) : Prop :=
+  ∀ (R : Bᵒᵖ ⥤ SSet.{u}) (r : R ⟶ sieveSimplicialPresheaf S hS),
+    IsCofibrant R → trivialFibrations (Bᵒᵖ ⥤ SSet.{u}) r →
+    simplicialGeometricWeakEquivalences (simplicialPresheafMappingPrecomp F (r ≫ sieveInclusion hS hU))
+
+/-- The projective sheaf condition for a prescribed coverage of the basis.
+The condition is locality at the actual characteristic sieve inclusions. -/
+@[expose] def IsSimplicialPresheafSheaf (covers : B → Set B → Prop) (F : Bᵒᵖ ⥤ SSet.{u}) : Prop :=
+  ∀ (U : B) (S : Set B) (hS : IsLowerSet S) (hU : ∀ V ∈ S, V ≤ U),
+    covers U S → IsLocalAtCoveringSieve F hS hU
+
+/-- For an objectwise Kan presheaf, precomposition along `t : A ⟶ Q` may be tested after any
+cofibrant replacement of `A`: a cofibrant trivial fibration `r` and a weak equivalence `a` from
+a cofibrant presheaf give the same condition. -/
+theorem weakEquivalence_mappingPrecomp_comp_iff {F A P Q R : Bᵒᵖ ⥤ SSet.{u}}
+    (hF : ∀ V, (F.obj V).KanComplex) (t : A ⟶ Q) (r : R ⟶ A) (a : P ⟶ A)
+    [IsCofibrant R] [IsCofibrant P] [WeakEquivalence a]
+    (hr : trivialFibrations (Bᵒᵖ ⥤ SSet.{u}) r) :
+    simplicialGeometricWeakEquivalences (simplicialPresheafMappingPrecomp F (r ≫ t)) ↔
+      simplicialGeometricWeakEquivalences (simplicialPresheafMappingPrecomp F (a ≫ t)) := by
+  obtain ⟨hf, hw⟩ := (mem_trivialFibrations_iff r).1 hr
+  let : Fibration r := hf
+  let : WeakEquivalence r := hw
+  have sq : CommSq (initial.to R) (initial.to P) r a := ⟨initial.hom_ext _ _⟩
+  let i := sq.lift
+  let : WeakEquivalence i := weakEquivalence_of_postcomp_of_fac sq.fac_right
+  have hi := weakEquivalence_mappingPrecomp hF i
+  have hfac : i ≫ r = a := sq.fac_right
+  rw [← hfac, Category.assoc, simplicialPresheafMappingPrecomp_comp]
+  exact ⟨fun h ↦ simplicialGeometricWeakEquivalences.comp_mem _ _ h hi,
+    fun h ↦ simplicialGeometricWeakEquivalences.of_postcomp _ _ hi h⟩
+
+/-- Locality at a sieve may be tested on any projectively cofibrant presheaf weakly
+equivalent to its characteristic presheaf. -/
+theorem isLocalAtCoveringSieve_iff_of_cofibrant (F : Bᵒᵖ ⥤ SSet.{u})
+    (hF : ∀ V, (F.obj V).KanComplex) {U : B} {S : Set B} (hS : IsLowerSet S)
+    (hU : ∀ V ∈ S, V ≤ U) {P : Bᵒᵖ ⥤ SSet.{u}} (a : P ⟶ sieveSimplicialPresheaf S hS)
+    [IsCofibrant P] [WeakEquivalence a] :
+    IsLocalAtCoveringSieve F hS hU ↔ simplicialGeometricWeakEquivalences
+      (simplicialPresheafMappingPrecomp F (a ≫ sieveInclusion hS hU)) := by
+  constructor
+  · intro h
+    let d := factorizationData (cofibrations (Psh B)) (trivialFibrations (Psh B))
+      (initial.to (sieveSimplicialPresheaf S hS))
+    have hd : IsCofibrant d.Z := (isCofibrant_iff_of_isInitial d.i initialIsInitial).2
+      ((cofibration_iff _).2 d.hi)
+    exact (weakEquivalence_mappingPrecomp_comp_iff hF _ d.p a d.hp).1 (h d.Z d.p hd d.hp)
+  · intro h R r hR hr
+    let : IsCofibrant R := hR
+    exact (weakEquivalence_mappingPrecomp_comp_iff hF _ r a hr).2 h
+
 end Preorder
 
 section SemilatticeInf
@@ -478,44 +537,6 @@ private theorem weakEquivalence_restriction_iff {I : Type u} [LinearOrder I]
       (simplicialGeometricWeakEquivalences.cancel_left_of_respectsIso
         (simplicialPresheafMappingPrecomp F (coveringNervePresheaf_punit_iso U).hom) _).symm
 
-/-- Locality at the original sieve inclusion, computed with projectively
-cofibrant trivial-fibration replacements of the characteristic presheaf. -/
-@[expose] def IsLocalAtCoveringSieve (F : Bᵒᵖ ⥤ SSet.{u}) {U : B} {S : Set B}
-    (hS : IsLowerSet S) (hU : ∀ V ∈ S, V ≤ U) : Prop :=
-  ∀ (R : Bᵒᵖ ⥤ SSet.{u}) (r : R ⟶ sieveSimplicialPresheaf S hS),
-    IsCofibrant R → trivialFibrations (Bᵒᵖ ⥤ SSet.{u}) r →
-    simplicialGeometricWeakEquivalences (simplicialPresheafMappingPrecomp F (r ≫ sieveInclusion hS hU))
-
-/-- The projective sheaf condition for a prescribed coverage of the basis.
-The condition is locality at the actual characteristic sieve inclusions. -/
-@[expose] def IsSimplicialPresheafSheaf (covers : B → Set B → Prop) (F : Bᵒᵖ ⥤ SSet.{u}) : Prop :=
-  ∀ (U : B) (S : Set B) (hS : IsLowerSet S) (hU : ∀ V ∈ S, V ≤ U),
-    covers U S → IsLocalAtCoveringSieve F hS hU
-
-private theorem weakEquivalence_of_sieveReplacement_iff {I : Type u}
-    [LinearOrder I] (F : Psh B) (hF : ∀ V, (F.obj V).KanComplex)
-    {U : B} {s : I → B} {S : Set B} (hS : IsLowerSet S) (hU : ∀ V ∈ S, V ≤ U)
-    (hs : GeneratesCoveringSieve s S) {R : Psh B} (r : R ⟶ sieveSimplicialPresheaf S hS)
-    (hR : IsCofibrant R) (hr : trivialFibrations (Psh B) r) :
-    simplicialGeometricWeakEquivalences (simplicialPresheafMappingPrecomp F (r ≫ sieveInclusion hS hU))
-      ↔ simplicialGeometricWeakEquivalences (simplicialPresheafMappingPrecomp F
-        (coveringNerveAugmentation hS hs ≫ sieveInclusion hS hU)) := by
-  let : IsCofibrant (coveringNervePresheaf s) := isCofibrant_coveringNerve s
-  let : IsCofibrant R := hR
-  obtain ⟨hf, hw⟩ := (mem_trivialFibrations_iff r).1 hr
-  let : Fibration r := hf
-  let : WeakEquivalence r := hw
-  have sq : CommSq (initial.to R) (initial.to (coveringNervePresheaf s)) r
-      (coveringNerveAugmentation hS hs) := ⟨initial.hom_ext _ _⟩
-  let i := sq.lift
-  let : WeakEquivalence (coveringNerveAugmentation hS hs) := weakEquivalence_coveringNerveAugmentation hS hs
-  let : WeakEquivalence i := weakEquivalence_of_postcomp_of_fac sq.fac_right
-  have hi := weakEquivalence_mappingPrecomp hF i
-  have hfac : i ≫ r = coveringNerveAugmentation hS hs := sq.fac_right
-  rw [← hfac, Category.assoc, simplicialPresheafMappingPrecomp_comp]
-  exact ⟨fun h ↦ simplicialGeometricWeakEquivalences.comp_mem _ _ h hi,
-    fun h ↦ simplicialGeometricWeakEquivalences.of_postcomp _ _ hi h⟩
-
 /-- Locality at a single sieve is equivalent to the original restriction
 test for any given linearly ordered family that generates it. -/
 theorem isLocalAtCoveringSieve_iff_coveringNerveRestriction {I : Type u}
@@ -524,17 +545,11 @@ theorem isLocalAtCoveringSieve_iff_coveringNerveRestriction {I : Type u}
     (hs : GeneratesCoveringSieve s S) :
     IsLocalAtCoveringSieve F hS hU ↔ simplicialGeometricWeakEquivalences
       (coveringNerveRestriction F (fun i ↦ hU (s i) ((hs (s i)).2 ⟨i, le_rfl⟩))) := by
+  let : IsCofibrant (coveringNervePresheaf s) := isCofibrant_coveringNerve s
+  let : WeakEquivalence (coveringNerveAugmentation hS hs) :=
+    weakEquivalence_coveringNerveAugmentation hS hs
   rw [weakEquivalence_restriction_iff F hS hU hs]
-  constructor
-  · intro h
-    let d := factorizationData (cofibrations (Psh B)) (trivialFibrations (Psh B))
-      (initial.to (sieveSimplicialPresheaf S hS))
-    have hd : IsCofibrant d.Z := (isCofibrant_iff_of_isInitial d.i initialIsInitial).2
-      ((cofibration_iff _).2 d.hi)
-    exact (weakEquivalence_of_sieveReplacement_iff F hF hS hU hs d.p hd d.hp).1
-      (h d.Z d.p hd d.hp)
-  · intro h R r hR hr
-    exact (weakEquivalence_of_sieveReplacement_iff F hF hS hU hs r hR hr).2 h
+  exact isLocalAtCoveringSieve_iff_of_cofibrant F hF hS hU _
 
 /-- Projective fibrancy is exactly Kan fibrancy at every open. -/
 theorem isProjectivelyFibrant_iff_kanValues (F : Bᵒᵖ ⥤ SSet.{u}) :
