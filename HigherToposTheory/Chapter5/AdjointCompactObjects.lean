@@ -341,6 +341,17 @@ private theorem compactTestCone_iff_geometric {K C : SSet.{u}} [C.Quasicategory]
   exact (classifiedLeftFibrationColimitConditions_native_tfae.{u, u} _
     _ (leftFibrations_sliceRestriction (point x) c) hn).out 1 3
 
+/-- The corepresented functor of `x` sends a cone to a colimit cone exactly when restricting
+the undercategory of `x` from the cone to its base is a geometric weak equivalence. -/
+theorem isColimitDiagram_compactTestCone_iff {K C : SSet.{u}} [C.Quasicategory]
+    (x : C _⦋0⦌) (c : simplicialRightCone K ⟶ C) :
+    IsColimitDiagram (compactTestCone x c) ↔
+      simplicialGeometricWeakEquivalences (pullback.fst
+        (pullback.snd (simplicialUndercategoryProjection
+          (SSet.const x : (Δ[0] : SSet.{u}) ⟶ C)) c)
+        (simplicialRightConeDiagram.app K)) :=
+  compactTestCone_iff_geometric x c
+
 private abbrev edgeInitial : (Δ[0] : SSet.{u}) ⟶ Δ[1] := stdSimplex.δ (1 : Fin 2)
 private abbrev edgeFinal : (Δ[0] : SSet.{u}) ⟶ Δ[1] := stdSimplex.δ (0 : Fin 2)
 
