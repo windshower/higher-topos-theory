@@ -50,6 +50,7 @@ public import HigherToposTheory.Chapter1.ModelCategoryHomotopyLocalSmallness
 public import HigherToposTheory.Chapter1.TopologicalMorphismEquivalences
 public import HigherToposTheory.Chapter2.TopologicalHomotopyFiberProducts
 public import HigherToposTheory.Chapter1.DiscreteTopologicalCategory
+public import HigherToposTheory.Chapter1.TopologicalHomotopyCategoryAdjunction
 public import HigherToposTheory.Chapter1.DiskBoundaryQuotient
 public import HigherToposTheory.Chapter1.KanComplexes
 public import HigherToposTheory.Chapter1.SingularKanComplex
@@ -138,6 +139,7 @@ public import HigherToposTheory.Chapter1.SimplicialGeometricComponents
 public import HigherToposTheory.Chapter1.SimplicialLocalizedVertices
 public import HigherToposTheory.Chapter1.SimplicialOrdinaryAction
 public import HigherToposTheory.Chapter1.CoherentRealizationComponents
+public import HigherToposTheory.Chapter1.HomotopyCategoryAdjunction
 public import HigherToposTheory.Chapter1.CoherentRealizationHoms
 public import HigherToposTheory.Chapter1.CoherentTriangleHom
 public import HigherToposTheory.Chapter1.OrdinalThickeningEquivalence
