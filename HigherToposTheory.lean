@@ -1024,6 +1024,7 @@ public import HigherToposTheory.Chapter3.CartesianCategoricalFibrations
 public import HigherToposTheory.Chapter3.CartesianCategoricalFibrationsArbitraryBase
 public import HigherToposTheory.Chapter3.RightFibrationEquivalenceTests
 public import HigherToposTheory.Chapter3.CartesianCocartesianKanBase
+public import HigherToposTheory.Chapter3.CartesianMappingSimplexMarkings
 public import HigherToposTheory.Chapter3.CartesianModelOppositeKanBase
 public import HigherToposTheory.Chapter3.MarkedTriangleRestrictions
 public import HigherToposTheory.Chapter3.MarkedStrongHomotopy
@@ -1328,6 +1329,7 @@ public import HigherToposTheory.Chapter6.TruncatedCoproductMorphisms
 public import HigherToposTheory.Chapter6.UniversalColimitsLocalization
 public import HigherToposTheory.Chapter6.RelativelyCompactFilteredApex
 public import HigherToposTheory.Chapter6.BifibrantSliceNerveUniverse
+public import HigherToposTheory.Chapter1.StrictOvercategoryApproximation
 public import HigherToposTheory.Chapter6.LeftExactAt
 public import HigherToposTheory.Chapter6.EffectiveEpimorphisms
 public import HigherToposTheory.Chapter6.CechNerveExistence
