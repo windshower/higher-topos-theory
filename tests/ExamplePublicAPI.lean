@@ -1399,3 +1399,9 @@ example : List Lean.Name :=
     ``HigherToposTheory.RelativeNerve.isCartesianEquivalence_markedRelativeNerveToCoherentUnstraightening_of_isFibrant,
     ``HigherToposTheory.RelativeNerve.isCategoricalEquivalence_markedRelativeNerveToCoherentUnstraightening]
 
+-- SectionHomotopies
+example : List Lean.Name :=
+  [``isLeftAnodyne_of_section_fixedHomotopy,
+    ``isRightAnodyne_of_section_fixedHomotopy,
+    ``exists_fiberwiseHomotopy_section_not_leftAnodyne,
+    ``exists_fiberwiseHomotopy_section_not_rightAnodyne]
