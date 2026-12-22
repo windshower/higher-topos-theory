@@ -1632,3 +1632,5 @@ public import HigherToposTheory.Chapter4.WeakExponentialLimit.DuggerDensityCompa
 public import HigherToposTheory.Chapter4.WeakExponentialLimit.DuggerBisimplicialDiagonal
 public import HigherToposTheory.Chapter4.WeakExponentialLimit.DuggerProjectiveSimplicial
 public import HigherToposTheory.Chapter4.WeakExponentialLimit.DuggerPresentation
+public import HigherToposTheory.Chapter1.ReedyModelStructure
+public import HigherToposTheory.Chapter1.ReedyCoendQuillenBifunctor
