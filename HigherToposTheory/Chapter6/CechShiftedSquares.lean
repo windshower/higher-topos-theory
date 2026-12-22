@@ -62,6 +62,9 @@ noncomputable section
 
 namespace CechShiftedSquares
 
+/-- The two-element chain. -/
+abbrev Interval : Type u := ULift.{u} (Fin 2)
+
 /-- The edge `a ⟶ b` of a category as a functor out of `[1]`, lifted to universe `u`. -/
 @[expose] def edgeFunctor {J : Type u} [SmallCategory J] {a b : J} (g : a ⟶ b) :
     ULift.{u} (Fin 2) ⥤ J :=
