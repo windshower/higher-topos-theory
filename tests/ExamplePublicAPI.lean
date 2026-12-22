@@ -1541,3 +1541,13 @@ example : List Lean.Name := [
   ``HigherToposTheory.markedStraightening_quillenEquivalence_iff_bifibrantEnrichedWeakEquivalence,
   ``HigherToposTheory.markedStraightening_quillenEquivalence_iff_bifibrantSimplicialEquivalence,
   ``HigherToposTheory.markedStraightening_quillenEquivalence_iff_bifibrantNerveEquivalence]
+-- BifibrationFiberwiseEquivalence (HTT Proposition 2.4.7.6)
+example : List Lean.Name :=
+  [``HigherToposTheory.IsBifibration.kanComplex_vertexFiber,
+    ``HigherToposTheory.categoricalEquivalence_of_leftFibration_vertexFibers,
+    ``HigherToposTheory.categoricalEquivalence_of_bifibration_vertexFibers_of_quasicategory,
+    ``HigherToposTheory.categoricalEquivalence_of_bifibration_vertexFibers_of_categoricalEquivalence,
+    ``HigherToposTheory.categoricalEquivalence_of_bifibration_vertexFibers,
+    ``HigherToposTheory.categoricalEquivalence_of_bifibration_vertexFibers_of_weakHomotopyEquivalence,
+    ``HigherToposTheory.categoricalEquivalence_of_bifibration_vertexFibers_of_vertex,
+    ``HigherToposTheory.categoricalEquivalence_baseChangeMap_of_bifibration_vertexFibers]
