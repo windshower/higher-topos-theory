@@ -1189,3 +1189,8 @@ example : List Lean.Name :=
   , ``HigherToposTheory.WeakExponentialLimit.Dugger.exists_duggerPresentation
   , ``HigherToposTheory.WeakExponentialLimit.Dugger.exists_unconditionalDuggerPresentation
   ]
+-- CombinatorialModelCategory (Corollary A.2.6.11)
+example : List Lean.Name :=
+  [``IsCombinatorialModelCategory.of_isAccessibleSubcategory_weakEquivalences,
+    ``isCombinatorialModelCategory_iff_isAccessibleSubcategory_weakEquivalences,
+    ``exists_generatingTrivialCofibrations_iff_isAccessibleSubcategory_weakEquivalences]
