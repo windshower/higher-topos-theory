@@ -1003,8 +1003,8 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 5.5.9.13,Lemma,5.5.9,542,524,proved,HigherToposTheory.FiniteSimplexSubsets.isWeaklyContractible | HigherToposTheory.FiniteSimplexSubsets.isIso_map_projection,The actual projection admits a section and is inverted by Kan localization. The two homotopies stay inside the given upper-closed family and retain its projection.
 5.5.9.14,Proposition,5.5.9,543,525,planned,,
 5.5.9.15,Lemma,5.5.9,543,525,planned,,
-6.1.0.1,Proposition,6.1.0,546,528,planned,,
-6.1.0.2,Definition,6.1.0,547,529,planned,,
+6.1.0.1,Proposition,6.1.0,546,528,proved,HigherToposTheory.ordinaryTopos_tfae | HigherToposTheory.isEquivSheafCategory_iff_isLeftExactPresheafLocalization | HigherToposTheory.isEquivSheafCategory_iff_satisfiesGiraudAxioms | HigherToposTheory.isLeftExactPresheafLocalization_iff_satisfiesGiraudAxioms | HigherToposTheory.IsEquivSheafCategory | HigherToposTheory.IsLeftExactPresheafLocalization | HigherToposTheory.SatisfiesGiraudAxioms,"Characterizes ordinary Grothendieck topoi for a category in arbitrary universes: equivalence of (A) sheaf category on a small Grothendieck site, (B) left exact localization of set-valued presheaves on a small category (without assuming accessibility), and (C) Giraud's axioms (presentability, universal small colimits, disjoint binary coproducts, and effective equivalence relations)."
+6.1.0.2,Definition,6.1.0,547,529,proved,HigherToposTheory.IsOrdinaryTopos | HigherToposTheory.isOrdinaryTopos_iff_isEquivSheafCategory | HigherToposTheory.isOrdinaryTopos_iff_isLeftExactPresheafLocalization | HigherToposTheory.isOrdinaryTopos_iff_satisfiesGiraudAxioms | HigherToposTheory.isOrdinaryTopos_of_equivalence,"Defines an ordinary (Grothendieck) topos as a category satisfying the equivalent conditions of Proposition 6.1.0.1."
 6.1.0.3,Remark,6.1.0,547,529,planned,,
 6.1.0.4,Definition,6.1.0,547,529,proved,HigherToposTheory.IsInfinityTopos,Uses the original small presheaves and tests the localization endofunctor on small filtered shapes.
 6.1.0.5,Remark,6.1.0,547,529,planned,,

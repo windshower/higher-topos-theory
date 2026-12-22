@@ -1638,3 +1638,6 @@ public import HigherToposTheory.Chapter1.ReedyCoendQuillenBifunctor
 public import HigherToposTheory.Chapter2.SimplicialPresheafProjectiveModel
 public import HigherToposTheory.Chapter2.SimplicialPresheafChangeOfBaseEquivalence
 public import HigherToposTheory.Chapter2.StraighteningQuillenEquivalence
+public import HigherToposTheory.Chapter6.LeftExactPresheafLocalizations
+public import HigherToposTheory.Chapter6.GiraudAxioms
+public import HigherToposTheory.Chapter6.OrdinaryToposCharacterization
