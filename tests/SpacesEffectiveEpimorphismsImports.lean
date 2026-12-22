@@ -8,15 +8,14 @@ open scoped Simplicial
 section PublicApiCheck
 
 example : List Lean.Name :=
-  [ ``HigherToposTheory.kanHomOfSpacesEdge
-  , ``HigherToposTheory.mapOfSpacesEdge
-  , ``HigherToposTheory.mapOfSpacesEdge_spacesEdge
-  , ``HigherToposTheory.spacesEdge_mapOfSpacesEdge
-  , ``HigherToposTheory.mapπ₀_compStruct
-  , ``HigherToposTheory.spacesPiZeroFunctor
-  , ``HigherToposTheory.spacesPiZeroFunctor_obj
-  , ``HigherToposTheory.spacesPiZeroFunctor_map_homMk
-  , ``HigherToposTheory.spacesPiZeroFunctor_map_spacesEdge
+  [ ``HigherToposTheory.spacesHom
+  , ``HigherToposTheory.spacesHom_spacesEdge
+  , ``HigherToposTheory.spacesEdge_spacesHom
+  , ``HigherToposTheory.mapπ₀_spacesHom_comp
+  , ``HigherToposTheory.spacesπ₀
+  , ``HigherToposTheory.spacesπ₀_obj
+  , ``HigherToposTheory.spacesπ₀_map_homMk
+  , ``HigherToposTheory.spacesπ₀_map_spacesEdge
   , ``HigherToposTheory.exists_isCechNerveOf_spaces
   , ``HigherToposTheory.componentSubcomplex
   , ``HigherToposTheory.componentSubcomplex_fibration

@@ -1,10 +1,10 @@
 module
 
+public import HigherToposTheory.Chapter1.SpacesComponents
 public import HigherToposTheory.Chapter5.TruncatedMorphisms
 public import HigherToposTheory.Chapter6.EffectiveEpimorphisms
 public import Mathlib.AlgebraicTopology.SimplicialSet.PiZero
 
-import HigherToposTheory.Chapter1.CoherentTriangleHom
 import HigherToposTheory.Chapter1.DiscreteSpaces
 import HigherToposTheory.Chapter1.SimplicialJoin
 import HigherToposTheory.Chapter2.HFinalInvariance
@@ -16,6 +16,7 @@ import HigherToposTheory.Chapter4.InitialObjectDuality
 import HigherToposTheory.Chapter4.OppositeRelativeKanExtensions
 import HigherToposTheory.Chapter4.SpacesColimitExistence
 import HigherToposTheory.Chapter4.SpacesLimitExistence
+import HigherToposTheory.Chapter5.SpacesEdgeTransport
 import HigherToposTheory.Chapter6.CechMonomorphism
 import HigherToposTheory.Chapter6.CechShiftedSquares
 import HigherToposTheory.Chapter6.CechTruncation
@@ -23,7 +24,6 @@ import HigherToposTheory.Chapter6.GroupoidObjects
 import HigherToposTheory.Chapter6.SpacesPullbacks
 import HigherToposTheory.Chapter6.SpacesUniversalColimits
 import all HigherToposTheory.Chapter5.PrintedOppositeYonedaRestriction
-import all HigherToposTheory.Chapter5.PrintedYonedaStrictSectionEquivalence
 import all HigherToposTheory.Chapter6.EffectiveEpimorphisms
 
 /-!
@@ -32,11 +32,10 @@ import all HigherToposTheory.Chapter6.EffectiveEpimorphisms
 Formalization of [HTT Corollary 7.2.1.15](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=741)
 (April 9, 2017, PDF p. 741, printed p. 723):
 
-* **Underlying map and `π₀` functor on `h(S)`** (`mapOfSpacesEdge`, `spacesEdge_mapOfSpacesEdge`,
-  `mapOfSpacesEdge_spacesEdge`, `spacesPiZeroFunctor`): every edge of `spaces.{u}` corresponds
-  bijectively to a simplicial map between the corresponding Kan complexes, and 2-simplices of
-  `spaces.{u}` induce simplicial homotopies via `thickeningTriangleEdge`, yielding the connected
-  components functor `spacesPiZeroFunctor : spaces.{u}.HomotopyCategory ⥤ Type u`.
+* **Edges and underlying maps** (`spacesHom_spacesEdge`, `spacesEdge_spacesHom`,
+  `spacesπ₀_map_spacesEdge`): the edges `spacesEdge f` of maps `f : X ⟶ Y` of Kan complexes and the
+  underlying maps `spacesHom e` of edges are inverse to each other, and the path component functor
+  `spacesπ₀ : spaces.{u}.HomotopyCategory ⥤ Type u` sends the class of `spacesEdge f` to `π₀(f)`.
 * **Existence of Čech nerves in `spaces.{u}`** (`exists_isCechNerveOf_spaces`): every edge of
   `spaces.{u}` admits a Čech nerve, built as a pointwise right Kan extension along
   `truncatedAugmentedSimplexIndex 0 ↪ augmentedSimplicialObjectIndex` from small limits in
@@ -65,567 +64,42 @@ namespace HigherToposTheory
 
 noncomputable section
 
-/-! ### Section 1: Underlying maps of edges in `spaces.{u}` and the `π₀` functor on `h(S)` -/
+/-! ### Section 1: `spacesEdge` and underlying maps -/
 
-/-- The unique path `0 → 1` in the simplicial thickening of `ULift (Fin 2)`. -/
-private abbrev intervalPath :
-    (⟨⟨0⟩⟩ : SimplicialThickening (ULift.{u} (Fin 2))) ⟶ ⟨⟨1⟩⟩ :=
-  thickeningEndpointPath (⟨0⟩ : ULift.{u} (Fin 2)) ⟨1⟩ (by decide)
+/-- The map underlying the edge `spacesEdge f` is `f`. -/
+theorem spacesHom_spacesEdge {X Y : SSet.{u}} [X.KanComplex] [Y.KanComplex] (f : X ⟶ Y) :
+    spacesHom (spacesEdge f) = (ObjectProperty.homMk f : KanCat.of X ⟶ KanCat.of Y) := by
+  rw [spacesEdge_eq_spacesEdgeOfHom]
+  exact spacesHom_spacesEdgeOfHom _
 
-/-- The monoidal unit `𝟙_ SSet.{u}` is terminal in `SSet.{u}`. -/
-private def isTerminalUnit : IsTerminal (𝟙_ SSet.{u}) :=
-  IsTerminal.ofUniqueHom (fun _ ↦ toUnit _) (fun _ _ ↦ toUnit_unique _ _)
-
-/-- Canonical isomorphism between `Δ[0]` and the monoidal unit `𝟙_ SSet.{u}`. -/
-private abbrev stdZeroIsoUnit : (Δ[0] : SSet.{u}) ≅ 𝟙_ SSet.{u} :=
-  stdSimplex.isTerminalObj₀.uniqueUpToIso isTerminalUnit
-
-private theorem eHomEquiv_eq_unit_comp_curry {X Y : KanCat.{u}} (f : X ⟶ Y) :
-    eHomEquiv SSet.{u} f =
-      stdZeroIsoUnit.{u}.inv ≫
-        MonoidalClosed.curry (fst X.obj (Δ[0] : SSet.{u}) ≫ f.hom) := by
-  apply ((ihom.adjunction X.obj).homEquiv (𝟙_ SSet.{u}) Y.obj).symm.injective
-  have h1 : MonoidalClosed.uncurry (eHomEquiv SSet.{u} f) = (ρ_ X.obj).hom ≫ f.hom :=
-    Equiv.symm_apply_apply ((ihom.adjunction X.obj).homEquiv (𝟙_ SSet.{u}) Y.obj)
-      ((ρ_ X.obj).hom ≫ f.hom)
-  change MonoidalClosed.uncurry (eHomEquiv SSet.{u} f) =
-    MonoidalClosed.uncurry (stdZeroIsoUnit.{u}.inv ≫
-      MonoidalClosed.curry (fst X.obj (Δ[0] : SSet.{u}) ≫ f.hom))
-  rw [h1, MonoidalClosed.uncurry_natural_left, MonoidalClosed.uncurry_curry, ← Category.assoc]
-  have hProj : (X.obj ◁ stdZeroIsoUnit.{u}.inv) ≫ fst X.obj (Δ[0] : SSet.{u}) = (ρ_ X.obj).hom := by
-    rw [whiskerLeft_fst, CartesianMonoidalCategory.rightUnitor_hom]
-  rw [hProj]
-
-/-- The underlying Kan-category morphism of an edge `e : SSet.Edge x y` in `spaces.{u}`. -/
-def kanHomOfSpacesEdge {x y : spaces.{u} _⦋0⦌} (e : SSet.Edge x y) :
-    spaces.vertexEquiv x ⟶ spaces.vertexEquiv y :=
-  eqToHom (show spaces.vertexEquiv x = e.edge.obj ⟨⟨0⟩⟩ by
-      exact congrArg spaces.vertexEquiv e.src_eq.symm) ≫
-    (eHomEquiv SSet.{u}).symm
-      (stdZeroIsoUnit.{u}.inv ≫
-        thickeningVertexOfPath intervalPath.{u} ≫ e.edge.map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩) ≫
-    eqToHom (show e.edge.obj ⟨⟨1⟩⟩ = spaces.vertexEquiv y by
-      exact congrArg spaces.vertexEquiv e.tgt_eq)
-
-/-- The underlying simplicial map between Kan complexes of an edge `e : SSet.Edge x y` in
-`spaces.{u}`. -/
-def mapOfSpacesEdge {x y : spaces.{u} _⦋0⦌} (e : SSet.Edge x y) :
-    (spaces.vertexEquiv x).obj ⟶ (spaces.vertexEquiv y).obj :=
-  (kanHomOfSpacesEdge e).hom
-
-private theorem spacesEdge_eq_kanOrdinaryEdge {X Y : SSet.{u}} [X.KanComplex] [Y.KanComplex]
-    (f : X ⟶ Y) :
-    spacesEdge f =
-      kanOrdinaryEdge (ObjectProperty.homMk f : KanCat.of X ⟶ KanCat.of Y) := by
-  let g : KanCat.of X ⟶ KanCat.of Y := ObjectProperty.homMk f
-  have hEdge := spaceMapPoint_edge g
-  have hPt :
-      liftedSpaceMapPoint g =
-      SSet.const (ULift.up (SSet.yonedaEquiv
-        (MonoidalClosed.curry (fst X (Δ[0] : SSet.{u}) ≫ f) :
-          (Δ[0] : SSet.{u}) ⟶ (ihom X).obj Y))) := by
-    apply congrArg SSet.const
-    apply congrArg ULift.up
-    apply SSet.yonedaEquiv.symm.injective
-    rw [Equiv.symm_apply_apply]
-    have hunit : SSet.yonedaEquiv.symm (SSet.unitHomEquiv _ (MonoidalClosed.curry' g.hom)) =
-        stdZeroIsoUnit.{u}.hom ≫ MonoidalClosed.curry' g.hom := by
-      apply SSet.yonedaEquiv.injective
-      rw [Equiv.apply_symm_apply]
-      rfl
-    rw [hunit]
-    apply ((ihom.adjunction X).homEquiv (Δ[0] : SSet.{u}) Y).symm.injective
-    change MonoidalClosed.uncurry (stdZeroIsoUnit.{u}.hom ≫ MonoidalClosed.curry' g.hom) =
-      MonoidalClosed.uncurry (MonoidalClosed.curry (fst X (Δ[0] : SSet.{u}) ≫ f))
-    rw [MonoidalClosed.uncurry_curry, MonoidalClosed.uncurry_natural_left]
-    change (X ◁ stdZeroIsoUnit.{u}.hom) ≫ ((ρ_ X).hom ≫ f) = fst X Δ[0] ≫ f
-    rw [← Category.assoc]
-    have hProj : (X ◁ stdZeroIsoUnit.{u}.hom) ≫ (ρ_ X).hom = fst X (Δ[0] : SSet.{u}) := by
-      rw [CartesianMonoidalCategory.rightUnitor_hom, whiskerLeft_fst]
-    rw [hProj]
-  apply SSet.Edge.ext
-  apply SSet.yonedaEquiv.symm.injective
-  let x := spaces.ofKan (KanCat.of X)
-  let y := spaces.ofKan (KanCat.of Y)
-  let p : (Δ[0] : SSet.{u + 1}) ⟶ rightMappingSpace x y :=
-    liftedSpaceMapPoint g ≫ spacesInternalHomToRightMapping (KanCat.of X) (KanCat.of Y)
-  have hA : SSet.yonedaEquiv (p ≫ (rightMappingSpaceIso x y).hom) =
-      ((spacesInternalHomToRightMapping (KanCat.of X) (KanCat.of Y) ≫
-          (rightMappingSpaceIso x y).hom).app (op ⦋0⦌)
-        (ULift.up (SSet.yonedaEquiv
-          (MonoidalClosed.curry (fst X (Δ[0] : SSet.{u}) ≫ f) :
-            (Δ[0] : SSet.{u}) ⟶ (ihom X).obj Y)))) := by
-    dsimp only [p]
-    rw [Category.assoc, hPt, SSet.yonedaEquiv_comp]
-    rfl
-  have h1 : SSet.yonedaEquiv.symm (spacesEdge f).edge = edgeOfRightPoint p := by
-    have hv := LeanFormalizations.Quasicategories.rightMappingSpaceHomEquiv_vertex_val x y
-      (SSet.yonedaEquiv (p ≫ (rightMappingSpaceIso x y).hom))
-    rw [Equiv.symm_apply_apply] at hv
-    have hp := rightMappingSpaceIso_probe x y p
-    rw [hp] at hv
-    rw [edgeOfRightPoint]
-    have hInv := congrArg (fun u ↦ (LeanFormalizations.Quasicategories.simplicialJoinStdIso 0 0).inv ≫ u) hv
-    rw [Iso.inv_hom_id_assoc] at hInv
-    change SSet.yonedaEquiv.symm (LeanFormalizations.Quasicategories.rightMappingSpaceVertexEquiv x y _).edge = _
-    rw [← hA]
-    exact hInv.symm
-  exact h1.trans hEdge
-
-/-- Extracting the underlying map of `spacesEdge f` recovers `f` strictly. -/
-theorem mapOfSpacesEdge_spacesEdge {X Y : SSet.{u}} [X.KanComplex] [Y.KanComplex] (f : X ⟶ Y) :
-    mapOfSpacesEdge (spacesEdge f) = f := by
-  let g : KanCat.of X ⟶ KanCat.of Y := ObjectProperty.homMk f
-  have hEq := spacesEdge_eq_kanOrdinaryEdge f
-  dsimp only [mapOfSpacesEdge, kanHomOfSpacesEdge]
-  rw [hEq]
-  change (eqToHom rfl ≫ (eHomEquiv SSet.{u}).symm
-    (stdZeroIsoUnit.{u}.inv ≫
-      thickeningVertexOfPath intervalPath.{u} ≫
-      (ordinaryChainSimplex (ComposableArrows.mk₁ g)).map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩) ≫ eqToHom rfl).hom = f
-  simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
-  rw [ordinaryChainSimplex_map _ _ _ (by decide)]
-  refine congrArg (fun (h : KanCat.of X ⟶ KanCat.of Y) ↦ h.hom) ?_
-  let H01 : SSet.{u} :=
-    ((⟨⟨0⟩⟩ : SimplicialThickening (ULift.{u} (Fin 2))) ⟶[SSet.{u}] ⟨⟨1⟩⟩)
-  have hU : stdZeroIsoUnit.{u}.inv ≫ thickeningVertexOfPath intervalPath.{u} ≫ toUnit H01 =
-      𝟙 (𝟙_ SSet.{u}) := toUnit_unique _ _
-  have hArg :
-      stdZeroIsoUnit.{u}.inv ≫
-        thickeningVertexOfPath intervalPath.{u} ≫
-        toUnit H01 ≫ eHomEquiv SSet.{u} ((ComposableArrows.mk₁ g).map (homOfLE (by decide : (0 : Fin 2) ≤ 1))) =
-      eHomEquiv SSet.{u} g := by
-    rw [← Category.assoc (thickeningVertexOfPath _), ← Category.assoc stdZeroIsoUnit.{u}.inv,
-      hU, Category.id_comp]
-    rfl
-  change (eHomEquiv SSet.{u}).symm (stdZeroIsoUnit.{u}.inv ≫
-      thickeningVertexOfPath intervalPath.{u} ≫
-      toUnit H01 ≫ eHomEquiv SSet.{u} ((ComposableArrows.mk₁ g).map (homOfLE (by decide : (0 : Fin 2) ≤ 1)))) = g
-  rw [hArg, Equiv.symm_apply_apply]
-
-private theorem simplicialThickening_fin2_hom_subsingleton
-    (i j : SimplicialThickening (ULift.{u} (Fin 2))) (n : SimplexCategoryᵒᵖ) :
-    Subsingleton ((i ⟶[SSet.{u}] j).obj n) := by
-  refine ⟨fun a b ↦ ?_⟩
-  refine CategoryTheory.Functor.ext (fun k ↦ ?_)
-  rcases ha : a.obj k with ⟨Ia, haL, haR, haLe, haGe⟩
-  rcases hb : b.obj k with ⟨Ib, hbL, hbR, hbLe, hbGe⟩
-  congr 1
-  ext x
-  have hxEq : x = i.as ∨ x = j.as ∨ ¬ (i.as ≤ x ∧ x ≤ j.as) := by
-    rcases x with ⟨x⟩
-    rcases i with ⟨⟨i⟩⟩
-    rcases j with ⟨⟨j⟩⟩
-    fin_cases x <;> fin_cases i <;> fin_cases j <;> decide
-  constructor
-  · intro hx
-    rcases hxEq with rfl | rfl | hno
-    · exact hbL
-    · exact hbR
-    · exact (hno ⟨haLe x hx, haGe x hx⟩).elim
-  · intro hx
-    rcases hxEq with rfl | rfl | hno
-    · exact haL
-    · exact haR
-    · exact (hno ⟨hbLe x hx, hbGe x hx⟩).elim
-
-/-- Every edge of `spaces.{u}` between `spaces.ofKan (KanCat.of X)` and `spaces.ofKan (KanCat.of Y)`
-equals `spacesEdge (mapOfSpacesEdge e)`. -/
-theorem spacesEdge_mapOfSpacesEdge {X Y : SSet.{u}} [X.KanComplex] [Y.KanComplex]
+/-- Every edge of `spaces` between two Kan complexes is the edge `spacesEdge` of its underlying
+map. -/
+theorem spacesEdge_spacesHom {X Y : SSet.{u}} [X.KanComplex] [Y.KanComplex]
     (e : SSet.Edge (spaces.ofKan (KanCat.of X)) (spaces.ofKan (KanCat.of Y))) :
-    spacesEdge (X := X) (Y := Y) (mapOfSpacesEdge e) = e := by
-  rw [spacesEdge_eq_kanOrdinaryEdge (X := X) (Y := Y) (mapOfSpacesEdge e)]
-  apply SSet.Edge.ext
-  let g : KanCat.of X ⟶ KanCat.of Y := ObjectProperty.homMk (mapOfSpacesEdge e : X ⟶ Y)
-  have hObj : ∀ i : SimplicialThickening (ULift.{u} (Fin 2)),
-      (ordinaryChainSimplex (ComposableArrows.mk₁ g)).obj i = e.edge.obj i := by
-    rintro ⟨⟨i⟩⟩
-    fin_cases i
-    · exact (congrArg spaces.vertexEquiv e.src_eq.symm)
-    · exact (congrArg spaces.vertexEquiv e.tgt_eq.symm)
-  refine EnrichedFunctor.ext SSet.{u} hObj fun i j ↦ ?_
-  have hMapEq : ∀ (u v : (i ⟶[SSet.{u}] j) ⟶ (e.edge.obj i ⟶[SSet.{u}] e.edge.obj j)),
-      (∀ (p : (𝟙_ SSet.{u}) ⟶ (i ⟶[SSet.{u}] j)), p ≫ u = p ≫ v) → u = v := by
-    intro u v hp
-    apply SSet.hom_ext
-    intro n
-    apply ConcreteCategory.hom_ext
-    intro s
-    let s0 : (i ⟶[SSet.{u}] j) _⦋0⦌ := (i ⟶[SSet.{u}] j).map (SimplexCategory.const ⦋0⦌ n.unop 0).op s
-    have hs : s = (i ⟶[SSet.{u}] j).map (SimplexCategory.const n.unop ⦋0⦌ 0).op s0 :=
-      (simplicialThickening_fin2_hom_subsingleton i j n).elim _ _
-    let pt : (𝟙_ SSet.{u}) ⟶ (i ⟶[SSet.{u}] j) :=
-      stdZeroIsoUnit.{u}.inv ≫ SSet.yonedaEquiv.symm s0
-    have hApp := ConcreteCategory.congr_hom
-      (NatTrans.congr_app (hp pt) (op ⦋0⦌))
-      (stdZeroIsoUnit.{u}.hom.app (op ⦋0⦌) (stdSimplex.objEquiv.symm (𝟙 ⦋0⦌)))
-    have hPt0 : pt.app (op ⦋0⦌) (stdZeroIsoUnit.{u}.hom.app
-        (op ⦋0⦌) (stdSimplex.objEquiv.symm (𝟙 ⦋0⦌))) = s0 := by
-      dsimp only [pt]
-      have hInv := ConcreteCategory.congr_hom
-        (NatTrans.congr_app stdZeroIsoUnit.{u}.hom_inv_id
-          (op ⦋0⦌)) (stdSimplex.objEquiv.symm (𝟙 ⦋0⦌))
-      change (SSet.yonedaEquiv.symm s0).app (op ⦋0⦌)
-        ((stdZeroIsoUnit.{u}.hom ≫ stdZeroIsoUnit.{u}.inv).app (op ⦋0⦌)
-          (stdSimplex.objEquiv.symm (𝟙 ⦋0⦌))) = s0
-      rw [hInv]
-      exact Equiv.apply_symm_apply SSet.yonedaEquiv s0
-    change u.app (op ⦋0⦌) (pt.app (op ⦋0⦌) _) = v.app (op ⦋0⦌) (pt.app (op ⦋0⦌) _) at hApp
-    rw [hPt0] at hApp
-    rw [hs]
-    have hu := ConcreteCategory.congr_hom
-      (u.naturality (SimplexCategory.const n.unop ⦋0⦌ 0).op) s0
-    have hv := ConcreteCategory.congr_hom
-      (v.naturality (SimplexCategory.const n.unop ⦋0⦌ 0).op) s0
-    exact hu.trans ((congrArg ((e.edge.obj i ⟶[SSet.{u}] e.edge.obj j).map _) hApp).trans hv.symm)
-  apply hMapEq
-  intro p
-  have hSub : ∀ a b : (𝟙_ SSet.{u}) ⟶ (i ⟶[SSet.{u}] j), a = b := fun a b ↦ by
-    apply SSet.hom_ext; intro n; apply ConcreteCategory.hom_ext; intro s
-    exact (simplicialThickening_fin2_hom_subsingleton i j n).elim _ _
-  rcases i with ⟨⟨i⟩⟩
-  rcases j with ⟨⟨j⟩⟩
-  have hIdEq : ∀ {A B : KanCat.{u}} (h : A = B),
-      eId SSet.{u} A ≫ eqToHom (by rw [h]) = eId SSet.{u} B := by
-    rintro A _ rfl
-    simp
-  fin_cases i <;> fin_cases j
-  · have hpEq : p = eId SSet.{u} (⟨⟨0⟩⟩ : SimplicialThickening (ULift.{u} (Fin 2))) := hSub _ _
-    change p ≫ ((ordinaryChainSimplex (ComposableArrows.mk₁ g)).map ⟨⟨0⟩⟩ ⟨⟨0⟩⟩ ≫ eqToHom _) =
-      p ≫ e.edge.map ⟨⟨0⟩⟩ ⟨⟨0⟩⟩
-    rw [hpEq, ← Category.assoc]
-    have hL := (ordinaryChainSimplex (ComposableArrows.mk₁ g)).map_id ⟨⟨0⟩⟩
-    have hR := e.edge.map_id ⟨⟨0⟩⟩
-    rw [hL, hR]
-    exact hIdEq (hObj ⟨⟨0⟩⟩)
-  · have hpEq : p = stdZeroIsoUnit.{u}.inv ≫ thickeningVertexOfPath intervalPath.{u} := hSub _ _
-    change p ≫ ((ordinaryChainSimplex (ComposableArrows.mk₁ g)).map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩ ≫ eqToHom _) =
-      p ≫ e.edge.map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩
-    rw [hpEq]
-    have hL :
-        (stdZeroIsoUnit.{u}.inv ≫ thickeningVertexOfPath intervalPath.{u}) ≫
-          (ordinaryChainSimplex (ComposableArrows.mk₁ g)).map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩ =
-          eHomEquiv SSet.{u} g := by
-      let H01 : SSet.{u} :=
-        ((⟨⟨0⟩⟩ : SimplicialThickening (ULift.{u} (Fin 2))) ⟶[SSet.{u}] ⟨⟨1⟩⟩)
-      have hU : (stdZeroIsoUnit.{u}.inv ≫ thickeningVertexOfPath intervalPath.{u}) ≫ toUnit H01 =
-          𝟙 (𝟙_ SSet.{u}) := toUnit_unique _ _
-      rw [ordinaryChainSimplex_map _ _ _ (by decide)]
-      change (stdZeroIsoUnit.{u}.inv ≫ thickeningVertexOfPath intervalPath.{u}) ≫
-        toUnit H01 ≫ eHomEquiv SSet.{u} g = eHomEquiv SSet.{u} g
-      rw [← Category.assoc, hU, Category.id_comp]
-    rw [← Category.assoc, hL]
-    dsimp only [g, mapOfSpacesEdge, kanHomOfSpacesEdge]
-    have h0 := hObj ⟨⟨0⟩⟩
-    have h1 := hObj ⟨⟨1⟩⟩
-    have hGen : ∀ {A B A0 A1 : KanCat.{u}} (m : (𝟙_ SSet.{u}) ⟶ (A0 ⟶[SSet.{u}] A1))
-        (hA : A = A0) (hB : B = A1),
-        eHomEquiv SSet.{u} (eqToHom hA ≫ (eHomEquiv SSet.{u}).symm m ≫ eqToHom hB.symm) ≫
-          eqToHom (by rw [hA, hB]) = m := by
-      rintro A B _ _ m rfl rfl
-      simp only [eqToHom_refl, Category.id_comp, Category.comp_id, Equiv.apply_symm_apply]
-    have hMain := hGen
-      (stdZeroIsoUnit.{u}.inv ≫ thickeningVertexOfPath intervalPath.{u} ≫ e.edge.map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩)
-      h0 h1
-    change eHomEquiv SSet.{u} (eqToHom h0 ≫ (eHomEquiv SSet.{u}).symm
-        (stdZeroIsoUnit.{u}.inv ≫ thickeningVertexOfPath intervalPath.{u} ≫ e.edge.map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩) ≫
-        eqToHom h1.symm) ≫ eqToHom (by rw [h0, h1]) = _
-    simpa only [Category.assoc] using hMain
-  · exfalso
-    have hEmpty : IsEmpty (((⟨⟨1⟩⟩ : SimplicialThickening (ULift.{u} (Fin 2))) ⟶[SSet.{u}] ⟨⟨0⟩⟩).obj (op ⦋0⦌)) := by
-      refine ⟨fun s ↦ ?_⟩
-      have hle : (⟨⟨1⟩⟩ : SimplicialThickening (ULift.{u} (Fin 2))).as ≤
-          (⟨⟨0⟩⟩ : SimplicialThickening (ULift.{u} (Fin 2))).as :=
-        (s.obj 0).left_le _ (s.obj 0).right
-      exact (by decide : ¬ (1 : Fin 2) ≤ 0) hle
-    exact hEmpty.false (p.app (op ⦋0⦌)
-      (stdZeroIsoUnit.{u}.hom.app (op ⦋0⦌) (stdSimplex.objEquiv.symm (𝟙 ⦋0⦌))))
-  · have hpEq : p = eId SSet.{u} (⟨⟨1⟩⟩ : SimplicialThickening (ULift.{u} (Fin 2))) := hSub _ _
-    change p ≫ ((ordinaryChainSimplex (ComposableArrows.mk₁ g)).map ⟨⟨1⟩⟩ ⟨⟨1⟩⟩ ≫ eqToHom _) =
-      p ≫ e.edge.map ⟨⟨1⟩⟩ ⟨⟨1⟩⟩
-    rw [hpEq, ← Category.assoc]
-    have hL := (ordinaryChainSimplex (ComposableArrows.mk₁ g)).map_id ⟨⟨1⟩⟩
-    have hR := e.edge.map_id ⟨⟨1⟩⟩
-    rw [hL, hR]
-    exact hIdEq (hObj ⟨⟨1⟩⟩)
+    spacesEdge (X := X) (Y := Y) (spacesHom e).hom = e :=
+  (spacesEdge_eq_spacesEdgeOfHom _).trans (spacesEdgeOfHom_spacesHom e)
 
-private theorem spacesEdge_mapOfSpacesEdge_ofEq {x y : spaces.{u} _⦋0⦌} (e : SSet.Edge x y) :
+private theorem spacesEdge_spacesHom_ofEq {x y : spaces.{u} _⦋0⦌} (e : SSet.Edge x y) :
     let X := spaces.vertexEquiv x
     let Y := spaces.vertexEquiv y
     let : X.obj.KanComplex := X.property
     let : Y.obj.KanComplex := Y.property
-    spacesEdge (X := X.obj) (Y := Y.obj) (mapOfSpacesEdge e) =
+    spacesEdge (X := X.obj) (Y := Y.obj) (spacesHom e).hom =
       e.ofEq (spaces.ofKan_vertexEquiv x).symm (spaces.ofKan_vertexEquiv y).symm := by
-  have hGen : ∀ (X Y : KanCat.{u}) (x' y' : spaces.{u} _⦋0⦌)
-      (hx : spaces.ofKan X = x') (hy : spaces.ofKan Y = y') (e' : SSet.Edge x' y'),
-      let : X.obj.KanComplex := X.property
-      let : Y.obj.KanComplex := Y.property
-      spacesEdge (X := X.obj) (Y := Y.obj)
-          (eqToHom (by subst hx; rfl) ≫ mapOfSpacesEdge e' ≫ eqToHom (by subst hy; rfl)) =
-        e'.ofEq hx.symm hy.symm := by
-    rintro X Y _ _ rfl rfl e'
-    let : X.obj.KanComplex := X.property
-    let : Y.obj.KanComplex := Y.property
-    have hEq : e'.ofEq rfl rfl = e' := SSet.Edge.ext rfl
-    rw [hEq]
-    exact spacesEdge_mapOfSpacesEdge (X := X.obj) (Y := Y.obj) e'
-  intro X Y
+  obtain ⟨X, rfl⟩ := spaces.vertexEquiv.symm.surjective x
+  obtain ⟨Y, rfl⟩ := spaces.vertexEquiv.symm.surjective y
   let : X.obj.KanComplex := X.property
   let : Y.obj.KanComplex := Y.property
-  have hMain := hGen X Y x y (spaces.ofKan_vertexEquiv x) (spaces.ofKan_vertexEquiv y) e
-  simpa only [eqToHom_refl, Category.id_comp, Category.comp_id] using
-    (show spacesEdge (X := X.obj) (Y := Y.obj)
-        (eqToHom rfl ≫ mapOfSpacesEdge e ≫ eqToHom rfl) =
-      e.ofEq (spaces.ofKan_vertexEquiv x).symm (spaces.ofKan_vertexEquiv y).symm from hMain)
+  exact (spacesEdge_spacesHom (X := X.obj) (Y := Y.obj) e).trans (SSet.Edge.ext rfl)
 
-/-- Two maps of Kan complexes connected by a 1-simplex in `(ihom X).obj Y` induce the same map on
-`π₀`. -/
-private theorem mapπ₀_eq_of_ihom_edge {X Y : KanCat.{u}} {f g : X ⟶ Y}
-    (H : (Δ[1] : SSet.{u}) ⟶ (X ⟶[SSet.{u}] Y))
-    (h0 : stdSimplex.δ (1 : Fin 2) ≫ H = stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u} f)
-    (h1 : stdSimplex.δ (0 : Fin 2) ≫ H = stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u} g) :
-    SSet.mapπ₀ f.hom = SSet.mapπ₀ g.hom := by
-  funext c
-  induction c with
-  | mk x =>
-    change SSet.π₀.mk (f.hom.app (op ⦋0⦌) x) = SSet.π₀.mk (g.hom.app (op ⦋0⦌) x)
-    let U : X.obj ⊗ (Δ[1] : SSet.{u}) ⟶ Y.obj := MonoidalClosed.uncurry H
-    let γ : (Δ[1] : SSet.{u}) ⟶ Y.obj := lift (SSet.const x) (𝟙 (Δ[1] : SSet.{u})) ≫ U
-    have hEval (i : Fin 2) (k : X ⟶ Y)
-        (hk : stdSimplex.δ i ≫ H = stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u} k) :
-        stdSimplex.δ i ≫ γ = SSet.const (k.hom.app (op ⦋0⦌) x) := by
-      dsimp only [γ, U]
-      rw [← Category.assoc]
-      have hLift : stdSimplex.δ i ≫ lift (SSet.const x : (Δ[1] : SSet.{u}) ⟶ X.obj) (𝟙 Δ[1]) =
-          lift (SSet.const x : (Δ[0] : SSet.{u}) ⟶ X.obj) (𝟙 Δ[0]) ≫ (X.obj ◁ stdSimplex.δ i) := by
-        apply CartesianMonoidalCategory.hom_ext
-        · simp
-        · simp
-      rw [hLift, Category.assoc]
-      have hUnc : (X.obj ◁ stdSimplex.δ i) ≫ MonoidalClosed.uncurry H =
-          MonoidalClosed.uncurry (stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u} k) :=
-        (MonoidalClosed.uncurry_natural_left (stdSimplex.δ i) H).symm.trans
-          (congrArg MonoidalClosed.uncurry hk)
-      rw [hUnc, eHomEquiv_eq_unit_comp_curry, Iso.hom_inv_id_assoc, MonoidalClosed.uncurry_curry,
-        ← Category.assoc, lift_fst]
-      exact SSet.const_comp _ _
-    have hEdge : Y.obj.Edge (f.hom.app (op ⦋0⦌) x) (g.hom.app (op ⦋0⦌) x) :=
-      SSet.Edge.mk (SSet.yonedaEquiv γ)
-        (by
-          rw [← stdSimplex.yonedaEquiv_δ_comp, hEval 1 f h0, SSet.yonedaEquiv_const])
-        (by
-          rw [← stdSimplex.yonedaEquiv_δ_comp, hEval 0 g h1, SSet.yonedaEquiv_const])
-    exact SSet.π₀.sound hEdge
-
-/-- Every 2-simplex `CompStruct e₁ e₂ e₃` in `spaces.{u}` induces `π₀(e₃) = π₀(e₂) ∘ π₀(e₁)`. -/
-theorem mapπ₀_compStruct {x y z : spaces.{u} _⦋0⦌}
-    {e₁ : SSet.Edge x y} {e₂ : SSet.Edge y z} {e₃ : SSet.Edge x z}
-    (c : SSet.Edge.CompStruct e₁ e₂ e₃) :
-    SSet.mapπ₀ (mapOfSpacesEdge e₃) =
-      SSet.mapπ₀ (mapOfSpacesEdge e₂) ∘ SSet.mapπ₀ (mapOfSpacesEdge e₁) := by
-  let σ := c.simplex
-  let v0 : SimplicialThickening (ULift.{u} (Fin 3)) := ⟨⟨0⟩⟩
-  let v1 : SimplicialThickening (ULift.{u} (Fin 3)) := ⟨⟨1⟩⟩
-  let v2 : SimplicialThickening (ULift.{u} (Fin 3)) := ⟨⟨2⟩⟩
-  let H : (Δ[1] : SSet.{u}) ⟶ (σ.obj v0 ⟶[SSet.{u}] σ.obj v2) :=
-    thickeningTriangleEdge (x := v0) (y := v1) (z := v2) (by decide) (by decide) ≫ σ.map v0 v2
-  have hFace (k : Fin 3) (i j : Fin 2) (hij : i ≤ j)
-      (e : (spaces.{u}) _⦋1⦌) (he : (spaces.{u}).δ k σ = e) :
-      thickeningVertexOfPath (thickeningEndpointPath
-          (⟨(SimplexCategory.δ k).toOrderHom i⟩ : ULift.{u} (Fin 3))
-          ⟨(SimplexCategory.δ k).toOrderHom j⟩ ((SimplexCategory.δ k).toOrderHom.monotone hij)) ≫
-        σ.map ⟨⟨(SimplexCategory.δ k).toOrderHom i⟩⟩ ⟨⟨(SimplexCategory.δ k).toOrderHom j⟩⟩ =
-      thickeningVertexOfPath (thickeningEndpointPath (⟨i⟩ : ULift.{u} (Fin 2)) ⟨j⟩ hij) ≫
-        e.map ⟨⟨i⟩⟩ ⟨⟨j⟩⟩ ≫ eqToHom (by rw [← he]; rfl) := by
-    subst he
-    let T := SimplicialThickening.functor (SimplexCategory.δ k).toOrderHom.uliftMap
-    change thickeningVertexOfPath _ ≫ σ.map (T.obj ⟨⟨i⟩⟩) (T.obj ⟨⟨j⟩⟩) =
-      thickeningVertexOfPath _ ≫ (T.map ⟨⟨i⟩⟩ ⟨⟨j⟩⟩ ≫ σ.map (T.obj ⟨⟨i⟩⟩) (T.obj ⟨⟨j⟩⟩)) ≫ 𝟙 _
-    rw [Category.comp_id, ← Category.assoc]
-    congr 1
-    apply SSet.yonedaEquiv.injective
-    rw [SSet.yonedaEquiv_comp]
-    erw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
-    apply ComposableArrows.ext₀
-    have hPath :
-        (thickeningEndpointPath
-            (⟨(SimplexCategory.δ k).toOrderHom i⟩ : ULift.{u} (Fin 3))
-            ⟨(SimplexCategory.δ k).toOrderHom j⟩ ((SimplexCategory.δ k).toOrderHom.monotone hij)).I =
-        ((SimplexCategory.δ k).toOrderHom.uliftMap ''
-          (thickeningEndpointPath (⟨i⟩ : ULift.{u} (Fin 2)) ⟨j⟩ hij).I) := by
-      ext w
-      simp only [thickeningEndpointPath, Set.image_pair, Set.mem_insert_iff, Set.mem_singleton_iff]
-      rfl
-    have hPathExt : ∀ {a b : SimplicialThickening (ULift.{u} (Fin 3))} {p q : a ⟶ b},
-        p.I = q.I → p = q := by
-      intro a b p q hI
-      rcases p with ⟨Ip, _, _, _, _⟩
-      rcases q with ⟨Iq, _, _, _, _⟩
-      cases hI
-      rfl
-    exact hPathExt hPath
-  have hd0 : (spaces.{u}).δ 0 σ = e₂.edge := c.d₀
-  have hd1 : (spaces.{u}).δ 1 σ = e₃.edge := c.d₁
-  have hd2 : (spaces.{u}).δ 2 σ = e₁.edge := c.d₂
-  have hObj0 : spaces.vertexEquiv x = σ.obj v0 := by
-    have h1 := congrArg spaces.vertexEquiv e₁.src_eq.symm
-    have h2 : e₁.edge.obj ⟨⟨0⟩⟩ = σ.obj v0 := by rw [← hd2]; rfl
-    exact h1.trans h2
-  have hObj1 : spaces.vertexEquiv y = σ.obj v1 := by
-    have h1 := congrArg spaces.vertexEquiv e₁.tgt_eq.symm
-    have h2 : e₁.edge.obj ⟨⟨1⟩⟩ = σ.obj v1 := by rw [← hd2]; rfl
-    exact h1.trans h2
-  have hObj2 : spaces.vertexEquiv z = σ.obj v2 := by
-    have h1 := congrArg spaces.vertexEquiv e₂.tgt_eq.symm
-    have h2 : e₂.edge.obj ⟨⟨1⟩⟩ = σ.obj v2 := by rw [← hd0]; rfl
-    exact h1.trans h2
-  let f1 : σ.obj v0 ⟶ σ.obj v1 := eqToHom hObj0.symm ≫ kanHomOfSpacesEdge e₁ ≫ eqToHom hObj1
-  let f2 : σ.obj v1 ⟶ σ.obj v2 := eqToHom hObj1.symm ≫ kanHomOfSpacesEdge e₂ ≫ eqToHom hObj2
-  let f3 : σ.obj v0 ⟶ σ.obj v2 := eqToHom hObj0.symm ≫ kanHomOfSpacesEdge e₃ ≫ eqToHom hObj2
-  have hEdgeEq : ∀ {a b : spaces.{u} _⦋0⦌} {A B : KanCat.{u}} (e : SSet.Edge a b)
-      (h0 : spaces.vertexEquiv a = A) (h1 : spaces.vertexEquiv b = B)
-      (hA : e.edge.obj ⟨⟨0⟩⟩ = A) (hB : e.edge.obj ⟨⟨1⟩⟩ = B),
-      stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u}
-          (eqToHom h0.symm ≫ kanHomOfSpacesEdge e ≫ eqToHom h1) =
-        thickeningVertexOfPath intervalPath.{u} ≫ e.edge.map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩ ≫
-          eqToHom (by rw [hA, hB]) := by
-    rintro a b _ _ e rfl rfl hA hB
-    have hGen : ∀ {A' B' A0 A1 : KanCat.{u}} (m : (𝟙_ SSet.{u}) ⟶ (A0 ⟶[SSet.{u}] A1))
-        (hA' : A0 = A') (hB' : A1 = B'),
-        stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u}
-            (eqToHom hA'.symm ≫ (eHomEquiv SSet.{u}).symm m ≫ eqToHom hB') =
-          stdZeroIsoUnit.{u}.hom ≫ m ≫ eqToHom (by rw [hA', hB']) := by
-      rintro A' B' _ _ m rfl rfl
-      simp only [eqToHom_refl, Category.id_comp, Category.comp_id, Equiv.apply_symm_apply]
-    dsimp only [kanHomOfSpacesEdge]
-    simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
-    rw [hGen _ hA hB, ← Category.assoc, ← Category.assoc, Iso.hom_inv_id, Category.id_comp,
-      Category.assoc]
-  have hf3 : stdSimplex.δ (1 : Fin 2) ≫ H = stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u} f3 := by
-    dsimp only [H]
-    rw [← Category.assoc, thickeningTriangleEdge_source]
-    have hF1 : thickeningVertexOfPath (thickeningEndpointPath v0.as v2.as (by decide)) ≫
-        σ.map v0 v2 =
-        thickeningVertexOfPath intervalPath.{u} ≫ e₃.edge.map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩ ≫
-          eqToHom (by rw [← hd1]; rfl) := hFace 1 0 1 (by decide) e₃.edge hd1
-    rw [hF1]
-    exact (hEdgeEq e₃ hObj0 hObj2 (by rw [← hd1]; rfl) (by rw [← hd1]; rfl)).symm
-  have hf12 : stdSimplex.δ (0 : Fin 2) ≫ H =
-      stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u} (f1 ≫ f2) := by
-    dsimp only [H]
-    rw [← Category.assoc, thickeningTriangleEdge_target, ← thickeningVertexOfPath_comp,
-      Category.assoc, σ.map_comp, ← Category.assoc]
-    have hF2 : thickeningVertexOfPath (thickeningEndpointPath (⟨0⟩ : ULift.{u} (Fin 3)) ⟨1⟩ (by decide)) ≫
-        σ.map v0 v1 =
-        thickeningVertexOfPath intervalPath.{u} ≫ e₁.edge.map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩ ≫
-          eqToHom (by rw [← hd2]; rfl) := hFace 2 0 1 (by decide) e₁.edge hd2
-    have hF0 : thickeningVertexOfPath (thickeningEndpointPath (⟨1⟩ : ULift.{u} (Fin 3)) ⟨2⟩ (by decide)) ≫
-        σ.map v1 v2 =
-        thickeningVertexOfPath intervalPath.{u} ≫ e₂.edge.map ⟨⟨0⟩⟩ ⟨⟨1⟩⟩ ≫
-          eqToHom (by rw [← hd0]; rfl) := hFace 0 0 1 (by decide) e₂.edge hd0
-    have hL1 : thickeningVertexOfPath (thickeningEndpointPath (⟨0⟩ : ULift.{u} (Fin 3)) ⟨1⟩ (by decide)) ≫
-        σ.map v0 v1 =
-      stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u} f1 := by
-      rw [hF2]
-      exact (hEdgeEq e₁ hObj0 hObj1 (by rw [← hd2]; rfl) (by rw [← hd2]; rfl)).symm
-    have hL2 : thickeningVertexOfPath (thickeningEndpointPath (⟨1⟩ : ULift.{u} (Fin 3)) ⟨2⟩ (by decide)) ≫
-        σ.map v1 v2 =
-      stdZeroIsoUnit.{u}.hom ≫ eHomEquiv SSet.{u} f2 := by
-      rw [hF0]
-      exact (hEdgeEq e₂ hObj1 hObj2 (by rw [← hd0]; rfl) (by rw [← hd0]; rfl)).symm
-    have hProd :
-        lift (thickeningVertexOfPath (thickeningEndpointPath (⟨0⟩ : ULift.{u} (Fin 3)) ⟨1⟩ (by decide)))
-          (thickeningVertexOfPath (thickeningEndpointPath (⟨1⟩ : ULift.{u} (Fin 3)) ⟨2⟩ (by decide))) ≫
-          (σ.map v0 v1 ⊗ₘ σ.map v1 v2) =
-        stdZeroIsoUnit.{u}.hom ≫
-          (λ_ (𝟙_ SSet.{u})).inv ≫ (eHomEquiv SSet.{u} f1 ⊗ₘ eHomEquiv SSet.{u} f2) := by
-      apply CartesianMonoidalCategory.hom_ext
-      · simp [hL1, Category.assoc]
-      · simp [hL2, Category.assoc]
-    rw [hProd, Category.assoc, Category.assoc, ← eHomEquiv_comp]
-  have hPi := mapπ₀_eq_of_ihom_edge H hf3 hf12
-  have hf12Eq : f1 ≫ f2 = eqToHom hObj0.symm ≫ (kanHomOfSpacesEdge e₁ ≫ kanHomOfSpacesEdge e₂) ≫
-      eqToHom hObj2 := by
-    dsimp only [f1, f2]
-    simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
-  rw [hf12Eq] at hPi
-  have hCompPi : SSet.mapπ₀ (kanHomOfSpacesEdge e₁ ≫ kanHomOfSpacesEdge e₂).hom =
-      SSet.mapπ₀ (mapOfSpacesEdge e₂) ∘ SSet.mapπ₀ (mapOfSpacesEdge e₁) := by
-    funext a
-    induction a with
-    | mk v => rfl
-  have hEqMain :
-      SSet.mapπ₀ (eqToHom hObj0.symm ≫ kanHomOfSpacesEdge e₃ ≫ eqToHom hObj2).hom =
-      SSet.mapπ₀ (eqToHom hObj0.symm ≫ (kanHomOfSpacesEdge e₁ ≫ kanHomOfSpacesEdge e₂) ≫
-        eqToHom hObj2).hom := hPi
-  have hTransport : ∀ {A B : KanCat.{u}} (hA : spaces.vertexEquiv x = A)
-      (hB : spaces.vertexEquiv z = B),
-      SSet.mapπ₀ (eqToHom hA.symm ≫ kanHomOfSpacesEdge e₃ ≫ eqToHom hB).hom =
-      SSet.mapπ₀ (eqToHom hA.symm ≫ (kanHomOfSpacesEdge e₁ ≫ kanHomOfSpacesEdge e₂) ≫
-        eqToHom hB).hom →
-      SSet.mapπ₀ (kanHomOfSpacesEdge e₃).hom =
-        SSet.mapπ₀ (kanHomOfSpacesEdge e₁ ≫ kanHomOfSpacesEdge e₂).hom := by
-    rintro A B rfl rfl hEq
-    simpa only [eqToHom_refl, Category.id_comp, Category.comp_id] using hEq
-  exact (hTransport hObj0 hObj2 hEqMain).trans hCompPi
-
-/-- The connected-components functor `π₀ : h(S) ⥤ Type u` on the homotopy category of `spaces.{u}`. -/
-@[expose] def spacesPiZeroFunctor : spaces.{u}.HomotopyCategory ⥤ Type u :=
-  SSet.Truncated.HomotopyCategory.lift
-    (V := (SSet.truncation 2).obj spaces.{u})
-    (fun x ↦ SSet.π₀ (spaces.vertexEquiv x).obj)
-    (fun {x y} e ↦ TypeCat.ofHom (SSet.mapπ₀ (mapOfSpacesEdge (SSet.Edge.mk e.edge e.src_eq e.tgt_eq))))
-    (fun x ↦ by
-      ext c
-      induction c with
-      | mk v =>
-        have hId : mapOfSpacesEdge (SSet.Edge.id x) = 𝟙 (spaces.vertexEquiv x).obj := by
-          let X := spaces.vertexEquiv x
-          let : X.obj.KanComplex := X.property
-          have hEq : spacesEdge (𝟙 X.obj) = SSet.Edge.id (spaces.ofKan X) := by
-            rw [spacesEdge_eq_kanOrdinaryEdge]
-            apply SSet.Edge.ext
-            have h1 := congrArg (fun u ↦ (u.map (ordinaryToSimplicialNerve KanCat.{u})).edge)
-              (nerve.edgeMk_id X)
-            have hv : (ordinaryToSimplicialNerve KanCat.{u}).app (op ⦋0⦌) (nerveEquiv.symm X) =
-                spaces.ofKan X := by
-              apply spaces.vertexEquiv.injective; rw [spaces.vertexEquiv_ofKan]; rfl
-            have hid : (SSet.Edge.id (nerveEquiv.symm X : (nerve KanCat.{u}) _⦋0⦌)).map
-                (ordinaryToSimplicialNerve KanCat.{u}) =
-                SSet.Edge.id ((ordinaryToSimplicialNerve KanCat.{u}).app (op ⦋0⦌)
-                  (nerveEquiv.symm X)) := SSet.Edge.map_id _ _
-            exact h1.trans ((congrArg SSet.Edge.edge hid).trans
-              (congrArg (fun w ↦ (SSet.Edge.id w).edge) hv))
-          have hx : spaces.ofKan X = x := spaces.ofKan_vertexEquiv x
-          have hMap := mapOfSpacesEdge_spacesEdge (𝟙 X.obj)
-          rw [hEq] at hMap
-          have hGen : ∀ (x' : spaces.{u} _⦋0⦌) (h : spaces.ofKan X = x'),
-              mapOfSpacesEdge (SSet.Edge.id x') = 𝟙 (spaces.vertexEquiv x').obj := by
-            rintro _ rfl
-            exact hMap
-          exact hGen x hx
-        change SSet.π₀.mk ((mapOfSpacesEdge (SSet.Edge.id x)).app (op ⦋0⦌) v) = SSet.π₀.mk v
-        rw [hId]; rfl)
-    (fun c ↦ by
-      ext a
-      exact (congrFun (mapπ₀_compStruct ⟨c.simplex, c.d₂, c.d₀, c.d₁⟩) a).symm)
-
-@[simp]
-theorem spacesPiZeroFunctor_obj (x : spaces.{u} _⦋0⦌) :
-    spacesPiZeroFunctor.obj (HomotopyCategory.mk x) = SSet.π₀ (spaces.vertexEquiv x).obj :=
-  rfl
-
-@[simp]
-theorem spacesPiZeroFunctor_map_homMk {x y : spaces.{u} _⦋0⦌} (e : SSet.Edge x y) :
-    spacesPiZeroFunctor.map (HomotopyCategory.homMk e) =
-      TypeCat.ofHom (SSet.mapπ₀ (mapOfSpacesEdge e)) :=
-  SSet.Truncated.HomotopyCategory.lift_map_homMk _ _ _ _ e.toTruncated
-
-theorem spacesPiZeroFunctor_map_spacesEdge {X Y : SSet.{u}} [X.KanComplex] [Y.KanComplex]
-    (f : X ⟶ Y) :
-    spacesPiZeroFunctor.map (HomotopyCategory.homMk (spacesEdge f)) =
-      TypeCat.ofHom (SSet.mapπ₀ f) := by
-  rw [spacesPiZeroFunctor_map_homMk, mapOfSpacesEdge_spacesEdge]
+/-- On the class of the edge `spacesEdge f` the functor `spacesπ₀` is the function `π₀(f)`. -/
+theorem spacesπ₀_map_spacesEdge {X Y : SSet.{u}} [X.KanComplex] [Y.KanComplex] (f : X ⟶ Y) :
+    spacesπ₀.map (HomotopyCategory.homMk (spacesEdge f)) = TypeCat.ofHom (SSet.mapπ₀ f) := by
+  have h : spacesπ₀.map (HomotopyCategory.homMk (spacesEdge f)) =
+      TypeCat.ofHom (SSet.mapπ₀ (spacesHom (spacesEdge f)).hom) := by
+    ext c
+    exact spacesπ₀_map_homMk _ c
+  rw [h, spacesHom_spacesEdge]
   rfl
 
 /-! ### Section 2: Existence of Čech nerves in `spaces.{u}` -/
@@ -1421,12 +895,12 @@ theorem isEffectiveEpimorphism_spacesEdge_iff_surjective_mapπ₀
       obtain ⟨c⟩ := (nerve.nonempty_compStruct_iff f'K ιK fK).2 hFacK
       let d := c.map (ordinaryToSimplicialNerve KanCat.{u})
       have hd2 : (spaces.{u}).δ 2 d.simplex = (spacesEdge f').edge := by
-        rw [d.d₂, spacesEdge_eq_kanOrdinaryEdge]; rfl
+        rw [d.d₂, spacesEdge_eq_spacesEdgeOfHom]; rfl
       have hd0 : (spaces.{u}).δ 0 d.simplex = q.edge := by
-        rw [d.d₀, show q.edge = (spacesEdge ι).edge from rfl, spacesEdge_eq_kanOrdinaryEdge]; rfl
+        rw [d.d₀, show q.edge = (spacesEdge ι).edge from rfl, spacesEdge_eq_spacesEdgeOfHom]; rfl
       have hd1 : (spaces.{u}).δ 1 d.simplex = (e.ofEq rfl hyEq).edge := by
         rw [d.d₁, show (e.ofEq rfl hyEq).edge = (spacesEdge f).edge from rfl,
-          spacesEdge_eq_kanOrdinaryEdge]; rfl
+          spacesEdge_eq_spacesEdgeOfHom]; rfl
       exact ⟨⟨d.simplex, hd2, hd0, hd1⟩⟩
     obtain ⟨cComp⟩ := hComp
     have hBaseToQ : Nonempty (SSet.Edge (CechTruncation.base Φ (CechTruncation.degreeVertex 0))
@@ -1436,34 +910,35 @@ theorem isEffectiveEpimorphism_spacesEdge_iff_surjective_mapπ₀
     obtain ⟨uApex⟩ := (hApexUniv hqTrunc).2 hBaseToQ
     rw [CechTruncation.apex_eq_overcategoryVertex] at uApex
     obtain ⟨hApex, ⟨cApex⟩⟩ := exists_compStruct_of_overcategory_edge uApex
-    have hPiApex := mapπ₀_compStruct cApex
+    have hPiApex (v) := (congrFun (mapπ₀_spacesHom_comp cApex) v).symm.trans
+      (SSet.mapπ₀_comp_apply _ _ v)
     have hIsoP₀ : IsIso (HomotopyCategory.homMk p₀) :=
       isIso_homMk_of_edge_eq_local
         (SSet.Edge.mk' (SSet.yonedaEquiv (CechTruncation.apexEdge Φ))) p₀ rfl hEq
-    have hBijective : Function.Bijective (SSet.mapπ₀ (mapOfSpacesEdge p₀)) := by
-      have hIsoFunc : IsIso (spacesPiZeroFunctor.map (HomotopyCategory.homMk p₀)) :=
-        CategoryTheory.Functor.map_isIso spacesPiZeroFunctor (HomotopyCategory.homMk p₀)
-      rw [spacesPiZeroFunctor_map_homMk] at hIsoFunc
-      exact (isIso_iff_bijective _).1 hIsoFunc
+    have hBijective : Function.Bijective (SSet.mapπ₀ (spacesHom p₀).hom) := by
+      have h := (isIso_iff_bijective _).1
+        (CategoryTheory.Functor.map_isIso spacesπ₀ (HomotopyCategory.homMk p₀))
+      rwa [show ⇑(spacesπ₀.map (HomotopyCategory.homMk p₀)) = SSet.mapπ₀ (spacesHom p₀).hom from
+        funext (spacesπ₀_map_homMk p₀)] at h
     intro z
     have hMapQ : ∃ w : SSet.π₀ YS, SSet.mapπ₀ ι w = z := by
       have hGen : ∀ (t : spaces.{u} _⦋0⦌) (ht : y = t)
           (p' : SSet.Edge (spaces.{u}.δ 1 (SSet.yonedaEquiv (CechTruncation.apexEdge Φ))) t)
           (hA' : SSet.Edge (spaces.{u}.δ 1 (SSet.yonedaEquiv (CechTruncation.apexEdge Φ)))
             (spaces.ofKan (KanCat.of YS))),
-          Function.Bijective (SSet.mapπ₀ (mapOfSpacesEdge p')) →
-          SSet.mapπ₀ (mapOfSpacesEdge p') =
-            SSet.mapπ₀ (mapOfSpacesEdge ((spacesEdge ι).ofEq rfl ht)) ∘
-              SSet.mapπ₀ (mapOfSpacesEdge hA') →
+          Function.Bijective (SSet.mapπ₀ (spacesHom p').hom) →
+          SSet.mapπ₀ (spacesHom p').hom =
+            SSet.mapπ₀ (spacesHom ((spacesEdge ι).ofEq rfl ht)).hom ∘
+              SSet.mapπ₀ (spacesHom hA').hom →
           ∃ w : SSet.π₀ YS, SSet.mapπ₀ ι w = z := by
         rintro _ rfl p' hA' hBij hPi
         obtain ⟨v, hv⟩ := hBij.2 z
-        refine ⟨SSet.mapπ₀ (mapOfSpacesEdge hA') v, ?_⟩
-        have hEqQ : mapOfSpacesEdge ((spacesEdge ι).ofEq rfl rfl) = ι :=
-          mapOfSpacesEdge_spacesEdge ι
+        refine ⟨SSet.mapπ₀ (spacesHom hA').hom v, ?_⟩
+        have hEqQ : (spacesHom ((spacesEdge ι).ofEq rfl rfl)).hom = ι :=
+          congrArg (·.hom) (spacesHom_spacesEdge ι)
         rw [← hEqQ]
         exact (congrFun hPi.symm v).trans hv
-      exact hGen (CechTruncation.target Φ) hyEq p₀ hApex hBijective hPiApex
+      exact hGen (CechTruncation.target Φ) hyEq p₀ hApex hBijective (funext hPiApex)
     obtain ⟨w, hw⟩ := hMapQ
     induction w with
     | mk u =>
@@ -1475,28 +950,29 @@ theorem isEffectiveEpimorphism_spacesEdge_iff_surjective_mapπ₀
     obtain ⟨uBase⟩ := CechTruncation.nonempty_edge_base_apex Φ (CechTruncation.degreeVertex 0)
     rw [hBase0, CechTruncation.apex_eq_overcategoryVertex] at uBase
     obtain ⟨hBase, ⟨cBase⟩⟩ := exists_compStruct_of_overcategory_edge uBase
-    have hPiBase := mapπ₀_compStruct cBase
-    have hSurjP₀ : Function.Surjective (SSet.mapπ₀ (mapOfSpacesEdge p₀)) := by
-      have hSurjE : Function.Surjective (SSet.mapπ₀ (mapOfSpacesEdge (e.ofEq rfl hyEq))) := by
+    have hPiBase (v) := (congrFun (mapπ₀_spacesHom_comp cBase) v).symm.trans
+      (SSet.mapπ₀_comp_apply _ _ v)
+    have hSurjP₀ : Function.Surjective (SSet.mapπ₀ (spacesHom p₀).hom) := by
+      have hSurjE : Function.Surjective (SSet.mapπ₀ (spacesHom (e.ofEq rfl hyEq)).hom) := by
         have hGen : ∀ (t : spaces.{u} _⦋0⦌) (ht : y = t),
-            Function.Surjective (SSet.mapπ₀ (mapOfSpacesEdge (e.ofEq rfl ht))) := by
+            Function.Surjective (SSet.mapπ₀ (spacesHom (e.ofEq rfl ht)).hom) := by
           rintro _ rfl
-          change Function.Surjective (SSet.mapπ₀ (mapOfSpacesEdge (spacesEdge f)))
-          rwa [mapOfSpacesEdge_spacesEdge]
+          change Function.Surjective (SSet.mapπ₀ (spacesHom (spacesEdge f)).hom)
+          rwa [spacesHom_spacesEdge]
         exact hGen (CechTruncation.target Φ) hyEq
       intro z
       obtain ⟨w, hw⟩ := hSurjE z
-      refine ⟨SSet.mapπ₀ (mapOfSpacesEdge hBase) w, ?_⟩
-      exact (congrFun hPiBase.symm w).trans hw
+      refine ⟨SSet.mapπ₀ (spacesHom hBase).hom w, ?_⟩
+      exact (hPiBase w).symm.trans hw
     let V : KanCat.{u} :=
       spaces.vertexEquiv (spaces.{u}.δ 1 (SSet.yonedaEquiv (CechTruncation.apexEdge Φ)))
     let : V.obj.KanComplex := V.property
     let T : KanCat.{u} := spaces.vertexEquiv (CechTruncation.target Φ)
     let : T.obj.KanComplex := T.property
-    let g : V.obj ⟶ T.obj := mapOfSpacesEdge p₀
+    let g : V.obj ⟶ T.obj := (spacesHom p₀).hom
     have hp₀Eq : spacesEdge (X := V.obj) (Y := T.obj) g =
         p₀.ofEq (spaces.ofKan_vertexEquiv _).symm (spaces.ofKan_vertexEquiv _).symm :=
-      spacesEdge_mapOfSpacesEdge_ofEq p₀
+      spacesEdge_spacesHom_ofEq p₀
     have hMonoP₀ : IsTruncatedMorphism (-1) p₀ := by
       rw [isTruncatedMorphism_iff_isTruncatedObject_overcategory,
         ← CechTruncation.apex_eq_overcategoryVertex]
@@ -1516,20 +992,20 @@ theorem isEffectiveEpimorphism_spacesEdge_iff_surjective_mapπ₀
       (SSet.Edge.mk' (SSet.yonedaEquiv (CechTruncation.apexEdge Φ))) rfl hIsoG
 
 /-- **HTT Corollary 7.2.1.15 (edge formulation).** An arbitrary edge `e : SSet.Edge x y` of
-`spaces.{u}` is an effective epimorphism if and only if its underlying map `mapOfSpacesEdge e`
+`spaces.{u}` is an effective epimorphism if and only if its underlying map `spacesHom e`
 induces a surjection on `π₀`. -/
 theorem isEffectiveEpimorphism_spaces_iff_surjective_mapπ₀
     {x y : spaces.{u} _⦋0⦌} (e : SSet.Edge x y) :
-    IsEffectiveEpimorphism e ↔ Function.Surjective (SSet.mapπ₀ (mapOfSpacesEdge e)) := by
+    IsEffectiveEpimorphism e ↔ Function.Surjective (SSet.mapπ₀ (spacesHom e).hom) := by
   let X := spaces.vertexEquiv x
   let Y := spaces.vertexEquiv y
   let : X.obj.KanComplex := X.property
   let : Y.obj.KanComplex := Y.property
-  have hEq : spacesEdge (X := X.obj) (Y := Y.obj) (mapOfSpacesEdge e) =
+  have hEq : spacesEdge (X := X.obj) (Y := Y.obj) (spacesHom e).hom =
       e.ofEq (spaces.ofKan_vertexEquiv x).symm (spaces.ofKan_vertexEquiv y).symm :=
-    spacesEdge_mapOfSpacesEdge_ofEq e
+    spacesEdge_spacesHom_ofEq e
   have hMain := isEffectiveEpimorphism_spacesEdge_iff_surjective_mapπ₀
-    (X := X.obj) (Y := Y.obj) (mapOfSpacesEdge e)
+    (X := X.obj) (Y := Y.obj) (spacesHom e).hom
   rw [hEq] at hMain
   have hTr : ∀ (x' y' : spaces.{u} _⦋0⦌) (hx' : spaces.ofKan X = x')
       (hy' : spaces.ofKan Y = y') (e' : SSet.Edge x' y'),

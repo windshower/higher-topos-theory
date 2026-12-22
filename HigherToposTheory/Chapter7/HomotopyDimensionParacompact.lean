@@ -20,8 +20,10 @@ the infinity-topos `Shv(X)` has homotopy dimension at most `n`.
 
 ## How the statement is modelled
 
-- *Paracompact* spaces are Hausdorff in the book, as usual. In Mathlib this is the pair of
-  hypotheses `T2Space X` and `ParacompactSpace X`.
+- *Paracompact* spaces are Hausdorff in the book, as usual. It gives no definition, but the proof of
+  [HTT Proposition 7.1.1.1](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=709) uses that the
+  points of a paracompact space are closed. In Mathlib the notion is the pair of hypotheses
+  `T2Space X` and `ParacompactSpace X`.
 - *Covering dimension at most `n`* is `HasCoveringDimLE X n`
   ([HTT Definition 7.2.3.1](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=755)).
 - `Shv(X)` is `sheavesOfSpace (ULift X) spaces`, the full subcategory of `Fun(N(Open(X))ᵒᵖ, 𝒮)` on
@@ -67,8 +69,9 @@ namespace HigherToposTheory
 variable {X : Type u} [TopologicalSpace X]
 
 /-- **Homotopy dimension can be tested on strict simplicial sheaves.** Let `t` be a final object of
-`Shv(X)`. Then `Shv(X)` has homotopy dimension at most `n` exactly when every `n`-connective object
-given by a presheaf `G` of Kan complexes on `X` receives a morphism from `t`. -/
+`Shv(X)`. Then `Shv(X)` has homotopy dimension at most `n` exactly when the following holds: for
+every presheaf `G` of Kan complexes on `X` whose diagram `N(Open(X))ᵒᵖ ⟶ 𝒮` is a sheaf, if the
+object of `Shv(X)` given by `G` is `n`-connective, then it receives a morphism from `t`. -/
 theorem hasHomotopyDimensionLE_sheavesOfSpace_iff_strict
     {t : (sheavesOfSpace (ULift.{u + 1} X) spaces.{u} : SSet.{u + 1}) _⦋0⦌} (ht : IsFinal _ t)
     (n : WithBot ℕ) :

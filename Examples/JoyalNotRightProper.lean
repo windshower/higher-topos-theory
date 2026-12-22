@@ -61,6 +61,6 @@ example (i : Fin 2) : fibrations SSet.{0} (stdSimplex.δ i : (Δ[0] : SSet.{0}) 
 -- The edge `{0, 2}` passes the lifting test of HTT Remark 2.2.5.5 against every monic
 -- categorical equivalence.
 example : SimplicialMap.IsCategoricalFibration (stdSimplex.{0}.δ (1 : Fin 3)) :=
-  .of_categoricalFibrations categoricalFibrations_stdSimplex_δ_one
+  SimplicialMap.IsCategoricalFibration.of_categoricalFibrations categoricalFibrations_stdSimplex_δ_one
 
 end JoyalNotRightProperExamples

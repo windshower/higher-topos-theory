@@ -206,7 +206,6 @@ section Uniqueness
 
 variable {X S : SSet.{u}}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The pullback of pointed spaces along a diagram given by a presheaf. -/
 private def pointedPullbackIso (F : L.obj S ⟶ spaces.{u})
     (Φ : SimplicialPresheafDiagram (Base S)) (hΦ : ∀ x, (Φ.presheaf.value x).KanComplex)

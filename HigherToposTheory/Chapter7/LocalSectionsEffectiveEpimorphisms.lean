@@ -2,15 +2,16 @@ module
 
 public import HigherToposTheory.Chapter6.GroupoidResolutionAugmentation
 public import HigherToposTheory.Chapter7.EffectiveEpimorphismLocalSections
+public import HigherToposTheory.Chapter7.PosetConeCofinality
 public import HigherToposTheory.Chapter7.SheafLimits
 
 import all HigherToposTheory.Chapter6.EffectiveEpimorphisms
-import all HigherToposTheory.Chapter7.CoherentSpaceSheaves
 import HigherToposTheory.Chapter2.InfinityColimits
 import HigherToposTheory.Chapter4.FullSubcategoryFactorization
 import HigherToposTheory.Chapter5.AdjointColimitPreservation
 import HigherToposTheory.Chapter5.PresheafSequentialColimits
 import HigherToposTheory.Chapter6.LeftExactAt
+import HigherToposTheory.Chapter6.SubterminalSpaceDiagrams
 import HigherToposTheory.Chapter3.UniversalRightFibrationRepresentability
 import HigherToposTheory.Chapter7.SpacesEffectiveEpimorphisms
 
@@ -150,58 +151,6 @@ theorem isColimitDiagram_of_fullSubcategory_le [C.Quasicategory]
 
 end FullSubcategory
 
-/-! ### Cones over sieves -/
-
-/-- Two maps into the nerve of a thin category agree if they agree on vertices. -/
-private theorem thin_nerve_hom_ext {A : Type u} [SmallCategory A]
-    [∀ x y : A, Subsingleton (x ⟶ y)] {X : SSet.{u}}
-    {f g : X ⟶ nerve A} (h0 : ∀ x : X _⦋0⦌, f.app (op ⦋0⦌) x = g.app (op ⦋0⦌) x) : f = g := by
-  ext d x i
-  cases d with | op d =>
-  cases d with | mk n =>
-  let v : ⦋0⦌ ⟶ ⦋n⦌ := SimplexCategory.const ⦋0⦌ ⦋n⦌ i
-  have hf : f.app (op ⦋0⦌) (X.map v.op x) = (nerve A).map v.op (f.app (op ⦋n⦌) x) :=
-    ConcreteCategory.congr_hom (f.naturality v.op) x
-  have hg : g.app (op ⦋0⦌) (X.map v.op x) = (nerve A).map v.op (g.app (op ⦋n⦌) x) :=
-    ConcreteCategory.congr_hom (g.naturality v.op) x
-  exact congrArg (fun c : ComposableArrows A 0 ↦ c.obj 0) (hf.symm.trans ((h0 _).trans hg))
-
-/-- The cone of a diagram on `Pᵒᵖ` over the elements below `u` satisfying `Q` depends only on the
-elements below `u` that satisfy `Q`. -/
-theorem isLimitDiagram_posetCone_congr {P : Type u} [PartialOrder P] {C : SSet.{u}}
-    [C.Quasicategory] {Q Q' : P → Prop} {u : P} (h : ∀ v ≤ u, (Q v ↔ Q' v))
-    (F : nerve Pᵒᵖ ⟶ C) :
-    IsLimitDiagram (posetCone Q u ≫ F) ↔ IsLimitDiagram (posetCone Q' u ≫ F) := by
-  let eCat : nerve (posetSubBelow Q u)ᵒᵖ ≅ nerve (posetSubBelow Q' u)ᵒᵖ :=
-    { hom := nerveMap
-        { obj := fun v ↦ op ⟨v.unop.1, v.unop.2.1, (h _ v.unop.2.1).1 v.unop.2.2⟩
-          map := fun f ↦ (homOfLE (leOfHom f.unop)).op }
-      inv := nerveMap
-        { obj := fun v ↦ op ⟨v.unop.1, v.unop.2.1, (h _ v.unop.2.1).2 v.unop.2.2⟩
-          map := fun f ↦ (homOfLE (leOfHom f.unop)).op }
-      hom_inv_id := by
-        apply thin_nerve_hom_ext
-        intro x
-        exact CategoryTheory.Functor.ext (fun _ ↦ rfl) (fun _ _ _ ↦ Subsingleton.elim _ _)
-      inv_hom_id := by
-        apply thin_nerve_hom_ext
-        intro x
-        exact CategoryTheory.Functor.ext (fun _ ↦ rfl) (fun _ _ _ ↦ Subsingleton.elim _ _) }
-  have hCone : (simplicialJoinBifunctor.map (𝟙 (Δ[0] : SSet.{u}) ×ₘ eCat.hom) :
-        simplicialJoin _ _ ⟶ simplicialJoin _ _) ≫ posetCone Q' u = posetCone Q u := by
-    apply nerve_join_hom_ext
-    · intro y
-      rw [← Category.assoc, joinInl_map, Category.id_comp, posetCone_inl, posetCone_inl]
-    · intro y
-      rw [← Category.assoc, joinInr_map, Category.assoc, posetCone_inr, posetCone_inr]
-      rfl
-  have hConeF : simplicialJoinBifunctor.map (𝟙 (Δ[0] : SSet.{u}) ×ₘ eCat.hom) ≫
-      (posetCone Q' u ≫ F) = posetCone Q u ≫ F :=
-    (Category.assoc _ _ _).symm.trans (congrArg (· ≫ F) hCone)
-  rw [← hConeF]
-  exact (isLimitDiagram_restrict_iff_of_op_cofinal
-    (isCofinal_of_isIso (SSet.opFunctor.mapIso eCat).hom) (posetCone Q' u ≫ F)).symm
-
 /-! ### Sheaves are right Kan extensions from a covering lower set -/
 
 section KanExtension
@@ -284,17 +233,6 @@ theorem exists_isCechNerveOf_of_hasZeroTruncationLimits {C : SSet.{u}} [C.Quasic
 
 /-! ### Sheaves of spaces -/
 
-/-- A final object of `spaces` has at most one path component. -/
-private theorem subsingleton_π₀_of_isFinal {y : spaces.{u} _⦋0⦌} (hy : IsFinal spaces.{u} y) :
-    Subsingleton (π₀ (spaces.vertexEquiv y).obj) := by
-  let : (spaces.vertexEquiv y).obj.KanComplex := (spaces.vertexEquiv y).property
-  have h := (isTruncatedObject_neg_two_iff_isFinal y).2 hy
-  rw [← spaces.ofKan_vertexEquiv y] at h
-  have hW := (isTruncatedObject_spaces_iff (-2) (spaces.vertexEquiv y).obj).1 h
-  simp only [IsHomotopyTruncated, le_refl, ↓reduceIte] at hW
-  have : Subsingleton (ZerothHomotopy |(spaces.vertexEquiv y).obj|) := hW.1.injective.subsingleton
-  exact (realizationComponentEquiv _).subsingleton
-
 variable {X : Type (u + 1)} [TopologicalSpace X]
 
 /-- `Shv(X)` has the limits needed to build Čech nerves. -/
@@ -326,7 +264,7 @@ theorem IsCechNerveOf.isSimplicialResolution_comp_sheafEvaluation
   rw [isEffectiveEpimorphism_spaces_iff_surjective_mapπ₀]
   have hfin : IsFinal spaces.{u} (ev.app (op ⦋0⦌) t) :=
     (isFinal_sheavesOfSpace_iff ⟨_, isFinal_onePointSpace⟩ t).1 ht U
-  have := subsingleton_π₀_of_isFinal hfin
+  have := subsingleton_π₀_of_isFinal_spaces hfin
   have hU' : Nonempty ((spaces.vertexEquiv (ev.app (op ⦋0⦌) F)).obj _⦋0⦌) := by
     rwa [show ev.app (op ⦋0⦌) F = sheafValue F U from sheafEvaluation_app_vertex F U]
   obtain ⟨a⟩ := hU'

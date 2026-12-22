@@ -53,6 +53,9 @@ The argument does not use sheafification.
 - `isCartesianFibration_arrowTarget_sheavesOfSpace_spaces`: `Shv(X)` has pullbacks.
 - `mapπ₀_sheafSectionsMap_comp`, `mapπ₀_sheafSectionsRestriction_comp`: the maps on path components
   of sections are functorial.
+- `simplicialMapClasses_map_sheafSectionsRestriction_comp`: for a sheaf of spaces `F`, the maps
+  induced by restriction on homotopy classes of maps `∂Δ[j + 1] ⟶ F(V)` compose as restrictions
+  do. The restriction maps of `F` themselves compose only up to homotopy.
 
 The space `X` is in `Type (u + 1)`, as for the other results on `Shv(X)` with coefficients
 `spaces.{u}`.
@@ -233,6 +236,29 @@ private theorem eval_sphereClass {ev : Edge a F}
 
 end Classes
 
+/-- **Restriction of sphere classes is functorial.** For a sheaf of spaces `F`, restricting a
+homotopy class of maps `∂Δ[j + 1] ⟶ F(U)` first to `V` and then to `W` gives its restriction to
+`W`. The classes are the path components of the sections of the cotensor of `F` by the sphere, on
+which the restriction maps compose. -/
+theorem simplicialMapClasses_map_sheafSectionsRestriction_comp
+    {F : (sheavesOfSpace X spaces.{u} : SSet.{u + 1}) _⦋0⦌} (j : ℕ) {U V W : Opens X}
+    (hWV : W ≤ V) (hVU : V ≤ U)
+    (γ : (simplicialMapClasses (∂Δ[j + 1] : SSet.{u})).obj (sheafSections F U)) :
+    (simplicialMapClasses (∂Δ[j + 1] : SSet.{u})).map (sheafSectionsRestriction F hWV)
+        ((simplicialMapClasses (∂Δ[j + 1] : SSet.{u})).map (sheafSectionsRestriction F hVU) γ) =
+      (simplicialMapClasses (∂Δ[j + 1] : SSet.{u})).map
+        (sheafSectionsRestriction F (hWV.trans hVU)) γ := by
+  let : FunctorToTypes.Small.{u} (∂Δ[j + 1] : SSet.{u + 1}) := fun _ ↦ inferInstance
+  obtain ⟨q, hF, hlim, -⟩ := exists_limitDiagram_sheavesOfSpace_spaces
+    (SSet.const F : (∂Δ[j + 1] : SSet.{u + 1}) ⟶ (sheavesOfSpace X spaces.{u} : SSet.{u + 1}))
+  let a := SSet.yonedaEquiv (simplicialJoinInl _ _ ≫ q)
+  have ha : simplicialLeftConePoint.app _ ≫ q = SSet.const a := by
+    apply SSet.yonedaEquiv.injective
+    exact (SSet.yonedaEquiv_const a).symm
+  obtain ⟨c, rfl⟩ := sphereClass_surjective q ha hF hlim U γ
+  rw [← sphereClass_restriction, ← sphereClass_restriction, ← sphereClass_restriction,
+    mapπ₀_sheafSectionsRestriction_comp]
+
 /-- **Local fillers from a trivial homotopy group.** Let `F` be a sheaf of spaces on `X` whose
 homotopy group in degree `j` is trivial, and let `g` be a map from `∂Δ[j + 1]` to the Kan complex
 `F(V)`. Then every point `x` of `V` has an open neighborhood `W ⊆ V` such that the restriction of
@@ -260,24 +286,18 @@ theorem HasTrivialHomotopyGroup.exists_local_boundary_filler {j : ℕ}
         (simplicialMapClass (SSet.const y)) =
           simplicialMapClass (SSet.const ((sheafSectionsRestriction F h).app (op ⦋0⦌) y)) := by
     rw [simplicialMapClasses_map_class, SSet.const_comp]
-  have res_res {U V W : Opens X} (hWV : W ≤ V) (hVU : V ≤ U) (c : π₀ (sheafSections a U)) :
-      (simplicialMapClasses (∂Δ[j + 1] : SSet.{u})).map (sheafSectionsRestriction F hWV)
-        ((simplicialMapClasses (∂Δ[j + 1] : SSet.{u})).map (sheafSectionsRestriction F hVU)
-          (cl U c)) = (simplicialMapClasses (∂Δ[j + 1] : SSet.{u})).map
-            (sheafSectionsRestriction F (hWV.trans hVU)) (cl U c) := by
-    rw [← sphereClass_restriction q ha hF, ← sphereClass_restriction q ha hF,
-      ← sphereClass_restriction q ha hF, mapπ₀_sheafSectionsRestriction_comp]
   obtain ⟨φ, hφ⟩ := exists_edge_skyscraperSheaf a x (ULift.{u} Prop) (fun V _ c ↦ ⟨P V c⟩) (by
     intro V U hVU hx c
     refine congrArg ULift.up (propext ⟨?_, ?_⟩)
     · rintro ⟨W, hWV, y, hxW, hy⟩
       refine ⟨W, hWV.trans hVU, y, hxW, ?_⟩
-      rw [← res_res hWV hVU, ← hy]
+      rw [← simplicialMapClasses_map_sheafSectionsRestriction_comp j hWV hVU, ← hy]
       exact congrArg _ (sphereClass_restriction q ha hF hVU c).symm
     · rintro ⟨W, hWU, y, hxW, hy⟩
       refine ⟨W ⊓ V, inf_le_right, _, ⟨hxW, hx⟩, Eq.trans ?_ (map_const inf_le_left y)⟩
-      rw [← hy, res_res inf_le_left hWU]
-      exact (congrArg _ (sphereClass_restriction q ha hF hVU c)).trans (res_res _ _ _))
+      rw [← hy, simplicialMapClasses_map_sheafSectionsRestriction_comp j inf_le_left hWU]
+      exact (congrArg _ (sphereClass_restriction q ha hF hVU c)).trans
+        (simplicialMapClasses_map_sheafSectionsRestriction_comp j _ _ _))
   obtain ⟨χ, hχ⟩ := h.exists_sphereEvaluation_comp_eq
     isCartesianFibration_arrowTarget_sheavesOfSpace_spaces isFinal_openSubterminal_top hF hlim hev
     (isTruncatedObject_skyscraperSheaf x (ULift.{u} Prop)) (homMk φ)

@@ -77,7 +77,6 @@ theorem exists_small_leftFibration_iso_pointedPullback
     change 𝟙 _ ≫ L.map (O.map Q.hom) ≫ L.map j = L.map (O.map Q.hom ≫ j)
     rw [Category.id_comp, Functor.map_comp]) ≪≫ pointedPullbackIso F Φ hΦ hF
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Equivalences on fibres are preserved by the universe lift. -/
 private theorem liftFiberMap {P Q : Over S} (f : P ⟶ Q)
     (h : ∀ v : (Δ[0] : SSet.{u}) ⟶ S,

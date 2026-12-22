@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.FundamentalLemma
+import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
 
 @[expose] public section
 
@@ -43,10 +44,8 @@ theorem weakEquivalence_cofibration_of_localized_iso {X Y : V} [IsCofibrant X]
     (MorphismProperty.of_retract rArrow ((weakEquivalence_iff _).mp hweak))
 
 open FibrantObject in
-/-- Under the source's all-objects-cofibrant hypothesis, the chosen model
-localization reflects weak equivalences on the original morphisms. -/
-theorem weakEquivalence_of_localized_iso (allCofibrant : ∀ X : V, IsCofibrant X)
-    {X Y : V} (f : X ⟶ Y) [IsIso (L.map f)] : WeakEquivalence f := by
+private theorem weakEquivalence_of_localized_iso_of_cofibrant_source
+    {X Y : V} [IsCofibrant X] (f : X ⟶ Y) [IsIso (L.map f)] : WeakEquivalence f := by
   let f' := HoCat.resolutionMap f
   have hi (Z : V) : IsIso (L.map (HoCat.iResolutionObj Z)) :=
     Localization.inverts L (weakEquivalences V) _
@@ -63,8 +62,8 @@ theorem weakEquivalence_of_localized_iso (allCofibrant : ∀ X : V, IsCofibrant 
   have : IsIso (L.map fac.p) :=
     Localization.inverts L (weakEquivalences V) _ ((weakEquivalence_iff _).mp inferInstance)
   have : IsFibrant fac.Z := isFibrant_of_fibration fac.p
-  have : IsCofibrant fac.Z := allCofibrant _
-  have : IsCofibrant (HoCat.resolutionObj X) := allCofibrant _
+  let : IsCofibrant (HoCat.resolutionObj X) := isCofibrant_of_cofibration (HoCat.iResolutionObj X)
+  let : IsCofibrant fac.Z := isCofibrant_of_cofibration fac.i
   have : IsIso (L.map fac.i) := by
     have : IsIso (L.map fac.i ≫ L.map fac.p) := by rwa [← L.map_comp, fac.fac]
     exact IsIso.of_isIso_comp_right (L.map fac.i) (L.map fac.p)
@@ -73,5 +72,31 @@ theorem weakEquivalence_of_localized_iso (allCofibrant : ∀ X : V, IsCofibrant 
   change WeakEquivalence f'
   rw [← fac.fac]
   infer_instance
+
+open CofibrantObject in
+/-- The ordinary model localization reflects weak equivalences on the original
+morphisms. Use the map of chosen cofibrant replacements, whose source is cofibrant. -/
+theorem weakEquivalence_of_isIso_modelLocalizationMap
+    {X Y : V} (f : X ⟶ Y) [IsIso (L.map f)] : WeakEquivalence f := by
+  let g := HoCat.resolutionMap f
+  have h (Z : V) : IsIso (L.map (HoCat.pResolutionObj Z)) :=
+    Localization.inverts L _ _ ((weakEquivalence_iff _).1 inferInstance)
+  have hg : IsIso (L.map g) := by
+    have hfac : L.map g ≫ L.map (HoCat.pResolutionObj Y) =
+        L.map (HoCat.pResolutionObj X) ≫ L.map f := by
+      rw [← L.map_comp, ← L.map_comp]
+      exact congrArg L.map (HoCat.resolutionMap_fac f)
+    have : IsIso (L.map g ≫ L.map (HoCat.pResolutionObj Y)) := hfac.symm ▸ inferInstance
+    exact IsIso.of_isIso_comp_right (L.map g) (L.map (HoCat.pResolutionObj Y))
+  let : IsIso (L.map g) := hg
+  exact (HoCat.weakEquivalence_resolutionMap_iff f).1
+    (weakEquivalence_of_localized_iso_of_cofibrant_source L g)
+
+/-- Model localization reflects weak equivalences, in particular when all original
+objects are cofibrant. -/
+theorem weakEquivalence_of_localized_iso (allCofibrant : ∀ X : V, IsCofibrant X)
+    {X Y : V} (f : X ⟶ Y) [IsIso (L.map f)] : WeakEquivalence f := by
+  let : IsCofibrant X := allCofibrant X
+  exact weakEquivalence_of_localized_iso_of_cofibrant_source L f
 
 end HigherToposTheory.EnrichedModel

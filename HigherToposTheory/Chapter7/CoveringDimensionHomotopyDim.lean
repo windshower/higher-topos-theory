@@ -61,6 +61,8 @@ by `isTopologicalBasis_paracompactOpenBasis`, recorded explicitly in
    - `rlp_monomorphisms_terminalFrom_bot`: for any projectively fibrant simplicial sheaf `F`,
      `F(⊥)` is a weakly contractible Kan complex, so `terminal.from (F.obj (op ⊥))` lifts against
      every monomorphism.
+   - `exists_coveringNerve_hom`: a map from the nerve of a cover to a locally `n`-connective
+     presheaf, which is the part of the proof before descent.
    - `homotopyDim_le_of_hasCoveringDimLE`: general form on any finite-intersection-closed open
      basis `B` admitting same-index refinements.
    - `homotopyDim_le_of_hasCoveringDimLE_paracompactOpenBasis` and
@@ -1118,23 +1120,20 @@ theorem exists_coveringNerveSkeleton_hom {X : Type u} [TopologicalSpace X]
     choose τ hτ using hFillerT
     exact ⟨X, linX, W, hWCover, ⟨extendCoveringNerveSkeleton W η' τ hτ⟩⟩
 
-/-- **HTT Theorem 7.2.3.6 (general refinable-basis form).** Let `X` be a paracompact normal (in
-particular paracompact Hausdorff) topological space of covering dimension `≤ n`
-(`HasCoveringDimLE X n`), and let `B` be a finite-intersection-closed open basis of `X` admitting
-same-index open-cover refinements (`IsRefinableOpenBasis B toOpen`). Then every projectively
-fibrant simplicial sheaf `F : Bᵒᵖ ⥤ SSet.{u}` that is locally `n`-connective admits a global
-section: `Nonempty ((F.obj (op ⊤)) _⦋0⦌)`. -/
-theorem homotopyDim_le_of_hasCoveringDimLE {X : Type u} [TopologicalSpace X]
+/-- **Maps from the nerve of a cover.** Let `X` be a paracompact normal space of covering dimension
+`≤ n` and let `B` be a refinable open basis of `X`. Let `F` be a locally `n`-connective simplicial
+presheaf on `B`, not necessarily a sheaf, such that all maps to `F(⊥)` extend along monomorphisms.
+Then there is a cover `W : I → B` of `X` with a map from its covering nerve to `F`. This is the part
+of the proof of HTT Theorem 7.2.3.6 which does not use descent. -/
+theorem exists_coveringNerve_hom {X : Type u} [TopologicalSpace X]
     [NormalSpace X] [ParacompactSpace X] {n : ℕ} (hDim : HasCoveringDimLE X n)
     {B : Type u} [SemilatticeInf B] [BoundedOrder B] {toOpen : B → Opens X}
-    (hBasis : IsRefinableOpenBasis B toOpen)
-    (F : Bᵒᵖ ⥤ SSet.{u})
-    (hFib : ∀ V : B, (F.obj (op V)).KanComplex)
-    (hSheaf : IsSimplicialPresheafSheaf (openCoverCoverage toOpen) F)
+    (hBasis : IsRefinableOpenBasis B toOpen) {F : Bᵒᵖ ⥤ SSet.{u}}
+    (hBotRLP : (monomorphisms SSet.{u}).rlp (terminal.from (F.obj (op ⊥))))
     (hConn : IsLocallyConnective toOpen F n) :
-    Nonempty ((F.obj (op ⊤)) _⦋0⦌) := by
+    ∃ (I : Type u) (_ : LinearOrder I) (W : I → B),
+      (⋃ i, (toOpen (W i) : Set X)) = Set.univ ∧ Nonempty (coveringNervePresheaf W ⟶ F) := by
   classical
-  have hBotRLP := rlp_monomorphisms_terminalFrom_bot hBasis.toOpen_bot F hFib hSheaf
   -- Step 1: By induction up to `m = n + 1`, get a cover `s : I → B` and `η : N_s^{(n)} ⟶ F`:
   obtain ⟨I, hLinI, s, hsCover, ⟨η⟩⟩ :=
     exists_coveringNerveSkeleton_hom hBasis hBotRLP hConn (n + 1) (le_refl _)
@@ -1151,7 +1150,28 @@ theorem homotopyDim_le_of_hasCoveringDimLE {X : Type u} [TopologicalSpace X]
   -- Step 4: Pull `η` back along `id : I →o I` to `N_W^{(n)} ⟶ F`, then extend to `N_W ⟶ F`:
   let ηW : coveringNerveSkeleton W (n + 1) ⟶ F :=
     coveringNerveSkeleton_map_of_le OrderHom.id hWLeS (n + 1) ≫ η
-  obtain ⟨ηFull⟩ := exists_coveringNerve_hom_of_skeleton_of_orderLE hBasis hWOrder hBotRLP ηW
+  exact ⟨I, hLinI, W, hWCover,
+    exists_coveringNerve_hom_of_skeleton_of_orderLE hBasis hWOrder hBotRLP ηW⟩
+
+/-- **Toward HTT Theorem 7.2.3.6 (general refinable-basis form).** Let `X` be a paracompact normal
+(in particular paracompact Hausdorff) topological space of covering dimension `≤ n`
+(`HasCoveringDimLE X n`), and let `B` be a finite-intersection-closed open basis of `X` admitting
+same-index open-cover refinements (`IsRefinableOpenBasis B toOpen`). Then every projectively fibrant
+simplicial sheaf `F : Bᵒᵖ ⥤ SSet.{u}` that is locally `n`-connective admits a global section:
+`Nonempty ((F.obj (op ⊤)) _⦋0⦌)`. -/
+theorem homotopyDim_le_of_hasCoveringDimLE {X : Type u} [TopologicalSpace X]
+    [NormalSpace X] [ParacompactSpace X] {n : ℕ} (hDim : HasCoveringDimLE X n)
+    {B : Type u} [SemilatticeInf B] [BoundedOrder B] {toOpen : B → Opens X}
+    (hBasis : IsRefinableOpenBasis B toOpen)
+    (F : Bᵒᵖ ⥤ SSet.{u})
+    (hFib : ∀ V : B, (F.obj (op V)).KanComplex)
+    (hSheaf : IsSimplicialPresheafSheaf (openCoverCoverage toOpen) F)
+    (hConn : IsLocallyConnective toOpen F n) :
+    Nonempty ((F.obj (op ⊤)) _⦋0⦌) := by
+  -- Steps 1–4: a cover `W : I → B` with a map `ηFull : N_W ⟶ F`:
+  obtain ⟨I, hLinI, W, hWCover, ⟨ηFull⟩⟩ := exists_coveringNerve_hom hDim hBasis
+    (rlp_monomorphisms_terminalFrom_bot hBasis.toOpen_bot F hFib hSheaf) hConn
+  let : LinearOrder I := hLinI
   -- Step 5: `ηFull : N_W ⟶ F` gives a vertex of `coveringNerveEval F W`:
   let vEval : (coveringNerveEval F W) _⦋0⦌ :=
     { app V :=
@@ -1185,7 +1205,7 @@ theorem homotopyDim_le_of_hasCoveringDimLE {X : Type u} [TopologicalSpace X]
   obtain ⟨v, _⟩ := π₀.mk_surjective c
   exact ⟨v⟩
 
-/-- **HTT Theorem 7.2.3.6 (strict simplicial-presheaf engine on `ParacompactOpenBasis X` for
+/-- **Toward HTT Theorem 7.2.3.6 (strict simplicial-presheaf engine on `ParacompactOpenBasis X` for
 paracompact normal spaces).** Uses the weaker refinement record `IsRefinableOpenBasis` (which does
 not require `T1Space`/`T2Space`; see `homotopyDim_le_of_hasCoveringDimLE_paracompactHausdorff` for
 the paracompact Hausdorff case where `ParacompactOpenBasis X` is a genuine topological basis). -/
@@ -1199,11 +1219,12 @@ theorem homotopyDim_le_of_hasCoveringDimLE_paracompactOpenBasis {X : Type u} [To
   homotopyDim_le_of_hasCoveringDimLE hDim (isRefinableOpenBasis_paracompactOpenBasis X)
     F hFib hSheaf hConn
 
-/-- **HTT Theorem 7.2.3.6 (strict simplicial-presheaf engine on the Hausdorff topological basis
-`ParacompactOpenBasis X` of HTT Proposition 7.1.1.1).** Under `[T2Space X] [ParacompactSpace X]`,
-`paracompactOpenBasis X` is a genuine topological basis (`isTopologicalBasis_paracompactOpenBasis`)
-and every locally `n`-connective projectively fibrant simplicial sheaf on `ParacompactOpenBasis X`
-admits a global section `Nonempty ((F.obj (op ⊤)) _⦋0⦌)`. -/
+/-- **Toward HTT Theorem 7.2.3.6 (strict simplicial-presheaf engine on the Hausdorff topological
+basis `ParacompactOpenBasis X` of HTT Proposition 7.1.1.1).** Under
+`[T2Space X] [ParacompactSpace X]`, `paracompactOpenBasis X` is a genuine topological basis
+(`isTopologicalBasis_paracompactOpenBasis`) and every locally `n`-connective projectively fibrant
+simplicial sheaf on `ParacompactOpenBasis X` admits a global section
+`Nonempty ((F.obj (op ⊤)) _⦋0⦌)`. -/
 theorem homotopyDim_le_of_hasCoveringDimLE_paracompactHausdorff {X : Type u} [TopologicalSpace X]
     [T2Space X] [ParacompactSpace X] {n : ℕ} (hDim : HasCoveringDimLE X n)
     (F : (ParacompactOpenBasis X)ᵒᵖ ⥤ SSet.{u})
@@ -1214,7 +1235,7 @@ theorem homotopyDim_le_of_hasCoveringDimLE_paracompactHausdorff {X : Type u} [To
   ⟨isTopologicalBasis_paracompactOpenBasis,
    homotopyDim_le_of_hasCoveringDimLE_paracompactOpenBasis hDim F hFib hSheaf hConn⟩
 
-/-- **HTT Theorem 7.2.3.6 (empty space, homotopy dimension `≤ -1`).** On an empty space `X`,
+/-- **Toward HTT Theorem 7.2.3.6 (empty space, homotopy dimension `≤ -1`).** On an empty space `X`,
 `⊤ = ⊥` in any refinable open basis `B`, so every projectively fibrant simplicial sheaf `F` has
 weakly contractible (in particular nonempty) global sections `F(⊤)` without any connectivity
 hypothesis. -/
@@ -1247,9 +1268,10 @@ theorem homotopyDim_empty {X : Type u} [TopologicalSpace X] [IsEmpty X]
   obtain ⟨h, _⟩ := exists_extension_of_rlp_terminal hRLP (SSet.boundary 0).ι emptyToTop
   exact ⟨SSet.yonedaEquiv h⟩
 
-/-- **HTT Theorem 7.2.3.6 (on `Opens X`).** For any paracompact Hausdorff (more generally paracompact
-normal) topological space `X` of covering dimension `≤ n`, every locally `n`-connective projectively
-fibrant simplicial sheaf on `Opens X` has a global section `Nonempty ((F.obj (op ⊤)) _⦋0⦌)`. -/
+/-- **Toward HTT Theorem 7.2.3.6 (on `Opens X`).** For any paracompact Hausdorff (more generally
+paracompact normal) topological space `X` of covering dimension `≤ n`, every locally `n`-connective
+projectively fibrant simplicial sheaf on `Opens X` has a global section
+`Nonempty ((F.obj (op ⊤)) _⦋0⦌)`. -/
 theorem homotopyDim_le_of_hasCoveringDimLE_opens {X : Type u} [TopologicalSpace X]
     [NormalSpace X] [ParacompactSpace X] {n : ℕ} (hDim : HasCoveringDimLE X n)
     (F : (Opens X)ᵒᵖ ⥤ SSet.{u})

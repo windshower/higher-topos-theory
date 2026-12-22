@@ -7,6 +7,8 @@ Every declaration from a `HigherToposTheory` module may depend only on the stand
 `propext`, `Classical.choice` and `Quot.sound`. `lake --wfail build` elaborates this file as part
 of the test library, so a custom axiom or a `sorry` anywhere in the Book fails the build. This
 check replaces per-file `#print axioms` commands, whose output is informational and fails nothing.
+The audit also fails when a reachable declaration is missing, reporting the declarations that
+refer to it directly.
 
 The traversal follows types, definition and proof bodies, and constructors, sharing one visited
 set across all roots. The audit sees the modules that `HigherToposTheory` imports, so this file
@@ -21,18 +23,28 @@ namespace HigherToposTheoryTests.AxiomAudit
 /-- The axioms a Book declaration may depend on. -/
 def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
-/-- The axioms reachable from `roots` through types, values and constructors. -/
-def reachableAxioms (env : Environment) (roots : Array Name) : NameSet := Id.run do
-  let push (stack : Array Name) (e : Expr) : Array Name := e.getUsedConstants.foldl (·.push ·) stack
+private structure Reachability where
+  axioms : NameSet
+  /-- The missing name and its immediate caller, if reached through a reference. -/
+  missing : Std.HashSet (Name × Option Name)
+
+private def reachable (findDecl : Name → Option ConstantInfo) (roots : Array Name) :
+    Reachability := Id.run do
   let mut seen : NameSet := {}
   let mut axioms : NameSet := {}
-  let mut stack := roots
+  let mut missing : Std.HashSet (Name × Option Name) := {}
+  let mut stack : Array (Name × Option Name) := roots.map (·, none)
   while h : stack.size > 0 do
-    let n := stack.back
+    let (n, caller) := stack.back
     stack := stack.pop
     if seen.contains n then continue
+    let some ci := findDecl n | do
+      missing := missing.insert (n, caller)
+      continue
+    -- Mark resolved names only, so every direct reference to a missing name is recorded.
     seen := seen.insert n
-    let some ci := env.find? n | continue
+    let pushName (s : Array (Name × Option Name)) (dep : Name) := s.push (dep, some n)
+    let push stack (e : Expr) := e.getUsedConstants.foldl pushName stack
     match ci with
     | .axiomInfo v =>
       axioms := axioms.insert n
@@ -43,11 +55,24 @@ def reachableAxioms (env : Environment) (roots : Array Name) : NameSet := Id.run
     | .quotInfo _ => pure ()
     | .ctorInfo v => stack := push stack v.type
     | .recInfo v => stack := push stack v.type
-    | .inductInfo v => stack := v.ctors.foldl (·.push ·) (push stack v.type)
-  return axioms
+    | .inductInfo v => stack := v.ctors.foldl pushName (push stack v.type)
+  return ⟨axioms, missing⟩
 
-/-- `#assert_standard_axioms P` fails unless every declaration from a module under `P`, and every
-declaration of the current file whose name lies under `P`, depends only on `standardAxioms`. -/
+/-- The resolved axioms reachable from `roots` through types, values and constructors. -/
+def reachableAxioms (env : Environment) (roots : Array Name) : NameSet :=
+  (reachable (env.find? ·) roots).axioms
+
+private def assertNoMissing (pfx : Name) (result : Reachability) : CommandElabM Unit := do
+  unless result.missing.isEmpty do
+    let lines := result.missing.toList.map fun (n, caller) =>
+      let source := (caller.map (fun c => s!"referenced by {c}")).getD "audit root"
+      s!"  {n} ({source})"
+    let details := String.intercalate "\n" (lines.mergeSort (· ≤ ·))
+    throwError "unresolved reachable declarations from {pfx}:\n{details}"
+
+/-- `#assert_standard_axioms P` checks that every declaration from a module under `P`, and every
+declaration of the current file whose name lies under `P`, has a resolved dependency closure
+whose only axioms are in `standardAxioms`. -/
 elab "#assert_standard_axioms " pfx:ident : command => do
   let pfx := pfx.getId
   let env ← getEnv
@@ -62,7 +87,9 @@ elab "#assert_standard_axioms " pfx:ident : command => do
       roots := roots.push n
   if roots.isEmpty then
     throwError "no declarations found under {pfx}"
-  let bad := (reachableAxioms env roots).toList.filter (!standardAxioms.contains ·)
+  let result := reachable (env.find? ·) roots
+  assertNoMissing pfx result
+  let bad := result.axioms.toList.filter (!standardAxioms.contains ·)
   unless bad.isEmpty do
     let mut culprits : Array Name := #[]
     for r in roots do
@@ -71,6 +98,27 @@ elab "#assert_standard_axioms " pfx:ident : command => do
         culprits := culprits.push r
     throwError "non-standard axioms {bad} are reachable from {pfx}, for example from \
       {culprits.toList}"
+
+namespace Regression
+
+def dependency : Nat := 0
+def caller : Nat := dependency
+def otherCaller : Nat := dependency
+def root : Nat := caller + otherCaller
+
+-- Simulate a missing import for one dependency of these checked definitions.
+/--
+error: unresolved reachable declarations from Regression:
+  HigherToposTheoryTests.AxiomAudit.Regression.dependency (referenced by HigherToposTheoryTests.AxiomAudit.Regression.caller)
+  HigherToposTheoryTests.AxiomAudit.Regression.dependency (referenced by HigherToposTheoryTests.AxiomAudit.Regression.otherCaller)
+-/
+#guard_msgs in
+run_cmd do
+  let env ← getEnv
+  let findDecl n := if n == ``dependency then none else env.find? n
+  assertNoMissing `Regression (reachable findDecl #[``root])
+
+end Regression
 
 /-- `#assert_imports_all_modules P` fails unless the current file imports every module whose source
 lies under the directory `P/`, found next to the directory of the current file. -/

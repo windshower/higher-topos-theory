@@ -6,15 +6,12 @@ public import HigherToposTheory.Chapter7.EffectiveEpimorphismLocalSections
 
 import HigherToposTheory.Chapter1.SimplicialJoinMonomorphisms
 import HigherToposTheory.Chapter2.LowKanTruncation
-import HigherToposTheory.Chapter4.FilteredDiagramSimplices
-import HigherToposTheory.Chapter4.NerveHomotopyTheorems
-import HigherToposTheory.Chapter4.OrdinaryQuillenTheoremA
 import HigherToposTheory.Chapter4.FullSubcategoryFactorization
 import HigherToposTheory.Chapter6.SubterminalSpaceDiagrams
+import HigherToposTheory.Chapter7.PosetConeCofinality
 import LeanFormalizations.Quasicategories.ArrowHomotopyFull
 import LeanFormalizations.Quasicategories.HomotopyCategoryEdges
 import all HigherToposTheory.Chapter5.DiagramsIntoTruncated
-import all HigherToposTheory.Chapter7.CoherentSpaceSheaves
 import all HigherToposTheory.Chapter7.EffectiveEpimorphismLocalSections
 
 /-!
@@ -82,46 +79,12 @@ theorem isLimitDiagram_posetCone_of_monotone (f : P →o P') {C : SSet.{v}} [C.Q
     (hdir : ∀ b ≤ f u, ∀ a₁ ≤ u, ∀ a₂ ≤ u, Q a₁ → Q a₂ → b ≤ f a₁ → b ≤ f a₂ →
       ∃ a, a ≤ a₁ ∧ a ≤ a₂ ∧ Q a ∧ b ≤ f a) :
     IsLimitDiagram (posetCone Q u ≫ nerveMap f.monotone.functor.op ≫ F) := by
-  let G : (posetSubBelow Q u)ᵒᵖ ⥤ (posetSubBelow (· ≤ f u) (f u))ᵒᵖ :=
-    (show Monotone fun a : posetSubBelow Q u ↦
-      (⟨f a.1, f.monotone a.2.1, f.monotone a.2.1⟩ : posetSubBelow (· ≤ f u) (f u)) from
-        fun _ _ h ↦ f.monotone h).functor.op
-  have hG : IsCofinal (nerveMap G.op) := by
-    refine (isCofinal_nerveMap_iff _).2 fun d ↦ ?_
-    let b := d.unop.unop
-    -- The comma category is the set of all `a ≤ u` with `Q a` and `b ≤ f a`.
-    let elt (a : P) (h : a ≤ u ∧ Q a) (hb : b.1 ≤ f a) : StructuredArrow d G.op :=
-      StructuredArrow.mk (Y := op (op (⟨a, h⟩ : posetSubBelow Q u)))
-        (show d.unop.unop ⟶ (G.obj (op ⟨a, h⟩)).unop from homOfLE hb).op.op
-    have hb (s : StructuredArrow d G.op) : b.1 ≤ f s.right.unop.unop.1 := leOfHom s.hom.unop.unop
-    let hom {s t : StructuredArrow d G.op} (h : s.right.unop.unop.1 ≤ t.right.unop.unop.1) :
-        s ⟶ t :=
-      StructuredArrow.homMk (show s.right.unop.unop ⟶ t.right.unop.unop from homOfLE h).op.op
-        (Subsingleton.elim _ _)
-    have : IsCofiltered (StructuredArrow d G.op) :=
-      { nonempty := by
-          obtain ⟨a, ha, hQ, h⟩ := hne b.1 b.2.1
-          exact ⟨elt a ⟨ha, hQ⟩ h⟩
-        cone_objs s t := by
-          obtain ⟨a, h₁, h₂, hQ, h⟩ := hdir b.1 b.2.1 _ s.right.unop.unop.2.1 _
-            t.right.unop.unop.2.1 s.right.unop.unop.2.2 t.right.unop.unop.2.2 (hb s) (hb t)
-          exact ⟨elt a ⟨h₁.trans s.right.unop.unop.2.1, hQ⟩ h, hom h₁, hom h₂, trivial⟩
-        cone_maps s t f g := ⟨s, 𝟙 s, StructuredArrow.hom_ext _ _ (Subsingleton.elim _ _)⟩ }
-    exact (isWeaklyContractible_nerve_op_iff _).1 isWeaklyContractible_nerve_of_isFiltered
-  have hc : simplicialJoinBifunctor.map (𝟙 (Δ[0] : SSet.{v}) ×ₘ nerveMap G) ≫
-      posetCone (· ≤ f u) (f u) = posetCone Q u ≫ nerveMap f.monotone.functor.op := by
-    apply nerve_join_hom_ext
-    · intro y
-      rw [← Category.assoc, joinInl_map, Category.id_comp, posetCone_inl, posetCone_inl_assoc,
-        SSet.const_comp]
-      exact congrArg (fun z ↦ (SSet.const z : (Δ[0] : SSet.{v}) ⟶ _).app (op ⦋0⦌) y)
-        (ComposableArrows.ext₀ rfl)
-    · intro y
-      rw [← Category.assoc, joinInr_map, Category.assoc, posetCone_inr, posetCone_inr_assoc]
-      exact ComposableArrows.ext₀ rfl
-  rw [← Category.assoc, ← hc, Category.assoc]
-  exact (isLimitDiagram_restrict_iff_of_op_cofinal (isCofinal_op_nerveMap_of_isCofinal_op G hG)
-    (posetCone (· ≤ f u) (f u) ≫ F)).1 (isLimitDiagram_posetCone_of_mem F le_rfl)
+  refine (isLimitDiagram_posetCone_comp_iff f F (Q' := (· ≤ f u)) (fun _ h _ ↦ f.monotone h)
+    fun b hb _ ↦ ⟨?_, .inr fun a₁ h₁ a₂ h₂ ↦ ?_⟩).2 (isLimitDiagram_posetCone_of_prop F le_rfl)
+  · obtain ⟨a, ha, h⟩ := hne b hb
+    exact ⟨a, ha, h⟩
+  · obtain ⟨a, ha₁, ha₂, h⟩ := hdir b hb a₁ h₁.1 a₂ h₂.1 h₁.2.1 h₂.2.1 h₁.2.2 h₂.2.2
+    exact ⟨a, ⟨ha₁.trans h₁.1, h⟩, ha₁, ha₂⟩
 
 /-- The cone over any set of elements below `u` is a limit if all values of the diagram on
 elements below `u` are final. -/

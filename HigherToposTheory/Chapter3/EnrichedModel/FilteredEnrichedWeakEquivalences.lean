@@ -89,11 +89,13 @@ theorem filteredComparison_hom_comm {j : J} (a b : F.obj j) (k : Under j) :
     ((congrArg B.obj (tailEndpoint η k b)).trans (d b)) |>.trans
     (mapHom_comp rfl (tailEndpoint η k a) (tailEndpoint η k b) (d a) (d b) _ _).symm
 
-variable [ModelCategory V] [(weakEquivalences V).IsMonoidal]
-  [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}]
+variable [ModelCategory V]
+
+section AlongLocalization
+
+variable [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}]
 
 set_option backward.isDefEq.respectTransparency false in
-omit [(weakEquivalences V).IsMonoidal] in
 theorem filteredComparison_hom_weakEquivalence
     (hη : ∀ j a b, WeakEquivalence ((η.app j).map a b))
     (x y : enrichedColimit F) : WeakEquivalence ((filteredComparison η).map x y) := by
@@ -122,36 +124,57 @@ theorem filteredComparison_hom_weakEquivalence
     infer_instance
   exact (cancel_right_of_respectsIso (weakEquivalences V) _ _).mp h
 
-abbrev forgetHo {C D : EnrichedCat.{w,u,w} V} (f : C ⟶ D) :=
-  EnrichedFunctor.forget (C := TransportEnrichment (homotopyBase V) C)
-    (D := TransportEnrichment (homotopyBase V) D) (transport (homotopyBase V) f)
+variable {H : Type*} [Category* H] [MonoidalCategory H]
+  (L : V ⥤ H) [L.LaxMonoidal]
 
-omit [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}] in
+/-- The underlying functor after changing enrichment using the original Hom maps. -/
+abbrev forgetAlong {C D : EnrichedCat.{w,u,w} V} (f : C ⟶ D) :=
+  EnrichedFunctor.forget (C := TransportEnrichment L C)
+    (D := TransportEnrichment L D) (transport L f)
+
+/-- Test the original enriched Hom maps and essential surjectivity in the
+ordinary category obtained by the given change of enrichment. -/
+def enrichedWeakEquivalencesAlong : MorphismProperty (EnrichedCat.{w,u,w} V) :=
+  fun _ _ f ↦ (∀ x y, WeakEquivalence (f.map x y)) ∧ (forgetAlong L f).EssSurj
+
+omit [HasColimitsOfSize.{w,w} V]
+  [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorLeft v)]
+  [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorRight v)]
+  [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}] in
+theorem enrichedWeakEquivalencesAlong_of_surjective {C D : EnrichedCat.{w,u,w} V}
+    (f : C ⟶ D) (hobj : Function.Surjective f.obj)
+    (hmap : ∀ x y, WeakEquivalence (f.map x y)) :
+    enrichedWeakEquivalencesAlong L f := by
+  refine ⟨hmap, ⟨fun y ↦ ?_⟩⟩
+  obtain ⟨x, hx⟩ := hobj (show (D : Type w) from y)
+  exact ⟨ForgetEnrichment.of H (C := TransportEnrichment L C) x, ⟨eqToIso hx⟩⟩
+
+omit [ModelCategory V] [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}] in
 set_option backward.isDefEq.respectTransparency false in
-theorem filteredComparison_essSurj (hη : ∀ j, (forgetHo (η.app j)).EssSurj) :
-    (forgetHo (filteredComparison η)).EssSurj where
+theorem filteredComparison_essSurjAlong (hη : ∀ j, (forgetAlong L (η.app j)).EssSurj) :
+    (forgetAlong L (filteredComparison η)).EssSurj where
   mem_essImage y := by
     obtain ⟨j, b, e⟩ := Types.jointly_surjective_of_isColimit (colimit.isColimit (objDiagram G))
       (show FilteredEnrichedColimits.Obj G from y)
     obtain ⟨a, ⟨i⟩⟩ := (hη j).mem_essImage b
     refine ⟨objι F j a, ⟨?_⟩⟩
     exact eqToIso (filteredComparison_obj η j a) ≪≫
-      (forgetHo (stageLeg G j)).mapIso i ≪≫ eqToIso e
+      (forgetAlong L (stageLeg G j)).mapIso i ≪≫ eqToIso e
 
 /-- Both conditions of HTT A.3.2.1 pass to the induced functor of the actual
 filtered colimits. Transition functors may identify objects. -/
-theorem filteredComparison_weakEquivalence (hη : ∀ j, enrichedWeakEquivalences V (η.app j)) :
-    enrichedWeakEquivalences V (filteredComparison η) :=
+theorem filteredComparison_weakEquivalenceAlong (hη : ∀ j, enrichedWeakEquivalencesAlong L (η.app j)) :
+    enrichedWeakEquivalencesAlong L (filteredComparison η) :=
   ⟨filteredComparison_hom_weakEquivalence η (fun j ↦ (hη j).1),
-    filteredComparison_essSurj η (fun j ↦ (hη j).2)⟩
+    filteredComparison_essSurjAlong η L (fun j ↦ (hη j).2)⟩
 
 omit [IsFiltered J] [HasColimitsOfSize.{w,w} V]
   [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorLeft v)]
   [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorRight v)]
   [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}] in
 set_option backward.isDefEq.respectTransparency false in
-theorem enrichedWeakEquivalences_containsIsomorphisms :
-    isomorphisms (EnrichedCat.{w,u,w} V) ≤ enrichedWeakEquivalences V := by
+theorem enrichedWeakEquivalencesAlong_containsIsomorphisms :
+    isomorphisms (EnrichedCat.{w,u,w} V) ≤ enrichedWeakEquivalencesAlong L := by
   intro C D f hf
   have : IsIso f := hf
   let g := inv f
@@ -159,7 +182,7 @@ theorem enrichedWeakEquivalences_containsIsomorphisms :
   have ej : g ≫ f = 𝟙 D := IsIso.inv_hom_id _
   have e (x : C) : g.obj (f.obj x) = x :=
     congrArg (fun h : C ⟶ C ↦ h.obj x) ei
-  refine enrichedWeakEquivalences_of_surjective V f (fun y ↦ ⟨g.obj y,
+  refine enrichedWeakEquivalencesAlong_of_surjective L f (fun y ↦ ⟨g.obj y,
     congrArg (fun h : D ⟶ D ↦ h.obj y) ej⟩) fun a b ↦ ?_
   have : IsIso (f.map a b) := by
     refine ⟨mapHom g (e a) (e b), ?_, ?_⟩
@@ -175,8 +198,8 @@ omit [IsFiltered J] [HasColimitsOfSize.{w,w} V]
   [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorLeft v)]
   [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorRight v)]
   [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}] in
-instance enrichedWeakEquivalences_stableUnderComposition :
-    (enrichedWeakEquivalences.{w,w,u} V).IsStableUnderComposition where
+instance enrichedWeakEquivalencesAlong_stableUnderComposition :
+    (enrichedWeakEquivalencesAlong L).IsStableUnderComposition where
   comp_mem f g hf hg := by
     refine ⟨fun a b ↦ ?_, ⟨fun z ↦ ?_⟩⟩
     · have := hf.1 a b
@@ -185,21 +208,21 @@ instance enrichedWeakEquivalences_stableUnderComposition :
       infer_instance
     · obtain ⟨y, ⟨e⟩⟩ := hg.2.mem_essImage z
       obtain ⟨x, ⟨i⟩⟩ := hf.2.mem_essImage y
-      exact ⟨x, ⟨(forgetHo g).mapIso i ≪≫ e⟩⟩
+      exact ⟨x, ⟨(forgetAlong L g).mapIso i ≪≫ e⟩⟩
 
 omit [IsFiltered J] [HasColimitsOfSize.{w,w} V]
   [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorLeft v)]
   [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorRight v)]
   [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}] in
-instance enrichedWeakEquivalences_respectsIso : (enrichedWeakEquivalences.{w,w,u} V).RespectsIso :=
-  respectsIso_of_isStableUnderComposition enrichedWeakEquivalences_containsIsomorphisms
+instance enrichedWeakEquivalencesAlong_respectsIso : (enrichedWeakEquivalencesAlong L).RespectsIso :=
+  respectsIso_of_isStableUnderComposition (enrichedWeakEquivalencesAlong_containsIsomorphisms L)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Stability applies to any colimit cocones and their given comparison morphism. -/
-theorem enrichedWeakEquivalences_colimitComparison (hη : ∀ j, enrichedWeakEquivalences V (η.app j))
+theorem enrichedWeakEquivalencesAlong_colimitComparison (hη : ∀ j, enrichedWeakEquivalencesAlong L (η.app j))
     {S : Cocone F} {T : Cocone G} (hS : IsColimit S) (hT : IsColimit T)
     (f : S.pt ⟶ T.pt) (hf : ∀ j, S.ι.app j ≫ f = η.app j ≫ T.ι.app j) :
-    enrichedWeakEquivalences V f := by
+    enrichedWeakEquivalencesAlong L f := by
   let i := (enrichedIsColimit F).coconePointUniqueUpToIso hS
   let e := (enrichedIsColimit G).coconePointUniqueUpToIso hT
   have hi : IsIso i.hom := i.isIso_hom
@@ -214,13 +237,55 @@ theorem enrichedWeakEquivalences_colimitComparison (hη : ∀ j, enrichedWeakEqu
     change stageLeg F j ≫ (i.hom ≫ f) = stageLeg F j ≫ (filteredComparison η ≫ e.hom)
     rw [← Category.assoc, hi', hf, ← Category.assoc, filteredComparison_fac,
       Category.assoc, he']
-  exact (cancel_left_of_respectsIso (enrichedWeakEquivalences V) _ _).mp
-    (h.symm ▸ RespectsIso.postcomp _ _ _ (filteredComparison_weakEquivalence η hη))
+  exact (cancel_left_of_respectsIso (enrichedWeakEquivalencesAlong L) _ _).mp
+    (h.symm ▸ RespectsIso.postcomp _ _ _ (filteredComparison_weakEquivalenceAlong η L hη))
+
+instance enrichedWeakEquivalencesAlong_stableUnderFilteredColimits :
+    (enrichedWeakEquivalencesAlong L).IsStableUnderFilteredColimits.{w,w} where
+  isStableUnderColimitsOfShape _ _ _ :=
+    ⟨fun _ _ _ _ hS hT η hη f hf ↦ enrichedWeakEquivalencesAlong_colimitComparison η L hη hS hT f hf⟩
+
+end AlongLocalization
+
+variable [(weakEquivalences V).IsMonoidal]
+  [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}]
+
+abbrev forgetHo {C D : EnrichedCat.{w,u,w} V} (f : C ⟶ D) :=
+  forgetAlong (homotopyBase V) f
+
+omit [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}] in
+theorem filteredComparison_essSurj (hη : ∀ j, (forgetHo (η.app j)).EssSurj) :
+    (forgetHo (filteredComparison η)).EssSurj :=
+  filteredComparison_essSurjAlong η (homotopyBase V) hη
+
+theorem filteredComparison_weakEquivalence (hη : ∀ j, enrichedWeakEquivalences V (η.app j)) :
+    enrichedWeakEquivalences V (filteredComparison η) :=
+  filteredComparison_weakEquivalenceAlong η (homotopyBase V) hη
+
+omit [HasColimitsOfSize.{w,w} V]
+  [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorLeft v)]
+  [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorRight v)]
+  [(weakEquivalences V).IsStableUnderFilteredColimits.{w,w}] in
+theorem enrichedWeakEquivalences_containsIsomorphisms :
+    isomorphisms (EnrichedCat.{w,u,w} V) ≤ enrichedWeakEquivalences V :=
+  enrichedWeakEquivalencesAlong_containsIsomorphisms (homotopyBase V)
+
+instance enrichedWeakEquivalences_stableUnderComposition :
+    (enrichedWeakEquivalences.{w,w,u} V).IsStableUnderComposition :=
+  enrichedWeakEquivalencesAlong_stableUnderComposition (homotopyBase V)
+
+instance enrichedWeakEquivalences_respectsIso : (enrichedWeakEquivalences.{w,w,u} V).RespectsIso :=
+  enrichedWeakEquivalencesAlong_respectsIso (homotopyBase V)
+
+theorem enrichedWeakEquivalences_colimitComparison (hη : ∀ j, enrichedWeakEquivalences V (η.app j))
+    {S : Cocone F} {T : Cocone G} (hS : IsColimit S) (hT : IsColimit T)
+    (f : S.pt ⟶ T.pt) (hf : ∀ j, S.ι.app j ≫ f = η.app j ≫ T.ι.app j) :
+    enrichedWeakEquivalences V f :=
+  enrichedWeakEquivalencesAlong_colimitComparison η (homotopyBase V) hη hS hT f hf
 
 instance enrichedWeakEquivalences_stableUnderFilteredColimits :
-    (enrichedWeakEquivalences.{w,w,u} V).IsStableUnderFilteredColimits.{w,w} where
-  isStableUnderColimitsOfShape _ _ _ :=
-    ⟨fun _ _ _ _ hS hT η hη f hf ↦ enrichedWeakEquivalences_colimitComparison η hη hS hT f hf⟩
+    (enrichedWeakEquivalences.{w,w,u} V).IsStableUnderFilteredColimits.{w,w} :=
+  enrichedWeakEquivalencesAlong_stableUnderFilteredColimits (homotopyBase V)
 
 end
 

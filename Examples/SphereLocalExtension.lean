@@ -18,10 +18,10 @@ private abbrev E1 := EuclideanSpace ℝ (Fin 1)
 -- spaces of HTT Corollary 7.2.3.7, so the local fillers exist there.
 example (X : TopCat.{0}) [ParacompactSpace ↑X] [T2Space ↑X] {A : Set X} (hA : IsClosed A)
     (f₀ : C(A, sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) {V : Opens X}
-    (φ : (∂Δ[2] : SSet.{0}) ⟶ relativeSingularSet (extensionSpace f₀) V) {x : X} (hx : x ∈ V) :
+    (φ : (∂Δ[2] : SSet.{0}) ⟶ relativeSingularSet (extensionOver A f₀) V) {x : X} (hx : x ∈ V) :
     ∃ (W : Opens X) (hWV : W ≤ V), x ∈ W ∧
-      ∃ τ : (Δ[2] : SSet.{0}) ⟶ relativeSingularSet (extensionSpace f₀) W,
-        (SSet.boundary 2).ι ≫ τ = φ ≫ relativeSingularRestrict (extensionSpace f₀) (homOfLE hWV) :=
+      ∃ τ : (Δ[2] : SSet.{0}) ⟶ relativeSingularSet (extensionOver A f₀) W,
+        (SSet.boundary 2).ι ≫ τ = φ ≫ relativeSingularRestrict (extensionOver A f₀) (homOfLE hWV) :=
   exists_local_boundary_filler_extensionSpace (m := 2) hA (by norm_num) f₀ φ hx
 
 private def pole : sphere (0 : E1) 1 := ⟨EuclideanSpace.single 0 1, by simp⟩

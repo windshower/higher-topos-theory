@@ -15,7 +15,8 @@ noncomputable section
 attribute [local instance] enrichedCategory
 
 variable {V : Type u} [Category.{w} V] [MonoidalCategory V] [ModelCategory V]
-  [(weakEquivalences V).IsMonoidal]
+
+section AlongLocalization
 
 variable [HasColimitsOfSize.{w,w} V]
   [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorLeft v)]
@@ -23,12 +24,15 @@ variable [HasColimitsOfSize.{w,w} V]
   {κ : Cardinal.{w}} [Fact κ.IsRegular]
   [(localizedPoints (𝟙_ V)).IsCardinalAccessible κ]
 
+variable {H : Type*} [Category* H] [MonoidalCategory H]
+  {L : V ⥤ H} [L.LaxMonoidal] (S : LocalizedUnitComparison L)
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 600000 in
-def isoWitnesses_colimit {J : Type w} [SmallCategory J] [IsCardinalFiltered J κ]
+def isoWitnesses_colimitAlong {J : Type w} [SmallCategory J] [IsCardinalFiltered J κ]
     {D : J ⥤ Enr (V := V)} {c : Cocone D} (hc : IsColimit c)
     (j : J) (p : (pairs (V := V)).obj (D.obj j)) :
-    IsColimit ((isoWitnesses (V := V)).mapCocone
+    IsColimit ((LocalizedIsoTests.isoWitnesses S).mapCocone
       (pointedTailCocone (B := pairs (V := V)) (i := j) c p)) := by
   let : IsFiltered J := isFiltered_of_isCardinalFiltered J κ
   let : IsCardinalFiltered (Under j) κ := inferInstance
@@ -43,9 +47,27 @@ def isoWitnesses_colimit {J : Type w} [SmallCategory J] [IsCardinalFiltered J κ
       IsColimit ((elementTransform (F := 𝟭 _) α ⋙ forwardPoints).mapCocone
         (pointedTailCocone (B := pairs (V := V)) (i := j) c p)) :=
     isColimit_pointedTransform (F := 𝟭 _) α c p forwardPoints (h (α.app (D.obj j) p))
-  exact isColimit_testEqualities (composeCandidates (V := V) true) (identityCandidates true)
-    (composeCandidates false) (identityCandidates false)
+  exact isColimit_testEqualities (LocalizedIsoTests.composeCandidates S true)
+    (LocalizedIsoTests.identityCandidates S true)
+    (LocalizedIsoTests.composeCandidates S false) (LocalizedIsoTests.identityCandidates S false)
     (isColimit_testProduct (h p) (h' swapPair)) (h' (diagPair true)) (h' (diagPair false))
+
+end AlongLocalization
+
+variable [(weakEquivalences V).IsMonoidal]
+
+variable [HasColimitsOfSize.{w,w} V]
+  [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorLeft v)]
+  [∀ v : V, PreservesColimitsOfSize.{w,w} (tensorRight v)]
+  {κ : Cardinal.{w}} [Fact κ.IsRegular]
+  [(localizedPoints (𝟙_ V)).IsCardinalAccessible κ]
+
+def isoWitnesses_colimit {J : Type w} [SmallCategory J] [IsCardinalFiltered J κ]
+    {D : J ⥤ Enr (V := V)} {c : Cocone D} (hc : IsColimit c)
+    (j : J) (p : (pairs (V := V)).obj (D.obj j)) :
+    IsColimit ((isoWitnesses (V := V)).mapCocone
+      (pointedTailCocone (B := pairs (V := V)) (i := j) c p)) :=
+  isoWitnesses_colimitAlong strongLocalizedUnitComparison (κ := κ) hc j p
 
 end
 

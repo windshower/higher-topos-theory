@@ -1,7 +1,9 @@
 module
 
 public import HigherToposTheory.Chapter3.CartesianExponentials
+public import HigherToposTheory.Chapter4.PushoutPasting
 public import HigherToposTheory.Chapter5.ColimitDiagramRestriction
+public import HigherToposTheory.Chapter5.ColimitFunctorLimitDiagrams
 public import HigherToposTheory.Chapter5.Filtered
 public import HigherToposTheory.Chapter6.LeftExactLocalizations.Forward
 
@@ -15,6 +17,12 @@ import all HigherToposTheory.Chapter5.PrintedYonedaLimits
 
 [HTT Example 7.3.4.5](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=787)
 forms filtered colimits and finite limits in the actual functor category.
+
+Let colimits of shape `I` in `C` be left exact. If the functors `F_i : A ⟶ C` all send a finite
+cone in `A` to a limit cone, then so does their pointwise colimit
+(`LeftExactColimit.isLimitDiagram_comp_of_pointwise_colimitDiagram`). In particular a pointwise
+colimit of pullback squares is a pullback square
+(`LeftExactColimit.isPullbackSquare_colimitConeApex`).
 -/
 
 public section
@@ -158,39 +166,52 @@ structure LeftExactColimit (I C : SSet.{u}) where
   restrict_chooseCone : chooseCone ≫ colimitDiagramRestriction I C = 𝟙 _
   leftExact : IsLeftExact (colimitFunctorFromSection chooseCone)
 
+/-- **Left exact colimits of functors preserve the finite limit cones that all the functors
+preserve.** Let `c` be a finite cone in `A`, and let `q : I▹ ⟶ Fun(A, C)` be a cone of functors
+whose values at the objects of `c` are colimit cones. If every functor in the base of `q` sends `c`
+to a limit cone, then so does the functor at the cone point of `q`. -/
+theorem LeftExactColimit.isLimitDiagram_comp_of_pointwise_colimitDiagram
+    {I C A K : SSet.{u}} [C.Quasicategory] [K.Finite] (L : LeftExactColimit I C)
+    (c : simplicialLeftCone K ⟶ A) (q : simplicialRightCone I ⟶ (ihom A).obj C)
+    (hq : ∀ x : (simplicialLeftCone K) _⦋0⦌,
+      IsColimitDiagram (q ≫ evalAtVertex (c.app (op ⦋0⦌) x) C))
+    (hc : ∀ i : I _⦋0⦌, IsLimitDiagram (c ≫ (functionSpaceVertexEquiv A C).symm
+      ((simplicialRightConeDiagram.app I ≫ q).app (op ⦋0⦌) i))) :
+    IsLimitDiagram (c ≫ (functionSpaceVertexEquiv A C).symm (colimitConeApex q)) :=
+  isLimitDiagram_comp_of_colimitFunctorFromSection L.restrict_chooseCone
+    (fun _ ht ↦ L.leftExact.isLimitDiagram_postcomp inferInstance ht) c q hq hc
+
+/-- If colimits of shape `I` in `C` are left exact, then a pointwise colimit of shape `I` of
+functors sends a square to a pullback square whenever all the functors do. -/
+theorem LeftExactColimit.isPullbackSquare_comp_of_pointwise_colimitDiagram
+    {I C A : SSet.{u}} [C.Quasicategory] (L : LeftExactColimit I C)
+    (s : (Δ[1] : SSet.{u}) ⊗ Δ[1] ⟶ A) (q : simplicialRightCone I ⟶ (ihom A).obj C)
+    (hq : ∀ x : ((Δ[1] : SSet.{u}) ⊗ Δ[1] : SSet.{u}) _⦋0⦌,
+      IsColimitDiagram (q ≫ evalAtVertex (s.app (op ⦋0⦌) x) C))
+    (hs : ∀ i : I _⦋0⦌, IsPullbackSquare (s ≫ (functionSpaceVertexEquiv A C).symm
+      ((simplicialRightConeDiagram.app I ≫ q).app (op ⦋0⦌) i))) :
+    IsPullbackSquare (s ≫ (functionSpaceVertexEquiv A C).symm (colimitConeApex q)) :=
+  L.isLimitDiagram_comp_of_pointwise_colimitDiagram
+    (K := (horn 2 (2 : Fin 3) : SSet.{u})) (horn22LeftConeIsoSquare.hom ≫ s) q
+    (fun _ ↦ hq _) hs
+
+/-- If colimits of shape `I` in `C` are left exact, then a pointwise colimit of shape `I` of
+pullback squares is a pullback square. -/
+theorem LeftExactColimit.isPullbackSquare_colimitConeApex
+    {I C : SSet.{u}} [C.Quasicategory] (L : LeftExactColimit I C)
+    (q : simplicialRightCone I ⟶ (ihom ((Δ[1] : SSet.{u}) ⊗ Δ[1])).obj C)
+    (hq : ∀ x, IsColimitDiagram (q ≫ evalAtVertex x C))
+    (hs : ∀ i : I _⦋0⦌, IsPullbackSquare ((functionSpaceVertexEquiv _ C).symm
+      ((simplicialRightConeDiagram.app I ≫ q).app (op ⦋0⦌) i))) :
+    IsPullbackSquare ((functionSpaceVertexEquiv _ C).symm (colimitConeApex q)) := by
+  simpa only [Category.id_comp] using
+    L.isPullbackSquare_comp_of_pointwise_colimitDiagram (𝟙 _) q (fun _ ↦ hq _)
+      (by simpa only [Category.id_comp] using hs)
+
 /-- Filtered colimits are left exact, with smallness measured in the
 indexing universe. -/
 @[expose] def HasLeftExactFilteredColimits (C : SSet.{u}) : Prop :=
   ∀ (I : SSet.{u}) [FunctorToTypes.Small.{v} I], IsFiltered I → Nonempty (LeftExactColimit I C)
-
-/-- The cone restriction is precomposition by the original base inclusion. -/
-theorem colimitDiagramRestriction_eq {I C : SSet.{u}} :
-    colimitDiagramRestriction I C =
-      (colimitDiagrams I C).ι ≫ (pre (simplicialJoinInl I (Δ[0] : SSet.{u}))).app C := by
-  unfold colimitDiagramRestriction
-  rfl
-
-/-- The original last vertex of the joined colimit shape. -/
-abbrev coneApex (I : SSet.{u}) : (simplicialRightCone I) _⦋0⦌ :=
-  (simplicialJoinInr I (Δ[0] : SSet.{u})).app (op ⦋0⦌) (stdSimplex.obj₀Equiv.symm 0)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The colimit functor evaluates its coherent choice of cones at the original apex. -/
-theorem colimitFunctor_eq_apex {I C : SSet.{u}}
-    (s : functorSimplicialSet I C ⟶ (colimitDiagrams I C : SSet.{u})) :
-    colimitFunctorFromSection s = s ≫ (colimitDiagrams I C).ι ≫ evalAtVertex (coneApex I) C := by
-  change s ≫ (colimitDiagrams I C).ι ≫ (colimitDiagramApexInclusion I ((ihom (simplicialRightCone I)).obj C)
-      ≫ (ihom.ev (simplicialRightCone I)).app C) =
-    s ≫ (colimitDiagrams I C).ι ≫ evalAtVertex (coneApex I) C
-  have hConst : (stdSimplex.isTerminalObj₀.from ((ihom (simplicialRightCone I)).obj C)) =
-      SSet.const (stdSimplex.obj₀Equiv.symm 0) :=
-    stdSimplex.isTerminalObj₀.hom_ext _ _
-  have h : evalAtVertex (coneApex I) C = lift (SSet.const (coneApex I)) (𝟙 _) ≫
-      (ihom.ev (simplicialRightCone I)).app C := by
-    rw [← Category.id_comp (evalAtVertex (coneApex I) C), comp_evalAtVertex, uncurry_id_eq_ev]
-  rw [h]
-  change _ ≫ _ ≫ lift (_ ≫ _) _ ≫ _ = _
-  rw [hConst, SSet.const_comp]
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem vertexEquiv_post {A C D : SSet.{u}}

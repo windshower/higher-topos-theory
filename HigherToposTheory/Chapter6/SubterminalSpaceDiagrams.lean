@@ -33,6 +33,8 @@ criteria for such diagrams and the property of subterminal objects used with eff
 - `isTruncatedObject_functionSpace_of_forall` and `isFinal_functionSpace_of_forall`: being
   subterminal, or final, is detected on the values of a diagram.
 - `nonempty_edge_functionSpace_of_cylinder`: a map `D ⊗ Δ¹ ⟶ C` gives a morphism in `Fun(D, C)`.
+- `nonempty_vertex_of_isFinal_spaces` and `subsingleton_π₀_of_isFinal_spaces`: a final object of
+  `spaces` is nonempty and has only one path component.
 - `IsEffectiveEpimorphism.nonempty_edge_of_isTruncatedObject`: if `c → d` is an effective
   epimorphism, every subterminal object which receives a morphism from `c` receives one from `d`.
 
@@ -151,6 +153,24 @@ theorem nonempty_edge_onePointSpace_iff (x : spaces.{u} _⦋0⦌) :
     let g : onePointSpace.{u}.obj ⟶ (spaces.vertexEquiv x).obj :=
       stdSimplex.isTerminalObj₀.from _ ≫ SSet.yonedaEquiv.symm v
     exact ⟨(spacesEdge g).ofEq rfl (spaces.ofKan_vertexEquiv x)⟩
+
+/-- A final object of `spaces` has a point. -/
+theorem nonempty_vertex_of_isFinal_spaces {t : spaces.{u} _⦋0⦌} (ht : IsFinal spaces.{u} t) :
+    Nonempty ((spaces.vertexEquiv t).obj _⦋0⦌) := by
+  obtain ⟨e, h₁, h₀⟩ := ht.exists_hom (spaces.ofKan onePointSpace)
+  exact (nonempty_edge_onePointSpace_iff t).1 ⟨SSet.Edge.mk e h₁ h₀⟩
+
+/-- A final object of `spaces` has at most one path component. By
+`nonempty_vertex_of_isFinal_spaces` it has exactly one. -/
+theorem subsingleton_π₀_of_isFinal_spaces {t : spaces.{u} _⦋0⦌} (ht : IsFinal spaces.{u} t) :
+    Subsingleton (π₀ (spaces.vertexEquiv t).obj) := by
+  let : (spaces.vertexEquiv t).obj.KanComplex := (spaces.vertexEquiv t).property
+  have h := (isTruncatedObject_neg_two_iff_isFinal t).2 ht
+  rw [← spaces.ofKan_vertexEquiv t] at h
+  have hW := (isTruncatedObject_spaces_iff (-2) (spaces.vertexEquiv t).obj).1 h
+  simp only [IsHomotopyTruncated, le_refl, ↓reduceIte] at hW
+  have : Subsingleton (ZerothHomotopy |(spaces.vertexEquiv t).obj|) := hW.1.injective.subsingleton
+  exact (realizationComponentEquiv _).subsingleton
 
 /-- A vertex of the undercategory `C_{y/}` over `x` gives an edge from `y` to `x`. -/
 private theorem nonempty_edge_simplicialUndercategoryProjection {C : SSet.{u}} [C.Quasicategory]

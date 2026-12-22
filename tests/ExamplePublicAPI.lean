@@ -1075,3 +1075,11 @@ example : List Lean.Name :=
   , ``orthogonalityLiftingSpaceIso_hom_fst
   , ``orthogonalityLiftingSpace_contractible_iff
   ]
+
+-- MarkedStraighteningAnodyne
+example : List Lean.Name :=
+  [``HigherToposTheory.MarkedSSet.markedAnodyne_relativeFinalVertexMarkedPrismInclusion,
+    ``HigherToposTheory.MarkedSimplicialPresheafDiagram.projectiveFibrations,
+    ``HigherToposTheory.MarkedSimplicialPresheafDiagram.projectiveTrivialCofibrations,
+    ``HigherToposTheory.coherentMarkedStraightening_map_projectiveTrivialCofibration,
+    ``HigherToposTheory.identityStraighteningProjectiveLift_kan_exact]

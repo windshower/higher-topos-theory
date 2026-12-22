@@ -288,12 +288,6 @@ theorem isSheaf_of_isFinal_of_isEmpty {g : nerve (Opens X)ᵒᵖ ⟶ spaces.{u}}
         (posetOpVertex ⟨V, hS.2.1 V hV, hV⟩) = posetOpVertex V := ComposableArrows.ext₀ rfl
     exact (h.trans (congrArg (g.app (op ⦋0⦌)) hy)) ▸ h₀ V hVW
 
-/-- An object of `spaces` which is final has a point. -/
-private theorem nonempty_vertex_of_isFinal {x : spaces.{u} _⦋0⦌} (hx : IsFinal spaces.{u} x) :
-    Nonempty ((spaces.vertexEquiv x).obj _⦋0⦌) := by
-  obtain ⟨e, h₁, h₀⟩ := hx.exists_hom (spaces.ofKan onePointSpace)
-  exact (nonempty_edge_onePointSpace_iff x).1 ⟨SSet.Edge.mk e h₁ h₀⟩
-
 /-- A diagram whose values are final or empty is subterminal. -/
 private theorem isTruncatedObject_of_isFinal_or_isEmpty {D : SSet.{u + 1}} (g : D ⟶ spaces.{u})
     (h : ∀ s, IsFinal spaces.{u} (g.app (op ⦋0⦌) s) ∨
@@ -340,7 +334,7 @@ private theorem nonempty_sheafSections_sheafOfDiagram_iff {g : nerve (Opens X)�
     Nonempty ((sheafSections (sheafOfDiagram g hg) V) _⦋0⦌) ↔ V ≤ W := by
   rw [sheafSections, sheafValue, sheafDiagram_sheafOfDiagram]
   exact ⟨fun h ↦ by_contra fun hV ↦ not_nonempty_iff.2 (h₀ V hV) h,
-    fun hV ↦ nonempty_vertex_of_isFinal (h₁ V hV)⟩
+    fun hV ↦ nonempty_vertex_of_isFinal_spaces (h₁ V hV)⟩
 
 /-- **Mapping a sheaf to a subterminal sheaf.** Let `W` contain every open subset on which `F` has
 a section. Then `F` maps to a subterminal sheaf which has sections exactly on the open subsets

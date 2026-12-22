@@ -1,5 +1,6 @@
 module
 
+public import HigherToposTheory.Chapter7.ExtensionSpaces
 public import HigherToposTheory.Chapter7.SphereMapExtension
 public import HigherToposTheory.Chapter7.RelativeSingularPresheaf
 import Mathlib.Topology.LocallyFinite
@@ -25,7 +26,7 @@ point `θ₀` of the sphere: this restricts to the constant filler with value `f
 of `f₀` near `x`; this is where normality of `X` is used.
 
 The last theorem restates the result for the relative singular sets of HTT 7.1.3.14: maps from
-`∂Δᵏ` into the singular sections of `extensionSpace f₀ → X` have local fillers.
+`∂Δᵏ` into the singular sections of `extensionOver A f₀ → X` have local fillers.
 -/
 
 public section
@@ -438,14 +439,6 @@ private theorem map_map_succAbove {n : ℕ} {j k : Fin (n + 3)} (hjk : j < k) (t
 
 variable {X : TopCat.{u}}
 
-/-- The space of points `(x, s)` of `X × Sᵐ` with `s = f₀ x` whenever `x ∈ A`, as a space over
-`X`. Its sections over an open `U` are the extensions of `f₀|A ∩ U` to `U`. It is not closed in
-`X × Sᵐ` unless `A` is open as well. -/
-@[expose]
-def extensionSpace {A : Set X} {m : ℕ} (f₀ : C(A, Sph m)) : Over X :=
-  Over.mk (TopCat.ofHom ⟨fun q : {q : X × Sph m // ∀ h : q.1 ∈ A, q.2 = f₀ ⟨q.1, h⟩} ↦ q.1.1,
-    continuous_fst.comp continuous_subtype_val⟩)
-
 /-- The face of a boundary map opposite to the vertex `j`. -/
 private abbrev face {p : Over X} {V : Opens X} {n : ℕ}
     (φ : (∂Δ[n + 1] : SSet.{u}) ⟶ relativeSingularSet p V) (j : Fin (n + 2)) :
@@ -545,29 +538,29 @@ private theorem exists_boundary_glue {p : Over X} {V : Opens X} {n : ℕ}
   rw [glued_eq j _ (map_succAbove_zero j t)]
   exact congrArg (fun s ↦ (face φ j).val (u, s)) (delFace_map j t)
 
-/-- The `k`-simplex of the relative singular set of `extensionSpace f₀` over `W` given by a map
+/-- The `k`-simplex of the relative singular set of `extensionOver A f₀` over `W` given by a map
 `W × Δᵏ → Sᵐ` that restricts to `f₀` on `(A ∩ W) × Δᵏ`. -/
 private def extensionSimplex {A : Set X} {m k : ℕ} (f₀ : C(A, Sph m)) (W : Opens X)
     (G : C(W × StdSimplex ℝ (Fin (k + 1)), Sph m))
     (hG : ∀ (w : W) t (hw : (w : X) ∈ A), G (w, t) = f₀ ⟨w, hw⟩) :
-    RelativeSingularSimplex (extensionSpace f₀) W ⦋k⦌ :=
+    RelativeSingularSimplex (extensionOver A f₀) W ⦋k⦌ :=
   ⟨⟨fun z ↦ ⟨((z.1 : X), G z), fun h ↦ hG z.1 z.2 h⟩,
     ((continuous_subtype_val.comp continuous_fst).prodMk G.continuous).subtype_mk _⟩,
     fun _ ↦ rfl⟩
 
 /-- **Local boundary fillers for extensions into `Sᵐ` (HTT 7.2.3.7, the connectivity step).**
 Let `X` be a normal space, `A ⊆ X` closed, `f₀ : A → Sᵐ` and `k ≤ m`. For every map `φ` from
-`∂Δᵏ` to the relative singular set over `V` of the space `extensionSpace f₀` of extensions of
+`∂Δᵏ` to the relative singular set over `V` of the space `extensionOver A f₀` of extensions of
 `f₀`, every point `x ∈ V` has an open neighbourhood `W ⊆ V` over which the restriction of `φ`
 extends to `Δᵏ`. -/
 theorem exists_local_boundary_filler_extensionSpace [NormalSpace X] {A : Set X}
     (hA : IsClosed A) {k m : ℕ} (hkm : k ≤ m) (f₀ : C(A, Sph m)) {V : Opens X}
-    (φ : (∂Δ[k] : SSet.{u}) ⟶ relativeSingularSet (extensionSpace f₀) V) {x : X}
+    (φ : (∂Δ[k] : SSet.{u}) ⟶ relativeSingularSet (extensionOver A f₀) V) {x : X}
     (hx : x ∈ V) :
     ∃ (W : Opens X) (hWV : W ≤ V), x ∈ W ∧
-      ∃ τ : (Δ[k] : SSet.{u}) ⟶ relativeSingularSet (extensionSpace f₀) W,
+      ∃ τ : (Δ[k] : SSet.{u}) ⟶ relativeSingularSet (extensionOver A f₀) W,
         (SSet.boundary k).ι ≫ τ =
-          φ ≫ relativeSingularRestrict (extensionSpace f₀) (homOfLE hWV) := by
+          φ ≫ relativeSingularRestrict (extensionOver A f₀) (homOfLE hWV) := by
   obtain _ | n := k
   · have hempty (z : RealizedSimplex.boundaryPoints 0) : False := by
       obtain ⟨j, hj⟩ := (RealizedSimplex.mem_boundaryPoints _).1 z.2
