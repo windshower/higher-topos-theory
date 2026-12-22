@@ -426,6 +426,7 @@ public import HigherToposTheory.Chapter2.CovariantPerfectness
 public import HigherToposTheory.Chapter2.CovariantModelCategory
 public import HigherToposTheory.Chapter2.CovariantQuillenBaseChange
 public import HigherToposTheory.Chapter2.CovariantSimplicialModel
+public import HigherToposTheory.Chapter2.CovariantBaseChangeEquivalence
 public import HigherToposTheory.Chapter2.ContravariantModelCategory
 public import HigherToposTheory.Chapter2.ContravariantSimplicialModel
 public import HigherToposTheory.Chapter2.ContravariantEnrichedHom
