@@ -1384,6 +1384,7 @@ public import HigherToposTheory.Chapter7.InitialSourceMonomorphisms
 public import HigherToposTheory.Chapter7.EckmannHiltonGroupObjects
 public import HigherToposTheory.Chapter7.ClosedComplementLocality
 public import HigherToposTheory.Chapter7.ClosedSubtoposSubterminals
+public import HigherToposTheory.Chapter7.ClosedComplementSubtopos
 public import HigherToposTheory.Chapter7.ClosedComplementClassOrder
 public import HigherToposTheory.Chapter7.HomotopyDimension
 public import HigherToposTheory.Chapter7.HeytingVanishing
