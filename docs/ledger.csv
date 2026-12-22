@@ -1609,7 +1609,7 @@ A.2.9.23,Remark,A.2.9,863,845,planned,,
 A.2.9.24,Corollary,A.2.9,863,845,proved,HigherToposTheory.WellOrderedDiagram.projectiveCofibrations_iff_relativeLatchingMap | HigherToposTheory.WellOrderedDiagram.projectiveFibrations_llp_iff_relativeLatchingMap | HigherToposTheory.WellOrderedDiagram.injectiveFibrations_iff_relativeMatchingMap | HigherToposTheory.WellOrderedDiagram.injectiveCofibrations_rlp_iff_relativeMatchingMap,Both directions for ordinary and trivial classes with the original relative latching pushout and matching pullback over each proper incoming slice. The diagrams retain distinct parallel arrows.
 A.2.9.25,Corollary,A.2.9,864,846,proved,HigherToposTheory.OrdinalDiagram.weakEquivalence_colimitMap | HigherToposTheory.OrdinalDiagram.weakEquivalence_limitMap | HigherToposTheory.OrdinalDiagram.matchingMap,Both clauses use the original diagram morphism and its canonical colimit or limit map. A small well-ordered type presents the stages below the ordinal. The shape-sized colimits or limits supply the completeness in HTT Definition A.2.1.1.
 A.2.9.26,Proposition,A.2.9,865,847,planned,,
-A.2.9.27,Remark,A.2.9,866,848,planned,,
+A.2.9.27,Remark,A.2.9,866,848,proved,HigherToposTheory.freeCoendPushoutProductIso | HigherToposTheory.diagramCoend_isLeftQuillenBifunctor | HigherToposTheory.exists_diagramCoend_leftQuillenBifunctor,The actual coend preserves colimits separately and sends projective and injective cofibration pairs to cofibrations and to trivial cofibrations if either input is trivial. The free comparison identifies the original comparison with evaluation.
 A.2.9.28,Example,A.2.9,867,849,planned,,
 A.2.9.29,Example,A.2.9,867,849,planned,,
 A.2.9.30,Corollary,A.2.9,867,849,planned,,

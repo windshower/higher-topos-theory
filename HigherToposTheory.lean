@@ -1310,6 +1310,7 @@ public import HigherToposTheory.Chapter1.HomotopyColimitOpposite
 public import HigherToposTheory.Chapter1.ProjectiveDiagramFiberedRestriction
 public import HigherToposTheory.Chapter1.HomotopyLeftKanExtension
 public import HigherToposTheory.Chapter1.HomotopyLeftKanReplacement
+public import HigherToposTheory.Chapter1.CoendQuillenBifunctor
 public import HigherToposTheory.Chapter6.UniversalColimits
 public import HigherToposTheory.Chapter6.SmallUniversalColimits
 public import HigherToposTheory.Chapter6.SpacesDescent
