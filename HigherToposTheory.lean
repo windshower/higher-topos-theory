@@ -1645,3 +1645,6 @@ public import HigherToposTheory.Chapter5.SmallSetLocalityTransfer
 public import HigherToposTheory.Chapter6.GroupoidObjectsLocality
 public import HigherToposTheory.Chapter6.ToposFibrations
 public import HigherToposTheory.Chapter6.FilteredToposEvaluation
+public import HigherToposTheory.Chapter6.UniversalCartesianTransport
+public import HigherToposTheory.Chapter6.SlicePresentability
+public import HigherToposTheory.Chapter6.UniversalColimitsClassification
