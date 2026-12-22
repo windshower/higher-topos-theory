@@ -6978,6 +6978,84 @@ private theorem isIso_homMk_of_isFinal' {C : SSet.{u}} [C.Quasicategory] {x y : 
   obtain ⟨ty⟩ := ((SimplicialMap.isHFinal_iff_isFinal y).2 hy).isTerminal_homotopyCategory
   exact isIso_of_isTerminal tx ty _
 
+/-- Replace the right side of a pullback square of spaces by an equivalent edge `f`. If the two
+corners on the left are final, then `f` is the right side of a pullback square with the same
+property and with a prescribed bottom side. -/
+private theorem exists_isPullbackSquare_of_isoSides {S s : (Δ[1] : SSet.{u + 1}) ⊗ Δ[1] ⟶ spaces.{u}}
+    (hS : IsPullbackSquare S) {x a b c F G : spaces.{u} _⦋0⦌} (hx : IsFinal spaces.{u} x)
+    (ha : IsFinal spaces.{u} a) {xa : Edge x a} {xb : Edge x b} {ac : Edge a c} {bc : Edge b c}
+    (hsides : IsSquareWithSides S xa xb ac bc) {bb : Edge b F} {cc : Edge c G} {f : Edge F G}
+    (hs : IsSquareWithSides s bc bb cc f) (hbb : IsIso (homMk bb)) (hcc : IsIso (homMk cc))
+    {ac' : Edge a G} (hac' : homMk ac ≫ homMk cc = homMk ac') :
+    ∃ (x' : spaces.{u} _⦋0⦌) (s' : (Δ[1] : SSet.{u + 1}) ⊗ Δ[1] ⟶ spaces.{u}) (xa' : Edge x' a)
+      (xb' : Edge x' F), IsFinal spaces.{u} x' ∧ IsPullbackSquare s' ∧
+        IsSquareWithSides s' xa' xb' ac' f := by
+  obtain ⟨P⟩ := nonempty_slicePullback spaces_arrowTarget_isCartesianFibration ac'
+  let z := overcategoryVertex f
+  let x' := (simplicialOvercategoryProjection (SSet.const a)).app (op ⦋0⦌)
+    (P.functor.app (op ⦋0⦌) z)
+  let xa' : Edge x' a := overVertexEdgeStruct _ (P.functor.app (op ⦋0⦌) z)
+  let xb' : Edge x' F :=
+    (P.edge z).ofEq rfl (simplicialOvercategoryProjection_overcategoryVertex _)
+  have hs' : IsSquareWithSides (P.objectSquare z) xa' xb' ac' f :=
+    ⟨P.yonedaEquiv_symm_overVertexEdgeStruct_functor z, (P.objectSquare_zero z).symm,
+      (P.objectSquare_one z).symm, (by
+        rw [← overVertexEdgeStruct_overcategoryVertex f]
+        exact P.yonedaEquiv_symm_overVertexEdgeStruct z)⟩
+  have hxa : IsIso (homMk xa) := isIso_homMk_of_isFinal' hx ha xa
+  have hxa' : IsIso (homMk xa') :=
+    (hS.isIso_homMk_iff (P.isPullbackSquare_objectSquare z) hsides hs hs' hbb hcc hac').1 hxa
+  refine ⟨x', P.objectSquare z, xa', xb', ?_, P.isPullbackSquare_objectSquare z, hs'⟩
+  rw [← SimplicialMap.isHFinal_iff_isFinal,
+    SimplicialMap.isHFinal_iff_of_homotopyCategoryIso (asIso (homMk xa')),
+    SimplicialMap.isHFinal_iff_isFinal]
+  exact ha
+
+/-- The corners `(0, 0)` and `(1, 0)` of the square of a slice pullback over an object. -/
+private theorem objectSquare_corners {C : SSet.{u + 1}} [C.Quasicategory] {t z : C _⦋0⦌}
+    {e : Edge t z}
+    (P : SlicePullback (SSet.const t) (SSet.const z) (SSet.yonedaEquiv.symm e.edge))
+    (x₀ : (simplicialOvercategory (SSet.const z : (Δ[0] : SSet.{u + 1}) ⟶ C)) _⦋0⦌) :
+    (P.objectSquare x₀).app (op ⦋0⦌) (squareShapeVertex 0 0) =
+        (simplicialOvercategoryProjection (SSet.const t)).app (op ⦋0⦌)
+          (P.functor.app (op ⦋0⦌) x₀) ∧
+      (P.objectSquare x₀).app (op ⦋0⦌) (squareShapeVertex 1 0) = t := by
+  have key (i j : Fin 2) (hij : stdSimplex.δ i = SSet.const (stdSimplex.obj₀Equiv.symm j)) :
+      (P.objectSquare x₀).app (op ⦋0⦌) (squareShapeVertex j 0) =
+        C.δ i (overVertexEdgeStruct t (P.functor.app (op ⦋0⦌) x₀)).edge := by
+    have h2 := congrArg (fun m ↦ SSet.yonedaEquiv (stdSimplex.δ i ≫ m))
+      (P.yonedaEquiv_symm_overVertexEdgeStruct_functor x₀).symm
+    rw [← Category.assoc] at h2
+    have h3 : stdSimplex.δ i ≫ lift (𝟙 (Δ[1] : SSet.{u + 1}))
+        (SSet.const (stdSimplex.obj₀Equiv.symm 0)) = SSet.const (squareShapeVertex j 0) := by
+      apply CartesianMonoidalCategory.hom_ext
+      · rw [Category.assoc, lift_fst, Category.comp_id, hij]; rfl
+      · rw [Category.assoc, lift_snd, SSet.comp_const]; rfl
+    rw [h3, SSet.yonedaEquiv_comp, SSet.yonedaEquiv_const] at h2
+    refine h2.trans ?_
+    rw [yonedaEquiv_δ_comp, Equiv.apply_symm_apply]
+  exact ⟨(key 1 0 stdSimplex.δ_one_eq_const).trans (overVertexEdgeStruct t _).src_eq,
+    (key 0 1 stdSimplex.δ_zero_eq_const).trans (overVertexEdgeStruct t _).tgt_eq⟩
+
+/-- Both ends of the strict colimit cone of a map of Kan-valued presheaves over the lifted open
+neighbourhoods of `x` are colimit cones. -/
+private theorem isColimitDiagram_ends_strictStalkCone {X : Type u} [TopologicalSpace X]
+    (x : ULift.{u + 1} X) (K : (Opens X)ᵒᵖ × ULift.{u} (Fin 2) ⥤ SSet.{u})
+    (hK : ∀ p, (K.obj p).KanComplex) :
+    IsColimitDiagram (ι₀ ≫ simplicialRightConeFunctor.map (nerveOpLiftIso (nhdsOrderIso' x)).hom ▷
+      Δ[1] ≫ strictKanArrowCone
+        ((openNhdsInclusion x.down).prod (𝟭 (ULift.{u} (Fin 2))) ⋙ K) fun _ ↦ hK _) ∧
+    IsColimitDiagram (ι₁ ≫ simplicialRightConeFunctor.map (nerveOpLiftIso (nhdsOrderIso' x)).hom ▷
+      Δ[1] ≫ strictKanArrowCone
+        ((openNhdsInclusion x.down).prod (𝟭 (ULift.{u} (Fin 2))) ⋙ K) fun _ ↦ hK _) := by
+  constructor
+  · rw [SSet.ι₀_comp_assoc]
+    exact ((isCofinal_of_isIso (nerveOpLiftIso (nhdsOrderIso' x)).hom).isColimitDiagram_reindex_iff
+      _).2 (isColimitDiagram_ι₀_strictKanArrowCone _ _)
+  · rw [SSet.ι₁_comp_assoc]
+    exact ((isCofinal_of_isIso (nerveOpLiftIso (nhdsOrderIso' x)).hom).isColimitDiagram_reindex_iff
+      _).2 (isColimitDiagram_ι₁_strictKanArrowCone _ _)
+
 set_option backward.isDefEq.respectTransparency false in
 /-- **Infinitely connective morphisms of sheaves induce stalk equivalences**:
 for any space `X` and any `∞`-connective morphism `f : F ⟶ G` in `Shv(ULift X)`, `f` is an
@@ -7010,22 +7088,8 @@ private theorem isStalkEquivalence_of_isNConnective_top {X : Type u} [Topologica
       comp_whiskerRight, Category.assoc, strictKanArrowCone_base, ← strictKanArrowDiagram_restrict,
       ← Category.assoc, ← Category.assoc, ← comp_whiskerRight, ← comp_whiskerRight]
     rfl
-  have hQ₀_0 : IsColimitDiagram (ι₀ ≫ Q₀) := by
-    have heq : ι₀ ≫ Q₀ = simplicialRightConeFunctor.map eNhds.hom ≫
-        ι₀ ≫ strictKanArrowCone ((openNhdsInclusion x.down).prod (𝟭 (ULift.{u} (Fin 2))) ⋙ K) fun _ ↦ hK _ :=
-      SSet.ι₀_comp_assoc (simplicialRightConeFunctor.map eNhds.hom) _
-    rw [heq]
-    exact ((isCofinal_of_isIso eNhds.hom).isColimitDiagram_reindex_iff _).2
-      (isColimitDiagram_ι₀_strictKanArrowCone
-        ((openNhdsInclusion x.down).prod (𝟭 (ULift.{u} (Fin 2))) ⋙ K) fun _ ↦ hK _)
-  have hQ₀_1 : IsColimitDiagram (ι₁ ≫ Q₀) := by
-    have heq : ι₁ ≫ Q₀ = simplicialRightConeFunctor.map eNhds.hom ≫
-        ι₁ ≫ strictKanArrowCone ((openNhdsInclusion x.down).prod (𝟭 (ULift.{u} (Fin 2))) ⋙ K) fun _ ↦ hK _ :=
-      SSet.ι₁_comp_assoc (simplicialRightConeFunctor.map eNhds.hom) _
-    rw [heq]
-    exact ((isCofinal_of_isIso eNhds.hom).isColimitDiagram_reindex_iff _).2
-      (isColimitDiagram_ι₁_strictKanArrowCone
-        ((openNhdsInclusion x.down).prod (𝟭 (ULift.{u} (Fin 2))) ⋙ K) fun _ ↦ hK _)
+  obtain ⟨hQ₀_0, hQ₀_1⟩ : IsColimitDiagram (ι₀ ≫ Q₀) ∧ IsColimitDiagram (ι₁ ≫ Q₀) :=
+    isColimitDiagram_ends_strictStalkCone x K hK
   -- Reduce `IsStalkEquivalence f x` to `IsIso (homMk stalk_f)`:
   let FInfKan : KanCat.{u} :=
     ⟨colimit (openNhdsInclusion x.down ⋙ F₀), kanComplex_colimit_of_filtered _ fun _ ↦ hK _⟩
@@ -7132,32 +7196,8 @@ private theorem isStalkEquivalence_of_isNConnective_top {X : Type u} [Topologica
         inclU ≫ sheafDiagram (sq_shv.app (op ⦋0⦌) a) :=
     stalk_q_eval_base x U sq_shv a
   -- `(0, 0)` corner of `SInf` is final (`E_x`):
-  have hsq00 : sq_shv.app (op ⦋0⦌) (squareShapeVertex 0 0) = E := by
-    have h2 := congrArg (fun m ↦ SSet.yonedaEquiv (stdSimplex.δ (1 : Fin 2) ≫ m))
-      (P.yonedaEquiv_symm_overVertexEdgeStruct_functor x₀).symm
-    rw [← Category.assoc] at h2
-    have h3 : stdSimplex.δ (1 : Fin 2) ≫ lift (𝟙 (Δ[1] : SSet.{u + 1}))
-        (SSet.const (stdSimplex.obj₀Equiv.symm 0)) = SSet.const (squareShapeVertex 0 0) := by
-      apply CartesianMonoidalCategory.hom_ext
-      · rw [Category.assoc, lift_fst, Category.comp_id, stdSimplex.δ_one_eq_const]; rfl
-      · rw [Category.assoc, lift_snd, SSet.comp_const]; rfl
-    rw [h3, SSet.yonedaEquiv_comp, SSet.yonedaEquiv_const] at h2
-    refine h2.trans ?_
-    rw [yonedaEquiv_δ_comp, Equiv.apply_symm_apply]
-    exact (overVertexEdgeStruct t (P.functor.app (op ⦋0⦌) x₀)).src_eq
-  have hsq10 : sq_shv.app (op ⦋0⦌) (squareShapeVertex 1 0) = t := by
-    have h2 := congrArg (fun m ↦ SSet.yonedaEquiv (stdSimplex.δ (0 : Fin 2) ≫ m))
-      (P.yonedaEquiv_symm_overVertexEdgeStruct_functor x₀).symm
-    rw [← Category.assoc] at h2
-    have h3 : stdSimplex.δ (0 : Fin 2) ≫ lift (𝟙 (Δ[1] : SSet.{u + 1}))
-        (SSet.const (stdSimplex.obj₀Equiv.symm 0)) = SSet.const (squareShapeVertex 1 0) := by
-      apply CartesianMonoidalCategory.hom_ext
-      · rw [Category.assoc, lift_fst, Category.comp_id, stdSimplex.δ_zero_eq_const]; rfl
-      · rw [Category.assoc, lift_snd, SSet.comp_const]; rfl
-    rw [h3, SSet.yonedaEquiv_comp, SSet.yonedaEquiv_const] at h2
-    refine h2.trans ?_
-    rw [yonedaEquiv_δ_comp, Equiv.apply_symm_apply]
-    exact (overVertexEdgeStruct t (P.functor.app (op ⦋0⦌) x₀)).tgt_eq
+  obtain ⟨hsq00, hsq10⟩ : sq_shv.app (op ⦋0⦌) (squareShapeVertex 0 0) = E ∧
+      sq_shv.app (op ⦋0⦌) (squareShapeVertex 1 0) = t := objectSquare_corners P x₀
   have hE_x_fin : IsFinal spaces.{u} (SInf.app (op ⦋0⦌) (squareShapeVertex 0 0)) := by
     rw [hSInf_eval]
     refine isFinal_colimit_of_local_boundary_fillers E hxU (fun k V hVU g z hz ↦
@@ -7240,34 +7280,11 @@ private theorem isStalkEquivalence_of_isNConnective_top {X : Type u} [Topologica
   -- Pick `ac' : Edge t_x G_∞` representing `homMk ac ≫ homMk cc`:
   obtain ⟨ac', hac'⟩ := exists_edge_of_homotopyCategory_hom (homMk ac ≫ homMk cc)
   -- Form pullback square `s₃` of `(ac', stalk_f)` in `spaces`:
-  obtain ⟨P₃⟩ := nonempty_slicePullback spaces_arrowTarget_isCartesianFibration ac'
-  let z₃ := overcategoryVertex stalk_f
-  let s₃ := P₃.objectSquare z₃
-  let x' := (simplicialOvercategoryProjection (SSet.const (SInf.app (op ⦋0⦌) (squareShapeVertex 1 0)))).app
-    (op ⦋0⦌) (P₃.functor.app (op ⦋0⦌) z₃)
-  let xa' : Edge x' (SInf.app (op ⦋0⦌) (squareShapeVertex 1 0)) :=
-    overVertexEdgeStruct _ (P₃.functor.app (op ⦋0⦌) z₃)
-  let xb' : Edge x' (spaces.ofKan FInfKan) :=
-    (P₃.edge z₃).ofEq rfl (simplicialOvercategoryProjection_overcategoryVertex _)
-  have hs₃ : IsSquareWithSides s₃ xa' xb' ac' stalk_f :=
-    ⟨P₃.yonedaEquiv_symm_overVertexEdgeStruct_functor z₃,
-      (P₃.objectSquare_zero z₃).symm,
-      (P₃.objectSquare_one z₃).symm,
-      (by
-        rw [← overVertexEdgeStruct_overcategoryVertex stalk_f]
-        exact P₃.yonedaEquiv_symm_overVertexEdgeStruct z₃)⟩
-  have hxaIso : IsIso (homMk xa) := isIso_homMk_of_isFinal' hE_x_fin ht_x_fin xa
-  have hxa'Iso : IsIso (homMk xa') :=
-    (hSInf_pb.isIso_homMk_iff (P₃.isPullbackSquare_objectSquare z₃)
-      hSInf_sides hs₂ hs₃ hbbIso hccIso hac'.symm).1 hxaIso
-  have hx'_fin : IsFinal spaces.{u} x' := by
-    rw [← SimplicialMap.isHFinal_iff_isFinal,
-      SimplicialMap.isHFinal_iff_of_homotopyCategoryIso (asIso (homMk xa')),
-      SimplicialMap.isHFinal_iff_isFinal]
-    exact ht_x_fin
+  obtain ⟨x', s₃, xa', xb', hx'_fin, hs₃_pb, hs₃⟩ := exists_isPullbackSquare_of_isoSides hSInf_pb
+    hE_x_fin ht_x_fin hSInf_sides hs₂ hbbIso hccIso hac'.symm
   -- Finally, show `∀ m, mapπ₀ (spacesHom ac').hom m = π₀.mk y`:
   refine ⟨x', SInf.app (op ⦋0⦌) (squareShapeVertex 1 0), hx'_fin, ht_x_fin, s₃, xa', xb', ac',
-    P₃.isPullbackSquare_objectSquare z₃, hs₃, fun m ↦ ?_⟩
+    hs₃_pb, hs₃, fun m ↦ ?_⟩
   simpa only [eqToIso_refl, Iso.refl_inv, NatTrans.id_app, types_id_apply] using
     stalk_bottom_pi0_eq K hK hsG₀ x U hxU hφU hs₀ ht h hG'U hh sq_shv (P.objectSquare_one x₀)
       q hq_base SInf rfl hSInf_eval ht_x_fin ac hac_edge rfl stalk_f c₁ c₂ rfl Q₀ rfl rfl
