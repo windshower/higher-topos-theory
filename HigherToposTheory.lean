@@ -1282,6 +1282,7 @@ public import HigherToposTheory.Chapter6.EffectiveEpimorphismDescent
 public import HigherToposTheory.Chapter6.EffectiveGroupoidEfficiency
 public import HigherToposTheory.Chapter6.InfinitySubobjects
 public import HigherToposTheory.Chapter6.EffectiveEpimorphismCriteria
+public import HigherToposTheory.Chapter6.CoproductSubobjects
 public import HigherToposTheory.Chapter1.CellTreePairDescent
 public import HigherToposTheory.Chapter1.LowerSubtreeUnion
 public import HigherToposTheory.Chapter1.SplitIdempotentColimits
