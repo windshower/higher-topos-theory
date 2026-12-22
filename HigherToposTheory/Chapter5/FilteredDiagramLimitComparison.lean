@@ -15,7 +15,6 @@ universe u v
 
 namespace HigherToposTheory
 
-open CompactDiagramComparison
 
 noncomputable section
 

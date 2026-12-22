@@ -20,7 +20,7 @@ namespace HigherToposTheory
 
 noncomputable section
 
-open CorepresentingStages CompactDiagramComparison
+open CorepresentingStages
 
 attribute [local instance] simplicialGeometricModelCategory
 
@@ -201,7 +201,8 @@ theorem filteredFamilyComparison_of_leftFibrationPullback [CategoryTheory.IsFilt
   let s := strictConeSquare r sq.toCommSq
   apply (withTerminalComparison_iff_baseInclusion r E₀).1
   exact withTerminalComparison_weakEquivalence_of_homotopyPullback s
-    (strictConeSquare_objectwise_of_leftFibrations sq h₀ h₁ h₂ h₃ hp)
+    (isProjectiveKanHomotopyPullback_of_objectwise s
+      (strictConeSquare_objectwise_of_leftFibrations sq h₀ h₁ h₂ h₃ hp))
     ((withTerminalComparison_iff_baseInclusion r E₁).2 hc₁)
     ((withTerminalComparison_iff_baseInclusion r E₂).2 hc₂)
     ((withTerminalComparison_iff_baseInclusion r E₃).2 hc₃)

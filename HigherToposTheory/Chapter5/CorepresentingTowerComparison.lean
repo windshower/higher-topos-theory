@@ -22,7 +22,7 @@ namespace HigherToposTheory
 
 noncomputable section
 
-open CorepresentingStages CompactDiagramComparison
+open CorepresentingStages
 
 variable {J : Type u} [PartialOrder J]
 

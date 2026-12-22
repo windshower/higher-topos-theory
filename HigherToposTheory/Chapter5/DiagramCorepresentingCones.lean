@@ -522,7 +522,6 @@ namespace HigherToposTheory
 
 open CategoryTheory Limits MorphismProperty SSet HomotopicalAlgebra
 open LeanFormalizations.Quasicategories (simplicialSlicePullback_isLeftAdjoint)
-open CompactDiagramComparison
 open scoped Simplicial SSet.modelCategoryQuillen
 set_option autoImplicit false
 
