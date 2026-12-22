@@ -1390,3 +1390,18 @@ example : List Lean.Name :=
     ``HigherToposTheory.presentable_and_universalColimits_of_exists_classifying_prLOp,
     ``HigherToposTheory.presentable_and_universalColimits_iff_exists_classifying_prLOp,
     ``HigherToposTheory.presentable_and_universalColimits_iff_exists_classifying_largePrLOp]
+-- PresheafColimitAdjunction
+example : List Lean.Name :=
+  [``HigherToposTheory.printedYonedaNaturality,
+    ``HigherToposTheory.areHomotopic_printedYonedaEmbedding_of_isFullyFaithful,
+    ``HigherToposTheory.IsLocallySmallYonedaEmbedding,
+    ``HigherToposTheory.locallySmallYonedaEmbedding,
+    ``HigherToposTheory.isLocallySmallYonedaEmbedding_locallySmallYonedaEmbedding,
+    ``HigherToposTheory.exists_presheafRestriction_leftAdjoint,
+    ``HigherToposTheory.isQuasicategoryLeftAdjoint_presheafPushforward,
+    ``HigherToposTheory.isLimitDiagram_printedYonedaPresheaf,
+    ``HigherToposTheory.AdjunctionUnitTransformation.whiskeredLeftExtension,
+    ``HigherToposTheory.isQuasicategoryLeftAdjoint_presheafColimitFunctor,
+    ``HigherToposTheory.isLeftKan_presheafColimitAdjunction_unit,
+    ``HigherToposTheory.presheafColimitAdjunction,
+    ``HigherToposTheory.presheafColimitAdjunction_locallySmallYonedaEmbedding]
