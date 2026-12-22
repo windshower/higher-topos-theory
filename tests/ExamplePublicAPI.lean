@@ -12,6 +12,14 @@ example : List Lean.Name := [
   ``DiagramSliceAdjunction.MixedDiagram.isLeftAdjoint_postcomposition,
   ``DiagramSliceAdjunction.MixedDiagram.isAssociatedRight_pullback,
   ``DiagramSliceAdjunction.PullbackAlong.isAssociatedRight_product]
+-- CoherentUnstraighteningMovingHom
+example : List Lean.Name := [
+  ``coherentUnstraighteningRightFibrationFunctor_isEquivalence,
+  ``sliceEnrichedMappingRestrictionTo_eq,
+  ``coherentUnstraighteningEnrichedHom_isPullback,
+  ``coherentUnstraighteningEnrichedHom_gluing_fibration,
+  ``coherentUnstraighteningEnrichedHomOnBaseChange,
+  ``coherentUnstraighteningEnrichedHom_glue_parameter]
 
 -- The original pushout and its undercategory mapping comparison
 example : List Lean.Name :=
