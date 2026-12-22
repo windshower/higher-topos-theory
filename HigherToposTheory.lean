@@ -525,6 +525,7 @@ public import HigherToposTheory.Chapter3.MarkedDerivedUnit
 public import HigherToposTheory.Chapter3.MarkedCartesianModel
 public import HigherToposTheory.Chapter3.MaximalMarkingCombinatorialModel
 public import HigherToposTheory.Chapter3.MarkedModelTransport
+public import HigherToposTheory.Chapter3.CocartesianModelAsymmetry
 public import HigherToposTheory.Chapter3.MarkedRelativeNerveModelCriterion
 public import HigherToposTheory.Chapter3.MarkedProjectiveRelativeNerve
 public import HigherToposTheory.Chapter3.MarkedRelativeNerveTensor
