@@ -1305,6 +1305,7 @@ public import HigherToposTheory.Chapter1.HomotopyPullback
 public import HigherToposTheory.Chapter5.JoyalHomotopyPullbacks
 public import HigherToposTheory.Chapter7.KSheafLocality
 public import HigherToposTheory.Chapter7.RelativeSingularSheafification
+public import HigherToposTheory.Chapter7.RelativeSingularSheafificationMapping
 public import HigherToposTheory.Chapter7.OpenInfSheaves
 public import HigherToposTheory.Chapter7.SpacesPointClasses
 public import HigherToposTheory.Chapter7.SheafSliceLimits
