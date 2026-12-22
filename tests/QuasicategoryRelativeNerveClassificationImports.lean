@@ -16,7 +16,7 @@ example : List Lean.Name :=
    ``strictQuasicategoryDiagramOppositeNerve_vertex,
    ``categoricalEquivalences_relativeNerveCoherentFiberMap,
    ``forget_markedRelativeNerveComparisonOver,
-   ``rlp_markedAnodyne_ambientMarkedUniversalProjection,
+   ``RelativeNerve.rlp_markedAnodyne_ambientMarkedUniversalProjection,
    ``isCartesianFibration_opposite_ulift_relativeNerveProjection,
    ``markedRelativeNerveUniversalComparison,
    ``isCartesianEquivalence_markedRelativeNerveUniversalComparison,
