@@ -1706,3 +1706,4 @@ public import HigherToposTheory.Chapter3.SharpSliceSimplicialModel
 public import HigherToposTheory.Chapter3.MarkedStraighteningQuillen
 public import HigherToposTheory.Chapter3.MarkedStraighteningEquivalenceCriterion
 public import HigherToposTheory.Chapter4.RightAnodynePushoutGluing
+public import HigherToposTheory.Chapter3.MarkedRelativeNerveUnstraightening
