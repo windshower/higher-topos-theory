@@ -1170,3 +1170,22 @@ example : List Lean.Name := [
   ``DerivedMonoidalLocalization.ε_eq,
   ``DerivedMonoidalLocalization.μ_eq,
   ``DerivedMonoidalLocalization.homotopyBase]
+-- DuggerPresheafPresentation
+example : List Lean.Name :=
+  [ ``HigherToposTheory.WeakExponentialLimit.cofReplacement
+  , ``HigherToposTheory.WeakExponentialLimit.cofProjection
+  , ``HigherToposTheory.WeakExponentialLimit.presentationEquivalences
+  , ``HigherToposTheory.WeakExponentialLimit.HomotopicallySurjective
+  , ``HigherToposTheory.WeakExponentialLimit.exists_localizedQuillenEquivalence
+  , ``HigherToposTheory.WeakExponentialLimit.exists_simplicialLocalizedQuillenEquivalence
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.adjunction
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.isQuillenAdjunction_iff_frames
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.frameTests_of_resolutions
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.projectivePresheafEnrichedOrdinaryCategory
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.projectivePresheafTensorCotensor
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.projectivePresheafTensorCotensor_isModelCompatible
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.projectivePresheaf_isSimplicialModelCategory
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.exists_homotopyDensePresentation
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.exists_duggerPresentation
+  , ``HigherToposTheory.WeakExponentialLimit.Dugger.exists_unconditionalDuggerPresentation
+  ]
