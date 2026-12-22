@@ -432,6 +432,7 @@ public import HigherToposTheory.Chapter2.ContravariantModelCategory
 public import HigherToposTheory.Chapter2.ContravariantSimplicialModel
 public import HigherToposTheory.Chapter2.ContravariantEnrichedHom
 public import HigherToposTheory.Chapter2.ContravariantRightFibrationInclusion
+public import HigherToposTheory.Chapter2.ContravariantFibrantObjects
 public import HigherToposTheory.Chapter2.SliceSectionRestriction
 public import HigherToposTheory.Chapter2.SimplicialSetInduction
 public import HigherToposTheory.Chapter2.RealizedRightMappingWeight

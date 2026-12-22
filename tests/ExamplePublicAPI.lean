@@ -1433,3 +1433,12 @@ example : List Lean.Name :=
     ``HigherToposTheory.ReedyCategory.endo_eq_id_iff_factors_through_earlier,
     ``HigherToposTheory.ReedyCategory.bijective_enlargedStageExtraction_iff_endo_eq_id,
     ``HigherToposTheory.ReedyCategory.GoodFiltration.bijective_enlargedStageExtraction_iff_endo_eq_id]
+-- ContravariantFibrantObjects
+example : List Lean.Name :=
+  [ ``HigherToposTheory.fibrations_eq_contravariantHFibrations,
+    ``HigherToposTheory.contravariantHFibrations_terminal_iff_rightFibrations,
+    ``HigherToposTheory.contravariantHFibrations_terminal_iff_isRightFibration,
+    ``HigherToposTheory.isFibrant_iff_isRightFibration,
+    ``HigherToposTheory.isFibrant_iff_rightFibrations,
+    ``HigherToposTheory.isRightFibration_iff_isFibrant_overMk,
+    ``HigherToposTheory.rightFibrations_iff_isFibrant_overMk ]
