@@ -974,6 +974,7 @@ public import HigherToposTheory.Chapter5.AssociatedFunctorClassification
 public import HigherToposTheory.Chapter5.CartesianParametrizedOvercategories
 public import HigherToposTheory.Chapter5.KappaContinuity
 public import HigherToposTheory.Chapter5.AdjointCompactObjects
+public import HigherToposTheory.Chapter5.CompactArrowObjects
 public import HigherToposTheory.Chapter5.CompactObjectRetracts
 public import HigherToposTheory.Chapter5.CompactObjectsInProducts
 public import HigherToposTheory.Chapter5.CompactDiagramObjectsRelative
