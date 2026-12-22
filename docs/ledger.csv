@@ -1348,9 +1348,9 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 7.1.6.7,Remark,7.1.6,732,714,planned,,
 7.1.6.8,Proposition,7.1.6,732,714,planned,,
 7.1.6.9,Example,7.1.6,733,715,planned,,
-7.1.6.10,Remark,7.1.6,733,715,planned,,
-7.1.6.11,Definition,7.1.6,733,715,planned,,
-7.1.6.12,Remark,7.1.6,733,715,planned,,
+7.1.6.10,Remark,7.1.6,733,715,proved,HigherToposTheory.PointSheavesTrivialShape.pointSheavesIsoFinalTargetArrows | HigherToposTheory.PointSheavesTrivialShape.isCategoricalEquivalence_pointSheavesEvalTop | HigherToposTheory.PointSheavesTrivialShape.isCategoricalEquivalence_pointSheavesSpacesEmbed,"Space-valued sheaves on the one-point space identify with arrows having final target and evaluate at top to give a categorical equivalence with spaces."
+7.1.6.11,Definition,7.1.6,733,715,proved,HigherToposTheory.PointSheavesTrivialShape.HasTrivialShape | HigherToposTheory.PointSheavesTrivialShape.hasTrivialShape_spaceSheaves_of_irreducibleSpace,"An infinity-topos has trivial shape when it admits a geometric morphism from spaces whose left-exact pullback functor is fully faithful."
+7.1.6.12,Remark,7.1.6,733,715,proved,HigherToposTheory.PointSheavesTrivialShape.isFullyFaithful_leftAdjoint_iff_isIso_unit | HigherToposTheory.PointSheavesTrivialShape.hasTrivialShape_iff_exists_unit_isIso,"An infinity-topos has trivial shape if and only if it admits a geometric morphism from spaces whose adjunction unit is an equivalence on every space."
 7.1.6.13,Remark,7.1.6,734,716,planned,,
 7.1.6.14,Remark,7.1.6,734,716,planned,,
 7.1.6.15,Remark,7.1.6,734,716,planned,,

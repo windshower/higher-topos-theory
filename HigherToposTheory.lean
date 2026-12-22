@@ -1678,3 +1678,4 @@ public import HigherToposTheory.Chapter5.IndNCategories
 public import HigherToposTheory.Chapter5.IndObjects
 public import HigherToposTheory.Chapter5.IndOrdinaryCategories
 public import HigherToposTheory.Chapter6.HypercompleteCoherentCounterexample
+public import HigherToposTheory.Chapter7.PointSheavesTrivialShape
