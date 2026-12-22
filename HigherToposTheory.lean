@@ -500,6 +500,7 @@ public import HigherToposTheory.Chapter3.MarkedSliceQuillenChain
 public import HigherToposTheory.Chapter3.MarkedAnodyne
 public import HigherToposTheory.Chapter3.MarkedHornSliceGenerators
 public import HigherToposTheory.Chapter3.MarkedStraighteningAnodyne
+public import HigherToposTheory.Chapter3.MarkedStraighteningQuillenEquivalence
 public import HigherToposTheory.Chapter3.MarkedCartesianFibrations
 public import HigherToposTheory.Chapter3.RelativeNerve
 public import HigherToposTheory.Chapter3.RelativeNerveBaseChange
