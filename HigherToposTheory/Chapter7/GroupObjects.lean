@@ -4,6 +4,7 @@ public import HigherToposTheory.Chapter6.GroupoidObjects
 public import HigherToposTheory.Chapter6.FaceWedgePullbackComparison
 public import HigherToposTheory.Chapter6.SimplicialObjectDegrees
 public import HigherToposTheory.Chapter4.FiniteProductDiagrams
+public import HigherToposTheory.Chapter7.PointedGroupObjects
 import all HigherToposTheory.Chapter6.SimplicialObjectFaceSquare
 import all HigherToposTheory.Chapter6.AugmentedSimplicialObjects
 import all HigherToposTheory.Chapter6.SimplexFaceDiagrams
@@ -246,28 +247,6 @@ theorem isLimitDiagram_faceCospan_iff_isProductDiagram {C : SSet.{u}} [C.Quasica
 `1 ⟶ X` of `C`, given as a map `Δ¹ ⟶ C`, whose source `1` is a final object. -/
 @[expose] def IsPointedObject {C : SSet.{u}} (f : (Δ[1] : SSet.{u}) ⟶ C) : Prop :=
   IsFinal C (SSet.yonedaEquiv (stdSimplex.δ (1 : Fin 2) ≫ f))
-
-/-- **HTT Definition 7.2.2.1 (group objects).** A simplicial object `U` of `C` is a group object
-when it is a groupoid object whose degree-zero term `U₀` is a final object of `C`. -/
-@[expose] def IsGroupObject {C : SSet.{u}} (U : SimplicialObjectIn C) : Prop :=
-  IsGroupoidObject U ∧ IsFinal C (SSet.yonedaEquiv (U.degree 0))
-
-/-- The object property on `h(C^{Δᵒᵖ})` selecting the group objects of `C`. -/
-@[expose] def groupObjectProperty (C : SSet.{u}) :
-    ObjectProperty (simplicialObjectCategory C).HomotopyCategory := fun X ↦
-  IsGroupObject (simplicialObjectVertexEquiv C (SSet.HomotopyCategory.objEquiv X))
-
-/-- **HTT Definition 7.2.2.1.** The full subcategory `Grp(C) ⊆ C^{Δᵒᵖ}` spanned by the group
-objects of `C`. -/
-@[expose] def groupObjects (C : SSet.{u}) : (simplicialObjectCategory C).Subcomplex :=
-  fullSubcategory (simplicialObjectCategory C) (groupObjectProperty C)
-
-/-- A vertex of `C^{Δᵒᵖ}` lies in `groupObjects C` exactly when the corresponding simplicial
-object is a group object. -/
-theorem mem_groupObjects_obj_zero_iff {C : SSet.{u}} (x : (simplicialObjectCategory C) _⦋0⦌) :
-    x ∈ (groupObjects C).obj (op ⦋0⦌) ↔ IsGroupObject (simplicialObjectVertexEquiv C x) := by
-  rw [groupObjects, mem_fullSubcategory_obj_zero]
-  rfl
 
 /-- Every group object is a groupoid object, so `Grp(C) ⊆ Gpd(C)`. -/
 theorem groupObjects_le_groupoidObjects (C : SSet.{u}) : groupObjects C ≤ groupoidObjects C :=

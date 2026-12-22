@@ -2,6 +2,7 @@ module
 
 public import HigherToposTheory.Chapter6.ArrowPullbacks
 public import HigherToposTheory.Chapter6.SliceConnectivity
+public import HigherToposTheory.Chapter4.FiniteProductDiagrams
 import HigherToposTheory.Chapter2.HFinalInvariance
 import HigherToposTheory.Chapter2.CartesianEdges
 import LeanFormalizations.Quasicategories.SuffixPointJoinBoundaryPushout
@@ -39,15 +40,6 @@ universe u
 namespace HigherToposTheory
 
 noncomputable section
-
-/-- Restriction of overcategories along an isomorphism of shapes is an isomorphism. -/
-theorem isIso_simplicialOvercategoryRestrict {A B C : SSet.{u}} (k : A ⟶ B) [IsIso k]
-    (p : B ⟶ C) : IsIso (simplicialOvercategoryRestrict (p := p) (r := k ≫ p) k rfl) := by
-  have := LeanFormalizations.Quasicategories.isIso_leftJoinExtensionsRestrict k p
-  have h := simplicialOvercategoryRestrict_isoShared k p
-  rw [← Iso.eq_comp_inv] at h
-  rw [h]
-  infer_instance
 
 /-- An object of a quasicategory which lifts a final object along a trivial Kan fibration is
 final. -/
