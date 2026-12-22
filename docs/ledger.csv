@@ -1211,7 +1211,7 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 6.4.3.2,Remark,6.4.3,663,645,planned,,
 6.4.3.3,Example,6.4.3,663,645,planned,,
 6.4.3.4,Proposition,6.4.3,663,645,proved,HigherToposTheory.categoricallyEquivalentToNCategory_iff_effectiveGroupoidsAreNEfficient | HigherToposTheory.effectiveGroupoidsAreEfficient_iff,Checks the original Čech matching maps on strict representable section complexes and recovers the category truncation from the constant effective groupoid.
-6.4.3.5,Lemma,6.4.3,663,645,planned,,
+6.4.3.5,Lemma,6.4.3,663,645,proved,HigherToposTheory.IsPresentableQuasicategory | HigherToposTheory.IsKappaCompactObject.of_monomorphism | HigherToposTheory.exists_regularCardinal_accessible_stable_subobjects_finiteLimits | HigherToposTheory.exists_regularCardinal_accessible_stable_subobjects_finiteLimits_of_hasUniversalColimits,"For any presentable ∞-category X with universal small colimits (and in particular HasUniversalColimits), proves there exists a regular cardinal τ such that X is τ-accessible and the full subcategory X^τ of τ-compact objects is stable under subobjects (monomorphisms) and finite limits. Also includes local proofs of HTT Cor 5.3.4.15, Prop 5.4.2.9, Prop 5.4.7.4, and Lemma 5.4.7.5 used along the way."
 6.4.3.6,Proposition,6.4.3,664,646,planned,,
 6.4.3.7,Remark,6.4.3,666,648,planned,,
 6.4.3.8,Remark,6.4.3,667,649,planned,,
