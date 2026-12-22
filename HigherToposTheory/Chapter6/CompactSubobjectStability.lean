@@ -75,7 +75,7 @@ noncomputable section
 
 /-- **HTT Definition 5.5.0.1.** An ∞-category `X : SSet.{u + 1}` is presentable if it admits all
 `u`-small colimits and is `κ`-accessible for some cardinal `κ : Cardinal.{u}`. -/
-@[expose] def IsPresentableQuasicategory (X : SSet.{u + 1}) : Prop :=
+@[expose] def IsPresentableQuasicategoryAtSuccessor (X : SSet.{u + 1}) : Prop :=
   PresheafUniversalProperty.AdmitsSmallColimits.{u} X ∧
     ∃ κ : Cardinal.{u}, IsKappaAccessibleQuasicategory.{u + 1, u, u} X κ
 
@@ -345,7 +345,7 @@ colimits are universal. Then there exists a regular cardinal `τ : Cardinal.{u}`
    `τ`-compact). -/
 theorem exists_regularCardinal_accessible_stable_subobjects_finiteLimits
     {X : SSet.{u + 1}} [X.Quasicategory]
-    (hPres : IsPresentableQuasicategory.{u} X)
+    (hPres : IsPresentableQuasicategoryAtSuccessor.{u} X)
     (hUniv : HasSmallUniversalColimits.{u + 1, u} X) :
     ∃ τ : Cardinal.{u}, τ.IsRegular ∧
       IsKappaAccessibleQuasicategory.{u + 1, u, u} X τ ∧
@@ -416,7 +416,7 @@ theorem exists_regularCardinal_accessible_stable_subobjects_finiteLimits
 /-- Corollary of HTT Lemma 6.4.3.5 under global `HasUniversalColimits X`. -/
 theorem exists_regularCardinal_accessible_stable_subobjects_finiteLimits_of_hasUniversalColimits
     {X : SSet.{u + 1}} [X.Quasicategory]
-    (hPres : IsPresentableQuasicategory.{u} X)
+    (hPres : IsPresentableQuasicategoryAtSuccessor.{u} X)
     (hUniv : HasUniversalColimits X) :
     ∃ τ : Cardinal.{u}, τ.IsRegular ∧
       IsKappaAccessibleQuasicategory.{u + 1, u, u} X τ ∧

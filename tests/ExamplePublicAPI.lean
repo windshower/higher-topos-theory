@@ -1619,7 +1619,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.RelativeNerve.isCategoricalEquivalence_markedRelativeNerveToCoherentUnstraightening]
 -- CompactSubobjectStability (HTT Lemma 6.4.3.5)
 example : List Lean.Name :=
-  [``HigherToposTheory.IsPresentableQuasicategory,
+  [``HigherToposTheory.IsPresentableQuasicategoryAtSuccessor,
     ``HigherToposTheory.IsKappaCompactObject.of_isColimitDiagram,
     ``HigherToposTheory.IsKappaCompactObject.of_isColimitDiagram_smallCardinal,
     ``HigherToposTheory.small_subobjectIsoClasses,

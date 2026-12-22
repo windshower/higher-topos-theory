@@ -11,7 +11,7 @@ We instantiate `exists_regularCardinal_accessible_stable_subobjects_finiteLimits
 on the nerve `X = nerve (ULift.{1, 0} (Set (Fin 2)))` of the four-element Boolean locale
 `{∅, {0}, {1}, {0, 1}}`.
 
-1. `X` is a presentable quasicategory (`IsPresentableQuasicategory.{0} X`) with universal small
+1. `X` is a presentable quasicategory (`IsPresentableQuasicategoryAtSuccessor.{0} X`) with universal small
    colimits (`HasSmallUniversalColimits.{1, 0} X`).
 2. HTT Lemma 6.4.3.5 yields a regular cardinal `τ` such that `X` is `τ`-accessible and `X^τ` is
    stable under subobjects and finite limits.
@@ -52,7 +52,7 @@ private theorem admitsSmallColimits_X : PresheafUniversalProperty.AdmitsSmallCol
   exact hCol K d
 
 /-- `X` is a presentable quasicategory (`ℵ₀`-accessible with all small colimits). -/
-theorem isPresentable_X : IsPresentableQuasicategory.{0} X := by
+theorem isPresentable_X : IsPresentableQuasicategoryAtSuccessor.{0} X := by
   refine ⟨admitsSmallColimits_X, Cardinal.aleph0, ?_⟩
   have hFin : HasCardinalLT (Set (Fin 2)) Cardinal.aleph0.{0} := by
     rw [HasCardinalLT]
