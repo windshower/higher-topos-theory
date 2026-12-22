@@ -1681,3 +1681,9 @@ public import HigherToposTheory.Chapter6.HypercompleteCoherentCounterexample
 public import HigherToposTheory.Chapter7.PointSheavesTrivialShape
 public import HigherToposTheory.Chapter7.RelativeSingularSheafification
 public import HigherToposTheory.Chapter7.BaseChangeRealization
+public import HigherToposTheory.Chapter5.HomotopyPullbackColimits
+public import HigherToposTheory.Chapter6.SmallLimitReduction
+public import HigherToposTheory.Chapter6.LTopSubcategory
+public import HigherToposTheory.Chapter6.CatInfinityStrictLimits
+public import HigherToposTheory.Chapter6.LTopProducts
+public import HigherToposTheory.Chapter6.LTopLimits
