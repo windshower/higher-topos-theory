@@ -1145,7 +1145,7 @@ def coherentMarkedStraighteningEnrichedAdjunction (φ : coherentRealization.obj 
 
 section Lemma3241
 
-local instance : ModelCategory SSet.{u} := kanQuillenModelCategory
+attribute [local instance] kanQuillenModelCategory
 
 private theorem sset_cofibrant_unit : IsCofibrant (𝟙_ SSet.{u}) := by
   rw [isCofibrant_iff, SSet.modelCategoryQuillen.cofibration_iff]
