@@ -1283,6 +1283,7 @@ public import HigherToposTheory.Chapter6.ColimitTransformations
 public import HigherToposTheory.Chapter6.MonomorphismCriteria
 public import HigherToposTheory.Chapter6.CechMonomorphism
 public import HigherToposTheory.Chapter6.CechDecalage
+public import HigherToposTheory.Chapter6.SquareShapeCharts
 public import HigherToposTheory.Chapter6.SquareShapeComparison
 public import HigherToposTheory.Chapter6.CechShiftedSquares
 public import HigherToposTheory.Chapter6.EffectiveEpimorphismDescent
