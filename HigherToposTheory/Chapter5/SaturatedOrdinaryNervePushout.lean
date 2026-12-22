@@ -7,6 +7,7 @@ import all HigherToposTheory.Chapter6.OrdinarySimplicialObjects
 import all HigherToposTheory.Chapter6.ArrowPullbacks
 import all HigherToposTheory.Chapter4.PushoutPasting
 import all HigherToposTheory.Chapter4.OrdinaryNerveCocones
+import HigherToposTheory.Chapter1.SimplicialJoinAssociativity
 
 /-!
 # Cobase change in the ordinary nerve
@@ -133,7 +134,7 @@ private theorem squareCocone_nerve (G : SquarePoset.{u} ⥤ C) :
         (𝟙 (nerve SpanPoset.{u}) ×ₘ (stdSimplex.isoNerve.{u} 0).hom) ≫
         simplicialJoinBifunctor.map (𝟙 (nerve SpanPoset.{u}) ×ₘ nerveMap pointToDiscrete.{u}) := by
     unfold spanConeReindex
-    rw [joinMap_comp, joinMap_comp]
+    rw [simplicialJoin_map_comp_map, simplicialJoin_map_comp_map]
     simp only [Category.comp_id, Category.id_comp]
   rw [hReindex]
   simp only [Category.assoc]
@@ -163,8 +164,8 @@ private theorem squareCocone_nerve (G : SquarePoset.{u} ⥤ C) :
       (nerveJoinIso SpanPoset.{u} pointCategory.{u}).inv ≫
         nerveMap (coconeJoinExtension ((Functor.const pointCategory.{u}).obj (squareCocone G))) :=
     nerveCoconeDiagram_on_join (squareCocone G)
-  rw [← hCoconeBook, ← Category.assoc, joinMap_comp, Category.id_comp, Iso.hom_inv_id,
-    joinMap_id, Category.id_comp]
+  rw [← hCoconeBook, ← Category.assoc, simplicialJoin_map_comp_map, Category.id_comp, Iso.hom_inv_id,
+    simplicialJoin_map_id, Category.id_comp]
 
 private theorem spanCoconeTriangle_left (leg : (Δ[1] : SSet.{u}) ⟶ Λ[2, 0]) :
     stdSimplex.map (AugmentedSimplexCategory.inl' ⦋1⦌ ⦋0⦌) ≫ spanCoconeTriangle leg =

@@ -1,5 +1,6 @@
 module
 
+import HigherToposTheory.Chapter5.RightExact
 public import HigherToposTheory.Chapter6.GeometricMorphismComposition
 public import HigherToposTheory.Chapter5.CocartesianSectionPullback
 public import HigherToposTheory.Chapter4.PointwiseKanExtensionRestriction
@@ -135,10 +136,6 @@ private theorem isLeftExact_of_categoricalEquivalences {A B : SSet.{w}}
   rw [isKappaLeftExact_iff_op]
   exact isKappaRightExact_of_categoricalEquivalence Cardinal.isRegular_aleph0
     ((categoricalEquivalences_op_iff f).2 hf)
-
-private theorem isLeftExact_of_isIso {A B : SSet.{w}} [A.Quasicategory] [B.Quasicategory]
-    (f : A ⟶ B) [IsIso f] : IsLeftExact f :=
-  isLeftExact_of_categoricalEquivalences (SSet.categoricalEquivalences.of_isIso f)
 
 private theorem isFullyFaithful_comp_of_categoricalEquivalences {A B C : SSet.{w}}
     [A.Quasicategory] [B.Quasicategory] [C.Quasicategory]

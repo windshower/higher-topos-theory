@@ -1,5 +1,6 @@
 module
 
+import HigherToposTheory.Chapter5.RightExact
 public import HigherToposTheory.Chapter6.GeometricMorphismComposition
 public import HigherToposTheory.Chapter6.GrothendieckTopologies
 public import HigherToposTheory.Chapter6.SmallUniversalColimits
@@ -339,17 +340,6 @@ theorem isCartesianFibration_arrowTarget_nerve_ulift {U : Type u} [PartialOrder 
   rw [Equiv.apply_symm_apply]
   exact hb
 
-/-- Every isomorphism of quasicategories is left exact. -/
-theorem isLeftExact_of_isIso {X Y : SSet.{u}} [X.Quasicategory] [Y.Quasicategory]
-    (e : X ≅ Y) : IsLeftExact e.hom := by
-  let : X.op.Quasicategory := quasicategory_op
-  let : Y.op.Quasicategory := quasicategory_op
-  apply (isKappaLeftExact_iff_op e.hom Cardinal.aleph0.{u}).2
-  refine ⟨inferInstance, inferInstance, Cardinal.isRegular_aleph0, fun E p _ hE ↦ ?_⟩
-  let iso : pullback (opFunctor.map e.hom) p ≅ E :=
-    asIso (pullback.snd (opFunctor.map e.hom) p)
-  exact (isKappaFiltered_iff_of_iso iso _).2 hE
-
 /-- `HasSmallUniversalColimits` is invariant under isomorphism of quasicategories. -/
 theorem HasSmallUniversalColimits.of_iso {X Y : SSet.{u}} [X.Quasicategory] [Y.Quasicategory]
     (e : X ≅ Y) (hCol : HasSmallColimitsOfSize.{u, w} X)
@@ -363,7 +353,7 @@ theorem HasSmallUniversalColimits.of_iso {X Y : SSet.{u}} [X.Quasicategory] [Y.Q
       fun x y ↦ by
         let : IsIso (rightMappingSpaceMap e.inv x y) := isIso_rightMappingSpaceMap_of_iso e.symm x y
         exact hasSimplicialHomotopyInverse_of_isIso _
-  exact hAdj.hasUniversalColimits_smallShapes_of_leftExact hFull (isLeftExact_of_isIso e)
+  exact hAdj.hasUniversalColimits_smallShapes_of_leftExact hFull (isLeftExact_of_isIso e.hom)
     (hasSmallColimitsOfSize_iff_exists_isInfinityColimit.1 hCol) hUniv
 
 private theorem completeLattice_of_exists_isLUB {U : Type u} [instPO : PartialOrder U]
@@ -1343,7 +1333,7 @@ theorem isLiteralZeroTopos_of_exists_infinityTopos {X : SSet.{u + 1}} [X.Quasica
     (SimplicialMap.postcomp_geometricEquivalence_iff R eP.inv
       (SimplicialMap.IsCategoricalEquivalence.of_categoricalEquivalences eP.inv
         (categoricalEquivalences.of_isIso eP.inv))).1.2 hR
-  have hL0 : IsLeftExact L0 := (isLeftExact_of_isIso eP).comp hL
+  have hL0 : IsLeftExact L0 := (isLeftExact_of_isIso eP.hom).comp hL
   have hPLim : ∀ ⦃K : SSet.{u + 1}⦄, K.Finite → ∀ p : K ⟶ presheaves C, ∃ c, IsInfinityLimit p c :=
     fun K hK p ↦ presheaves.finiteLimits_functorSpace ((SSet.uliftFunctor.{u + 1, u}).obj C.op) hK p
   obtain ⟨L', R', -, -, hAdj', hR', hL'⟩ :=
