@@ -1580,3 +1580,8 @@ example : List Lean.Name :=
     ``HigherToposTheory.MarkedSSet.cartesianEquivalence_tfae_of_kanBase,
     ``HigherToposTheory.MarkedSSet.cartesianEquivalence_tfae_of_isRightFibration,
     ``HigherToposTheory.MarkedSSet.exists_fiberwiseEquiv_not_unmarkedStrongInverse]
+-- CompactObjectsInTowers (HTT Lemma 5.3.4.12)
+example : List Lean.Name :=
+  [``HigherToposTheory.isKappaCompactLeftFibration_limit_of_tower,
+    ``HigherToposTheory.isKappaCompactObject_limit_categoricalFibrationTower,
+    ``HigherToposTheory.hasSmallKappaFilteredColimits_and_isKappaCompactObject_limit_categoricalFibrationTower]
