@@ -1641,3 +1641,5 @@ public import HigherToposTheory.Chapter2.StraighteningQuillenEquivalence
 public import HigherToposTheory.Chapter6.LeftExactPresheafLocalizations
 public import HigherToposTheory.Chapter6.GiraudAxioms
 public import HigherToposTheory.Chapter6.OrdinaryToposCharacterization
+public import HigherToposTheory.Chapter5.SmallSetLocalityTransfer
+public import HigherToposTheory.Chapter6.GroupoidObjectsLocality
