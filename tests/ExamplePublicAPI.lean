@@ -6,6 +6,13 @@ import HigherToposTheory
 
 open CategoryTheory HigherToposTheory SSet
 
+-- Diagram slice adjunction
+example : List Lean.Name := [
+  ``DiagramSliceAdjunction.exists_rightAdjoint_postcomposition,
+  ``DiagramSliceAdjunction.MixedDiagram.isLeftAdjoint_postcomposition,
+  ``DiagramSliceAdjunction.MixedDiagram.isAssociatedRight_pullback,
+  ``DiagramSliceAdjunction.PullbackAlong.isAssociatedRight_product]
+
 -- The original pushout and its undercategory mapping comparison
 example : List Lean.Name :=
   [``PushoutUndercategoryMapping.mappingIso, ``PushoutUndercategoryMapping.top_eq_arrowCone,
