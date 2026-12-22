@@ -1064,7 +1064,7 @@ private theorem triIso_face_one :
             rw [← Category.assoc, ← Category.assoc, stdSimplex_δ_zero_joinStdIso_inv]
 
 /-- The cross-edge of a right cone from `k : K _⦋0⦌` to the cone vertex. -/
-def rightConeEdge {K C : SSet.{v}} (q : simplicialRightCone K ⟶ C) (k : K _⦋0⦌) :
+def rightConeDiagramEdge {K C : SSet.{v}} (q : simplicialRightCone K ⟶ C) (k : K _⦋0⦌) :
     (Δ[1] : SSet.{v}) ⟶ C :=
   (simplicialJoinStdIso 0 0).inv ≫
     simplicialJoinBifunctor.map (SSet.yonedaEquiv.symm k ×ₘ 𝟙 (Δ[0] : SSet.{v})) ≫ q
@@ -1086,7 +1086,7 @@ theorem isColimitDiagram_of_subcomplex_edgeDetection {K C : SSet.{v}} {S : C.Sub
       stdSimplex.δ (1 : Fin 2) ≫ e = simplicialRightConePoint.app K ≫ q ≫ S.ι →
       stdSimplex.δ (0 : Fin 2) ≫ e = SSet.yonedaEquiv.symm (S.ι.app (op ⦋0⦌) y) →
       (∀ k : K _⦋0⦌, ∃ σ : (Δ[2] : SSet.{v}) ⟶ C,
-        stdSimplex.δ (2 : Fin 3) ≫ σ = rightConeEdge (q ≫ S.ι) k ∧
+        stdSimplex.δ (2 : Fin 3) ≫ σ = rightConeDiagramEdge (q ≫ S.ι) k ∧
         stdSimplex.δ (0 : Fin 3) ≫ σ = e ∧
         SSet.yonedaEquiv (stdSimplex.δ (1 : Fin 3) ≫ σ) ∈ S.obj (op ⦋1⦌)) →
       SSet.yonedaEquiv e ∈ S.obj (op ⦋1⦌)) :
@@ -1282,7 +1282,7 @@ theorem isColimitDiagram_of_subcomplex_edgeDetection {K C : SSet.{v}} {S : C.Sub
                   (simplicialJoinBifunctor.map (SSet.yonedaEquiv.symm k ×ₘ 𝟙 (Δ[0] : SSet.{v})) ×ₘ
                     SSet.yonedaEquiv.symm b) ≫ τ
             refine ⟨σMap, ?_, ?_, ?_⟩
-            · dsimp only [σMap, triIso, rightConeEdge]
+            · dsimp only [σMap, triIso, rightConeDiagramEdge]
               rw [← Category.assoc, triIso_face_two, Category.assoc]
               congr 1
               rw [← Category.assoc, simplicialJoinInl_naturality, Category.assoc]
@@ -1491,7 +1491,7 @@ theorem isLimitDiagram_of_subcomplex_edgeDetection {K C : SSet.{v}} {S : C.Subco
       have hEq : qOp ≫ S.op.ι = oppositeLimitConeDiagram (q ≫ S.ι) := by
         simp only [qOp, oppositeLimitConeDiagram, CategoryTheory.Functor.map_comp, Category.assoc]
         rfl
-      rw [hEq, rightConeEdge, oppositeLimitConeDiagram]
+      rw [hEq, rightConeDiagramEdge, oppositeLimitConeDiagram]
       let rawEdge : (Δ[1] : SSet.{v}) ⟶ simplicialLeftCone K :=
         (stdSimplex.opIso ⦋1⦌).inv ≫
           opFunctor.map ((simplicialJoinStdIso 0 0).inv ≫

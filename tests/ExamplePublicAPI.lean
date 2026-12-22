@@ -1083,3 +1083,64 @@ example : List Lean.Name :=
     ``HigherToposTheory.MarkedSimplicialPresheafDiagram.projectiveTrivialCofibrations,
     ``HigherToposTheory.coherentMarkedStraightening_map_projectiveTrivialCofibration,
     ``HigherToposTheory.identityStraighteningProjectiveLift_kan_exact]
+
+-- HomotopyPullbackColimits (HTT Lemmas 5.4.5.4 & 5.4.5.5)
+example : List Lean.Name :=
+  [``HigherToposTheory.simplicialUndercategoryPostcompTo,
+    ``HigherToposTheory.IsJoyalHomotopyCartesian.undercategory,
+    ``HigherToposTheory.IsJoyalHomotopyCartesian.colimits,
+    ``HigherToposTheory.IsJoyalHomotopyCartesian.op,
+    ``HigherToposTheory.IsJoyalHomotopyCartesian.limits]
+
+-- SmallLimitReduction & LTopSubcategory
+example : List Lean.Name :=
+  [``HigherToposTheory.PreservesFiniteLimits,
+    ``HigherToposTheory.AdmitsPullbacks,
+    ``HigherToposTheory.PreservesPullbacks,
+    ``HigherToposTheory.AdmitsSmallProducts,
+    ``HigherToposTheory.PreservesSmallProducts,
+    ``HigherToposTheory.AdmitsSmallLimitsOfSize,
+    ``HigherToposTheory.PreservesSmallLimitsOfSize,
+    ``HigherToposTheory.admitsSmallLimitsOfSize_of_admitsPullbacks_and_products,
+    ``HigherToposTheory.preservesSmallLimitsOfSize_of_preservesPullbacks_and_products,
+    ``HigherToposTheory.IsVertexEdgeDetermined,
+    ``HigherToposTheory.isLimitDiagram_of_subcomplex_edgeDetection,
+    ``HigherToposTheory.IsLTopMorphism,
+    ``HigherToposTheory.LTop,
+    ``HigherToposTheory.quasicategory_LTop,
+    ``HigherToposTheory.mem_LTop_vertex_iff,
+    ``HigherToposTheory.mem_LTop_edge_iff,
+    ``HigherToposTheory.isLimitDiagram_LTop_of_detection]
+
+-- CatInfinityStrictLimits & LTopProducts (HTT Proposition 6.3.2.1)
+example : List Lean.Name :=
+  [``HigherToposTheory.isLimitDiagram_strictCoherentCone_of_strictKanCone,
+    ``HigherToposTheory.largeCatInfinityProductCone,
+    ``HigherToposTheory.isLimitDiagram_largeCatInfinityProductCone,
+    ``HigherToposTheory.admitsSmallProducts_largeCatInfinity,
+    ``HigherToposTheory.isInfinityTopos_pi,
+    ``HigherToposTheory.isLTopMorphism_pi_proj,
+    ``HigherToposTheory.isLTopMorphism_into_pi_iff,
+    ``HigherToposTheory.exists_preserved_smallProduct_LTop,
+    ``HigherToposTheory.admitsSmallProducts_LTop,
+    ``HigherToposTheory.preservesSmallProducts_LTop_ι]
+
+-- LTopLimits (Cat̂∞ pullbacks, HTT 6.3.2.2 preservation/detection, conditional 6.3.2.3)
+example : List Lean.Name :=
+  [``HigherToposTheory.largeCatInfinityPullbackCone,
+    ``HigherToposTheory.isLimitDiagram_largeCatInfinityPullbackCone,
+    ``HigherToposTheory.admitsPullbacks_largeCatInfinity,
+    ``HigherToposTheory.admitsSmallLimitsOfSize_of_isInfinityTopos,
+    ``HigherToposTheory.admitsSmallColimitsOfSize_of_isInfinityTopos,
+    ``HigherToposTheory.isLTopMorphism_of_categoricalEquivalence,
+    ``HigherToposTheory.isInfinityTopos_of_categoricalEquivalence,
+    ``HigherToposTheory.isLTopMorphism_of_joyalHomotopyCartesian_iff,
+    ``HigherToposTheory.isLTopMorphism_of_joyalHomotopyCartesian_legs,
+    ``HigherToposTheory.isLTopMorphism_into_pullback_iff,
+    ``HigherToposTheory.isLTopMorphism_pullback_legs,
+    ``HigherToposTheory.PullbackToposHypothesis,
+    ``HigherToposTheory.exists_preserved_pullback_LTop_of_pullbackTopos,
+    ``HigherToposTheory.admitsPullbacks_LTop_of_pullbackTopos,
+    ``HigherToposTheory.preservesPullbacks_LTop_ι_of_pullbackTopos,
+    ``HigherToposTheory.admitsSmallLimitsOfSize_LTop_of_pullbackTopos,
+    ``HigherToposTheory.preservesSmallLimitsOfSize_LTop_ι_of_pullbackTopos]

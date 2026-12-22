@@ -166,7 +166,7 @@ private theorem covariantYoneda_precomp' {B : SmallSimplicialCategory.{v}}
 
 /-- The ordinary Kan-complex-valued functor `d ↦ Hom_B(a, F d)` associated to an ordinary
 functor `F : D ⥤ B₀` into the underlying ordinary category of a simplicial category `B`. -/
-def enrichedHomFunctor (B : SmallSimplicialCategory.{v}) {D : Type v} [SmallCategory D]
+def enrichedDiagramHomFunctor (B : SmallSimplicialCategory.{v}) {D : Type v} [SmallCategory D]
     (F : D ⥤ ForgetEnrichment SSet.{v} B) (a : ForgetEnrichment SSet.{v} B) : D ⥤ SSet.{v} where
   obj d := (a ⟶[SSet.{v}] F.obj d)
   map f := eHomWhiskerLeft SSet.{v} a (F.map f)
@@ -218,7 +218,7 @@ theorem ordinaryToSimplicialNerve_comp_covariantYoneda {B : SmallSimplicialCateg
         (nerveMap F ≫ ordinaryToSimplicialNerve (ForgetEnrichment SSet.{v} B)) ≫
       coherentCovariantYonedaDiagram (coherentNerveRepresentableIso B).hom (op a)
         (fun x ↦ hKan a x.unop) =
-      strictKanDiagramNerve (enrichedHomFunctor B F a) (fun d ↦ hKan a (F.obj d)) := by
+      strictKanDiagramNerve (enrichedDiagramHomFunctor B F a) (fun d ↦ hKan a (F.obj d)) := by
   let : opFunctor.IsEquivalence := opEquivalence.isEquivalence_functor
   apply opFunctor.map_injective
   apply (cancel_mono (simplicialNerveOppositeIso KanCat.{v}).hom).1
@@ -314,18 +314,18 @@ theorem ordinaryToSimplicialNerve_comp_covariantYoneda {B : SmallSimplicialCateg
             (coherentRepresentableDiagram (B := NativeCoherentOpposite.O B) (op a)).presheaf
             (fun x ↦ hKan a x.unop))).map i j) =
           CartesianMonoidalCategory.toUnit _ ≫
-            eHomEquiv SSet.{v} (op ((strictKanDiagram (enrichedHomFunctor B F a)
+            eHomEquiv SSet.{v} (op ((strictKanDiagram (enrichedDiagramHomFunctor B F a)
               (fun x ↦ hKan a (F.obj x))).map fD)) := by
         change s0.map i j ≫ _ = _
         rw [hs0Map, Category.assoc]
         exact congrArg (CartesianMonoidalCategory.toUnit _ ≫ ·)
           (eHomEquiv_comp_coherentKanPresheafLabel hKan a (F.obj (c.obj i')) (F.obj (c.obj j')) g)
-      have hRHS : ((((SSet.opFunctor.map (strictKanDiagramNerve (enrichedHomFunctor B F a)
+      have hRHS : ((((SSet.opFunctor.map (strictKanDiagramNerve (enrichedDiagramHomFunctor B F a)
             (fun x ↦ hKan a (F.obj x))) ≫ (simplicialNerveOppositeIso KanCat.{v}).hom).app d) s).map i j) =
           CartesianMonoidalCategory.toUnit _ ≫
-            eHomEquiv SSet.{v} (op ((strictKanDiagram (enrichedHomFunctor B F a)
+            eHomEquiv SSet.{v} (op ((strictKanDiagram (enrichedDiagramHomFunctor B F a)
               (fun x ↦ hKan a (F.obj x))).map fD)) := by
-        let G := strictKanDiagram (enrichedHomFunctor B F a) (fun x ↦ hKan a (F.obj x))
+        let G := strictKanDiagram (enrichedDiagramHomFunctor B F a) (fun x ↦ hKan a (F.obj x))
         change (NativeCoherentOpposite.revForward d.unop).map i j ≫
             (ordinaryChainSimplex (c ⋙ G)).map ⟨⟨i'⟩⟩ ⟨⟨j'⟩⟩ = _
         rw [ordinaryChainSimplex_map (c ⋙ G) ⟨⟨i'⟩⟩ ⟨⟨j'⟩⟩ h', ← Category.assoc]
@@ -343,7 +343,7 @@ theorem isLimitDiagram_strictCoherentCone_of_strictKanCone {B : SmallSimplicialC
     (F : D ⥤ ForgetEnrichment SSet.{v} B) {K : SSet.{v}}
     (κ : simplicialLeftCone K ⟶ nerve D)
     (hLim : ∀ a : ForgetEnrichment SSet.{v} B,
-      IsLimitDiagram (strictKanCone κ (enrichedHomFunctor B F a) (fun d ↦ hKan a (F.obj d)))) :
+      IsLimitDiagram (strictKanCone κ (enrichedDiagramHomFunctor B F a) (fun d ↦ hKan a (F.obj d)))) :
     IsLimitDiagram (κ ≫ nerveMap F ≫ ordinaryToSimplicialNerve (ForgetEnrichment SSet.{v} B)) := by
   let q := κ ≫ nerveMap F ≫ ordinaryToSimplicialNerve (ForgetEnrichment SSet.{v} B)
   let : (simplicialNerveFunctor.obj B).Quasicategory :=
@@ -385,7 +385,7 @@ theorem isLimitDiagram_strictCoherentCone_of_strictKanCone {B : SmallSimplicialC
   have e := coherentCovariantYonedaDiagramIso q' (op a) (fun x ↦ hKan a x.unop)
   have hSpaces : IsLimitDiagram (coherentCovariantYonedaDiagram q' (op a) (fun x ↦ hKan a x.unop)) := by
     have hEq : coherentCovariantYonedaDiagram q' (op a) (fun x ↦ hKan a x.unop) =
-        strictKanCone κ (enrichedHomFunctor B F a) (fun d ↦ hKan a (F.obj d)) := by
+        strictKanCone κ (enrichedDiagramHomFunctor B F a) (fun d ↦ hKan a (F.obj d)) := by
       rw [← covariantYoneda_precomp' (B := OB) qL (coherentNerveRepresentableIso B).hom (op a)
         (fun x ↦ hKan a x.unop)]
       dsimp only [qL, q, strictKanCone]
@@ -1064,7 +1064,7 @@ theorem isLimitDiagram_largeCatInfinityProductCone {I : Type (u + 1)}
     cases x with
     | none => exact kanComplex_pi A hA
     | some i => exact hA i
-  have hNat : enrichedHomFunctor catInfinitySimplicial.{u + 1} F Y ≅ strictProductPosetDiagram A := by
+  have hNat : enrichedDiagramHomFunctor catInfinitySimplicial.{u + 1} F Y ≅ strictProductPosetDiagram A := by
     let eULift : (∏ᶜ fun i : I ↦ Y ⟶[SSet.{u + 2}] C i) ≅ ∏ᶜ A :=
       { hom := Pi.lift (fun i ↦ Pi.π _ i.down)
         inv := Pi.lift (fun i ↦ Pi.π _ (ULift.up i))
@@ -1081,7 +1081,7 @@ theorem isLimitDiagram_largeCatInfinityProductCone {I : Type (u + 1)}
         have hf : f = 𝟙 none := Subsingleton.elim _ _
         subst hf; simp
       | some i =>
-        dsimp only [strictProductPosetDiagram, enrichedHomFunctor, eULift]
+        dsimp only [strictProductPosetDiagram, enrichedDiagramHomFunctor, eULift]
         simp only [Iso.trans_hom, Iso.refl_hom, Category.comp_id, Category.assoc, Pi.lift_comp_π]
         exact (catInfinityProductHomIso_hom_π C Y i.down).symm
     | some i =>
@@ -1095,7 +1095,7 @@ theorem isLimitDiagram_largeCatInfinityProductCone {I : Type (u + 1)}
   rw [isLimitDiagram_strictKanCone_iff]
   have hBase := (isLimitDiagram_strictKanCone_iff (nerveLeftCone (productConeInPoset (ULift.{u + 2} I)))
     (strictProductPosetDiagram A) hProd).1 (isLimitDiagram_strictKanCone_product A hA)
-  let eRel : Over.mk (relativeNerveProjection (enrichedHomFunctor catInfinitySimplicial.{u + 1} F Y)) ≅
+  let eRel : Over.mk (relativeNerveProjection (enrichedDiagramHomFunctor catInfinitySimplicial.{u + 1} F Y)) ≅
       Over.mk (relativeNerveProjection (strictProductPosetDiagram A)) :=
     Over.isoMk
       { hom := relativeNerveMap hNat.hom

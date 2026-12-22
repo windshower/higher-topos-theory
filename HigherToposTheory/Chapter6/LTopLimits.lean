@@ -453,7 +453,7 @@ theorem isLimitDiagram_largeCatInfinityPullbackCone {X B Y : SmallQuasicategory.
   apply isLimitDiagram_strictCoherentCone_of_strictKanCone (B := catInfinitySimplicial.{u + 1})
     catInfinity.kanComplex_hom F squareConeChart.{u + 2}
   intro Z
-  let H := enrichedHomFunctor catInfinitySimplicial.{u + 1} F Z
+  let H := enrichedDiagramHomFunctor catInfinitySimplicial.{u + 1} F Z
   have hH : ∀ a, (H.obj a).KanComplex := fun a ↦ catInfinity.kanComplex_hom Z (F.obj a)
   let f₁ : (⟨(0, 0)⟩ : SquarePoset.{u + 2}) ⟶ ⟨(1, 0)⟩ := homOfLE (ULift.up_le.2 (by decide))
   let f₂ : (⟨(0, 0)⟩ : SquarePoset.{u + 2}) ⟶ ⟨(0, 1)⟩ := homOfLE (ULift.up_le.2 (by decide))
