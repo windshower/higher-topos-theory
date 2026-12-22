@@ -742,7 +742,7 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 5.3.4.10,Lemma,5.3.4,416,398,proved,HigherToposTheory.hasSmallKappaFilteredColimits_and_isKappaCompactObject_pi | HigherToposTheory.hasSmallKappaFilteredColimits_pi | HigherToposTheory.isKappaCompactObject_pi_of_projections | HigherToposTheory.isColimitDiagram_pi_iff,Small κ-filtered colimits are computed by the actual projections. For a κ-small product the proof tests κ-compactness on the original cones and uses an ambient regular bound only for the cofinal strict product comparison.
 5.3.4.11,Lemma,5.3.4,416,398,proved,HigherToposTheory.covariantHEquivalences_limMap_of_leftFibrationTower | HigherToposTheory.exists_covariantFibrantTowerReplacement,"The actual limit comparison from a tower of left fibrations to any levelwise covariant-equivalent fibrant replacement is a covariant equivalence. A recursive factorization constructs such a replacement over the original arbitrary simplicial set."
 5.3.4.12,Lemma,5.3.4,416,398,planned,,
-5.3.4.13,Proposition,5.3.4,417,399,planned,,
+5.3.4.13,Proposition,5.3.4,417,399,proved,HigherToposTheory.isSmallKappaCompact_diagramPoint_of_vertexwise,"Native κ-compactness of the original functor-category point follows from compactness at every vertex of a κ-small diagram. The ambient, cardinal, and filtered indexing universes are independent."
 5.3.4.14,Corollary,5.3.4,419,401,planned,,
 5.3.4.15,Corollary,5.3.4,419,401,planned,,
 5.3.4.16,Remark,5.3.4,419,401,proved,HigherToposTheory.IsKappaCompactObject.of_retract | HigherToposTheory.IsKappaCompactObject.of_retractTriangle,Apply the printed covariant Yoneda family and Lemma 5.1.6.3 to the retract of tests on each original small κ-filtered colimit cone.

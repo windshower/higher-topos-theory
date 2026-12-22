@@ -75,6 +75,17 @@ example : List Lean.Name := [
   ``IsFactorizationSystem.rightClassLocalization,
   ``IsFactorizationSystem.rightClassLocalization_of_orthogonalPrecomp,
   ``arrowOvercategoryIso_hom_projection]
+-- Skeletal diagram categories
+example : List Lean.Name := [
+  ``diagramPoint_pre,
+  ``diagramSkeletonLimit,
+  ``categoricalFibrations_diagramSkeletonMap,
+  ``diagramShape_induction_of_skeleton,
+  ``isKappaCompact_diagramPoint_of_vertexwise,
+  ``isSmallKappaCompact_diagramPoint_of_vertexwise,
+  ``HasSmallKappaFilteredColimits.diagramCategory,
+  ``HasSmallKappaFilteredColimits.preserves_diagramRestriction]
+
 -- IdempotentCompleteSlices
 example : List Lean.Name := [``idempotentComplete_slices]
 -- InitialObjectsHomotopyPullbacks
