@@ -1705,3 +1705,4 @@ public import HigherToposTheory.Chapter6.DiscreteObjectLimits
 public import HigherToposTheory.Chapter7.EffectiveEpimorphismZeroTruncation
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
 public import HigherToposTheory.Chapter5.FilteredRepresentableColimitRetracts
+public import HigherToposTheory.Chapter5.IndKanExtension
