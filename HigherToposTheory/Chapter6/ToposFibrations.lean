@@ -41,7 +41,7 @@ This module formalizes:
   (`IsToposFibration`): a map `p : X ⟶ S` that is both a Cartesian and a coCartesian fibration,
   whose strict fibers are ∞-topoi, and whose associated coCartesian edge functors are left exact.
 - [HTT Remark 6.3.1.3](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=618)
-  (`IsInfinityTopos.of_categoricalEquivalences`, `GeometricMorphism.ofCategoricalEquivalences`,
+  (`IsInfinityTopos.of_categoricalEquivalences_target`, `GeometricMorphism.ofCategoricalEquivalences`,
   `GeometricMorphism.ofTrivialKanFibrations`, `GeometricMorphism.ofIso`): invariance of ∞-topoi
   under categorical equivalence and geometric morphisms induced by equivalences.
 - Full subcategories of Cartesian and coCartesian sections (`cartesianSections`,
@@ -176,7 +176,7 @@ private theorem innerFibration_of_trivialKan {A B : SSet.{w}} {e : A ⟶ B}
   exact rlp_monomorphisms_of_trivialKan he i hmono
 
 /-- `IsInfinityTopos` is invariant under categorical equivalence of quasicategories. -/
-theorem IsInfinityTopos.of_categoricalEquivalences {X Y : SSet.{max (u + 1) v}}
+theorem IsInfinityTopos.of_categoricalEquivalences_target {X Y : SSet.{max (u + 1) v}}
     [Y.Quasicategory] {e : Y ⟶ X} (he : SSet.categoricalEquivalences e)
     (hX : IsInfinityTopos.{u, v} X) : IsInfinityTopos.{u, v} Y := by
   let : X.Quasicategory := hX.quasicategory
@@ -210,7 +210,7 @@ theorem IsInfinityTopos.of_trivialKanFibrations {X Y : SSet.{max (u + 1) v}}
   let : X.Quasicategory := hX.quasicategory
   let : InnerFibration e := innerFibration_of_trivialKan he
   let : Y.Quasicategory := SSet.quasicategory_of_innerFibration e
-  exact hX.of_categoricalEquivalences
+  exact hX.of_categoricalEquivalences_target
     (SSet.categoricalEquivalence_of_rlp_monomorphisms (rlp_monomorphisms_of_trivialKan he))
 
 /-- `IsInfinityTopos` is invariant under simplicial isomorphism. -/
@@ -232,7 +232,7 @@ def GeometricMorphism.ofCategoricalEquivalences {X Y : SSet.{max (u + 1) v}}
     SSet.categoricalEquivalences.of_postcomp e' e he
       ((categoricalEquivalences_of_areHomotopic he2).2 (SSet.categoricalEquivalences.id_mem Y))
   exact
-    { sourceTopos := hY.of_categoricalEquivalences he
+    { sourceTopos := hY.of_categoricalEquivalences_target he
       targetTopos := hY
       pushforward := e
       inverseImage := e'

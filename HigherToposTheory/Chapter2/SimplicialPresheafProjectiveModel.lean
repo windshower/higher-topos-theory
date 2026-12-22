@@ -4,6 +4,7 @@ public import HigherToposTheory.Chapter1.CartesianKanMonoidalModel
 public import HigherToposTheory.Chapter1.EnrichedDiagramModels
 public import HigherToposTheory.Chapter1.EnrichedDiagramQuillenRestriction
 public import HigherToposTheory.Chapter2.CoherentStraighteningChangeOfBase
+public import HigherToposTheory.Chapter2.CoherentDiagramProjective
 public import HigherToposTheory.Chapter2.CoherentUnstraighteningRightFibration
 import all HigherToposTheory.Chapter1.EnrichedDiagramModels
 import all HigherToposTheory.Chapter2.CoherentStraighteningChangeOfBase
@@ -648,23 +649,6 @@ private theorem hasLiftingProperty_map_of_equivalence {C D : Type*} [Category* C
 namespace SimplicialPresheafDiagram
 
 variable (B : SmallSimplicialCategory.{u})
-
-/-- Componentwise geometric weak equivalences of simplicial presheaves. -/
-@[expose] def projectiveWeakEquivalences : MorphismProperty (SimplicialPresheafDiagram B) :=
-  fun _ _ a ↦ ∀ x : B, simplicialGeometricWeakEquivalences (component a x)
-
-/-- Componentwise Kan fibrations of simplicial presheaves. -/
-@[expose] def projectiveFibrations : MorphismProperty (SimplicialPresheafDiagram B) :=
-  fun _ _ a ↦ ∀ x : B, SSet.modelCategoryQuillen.J.rlp (component a x)
-
-/-- Componentwise trivial Kan fibrations of simplicial presheaves. -/
-@[expose] def projectiveTrivialFibrations : MorphismProperty (SimplicialPresheafDiagram B) :=
-  fun _ _ a ↦ ∀ x : B, (monomorphisms SSet.{u}).rlp (component a x)
-
-/-- Projective cofibrations of simplicial presheaves, lifting against componentwise
-trivial Kan fibrations. -/
-@[expose] def projectiveCofibrations : MorphismProperty (SimplicialPresheafDiagram B) :=
-  (projectiveTrivialFibrations B).llp
 
 theorem projectiveTrivialFibrations_eq_inf :
     projectiveTrivialFibrations B = projectiveFibrations B ⊓ projectiveWeakEquivalences B := by

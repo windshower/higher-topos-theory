@@ -149,7 +149,7 @@ private theorem exists_enrichedModel (B : SmallSimplicialCategory.{u}) :
 variable (B) in
 /-- The projective model structure on simplicial presheaves over any small simplicial category.
 HTT Proposition A.3.3.2 for the self-enriched Kan-Quillen model category. -/
-theorem exists_projectiveModelCategory :
+theorem exists_pointwiseProjectiveModelCategory :
     ∃ M : ModelCategory (SimplicialPresheafDiagram B), letI := M
       cofibrations (SimplicialPresheafDiagram B) =
         EnrichedProductReflection.Diagram.projectiveCofibrations B ∧
@@ -247,8 +247,8 @@ theorem extend_map_weakEquivalence (i : B ⟶ D) {I X Y : SimplicialPresheafDiag
     (hY : EnrichedProductReflection.Diagram.projectiveCofibrations B (hI.to Y)) (f : X ⟶ Y)
     (hf : pointwiseWeakEquivalences B f) :
     pointwiseWeakEquivalences D ((extend i).map f) := by
-  obtain ⟨MB, cB, fB, wB⟩ := exists_projectiveModelCategory B
-  obtain ⟨MD, -, fD, wD⟩ := exists_projectiveModelCategory D
+  obtain ⟨MB, cB, fB, wB⟩ := exists_pointwiseProjectiveModelCategory B
+  obtain ⟨MD, -, fD, wD⟩ := exists_pointwiseProjectiveModelCategory D
   let := MB
   let := MD
   have cofibrant (Z : SimplicialPresheafDiagram B)

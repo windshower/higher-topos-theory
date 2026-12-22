@@ -19,7 +19,7 @@ example : List Lean.Name :=
     ``coherentUnstraightening_rightFibration_equivalence,
     ``coherentUnstraighteningRightFibrationFunctor,
     ``coherentUnstraighteningRightFibrationFunctor_isEquivalence,
-    ``exists_coherentStraighteningQuillenEquivalence]
+    ``exists_coherentStraighteningQuillenEquivalence_id]
 
 open CategoryTheory
 open scoped SimplicialUnstraightening

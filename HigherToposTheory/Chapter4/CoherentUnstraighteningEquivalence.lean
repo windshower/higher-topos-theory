@@ -78,7 +78,7 @@ theorem coherentUnstraighteningEnrichedFunctor_map_weakEquivalence (F G : D)
     (hFKan : ∀ b, (F.presheaf.value b).KanComplex)
     (hGKan : ∀ b, (G.presheaf.value b).KanComplex) :
     simplicialGeometricWeakEquivalences ((coherentUnstraighteningEnrichedFunctor φ).map F G) := by
-  obtain ⟨M, hC, hW, _, q, hq⟩ := exists_coherentStraighteningQuillenEquivalence S
+  obtain ⟨M, hC, hW, _, q, hq⟩ := exists_coherentStraighteningQuillenEquivalence_id S
   let := M
   let := SimplicialPresheafDiagram.projectiveModelCategory (coherentRealization.obj S)
   let := kanQuillenModelCategory.{u}

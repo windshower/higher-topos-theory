@@ -7,7 +7,7 @@ open CategoryTheory HigherToposTheory
 universe u
 
 example : List Lean.Name :=
-  [``SimplicialPresheafDiagram.exists_projectiveModelCategory,
+  [``SimplicialPresheafDiagram.exists_pointwiseProjectiveModelCategory,
     ``SimplicialPresheafDiagram.extend_isQuillenAdjunction,
     ``SimplicialPresheafDiagram.extend_map_weakEquivalence,
     ``EnrichedProductReflection.Diagram.alpha_weakEquivalence,

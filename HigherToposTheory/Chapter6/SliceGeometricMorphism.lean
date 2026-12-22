@@ -4,6 +4,7 @@ public import HigherToposTheory.Chapter4.FiniteColimits
 public import HigherToposTheory.Chapter6.SliceTopoi
 public import HigherToposTheory.Chapter6.SliceProjectionAdjoint
 public import HigherToposTheory.Chapter6.SmallUniversalColimits
+public import HigherToposTheory.Chapter6.ToposFibrations
 
 import HigherToposTheory.Chapter5.AdjointColimitPreservation
 import HigherToposTheory.Chapter5.AdjunctionEquivalences
@@ -78,16 +79,6 @@ theorem IsQuasicategoryLeftAdjoint.isLeftExact_right {C D : SSet.{u}} {f : C ⟶
   have : D.Quasicategory := M.targetQuasicategory
   exact (isLeftExact_iff_preservesFiniteLimitDiagrams hD g).2 fun _ _ q hq ↦
     adj.isLimitDiagram_comp q hq
-
-/-- An ∞-topos has finite limits. (The Book states finite limits as finite colimits in the
-opposite.) -/
-theorem IsInfinityTopos.admitsFiniteColimits_op {X : SSet.{u + 1}}
-    (hX : IsInfinityTopos.{u, u + 1} X) : AdmitsFiniteColimits X.op := by
-  have := hX.quasicategory_ambient
-  refine admitsFiniteColimits_op_iff_exists_isInfinityLimit.2 fun K _ p ↦ ?_
-  obtain ⟨r, hr, hrlim⟩ := hX.connectivityAmbient.exists_isLimitDiagram K p
-  refine ⟨(simplicialOvercategoryVertexEquiv p).symm ⟨r, hr⟩, ?_⟩
-  rwa [isInfinityLimit_iff_isLimitDiagram, Equiv.apply_symm_apply]
 
 /-- **HTT Proposition 6.3.5.1(2).** Let `X` be an ∞-topos and let `y` be an object of `X`. The
 projection `π_! : X_{/y} ⟶ X` has a right adjoint `π^*`, which is left exact and preserves small

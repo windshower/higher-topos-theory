@@ -2,6 +2,7 @@ module
 
 public import HigherToposTheory.Chapter6.ZeroToposClassification
 public import HigherToposTheory.Chapter5.PresheafAmbient
+public import HigherToposTheory.Chapter5.PresheafOvercategoryEquivalence
 public import HigherToposTheory.Chapter6.UniversalColimits
 import HigherToposTheory.Chapter5.SmallCartesianTotal
 import HigherToposTheory.Chapter5.IdempotentCompletionSlice
@@ -1198,23 +1199,6 @@ theorem IsPresentableQuasicategory.ulift_iff (C : SSet.{max u v}) [C.Quasicatego
 
 /-! ### Section 4: HTT Proposition 5.5.3.10 for slice quasicategories over a vertex -/
 
-/-- Overcategories inherit `u`-small colimits from the ambient quasicategory (HTT Prop. 1.2.13.8). -/
-theorem admitsSmallColimits_simplicialOvercategory {S C : SSet.{v}} [C.Quasicategory]
-    (p : S ⟶ C) (hC : PresheafAmbient.AdmitsSmallColimits.{u, v} C) :
-    PresheafAmbient.AdmitsSmallColimits.{u, v} (simplicialOvercategory p) := by
-  intro K hKs d
-  let : FunctorToTypes.Small.{u} K := hKs
-  obtain ⟨c₀, hc₀Base, hc₀Col⟩ := hC (d ≫ simplicialOvercategoryProjection p)
-  let z := (simplicialUndercategoryVertexEquiv (d ≫ simplicialOvercategoryProjection p)).symm
-    ⟨c₀, hc₀Base⟩
-  have hz : IsInfinityColimit (d ≫ simplicialOvercategoryProjection p) z := by
-    rw [isInfinityColimit_iff_isColimitDiagram]
-    dsimp only [z]
-    rw [Equiv.apply_symm_apply]
-    exact hc₀Col
-  obtain ⟨f, hfBase, hfCol, _⟩ := exists_isColimitDiagram_of_exists_isInfinityColimit_postcomp p d ⟨z, hz⟩
-  exact ⟨f, hfBase, hfCol⟩
-
 /-- Overcategories inherit `u`-small `κ`-filtered colimits from the ambient quasicategory. -/
 theorem hasSmallKappaFilteredColimits_simplicialOvercategory {S C : SSet.{v}} [C.Quasicategory]
     {κ : Cardinal.{w}} (p : S ⟶ C) (hC : HasSmallKappaFilteredColimits.{v, w, u} C κ) :
@@ -1761,7 +1745,7 @@ theorem IsPresentableQuasicategory.simplicialOvercategory {C : SSet.{v}} [C.Quas
     IsPresentableQuasicategory.{u, v} (HigherToposTheory.simplicialOvercategory p) :=
   ⟨⟨isLocallySmallQuasicategory_simplicialOvercategory hC.1.1 p,
     hC.1.2.imp fun _ hκ ↦ isKappaAccessibleQuasicategory_simplicialOvercategory hC.1.1 hκ p⟩,
-    admitsSmallColimits_simplicialOvercategory p hC.2⟩
+    admitsSmallColimits_simplicialOvercategory hC.2 p⟩
 
 /-- **HTT Proposition 5.5.3.10 for the arrow-fibration fiber `fixedTargetArrowFiber p`.** -/
 theorem IsPresentableQuasicategory.fixedTargetArrowFiber {C : SSet.{v}} [C.Quasicategory]

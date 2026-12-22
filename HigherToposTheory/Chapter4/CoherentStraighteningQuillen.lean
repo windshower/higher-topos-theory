@@ -93,7 +93,7 @@ local instance : ModelCategory (SimplicialPresheafDiagram (coherentRealization.o
 
 include hC hW in
 /-- The actual adjunction is Quillen for the contravariant and enriched projective structures. -/
-theorem isQuillenAdjunction_coherentStraightening : IsQuillenAdjunction (adj) where
+theorem isQuillenAdjunction_coherentStraightening_id : IsQuillenAdjunction (adj) where
   map_cofibration P Q f hf := by
     rw [hC, contravariantCofibrations_iff] at hf
     let : Mono f.left := hf
@@ -141,9 +141,9 @@ private theorem projectiveFibrant_value_kanComplex
 
 /-- The actual coherent straightening adjunction satisfies the Quillen equivalence
 criterion over every simplicial set. -/
-theorem coherentStraightening_weakEquivalenceCriterion
+theorem coherentStraightening_weakEquivalenceCriterion_id
     (hFib : fibrations (Over S) = contravariantHFibrations S) :
-    (isQuillenAdjunction_coherentStraightening (S := S) hC hW).WeakEquivalenceCriterion := by
+    (isQuillenAdjunction_coherentStraightening_id (S := S) hC hW).WeakEquivalenceCriterion := by
   intro P F _ _ f
   let : ∀ b, (F.presheaf.value b).KanComplex := projectiveFibrant_value_kanComplex F
   let U := (coherentUnstraighteningFunctor (𝟙 (coherentRealization.obj S))).obj F
@@ -174,7 +174,7 @@ theorem coherentStraightening_weakEquivalenceCriterion
 omit [ModelCategory (Over S)] in
 /-- The printed contravariant classes and the projective classes give a Quillen
 equivalence for the literal coherent straightening and unstraightening. -/
-theorem exists_coherentStraighteningQuillenEquivalence (S : SSet.{u}) :
+theorem exists_coherentStraighteningQuillenEquivalence_id (S : SSet.{u}) :
     ∃ (M : ModelCategory (Over S)), letI := M
       cofibrations (Over S) = contravariantCofibrations S ∧
       weakEquivalences (Over S) = contravariantHEquivalences S ∧
@@ -184,8 +184,8 @@ theorem exists_coherentStraighteningQuillenEquivalence (S : SSet.{u}) :
         (coherentStraighteningAdjunction (𝟙 (coherentRealization.obj S))), q.WeakEquivalenceCriterion := by
   obtain ⟨M, hC, hW, hFib⟩ := exists_contravariantModelCategory S
   let := M
-  exact ⟨M, hC, hW, hFib, isQuillenAdjunction_coherentStraightening hC hW,
-    coherentStraightening_weakEquivalenceCriterion hC hW hFib⟩
+  exact ⟨M, hC, hW, hFib, isQuillenAdjunction_coherentStraightening_id hC hW,
+    coherentStraightening_weakEquivalenceCriterion_id hC hW hFib⟩
 
 end
 

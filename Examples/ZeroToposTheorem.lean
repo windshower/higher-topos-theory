@@ -60,7 +60,7 @@ theorem sierpinski_isNCategory_zero : IsNCategory 0 sierpinskiSSet :=
   (isNCategory_zero_nerve (ULift.{1} Sierpinski)).of_iso
     (EndpointChain.posetNerveULiftIso Sierpinski).symm
 
-theorem sierpinski_isPresentable : IsPresentableQuasicategory.{1, 0} sierpinskiSSet :=
+theorem sierpinski_isPresentable : IsPresentableQuasicategoryOfSize.{1, 0} sierpinskiSSet :=
   (isPresentableQuasicategory_iff_exists_completeLattice sierpinski_isNCategory_zero).2
     ⟨Sierpinski, inferInstance, fun s ↦ ⟨sSup s, isLUB_sSup s⟩, ⟨Iso.refl _⟩⟩
 
@@ -79,7 +79,7 @@ theorem isInfinityTopos_presheaves_fin2 :
     ((SimplicialMap.isGeometricEquivalence_iff eP.hom).1
       (SimplicialMap.IsCategoricalEquivalence.of_categoricalEquivalences eP.hom
         (categoricalEquivalences.of_isIso eP.hom))).1
-  have hL : IsLeftExact eP.inv := isLeftExact_of_isIso eP.symm
+  have hL : IsLeftExact eP.inv := isLeftExact_of_isIso eP.inv
   have hCont : IsKappaContinuousOfSize (eP.inv ≫ eP.hom) Cardinal.aleph0.{0} := by
     rw [eP.inv_hom_id]
     refine
@@ -373,7 +373,7 @@ presentable `0`-category (hence essentially small by Remark 6.4.2.2), yet it unc
 **fails** all four conditions `(1)`, `(2)`, `(3)`, `(4)` of Theorem 6.4.2.1. -/
 theorem diamondM3_presentable_zeroCat_fails_all_four :
     IsNCategory 0 diamondM3SSet ∧
-    IsPresentableQuasicategory.{1, 0} diamondM3SSet ∧
+    IsPresentableQuasicategoryOfSize.{1, 0} diamondM3SSet ∧
     ¬ (∃ (C : SSet.{0}) (_ : C.Quasicategory), IsNCategory 0 C ∧
         AdmitsFiniteColimits C.op ∧
         ∃ (J : InfinityGrothendieckTopology C)
@@ -387,7 +387,7 @@ theorem diamondM3_presentable_zeroCat_fails_all_four :
   have h0 : IsNCategory 0 diamondM3SSet :=
     (isNCategory_zero_nerve (ULift.{1} DiamondM3)).of_iso
       (EndpointChain.posetNerveULiftIso DiamondM3).symm
-  have hPres : IsPresentableQuasicategory.{1, 0} diamondM3SSet :=
+  have hPres : IsPresentableQuasicategoryOfSize.{1, 0} diamondM3SSet :=
     (isPresentableQuasicategory_iff_exists_completeLattice h0).2
       ⟨DiamondM3, inferInstance, fun s ↦ ⟨sSup s, isLUB_sSup s⟩, ⟨Iso.refl _⟩⟩
   have hNot4 : ¬ HasSmallUniversalColimits.{1, 0} diamondM3SSet := by
