@@ -24,7 +24,7 @@ import Mathlib.SetTheory.Cardinal.Regular
 
 This module proves [HTT Proposition 6.3.2.1](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=620):
 1. Any `u`-small product `∏ᶜ X` of ∞-topoi in `SSet.{u + 1}` is again an ∞-topos
-   (`isInfinityTopos_pi`), directly from Definition 6.1.0.4 using the coproduct of small
+   (`LTopProducts.isInfinityTopos_pi`), directly from Definition 6.1.0.4 using the coproduct of small
    indexing quasicategories `∐ C_i` and the pointwise product of accessible left exact
    localizations.
 2. The ∞-category `LTop.{u}` of ∞-topoi admits all `u`-small products
@@ -120,7 +120,7 @@ private theorem isColimitDiagram_postcomp_iso_iff {K C D : SSet.{v}}
   exact isInitial_iff_of_iso eSlice _
 
 /-- A simplicial limit diagram in a product is detected pointwise in each factor. -/
-theorem isLimitDiagram_pi_iff {ι : Type v} {C : ι → SSet.{v}} {K : SSet.{v}}
+theorem LTopProducts.isLimitDiagram_pi_iff {ι : Type v} {C : ι → SSet.{v}} {K : SSet.{v}}
     (q : simplicialLeftCone K ⟶ ∏ᶜ C) :
     IsLimitDiagram q ↔ ∀ i : ι, IsLimitDiagram (q ≫ Pi.π C i) := by
   rw [isLimitDiagram_iff_isColimitDiagram_opposite,
@@ -151,7 +151,7 @@ theorem exists_isInfinityLimit_pi {ι : Type v} {C : ι → SSet.{v}} {K : SSet.
     rw [Category.assoc, Pi.lift_comp_π, hq i]
   refine ⟨(simplicialOvercategoryVertexEquiv p).symm ⟨qProd, hDiag⟩, ?_⟩
   rw [isInfinityLimit_iff_isLimitDiagram, Equiv.apply_symm_apply]
-  apply (isLimitDiagram_pi_iff qProd).2
+  apply (LTopProducts.isLimitDiagram_pi_iff qProd).2
   intro i
   rw [Pi.lift_comp_π]
   exact hLim i
@@ -595,7 +595,7 @@ theorem rightMappingSpacePiIso_hom_π {ι : Type v} (C : ι → SSet.{v}) (x y :
   Pi.lift_comp_π _ i
 
 /-- A product of fully faithful functors between quasicategories is fully faithful. -/
-theorem isFullyFaithful_piMap {ι : Type v} {A B : ι → SSet.{v}}
+theorem LTopProducts.isFullyFaithful_piMap {ι : Type v} {A B : ι → SSet.{v}}
     (hA : ∀ i, (A i).Quasicategory) (hB : ∀ i, (B i).Quasicategory)
     (f : ∀ i : ι, A i ⟶ B i) (hf : ∀ i : ι, SimplicialMap.IsFullyFaithful (f i)) :
     SimplicialMap.IsFullyFaithful (Limits.Pi.map f) := by
@@ -1426,7 +1426,7 @@ private theorem piUnit_isUnit_pointwise {ι : Type v} {A B : ι → SSet.{v}}
   exact IsIso.of_isIso_comp_right (H.map (ηProd.mappingSpaceComparison x y)) (H.map iso3.hom)
 
 /-- A product of quasicategory adjunctions is a quasicategory adjunction. -/
-theorem isQuasicategoryLeftAdjoint_piMap {ι : Type v} {A B : ι → SSet.{v}}
+theorem LTopProducts.isQuasicategoryLeftAdjoint_piMap {ι : Type v} {A B : ι → SSet.{v}}
     (hA : ∀ i, (A i).Quasicategory) (hB : ∀ i, (B i).Quasicategory)
     (f : ∀ i : ι, A i ⟶ B i) (g : ∀ i : ι, B i ⟶ A i)
     (hAdj : ∀ i : ι, IsQuasicategoryLeftAdjoint (f i) (g i)) :
@@ -1534,7 +1534,7 @@ private theorem isKappaContinuousOfSize_pi_conj {ι : Type u}
 
 /-- **HTT Proposition 6.3.2.1 (object stability).** A `u`-small product of ∞-topoi in
 `SSet.{u + 1}` is again an ∞-topos. -/
-theorem isInfinityTopos_pi {ι : Type u} (X : ι → SSet.{u + 1})
+theorem LTopProducts.isInfinityTopos_pi {ι : Type u} (X : ι → SSet.{u + 1})
     (hX : ∀ i : ι, IsInfinityTopos.{u, u + 1} (X i)) :
     IsInfinityTopos.{u, u + 1} (∏ᶜ (fun j : ULift.{u + 1} ι ↦ X j.down)) := by
   let J := ULift.{u + 1} ι
@@ -1556,7 +1556,7 @@ theorem isInfinityTopos_pi {ι : Type u} (X : ι → SSet.{u + 1})
   let Rtot : P ⟶ PresheafAmbient.presheaves.{u, u + 1} (∐ C) := Rprod ≫ φ.inv
   refine ⟨∐ C, inferInstance, Ltot, Rtot, ?_, ?_, ?_, ?_⟩
   · have hAdjProd : IsQuasicategoryLeftAdjoint Lprod Rprod :=
-      isQuasicategoryLeftAdjoint_piMap
+      LTopProducts.isQuasicategoryLeftAdjoint_piMap
         (A := fun j : J ↦ PresheafAmbient.presheaves.{u, u + 1} (C j.down))
         (B := fun j : J ↦ X j.down)
         (fun j ↦ hQPres j.down) (fun j ↦ hQX j.down)
@@ -1567,7 +1567,7 @@ theorem isInfinityTopos_pi {ι : Type u} (X : ι → SSet.{u + 1})
         (by rw [φ.inv_hom_id]; exact AreHomotopic.refl _)
     exact isQuasicategoryLeftAdjoint_comp φ.hom Lprod φ.inv Rprod hAdjPhi hAdjProd
   · have hFFProd : SimplicialMap.IsFullyFaithful Rprod :=
-      isFullyFaithful_piMap
+      LTopProducts.isFullyFaithful_piMap
         (A := fun j : J ↦ X j.down)
         (B := fun j : J ↦ PresheafAmbient.presheaves.{u, u + 1} (C j.down))
         (fun j ↦ hQX j.down) (fun j ↦ hQPres j.down)
@@ -1596,10 +1596,10 @@ theorem isInfinityTopos_pi {ι : Type u} (X : ι → SSet.{u + 1})
     have hLexProd : IsLeftExact Lprod := by
       apply (isLeftExact_iff_preservesFiniteLimitDiagrams hFinQ Lprod).2
       intro K _ q hq
-      apply (isLimitDiagram_pi_iff (q ≫ Lprod)).2
+      apply (LTopProducts.isLimitDiagram_pi_iff (q ≫ Lprod)).2
       intro j
       rw [Category.assoc, Limits.Pi.map_π, ← Category.assoc]
-      exact (hLex j.down).preservesFiniteLimits K (q ≫ Pi.π _ j) ((isLimitDiagram_pi_iff q).1 hq j)
+      exact (hLex j.down).preservesFiniteLimits K (q ≫ Pi.π _ j) ((LTopProducts.isLimitDiagram_pi_iff q).1 hq j)
     have hLexPhi : IsLeftExact φ.hom := by
       apply (isLeftExact_iff_preservesFiniteLimitDiagrams (admitsFiniteColimits_presheaves_op (∐ C)) φ.hom).2
       intro K _ q hq
@@ -1618,7 +1618,7 @@ theorem isInfinityTopos_pi {ι : Type u} (X : ι → SSet.{u + 1})
 theorem isLTopMorphism_pi_proj {ι : Type (u + 1)} (X : ι → SSet.{u + 1}) (i : ι) :
     IsLTopMorphism.{u} (Limits.Pi.π X i) :=
   ⟨fun {_} _ c hc ↦ (isColimitDiagram_pi_iff c).1 hc i,
-   fun _ _ q hq ↦ (isLimitDiagram_pi_iff q).1 hq i⟩
+   fun _ _ q hq ↦ (LTopProducts.isLimitDiagram_pi_iff q).1 hq i⟩
 
 /-- A functor into a `u`-small product of quasicategories is an `LTop`-morphism if and only if
 each of its coordinates is an `LTop`-morphism. -/
@@ -1634,7 +1634,7 @@ theorem isLTopMorphism_into_pi_iff {ι : Type (u + 1)} {Z : SSet.{u + 1}} (X : �
       intro i
       rw [Category.assoc]
       exact (h i).1 c hc
-    · apply (isLimitDiagram_pi_iff (q ≫ f)).2
+    · apply (LTopProducts.isLimitDiagram_pi_iff (q ≫ f)).2
       intro i
       rw [Category.assoc]
       exact (h i).2 K q hq
@@ -1708,7 +1708,7 @@ private theorem largeCatInfinityProductCone_factors_LTop {ι : Type u}
   let P : SmallQuasicategory.{u + 1} :=
     ⟨∏ᶜ (fun i : I ↦ (C i).1), quasicategory_pi_of_factors (fun i ↦ (C i).2)⟩
   have hPTopos : IsInfinityTopos.{u, u + 1} P.1 :=
-    isInfinityTopos_pi (fun i : ι ↦ (C (ULift.up i)).1) (fun i ↦ hC (ULift.up i))
+    LTopProducts.isInfinityTopos_pi (fun i : ι ↦ (C (ULift.up i)).1) (fun i ↦ hC (ULift.up i))
   have hToposObj (x : ProductConePoset J) : IsInfinityTopos.{u, u + 1} (F.obj x).1 := by
     cases x with
     | none => exact hPTopos

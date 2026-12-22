@@ -19,7 +19,7 @@ examples and a non-example:
 1. **Non-constant family of ∞-topoi (HTT Proposition 6.3.2.1):**
    Using the three distinct presheaf ∞-topoi `P₀ = P(Δ⁰)`, `P₁ = P(Δ¹)`, and `P₂ = P(Δ²)`, we form
    non-constant binary products `X = P₀ × P₁` and `B = P₀ × P₂`, witness that both are ∞-topoi via
-   `isInfinityTopos_pi`, verify projection morphisms and universal detection via
+   `LTopProducts.isInfinityTopos_pi`, verify projection morphisms and universal detection via
    `isLTopMorphism_pi_proj` and `isLTopMorphism_into_pi_iff`, and exercise `admitsSmallProducts_LTop`
    and `preservesSmallProducts_LTop_ι`.
 2. **Non-constant moving Joyal homotopy pullback (HTT Lemmas 5.4.5.4, 5.4.5.5, and 6.3.2.2):**
@@ -149,8 +149,8 @@ example :
           IsLTopMorphism.{0} (f ≫ Pi.π (fun k : ULift.{1} (Fin 2) ↦ family01 k.down) j)) ∧
     AdmitsSmallProducts.{0} (LTop.{0} : SSet.{2}) ∧
     PreservesSmallProducts.{0} LTop.{0}.ι := by
-  refine ⟨isInfinityTopos_pi family01 family01_topos,
-    isInfinityTopos_pi family02 family02_topos,
+  refine ⟨LTopProducts.isInfinityTopos_pi family01 family01_topos,
+    LTopProducts.isInfinityTopos_pi family02 family02_topos,
     isLTopMorphism_pi_proj (fun j : ULift.{1} (Fin 2) ↦ family01 j.down) (ULift.up 0),
     isLTopMorphism_pi_proj (fun j : ULift.{1} (Fin 2) ↦ family01 j.down) (ULift.up 1),
     fun Z f ↦ isLTopMorphism_into_pi_iff (fun j : ULift.{1} (Fin 2) ↦ family01 j.down) f,
@@ -181,10 +181,10 @@ example :
             IsLTopMorphism.{0} (f ≫ pullback.snd p q)) ∧
       (∀ (K : SSet.{1}) (d : K ⟶ pullback p q),
         IsJoyalHomotopyCartesian
-          (simplicialUndercategoryPostcompTo d (pullback.fst p q) rfl)
-          (simplicialUndercategoryPostcompTo d (pullback.snd p q) rfl)
-          (simplicialUndercategoryPostcompTo (d ≫ pullback.fst p q) p rfl)
-          (simplicialUndercategoryPostcompTo (d ≫ pullback.snd p q) q
+          (simplicialUndercategoryPostcompTarget d (pullback.fst p q) rfl)
+          (simplicialUndercategoryPostcompTarget d (pullback.snd p q) rfl)
+          (simplicialUndercategoryPostcompTarget (d ≫ pullback.fst p q) p rfl)
+          (simplicialUndercategoryPostcompTarget (d ≫ pullback.snd p q) q
             (by rw [Category.assoc, Category.assoc, pullback.condition]))) := by
   intro p q
   have hQ01 : Prod01.Quasicategory :=
@@ -193,8 +193,8 @@ example :
     quasicategory_pi_of_factors (fun j ↦ family02_quasicategory j.down)
   have hp : SSet.categoricalFibrations p :=
     pi_proj_zero_categoricalFibration (fun j ↦ family01_quasicategory j.down)
-  have hXTop : IsInfinityTopos.{0, 1} Prod01 := isInfinityTopos_pi family01 family01_topos
-  have hBTop : IsInfinityTopos.{0, 1} Prod02 := isInfinityTopos_pi family02 family02_topos
+  have hXTop : IsInfinityTopos.{0, 1} Prod01 := LTopProducts.isInfinityTopos_pi family01 family01_topos
+  have hBTop : IsInfinityTopos.{0, 1} Prod02 := LTopProducts.isInfinityTopos_pi family02 family02_topos
   have hpL : IsLTopMorphism.{0} p :=
     isLTopMorphism_pi_proj (fun j : ULift.{1} (Fin 2) ↦ family01 j.down) (ULift.up 0)
   have hqL : IsLTopMorphism.{0} q :=

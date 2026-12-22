@@ -44,42 +44,42 @@ variable {K P X B Y : SSet.{u}}
 /-! ### Undercategory postcomposition with target identification -/
 
 /-- Postcomposition on undercategories composed with an identification of the target diagram. -/
-def simplicialUndercategoryPostcompTo {K X Y : SSet.{u}} (f : K ⟶ X) {g : K ⟶ Y}
+def simplicialUndercategoryPostcompTarget {K X Y : SSet.{u}} (f : K ⟶ X) {g : K ⟶ Y}
     (p : X ⟶ Y) (hp : f ≫ p = g) :
     simplicialUndercategory f ⟶ simplicialUndercategory g :=
   simplicialUndercategoryPostcomp f p ≫ eqToHom (congrArg simplicialUndercategory hp)
 
-theorem simplicialUndercategoryHomEquiv_postcompTo {K X Y T : SSet.{u}} (f : K ⟶ X) {g : K ⟶ Y}
+theorem simplicialUndercategoryHomEquiv_postcompTarget {K X Y T : SSet.{u}} (f : K ⟶ X) {g : K ⟶ Y}
     (p : X ⟶ Y) (hp : f ≫ p = g) (z : T ⟶ simplicialUndercategory f) :
-    (simplicialUndercategoryHomEquiv g T (z ≫ simplicialUndercategoryPostcompTo f p hp)).val =
+    (simplicialUndercategoryHomEquiv g T (z ≫ simplicialUndercategoryPostcompTarget f p hp)).val =
       (simplicialUndercategoryHomEquiv f T z).val ≫ p := by
   subst hp
-  dsimp only [simplicialUndercategoryPostcompTo]
+  dsimp only [simplicialUndercategoryPostcompTarget]
   rw [eqToHom_refl, Category.comp_id]
   exact simplicialUndercategoryHomEquiv_postcomp f p z
 
-theorem simplicialUndercategoryVertexEquiv_postcompTo {K X Y : SSet.{u}} (f : K ⟶ X) {g : K ⟶ Y}
+theorem simplicialUndercategoryVertexEquiv_postcompTarget {K X Y : SSet.{u}} (f : K ⟶ X) {g : K ⟶ Y}
     (p : X ⟶ Y) (hp : f ≫ p = g) (v : (simplicialUndercategory f) _⦋0⦌) :
     (simplicialUndercategoryVertexEquiv g
-      ((simplicialUndercategoryPostcompTo f p hp).app (op ⦋0⦌) v)).val =
+      ((simplicialUndercategoryPostcompTarget f p hp).app (op ⦋0⦌) v)).val =
       (simplicialUndercategoryVertexEquiv f v).val ≫ p := by
   subst hp
-  dsimp only [simplicialUndercategoryPostcompTo]
+  dsimp only [simplicialUndercategoryPostcompTarget]
   rw [eqToHom_refl, Category.comp_id]
   exact simplicialUndercategoryVertexEquiv_postcomp f p v
 
-theorem simplicialUndercategoryPostcompTo_comp {K X Y Z : SSet.{u}}
+theorem simplicialUndercategoryPostcompTarget_comp {K X Y Z : SSet.{u}}
     (f : K ⟶ X) {g : K ⟶ Y} {h : K ⟶ Z} (p : X ⟶ Y) (q : Y ⟶ Z)
     (hp : f ≫ p = g) (hq : g ≫ q = h) :
-    simplicialUndercategoryPostcompTo f p hp ≫ simplicialUndercategoryPostcompTo g q hq =
-      simplicialUndercategoryPostcompTo f (p ≫ q) (by rw [← Category.assoc, hp, hq]) := by
+    simplicialUndercategoryPostcompTarget f p hp ≫ simplicialUndercategoryPostcompTarget g q hq =
+      simplicialUndercategoryPostcompTarget f (p ≫ q) (by rw [← Category.assoc, hp, hq]) := by
   apply (simplicialUndercategoryHomEquiv h _).injective
   apply Subtype.ext
-  rw [simplicialUndercategoryHomEquiv_postcompTo,
-    ← Category.id_comp (simplicialUndercategoryPostcompTo f p hp),
-    simplicialUndercategoryHomEquiv_postcompTo,
-    ← Category.id_comp (simplicialUndercategoryPostcompTo f (p ≫ q) _),
-    simplicialUndercategoryHomEquiv_postcompTo, Category.assoc]
+  rw [simplicialUndercategoryHomEquiv_postcompTarget,
+    ← Category.id_comp (simplicialUndercategoryPostcompTarget f p hp),
+    simplicialUndercategoryHomEquiv_postcompTarget,
+    ← Category.id_comp (simplicialUndercategoryPostcompTarget f (p ≫ q) _),
+    simplicialUndercategoryHomEquiv_postcompTarget, Category.assoc]
 
 theorem simplicialUndercategoryPostcomp_eq_change {K X Y : SSet.{u}} (f : K ⟶ X) (p : X ⟶ Y) :
     simplicialUndercategoryPostcomp f p =
@@ -93,30 +93,30 @@ theorem simplicialUndercategoryPostcomp_eq_change {K X Y : SSet.{u}} (f : K ⟶ 
   have hId : (𝟙 K ×ₘ 𝟙 (simplicialUndercategory f)) = 𝟙 (K, simplicialUndercategory f) := rfl
   rw [hId, simplicialJoinBifunctor.map_id, Category.id_comp]
 
-theorem simplicialUndercategory_eqToHom_postcompTo {K X Y : SSet.{u}} {f₁ f₂ : K ⟶ X}
+theorem simplicialUndercategory_eqToHom_postcompTarget {K X Y : SSet.{u}} {f₁ f₂ : K ⟶ X}
     {g₁ g₂ : K ⟶ Y} (p : X ⟶ Y) (hf : f₁ = f₂) (hg : g₁ = g₂)
     (hp₁ : f₁ ≫ p = g₁) (hp₂ : f₂ ≫ p = g₂) :
-    simplicialUndercategoryPostcompTo f₁ p hp₁ ≫ eqToHom (congrArg simplicialUndercategory hg) =
-      eqToHom (congrArg simplicialUndercategory hf) ≫ simplicialUndercategoryPostcompTo f₂ p hp₂ := by
+    simplicialUndercategoryPostcompTarget f₁ p hp₁ ≫ eqToHom (congrArg simplicialUndercategory hg) =
+      eqToHom (congrArg simplicialUndercategory hf) ≫ simplicialUndercategoryPostcompTarget f₂ p hp₂ := by
   subst hf; subst hg
   simp only [eqToHom_refl, Category.comp_id, Category.id_comp]
 
-theorem categoricalFibrations_simplicialUndercategoryPostcompTo {K X Y : SSet.{u}}
+theorem categoricalFibrations_simplicialUndercategoryPostcompTarget {K X Y : SSet.{u}}
     (f : K ⟶ X) {g : K ⟶ Y} (p : X ⟶ Y) (hp : f ≫ p = g)
     (hfib : SSet.categoricalFibrations p) :
-    SSet.categoricalFibrations (simplicialUndercategoryPostcompTo f p hp) := by
+    SSet.categoricalFibrations (simplicialUndercategoryPostcompTarget f p hp) := by
   subst hp
-  dsimp only [simplicialUndercategoryPostcompTo]
+  dsimp only [simplicialUndercategoryPostcompTarget]
   rw [eqToHom_refl, Category.comp_id]
   exact categoricalFibrations_simplicialUndercategoryPostcomp f hfib
 
-theorem categoricalEquivalences_simplicialUndercategoryPostcompTo {K X Y : SSet.{u}}
+theorem categoricalEquivalences_simplicialUndercategoryPostcompTarget {K X Y : SSet.{u}}
     [X.Quasicategory] [Y.Quasicategory]
     (f : K ⟶ X) {g : K ⟶ Y} (p : X ⟶ Y) (hp : f ≫ p = g)
     (he : SSet.categoricalEquivalences p) :
-    SSet.categoricalEquivalences (simplicialUndercategoryPostcompTo f p hp) := by
+    SSet.categoricalEquivalences (simplicialUndercategoryPostcompTarget f p hp) := by
   subst hp
-  dsimp only [simplicialUndercategoryPostcompTo]
+  dsimp only [simplicialUndercategoryPostcompTarget]
   rw [eqToHom_refl, Category.comp_id, simplicialUndercategoryPostcomp_eq_change]
   exact categoricalEquivalences_simplicialUndercategoryChange f p he
 
@@ -129,13 +129,13 @@ theorem isPullback_simplicialUndercategory {a : P ⟶ X} {b : P ⟶ B} {p : X �
       (simplicialUndercategoryPostcomp f a)
       (simplicialUndercategoryPostcomp f b)
       (simplicialUndercategoryPostcomp (f ≫ a) p)
-      (simplicialUndercategoryPostcompTo (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq.w])) := by
+      (simplicialUndercategoryPostcompTarget (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq.w])) := by
   have hComm : simplicialUndercategoryPostcomp f a ≫ simplicialUndercategoryPostcomp (f ≫ a) p =
       simplicialUndercategoryPostcomp f b ≫
-        simplicialUndercategoryPostcompTo (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq.w]) := by
+        simplicialUndercategoryPostcompTarget (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq.w]) := by
     apply (simplicialUndercategoryHomEquiv ((f ≫ a) ≫ p) _).injective
     apply Subtype.ext
-    rw [simplicialUndercategoryHomEquiv_postcomp, simplicialUndercategoryHomEquiv_postcompTo,
+    rw [simplicialUndercategoryHomEquiv_postcomp, simplicialUndercategoryHomEquiv_postcompTarget,
       ← Category.id_comp (simplicialUndercategoryPostcomp f a),
       simplicialUndercategoryHomEquiv_postcomp,
       ← Category.id_comp (simplicialUndercategoryPostcomp f b),
@@ -146,7 +146,7 @@ theorem isPullback_simplicialUndercategory {a : P ⟶ X} {b : P ⟶ B} {p : X �
     let sndM := (simplicialUndercategoryHomEquiv (f ≫ b) s.pt s.snd)
     have hw : fstM.val ≫ p = sndM.val ≫ q := by
       have hC := congrArg (fun m ↦ (simplicialUndercategoryHomEquiv ((f ≫ a) ≫ p) s.pt m).val) s.condition
-      rw [simplicialUndercategoryHomEquiv_postcomp, simplicialUndercategoryHomEquiv_postcompTo] at hC
+      rw [simplicialUndercategoryHomEquiv_postcomp, simplicialUndercategoryHomEquiv_postcompTarget] at hC
       exact hC
     refine (simplicialUndercategoryHomEquiv f s.pt).symm ⟨sq.lift fstM.val sndM.val hw, ?_⟩
     apply sq.hom_ext
@@ -178,7 +178,7 @@ theorem IsJoyalHomotopyCartesian.undercategory
       (simplicialUndercategoryPostcomp f a)
       (simplicialUndercategoryPostcomp f b)
       (simplicialUndercategoryPostcomp (f ≫ a) p)
-      (simplicialUndercategoryPostcompTo (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq.w])) := by
+      (simplicialUndercategoryPostcompTarget (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq.w])) := by
   obtain ⟨sq₀, X', B', hB', p', q', i, j, hi, hj, hf, he, he', hgap⟩ := sq
   let : InnerFibration p' :=
     ((quasicategoryIsofibrations_iff p').1 ((categoricalFibrations_iff_quasicategoryIsofibrations p').1 hf)).1
@@ -197,47 +197,47 @@ theorem IsJoyalHomotopyCartesian.undercategory
   have hq'Eq : fB' ≫ q' = (f ≫ a) ≫ p := by
     dsimp only [fB']; rw [Category.assoc, Category.assoc, hj, ← sq₀.w, ← Category.assoc]
   let pU' : simplicialUndercategory fX' ⟶ simplicialUndercategory ((f ≫ a) ≫ p) :=
-    simplicialUndercategoryPostcompTo fX' p' hp'Eq
+    simplicialUndercategoryPostcompTarget fX' p' hp'Eq
   let qU' : simplicialUndercategory fB' ⟶ simplicialUndercategory ((f ≫ a) ≫ p) :=
-    simplicialUndercategoryPostcompTo fB' q' hq'Eq
+    simplicialUndercategoryPostcompTarget fB' q' hq'Eq
   let iU : simplicialUndercategory (f ≫ a) ⟶ simplicialUndercategory fX' :=
-    simplicialUndercategoryPostcompTo (f ≫ a) i (Category.assoc f a i)
+    simplicialUndercategoryPostcompTarget (f ≫ a) i (Category.assoc f a i)
   let jU : simplicialUndercategory (f ≫ b) ⟶ simplicialUndercategory fB' :=
-    simplicialUndercategoryPostcompTo (f ≫ b) j (Category.assoc f b j)
+    simplicialUndercategoryPostcompTarget (f ≫ b) j (Category.assoc f b j)
   have hiU : iU ≫ pU' = simplicialUndercategoryPostcomp (f ≫ a) p := by
     dsimp only [iU, pU']
-    rw [simplicialUndercategoryPostcompTo_comp]
+    rw [simplicialUndercategoryPostcompTarget_comp]
     apply (simplicialUndercategoryHomEquiv ((f ≫ a) ≫ p) _).injective
     apply Subtype.ext
-    rw [← Category.id_comp (simplicialUndercategoryPostcompTo _ _ _),
-      simplicialUndercategoryHomEquiv_postcompTo,
+    rw [← Category.id_comp (simplicialUndercategoryPostcompTarget _ _ _),
+      simplicialUndercategoryHomEquiv_postcompTarget,
       ← Category.id_comp (simplicialUndercategoryPostcomp _ _),
       simplicialUndercategoryHomEquiv_postcomp, hi]
   have hjU : jU ≫ qU' =
-      simplicialUndercategoryPostcompTo (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq₀.w]) := by
+      simplicialUndercategoryPostcompTarget (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq₀.w]) := by
     dsimp only [jU, qU']
-    rw [simplicialUndercategoryPostcompTo_comp]
+    rw [simplicialUndercategoryPostcompTarget_comp]
     apply (simplicialUndercategoryHomEquiv ((f ≫ a) ≫ p) _).injective
     apply Subtype.ext
-    rw [← Category.id_comp (simplicialUndercategoryPostcompTo _ _ _),
-      simplicialUndercategoryHomEquiv_postcompTo,
-      ← Category.id_comp (simplicialUndercategoryPostcompTo _ _ _),
-      simplicialUndercategoryHomEquiv_postcompTo, hj]
+    rw [← Category.id_comp (simplicialUndercategoryPostcompTarget _ _ _),
+      simplicialUndercategoryHomEquiv_postcompTarget,
+      ← Category.id_comp (simplicialUndercategoryPostcompTarget _ _ _),
+      simplicialUndercategoryHomEquiv_postcompTarget, hj]
   have hCommU : simplicialUndercategoryPostcomp f a ≫ simplicialUndercategoryPostcomp (f ≫ a) p =
       simplicialUndercategoryPostcomp f b ≫
-        simplicialUndercategoryPostcompTo (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq₀.w]) := by
+        simplicialUndercategoryPostcompTarget (f ≫ b) q (by rw [Category.assoc, Category.assoc, sq₀.w]) := by
     apply (simplicialUndercategoryHomEquiv ((f ≫ a) ≫ p) _).injective
     apply Subtype.ext
-    rw [simplicialUndercategoryHomEquiv_postcomp, simplicialUndercategoryHomEquiv_postcompTo,
+    rw [simplicialUndercategoryHomEquiv_postcomp, simplicialUndercategoryHomEquiv_postcompTarget,
       ← Category.id_comp (simplicialUndercategoryPostcomp f a),
       simplicialUndercategoryHomEquiv_postcomp,
       ← Category.id_comp (simplicialUndercategoryPostcomp f b),
       simplicialUndercategoryHomEquiv_postcomp, Category.assoc, Category.assoc, sq₀.w]
   refine ⟨⟨hCommU⟩, simplicialUndercategory fX', simplicialUndercategory fB',
     quasicategory_simplicialUndercategory fB', pU', qU', iU, jU, hiU, hjU,
-    categoricalFibrations_simplicialUndercategoryPostcompTo fX' p' hp'Eq hf,
-    categoricalEquivalences_simplicialUndercategoryPostcompTo (f ≫ a) i _ he,
-    categoricalEquivalences_simplicialUndercategoryPostcompTo (f ≫ b) j _ he', ?_⟩
+    categoricalFibrations_simplicialUndercategoryPostcompTarget fX' p' hp'Eq hf,
+    categoricalEquivalences_simplicialUndercategoryPostcompTarget (f ≫ a) i _ he,
+    categoricalEquivalences_simplicialUndercategoryPostcompTarget (f ≫ b) j _ he', ?_⟩
   let fT : K ⟶ T := f ≫ gap
   have hTfst : fT ≫ pullback.fst p' q' = fX' := by
     dsimp only [fT, fX', gap]; rw [Category.assoc, joyalPullbackGap_fst]
@@ -257,32 +257,32 @@ theorem IsJoyalHomotopyCartesian.undercategory
     refine hpbU.of_iso (Iso.refl _) eX' eB' eY ?_ ?_ ?_ ?_
     · simp only [Iso.refl_hom, Category.id_comp]
     · simp only [Iso.refl_hom, Category.id_comp]
-    · exact simplicialUndercategory_eqToHom_postcompTo p' hTfst (by rw [hTfst, hp'Eq]) rfl hp'Eq
-    · exact simplicialUndercategory_eqToHom_postcompTo q' hTsnd (by rw [hTfst, hp'Eq])
+    · exact simplicialUndercategory_eqToHom_postcompTarget p' hTfst (by rw [hTfst, hp'Eq]) rfl hp'Eq
+    · exact simplicialUndercategory_eqToHom_postcompTarget q' hTsnd (by rw [hTfst, hp'Eq])
         (by dsimp only [fT]; simp only [Category.assoc, pb.w]) hq'Eq
   have hGapEq : joyalPullbackGap ⟨hCommU⟩ iU jU hiU hjU =
       simplicialUndercategoryPostcomp f gap ≫ hpbU'.isoPullback.hom := by
     apply pullback.hom_ext
     · rw [joyalPullbackGap_fst, Category.assoc, IsPullback.isoPullback_hom_fst]
-      change simplicialUndercategoryPostcompTo f a rfl ≫ iU =
-        simplicialUndercategoryPostcompTo f gap rfl ≫ simplicialUndercategoryPostcompTo fT (pullback.fst p' q') hTfst
-      rw [simplicialUndercategoryPostcompTo_comp, simplicialUndercategoryPostcompTo_comp]
+      change simplicialUndercategoryPostcompTarget f a rfl ≫ iU =
+        simplicialUndercategoryPostcompTarget f gap rfl ≫ simplicialUndercategoryPostcompTarget fT (pullback.fst p' q') hTfst
+      rw [simplicialUndercategoryPostcompTarget_comp, simplicialUndercategoryPostcompTarget_comp]
       apply (simplicialUndercategoryHomEquiv fX' _).injective
       apply Subtype.ext
-      rw [← Category.id_comp (simplicialUndercategoryPostcompTo _ _ _),
-        simplicialUndercategoryHomEquiv_postcompTo,
-        ← Category.id_comp (simplicialUndercategoryPostcompTo _ _ _),
-        simplicialUndercategoryHomEquiv_postcompTo, joyalPullbackGap_fst]
+      rw [← Category.id_comp (simplicialUndercategoryPostcompTarget _ _ _),
+        simplicialUndercategoryHomEquiv_postcompTarget,
+        ← Category.id_comp (simplicialUndercategoryPostcompTarget _ _ _),
+        simplicialUndercategoryHomEquiv_postcompTarget, joyalPullbackGap_fst]
     · rw [joyalPullbackGap_snd, Category.assoc, IsPullback.isoPullback_hom_snd]
-      change simplicialUndercategoryPostcompTo f b rfl ≫ jU =
-        simplicialUndercategoryPostcompTo f gap rfl ≫ simplicialUndercategoryPostcompTo fT (pullback.snd p' q') hTsnd
-      rw [simplicialUndercategoryPostcompTo_comp, simplicialUndercategoryPostcompTo_comp]
+      change simplicialUndercategoryPostcompTarget f b rfl ≫ jU =
+        simplicialUndercategoryPostcompTarget f gap rfl ≫ simplicialUndercategoryPostcompTarget fT (pullback.snd p' q') hTsnd
+      rw [simplicialUndercategoryPostcompTarget_comp, simplicialUndercategoryPostcompTarget_comp]
       apply (simplicialUndercategoryHomEquiv fB' _).injective
       apply Subtype.ext
-      rw [← Category.id_comp (simplicialUndercategoryPostcompTo _ _ _),
-        simplicialUndercategoryHomEquiv_postcompTo,
-        ← Category.id_comp (simplicialUndercategoryPostcompTo _ _ _),
-        simplicialUndercategoryHomEquiv_postcompTo, joyalPullbackGap_snd]
+      rw [← Category.id_comp (simplicialUndercategoryPostcompTarget _ _ _),
+        simplicialUndercategoryHomEquiv_postcompTarget,
+        ← Category.id_comp (simplicialUndercategoryPostcompTarget _ _ _),
+        simplicialUndercategoryHomEquiv_postcompTarget, joyalPullbackGap_snd]
   rw [hGapEq]
   refine SSet.categoricalEquivalences.comp_mem _ _ ?_ (SSet.categoricalEquivalences.of_isIso _)
   rw [simplicialUndercategoryPostcomp_eq_change]
@@ -341,7 +341,7 @@ theorem IsJoyalHomotopyCartesian.colimits
       exact hp _ ((isInfinityColimit_iff_isColimitDiagram (f ≫ a) v).1 hv)
     · intro v hv
       change IsInfinityColimit ((f ≫ a) ≫ p) _
-      rw [isInfinityColimit_iff_isColimitDiagram, simplicialUndercategoryVertexEquiv_postcompTo]
+      rw [isInfinityColimit_iff_isColimitDiagram, simplicialUndercategoryVertexEquiv_postcompTarget]
       exact hq _ ((isInfinityColimit_iff_isColimitDiagram (f ≫ b) v).1 hv)
   refine ⟨fun c ↦ ?_, fun f ↦ ?_⟩
   · let f : K ⟶ P := simplicialRightConeDiagram.app K ≫ c
