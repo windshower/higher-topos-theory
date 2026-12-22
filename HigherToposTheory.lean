@@ -1371,6 +1371,9 @@ public import HigherToposTheory.Chapter5.SiftedSimplexCategory
 public import HigherToposTheory.Chapter4.NerveProductComparison
 public import HigherToposTheory.Chapter5.FilteredFiberLifting
 public import HigherToposTheory.Chapter3.CylinderLifting
+public import HigherToposTheory.Chapter4.FiniteProductDiagrams
+public import HigherToposTheory.Chapter6.SimplicialObjectDegrees
+public import HigherToposTheory.Chapter7.GroupObjects
 public import HigherToposTheory.Chapter6.FiberwiseLocalization
 public import HigherToposTheory.Chapter5.QuasicategoryAdjunctionTransport
 public import HigherToposTheory.Chapter5.OrdinaryNerveAdjunction

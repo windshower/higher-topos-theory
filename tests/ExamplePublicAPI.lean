@@ -86,6 +86,19 @@ example : List Lean.Name := [
   ``HasSmallKappaFilteredColimits.diagramCategory,
   ``HasSmallKappaFilteredColimits.preserves_diagramRestriction]
 
+-- GroupObjects
+example : List Lean.Name := [
+  ``IsGroupObject,
+  ``IsPointedObject,
+  ``groupObjects,
+  ``mem_groupObjects_obj_zero_iff,
+  ``faceProductDiagram,
+  ``isGroupObject_iff_isProductDiagram,
+  ``IsGroupObject.comp_of_preservesFiniteProductDiagrams,
+  ``SimplicialObjectIn.degree_const,
+  ``AdmitsFiniteProducts,
+  ``IsStableUnderFiniteProductDiagrams,
+  ``isGroupObject_fullSubcategory_iff]
 -- IdempotentCompleteSlices
 example : List Lean.Name := [``idempotentComplete_slices]
 -- InitialObjectsHomotopyPullbacks
