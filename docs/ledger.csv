@@ -803,8 +803,8 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 5.4.2.18,Remark,5.4.2,446,428,planned,,
 5.4.3.1,Lemma,5.4.3,446,428,proved,HigherToposTheory.exists_smallFilteredSubposet_kanColimit,Uses the small Kan model criterion of Corollary 5.4.1.5 (3).
 5.4.3.2,Lemma,5.4.3,447,429,proved,HigherToposTheory.exists_smallFilteredSubposet_simultaneousKanColimits,The common filtered subposet can contain any prescribed small seed.
-5.4.3.3,Lemma,5.4.3,447,429,planned,,
-5.4.3.4,Proposition,5.4.3,448,430,planned,,
+5.4.3.3,Lemma,5.4.3,447,429,proved,HigherToposTheory.exists_smallColimitSubdiagram_of_filteredYoneda | HigherToposTheory.exists_smallColimitSubdiagram_of_filteredYoneda_small,Uses Proposition 5.3.1.18 and Lemma 5.4.3.2 via accessible Kan replacement of lower-ideal pullbacks along the universal left fibration; both u-small and degreewise u-small diagram variants proved.
+5.4.3.4,Proposition,5.4.3,448,430,proved,HigherToposTheory.exists_retract_printedYoneda_of_filteredColimit | HigherToposTheory.exists_retract_printedYoneda_of_filteredColimit_small,Constructs a retraction in the homotopy category of P(C) from the tau-filtered cone extension of the small colimit subdiagram of Lemma 5.4.3.3.
 5.4.3.5,Corollary,5.4.3,448,430,planned,,
 5.4.3.6,Corollary,5.4.3,449,431,planned,,
 5.4.4.1,Lemma,5.4.4,449,431,planned,,
