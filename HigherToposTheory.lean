@@ -1559,3 +1559,6 @@ public import HigherToposTheory.Chapter6.SlicePushouts
 public import HigherToposTheory.Chapter5.ClassifiedRightExactness
 public import HigherToposTheory.Chapter5.LocalizationAtMorphisms
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
+public import HigherToposTheory.Chapter5.PresheafRestrictionAdjunction
+public import HigherToposTheory.Chapter5.PresheafRestrictionYoneda
+public import HigherToposTheory.Chapter5.PresheafRepresentableExtension
