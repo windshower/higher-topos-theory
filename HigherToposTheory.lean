@@ -215,6 +215,8 @@ public import HigherToposTheory.Chapter1.GeometricKanComparison
 public import HigherToposTheory.Chapter1.GeometricKanLifting
 public import HigherToposTheory.Chapter1.SimplicialModelCriterion
 public import HigherToposTheory.Chapter1.SimplicialModelMappingComponents
+public import HigherToposTheory.Chapter1.NerveEdgeLocalization
+public import HigherToposTheory.Chapter1.HomotopyCategoryUniverseLift
 public import HigherToposTheory.Chapter1.SimplicialQuillenAdjunctionCriterion
 public import HigherToposTheory.Chapter1.LocalEquivalenceMappingFibrations
 public import HigherToposTheory.Chapter1.BousfieldLocalizationGenerators
@@ -761,6 +763,11 @@ public import HigherToposTheory.Chapter5.AssociatedIntervalComposition
 public import HigherToposTheory.Chapter5.AdjunctionUnitCriterion
 public import HigherToposTheory.Chapter5.AdjointFunctorCategories
 public import HigherToposTheory.Chapter5.RightAdjointUniqueness
+public import HigherToposTheory.Chapter5.TwoVariableHomEdges
+public import HigherToposTheory.Chapter5.AdjointMappingSpaceComponents
+public import HigherToposTheory.Chapter5.AdjointMappingSpaceDiagrams
+public import HigherToposTheory.Chapter5.AdjointFunctorPairings
+public import HigherToposTheory.Chapter5.LeftAdjointSpaces
 public import HigherToposTheory.Chapter5.AdjointKanExtension
 public import HigherToposTheory.Chapter5.CartesianCorrespondenceRepresentability
 public import HigherToposTheory.Chapter5.EnrichedHomotopyAdjunction
@@ -785,6 +792,13 @@ public import HigherToposTheory.Chapter5.DerivedQuillenAdjunction
 public import HigherToposTheory.Chapter5.DerivedQuillenSimplicialModels
 public import HigherToposTheory.Chapter5.DerivedQuillenObjectUniverses
 public import HigherToposTheory.Chapter5.DerivedQuillenReplacementComparison
+public import HigherToposTheory.Chapter5.CollageAdjunctionComparison
+public import HigherToposTheory.Chapter5.CorrespondenceHomotopyCategories
+public import HigherToposTheory.Chapter5.ModelNerveHomotopyCategory
+public import HigherToposTheory.Chapter5.DerivedQuillenHomotopyCategories
+public import HigherToposTheory.Chapter5.AdjointEquivalenceCriterion
+public import HigherToposTheory.Chapter5.DerivedQuillenEquivalences
+public import HigherToposTheory.Chapter4.ModelStructureChange
 public import HigherToposTheory.Chapter5.FilteredInitialFiber
 public import HigherToposTheory.Chapter5.FilteredSimplicialSets
 public import HigherToposTheory.Chapter5.FilteredColimitQuasicategoryReplacement
@@ -1346,6 +1360,7 @@ public import HigherToposTheory.Chapter6.EffectiveEpimorphismPullbacks
 public import HigherToposTheory.Chapter6.GrothendieckTopologies
 public import HigherToposTheory.Chapter6.CoveringSievePlusConstruction
 public import HigherToposTheory.Chapter6.GeometricMorphismComposition
+public import HigherToposTheory.Chapter6.GeometricMorphismUniqueness
 public import HigherToposTheory.Chapter6.SubterminalPresheaves
 public import HigherToposTheory.Chapter6.SubterminalSpaceDiagrams
 public import HigherToposTheory.Chapter6.SliceConnectivity
@@ -1652,3 +1667,12 @@ public import HigherToposTheory.Chapter5.LocallySmallYoneda
 public import HigherToposTheory.Chapter5.PresheafRestrictionAdjoint
 public import HigherToposTheory.Chapter5.PresheafColimitAdjunction
 public import HigherToposTheory.Chapter6.ZeroToposTheorem
+public import HigherToposTheory.Chapter6.PresheafMappingContractibility
+public import HigherToposTheory.Chapter6.InitialSheaves
+public import HigherToposTheory.Chapter7.SpacesConnectivity
+public import HigherToposTheory.Chapter7.SkeletonConnectivity
+public import HigherToposTheory.Chapter7.SliceHomotopyDimensionCW
+public import HigherToposTheory.Chapter5.IndYonedaColimits
+public import HigherToposTheory.Chapter5.IndNCategories
+public import HigherToposTheory.Chapter5.IndObjects
+public import HigherToposTheory.Chapter5.IndOrdinaryCategories
