@@ -1497,3 +1497,24 @@ example : List Lean.Name :=
     ``HigherToposTheory.preservesPullbacks_LTop_ι_of_pullbackTopos,
     ``HigherToposTheory.admitsSmallLimitsOfSize_LTop_of_pullbackTopos,
     ``HigherToposTheory.preservesSmallLimitsOfSize_LTop_ι_of_pullbackTopos]
+-- MarkedSimplexStraightening (HTT Corollary 3.2.1.16, Lemmas 3.2.3.2–3.2.3.3, Proposition 3.2.3.4)
+example : List Lean.Name :=
+  [``HigherToposTheory.MarkedSimplicialPresheafDiagram.evaluateAt,
+    ``HigherToposTheory.MarkedSimplicialPresheafDiagram.IsProjectivelyFibrant,
+    ``HigherToposTheory.MarkedSimplicialPresheafDiagram.objectwiseCartesianEquivalences,
+    ``HigherToposTheory.MarkedSimplicialPresheafDiagram.exists_projectiveModelCategory,
+    ``HigherToposTheory.coherentMarkedUnstraighteningFiberIso,
+    ``HigherToposTheory.markedStraighteningFiberComparison,
+    ``HigherToposTheory.markedStraighteningFiberComparison_naturality,
+    ``HigherToposTheory.markedPointStraighteningAdjunction_symm_fiberMap,
+    ``HigherToposTheory.rlp_markedAnodyne_coherentMarkedUnstraightening,
+    ``HigherToposTheory.isObjectwiseCartesianEquivalence_of_unstraightening,
+    ``HigherToposTheory.coherentMarkedStraightening_map_objectwiseCartesianEquivalence,
+    ``HigherToposTheory.isQuillenAdjunction_coherentMarkedStraightening,
+    ``HigherToposTheory.isPushout_markedCartesianMappingSimplex_lastCoface,
+    ``HigherToposTheory.markedStraighteningPushforwardMap,
+    ``HigherToposTheory.markedStraighteningPushforwardMap_vertex_cartesianEquivalence,
+    ``HigherToposTheory.retraction_face_straightening_cartesianEquivalence,
+    ``HigherToposTheory.markedStraighteningFiberComparison_mappingSimplex_cartesianEquivalence,
+    ``HigherToposTheory.isQuillenEquivalence_markedSimplexStraightening,
+    ``HigherToposTheory.exists_quillenEquivalence_markedSimplexStraightening]

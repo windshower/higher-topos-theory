@@ -1687,3 +1687,9 @@ public import HigherToposTheory.Chapter6.LTopSubcategory
 public import HigherToposTheory.Chapter6.CatInfinityStrictLimits
 public import HigherToposTheory.Chapter6.LTopProducts
 public import HigherToposTheory.Chapter6.LTopLimits
+public import HigherToposTheory.Chapter3.MarkedUnstraighteningDetection
+public import HigherToposTheory.Chapter3.MarkedProjectiveEnrichedModel
+public import HigherToposTheory.Chapter3.MarkedStraighteningQuillen
+public import HigherToposTheory.Chapter3.MarkedStraighteningExtension
+public import HigherToposTheory.Chapter3.MarkedMappingSimplexStraightening
+public import HigherToposTheory.Chapter3.MarkedSimplexStraighteningQuillen
