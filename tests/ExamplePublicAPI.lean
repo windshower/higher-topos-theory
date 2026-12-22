@@ -1568,3 +1568,15 @@ example : List Lean.Name :=
     ``HigherToposTheory.contravariantTrivialCofibration_of_isPushout_of_isRightAnodyne_of_mono,
     ``HigherToposTheory.contravariantTrivialCofibration_of_isPushout_of_isRightAnodyne_of_isPullback,
     ``HigherToposTheory.exists_isPushout_mono_allLegs_isRightAnodyne_not_isRightAnodyne]
+-- UnmarkedCartesianEquivalence (HTT Proposition 3.1.3.5)
+example : List Lean.Name :=
+  [``HigherToposTheory.MarkedSSet.cartesianEquivalence_tfae,
+    ``HigherToposTheory.MarkedSSet.exists_strongInverse_of_vertexFibers,
+    ``HigherToposTheory.CartesianFiberwiseCounterexample.exists_fiberwiseIso_not_preservesCartesian,
+    ``HigherToposTheory.isCartesianEdge_comp_of_coherentInverse,
+    ``HigherToposTheory.MarkedSSet.exists_coherentCylinder_of_stronglyHomotopic,
+    ``HigherToposTheory.MarkedSSet.stronglyHomotopic_flatOver_iff_coherentCylinder,
+    ``HigherToposTheory.MarkedSSet.unmarkedCartesianEquivalence_tfae,
+    ``HigherToposTheory.MarkedSSet.cartesianEquivalence_tfae_of_kanBase,
+    ``HigherToposTheory.MarkedSSet.cartesianEquivalence_tfae_of_isRightFibration,
+    ``HigherToposTheory.MarkedSSet.exists_fiberwiseEquiv_not_unmarkedStrongInverse]
