@@ -4054,3 +4054,27 @@ example : List Lean.Name :=
     ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_spaces,
     ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_presheaves,
     ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_printedPresheaves]
+-- HomotopyVsCohomologicalDim (HTT Corollary 7.2.2.30)
+example : List Lean.Name :=
+  [``HigherToposTheory.HomotopyVsCohomologicalDim.degreeOfWithBot,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.HasTruncatedConnectiveGlobalSections,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.HasEilenbergMacLaneCohomologicalDimLE,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasHomotopyDimensionLE_mono,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasTruncatedConnectiveGlobalSections_mono,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasEilenbergMacLaneCohomologicalDimLE_mono,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasTruncatedConnectiveGlobalSections_of_hasHomotopyDimensionLE,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.rightMappingComponentsEquiv,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasEilenbergMacLaneCohomologicalDimLE_iff_homotopyCategory,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.nonempty_and_subsingleton_homotopyCategory_hom_of_hasTruncatedConnectiveGlobalSections,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.nonempty_and_subsingleton_homotopyCategory_hom_of_hasHomotopyDimensionLE,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.nonempty_and_subsingleton_pi0_of_hasHomotopyDimensionLE,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasEilenbergMacLaneCohomologicalDimLE_of_hasTruncatedConnectiveGlobalSections,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasEilenbergMacLaneCohomologicalDimLE_of_hasHomotopyDimensionLE,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.isNConnective_one_pushforward_of_hasHomotopyDimensionLE,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.isNConnective_one_pushforward_eilenbergMacLane,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.isNConnectiveObject_truncation,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.nonempty_edge_of_kConnective_map_and_section,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasHomotopyDimensionLE_of_hasTruncatedConnectiveGlobalSections_of_bound,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasHomotopyDimensionLE_of_hasTruncatedConnectiveGlobalSections,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasHomotopyDimensionLE_iff_hasTruncatedConnectiveGlobalSections_of_finite,
+    ``HigherToposTheory.HomotopyVsCohomologicalDim.hasHomotopyDimensionLE_iff_hasEilenbergMacLaneCohomologicalDimLE]
