@@ -1209,6 +1209,22 @@ example : List Lean.Name :=
     ``HigherToposTheory.exists_open_section_samePathComponent_relativeSingularSheaf,
     ``HigherToposTheory.CellularClosedPullbackRepresentation,
     ``HigherToposTheory.exists_open_section_samePathComponent_of_cellularRepresentation]
+-- MarkedStraighteningProducts
+example : List Lean.Name :=
+  [``HigherToposTheory.MarkedSimplicialPresheafDiagram.exteriorProduct,
+    ``HigherToposTheory.MarkedSimplicialPresheafDiagram.exteriorProduct_value,
+    ``HigherToposTheory.intervalFlatOver,
+    ``HigherToposTheory.intervalSharpOver,
+    ``HigherToposTheory.coherentMarkedStraighteningProductComparison,
+    ``HigherToposTheory.coherentMarkedStraighteningProductComparison_cartesianEquivalence,
+    ``HigherToposTheory.markedDiagramTensor,
+    ``HigherToposTheory.markedDiagramTensor_value,
+    ``HigherToposTheory.markedDiagramTensorMap,
+    ``HigherToposTheory.markedSSetOverProductMap,
+    ``HigherToposTheory.markedStraighteningProductPointComparison,
+    ``HigherToposTheory.markedStraighteningProductPointComparison_cartesianEquivalence,
+    ``HigherToposTheory.markedStraighteningProductPointComparison_natural_right]
+
 -- DuggerPresheafPresentation
 example : List Lean.Name :=
   [ ``HigherToposTheory.WeakExponentialLimit.cofReplacement
