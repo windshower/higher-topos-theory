@@ -3505,3 +3505,11 @@ example : List Lean.Name :=
     ``HigherToposTheory.ProperGeometricMorphisms.isProperGeometricMorphism_id,
     ``HigherToposTheory.ProperGeometricMorphisms.isProperGeometricMorphism_of_isPullbackSquare,
     ``HigherToposTheory.ProperGeometricMorphisms.isProperGeometricMorphism_iff_of_areHomotopic]
+-- Accessibility is not preserved by raising the cardinal
+example : List Lean.Name :=
+  [``HasSmallKappaFilteredColimits.exists_isLUB_range,
+    ``IsKappaAccessibleQuasicategory.exists_diagram_isLUB,
+    ``IsKappaCompactObject.exists_le_of_isLUB,
+    ``KappaIdeal.exists_upperBound,
+    ``KappaIdeal.mem_iff_of_isLUB,
+    ``exists_categoricalEquivalences_indObjects_nerve_kappaIdeal]
