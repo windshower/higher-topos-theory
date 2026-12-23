@@ -6038,6 +6038,15 @@ example : List Lean.Name :=
     ``GeometricMorphism.areHomotopic_truncation_inverseImage,
     ``GeometricMorphism.areHomotopic_truncation_inverseImage_ι,
     ``GeometricMorphism.exists_truncation_inverseImage,
+    ``GeometricMorphism.existsUnique_truncationComparison_inverseImage,
+    ``GeometricMorphism.exists_truncationComparison_inverseImage,
+    ``AdjunctionUnitTransformation.along,
+    ``AdjunctionUnitTransformation.along_h,
+    ``truncation_comp_ι_eq,
+    ``IsLeftExact.existsUnique_truncationComparison,
+    ``IsLeftExact.isIso_truncationComparison,
+    ``IsLeftExact.existsUnique_truncationComparison_isIso,
+    ``IsInfinityTopos.existsUnique_truncationComparison_isIso,
     ``IsInfinityTopos.exists_rightAdjoints_slice,
     ``isInfinityTopos_simplicialOvercategory,
     ``isInfinityTopos_spaces,
@@ -6167,6 +6176,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.nerveSubcategory,
     ``HigherToposTheory.IsSimplicialSubcategoryData.range_simplicialNerve_simplicialSubcategoryInclusion,
     ``HigherToposTheory.IsSimplicialSubcategoryData.simplicialSubcategoryNerveIso]
+
 -- Unit-compatible adjunctions: restricted units, composite units and comparisons
 example : List Lean.Name :=
   [``AdjunctionUnitTransformation.exists_restrict_fullSubcategories,
