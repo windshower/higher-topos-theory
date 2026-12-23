@@ -116,6 +116,7 @@ public import HigherToposTheory.Chapter1.CoherentHornFactorization
 public import HigherToposTheory.Chapter1.CoherentRealizationOpposite
 public import HigherToposTheory.Chapter1.EnrichedPrecompositionEquivalence
 public import HigherToposTheory.Chapter1.EnrichedNaturalTransformations
+public import HigherToposTheory.Chapter1.RepleteEnrichedChunks
 public import HigherToposTheory.Chapter1.EnrichedDiagramGoodCellDescent
 public import HigherToposTheory.Chapter1.EnrichedDiagramModels
 public import HigherToposTheory.Chapter1.EnrichedDiagramQuillenRestriction
