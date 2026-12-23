@@ -5893,3 +5893,25 @@ example : List Lean.Name :=
   , ``HigherToposTheory.ReedyCoendExamples.isQuillenAdjunction_geometricRealization_reedy_of_isSimplicialModelCategory
   , ``HigherToposTheory.ReedyCoendExamples.geometricRealizationSelfIso
   ]
+-- LocalMorphismClasses (HTT Definition 6.1.3.8)
+example : List Lean.Name :=
+  [``HigherToposTheory.LocalMorphismClasses.equivalenceArrows,
+    ``HigherToposTheory.LocalMorphismClasses.IsColimitDescentArrowClass,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass,
+    ``HigherToposTheory.LocalMorphismClasses.IsArrowClassCartesianConeColimit,
+    ``HigherToposTheory.LocalMorphismClasses.IsStableUnderSmallCoproducts,
+    ``HigherToposTheory.LocalMorphismClasses.IsStableUnderCartesianArrowPushouts,
+    ``HigherToposTheory.LocalMorphismClasses.IsCoproductAndPushoutDescentArrowClass,
+    ``HigherToposTheory.LocalMorphismClasses.isLocalMorphismClass_iff_arrowClassCartesianConeColimit,
+    ``HigherToposTheory.LocalMorphismClasses.isLocalMorphismClass_iff_coproductAndPushoutDescent,
+    ``HigherToposTheory.LocalMorphismClasses.isLocalMorphismClass_equivalenceArrows,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.mem_iff_of_homotopyCategory_iso,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.sInter,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.iInter,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.inter,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_of_descent,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_of_isLeftExact,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_of_isInverseImageFunctor,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_geometricMorphism,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_of_reflectsPullbacks,
+    ``HigherToposTheory.LocalMorphismClasses.isLocalMorphismClass_univ_spaces]
