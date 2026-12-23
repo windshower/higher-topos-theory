@@ -3008,3 +3008,20 @@ example : List Lean.Name :=
     ``HigherToposTheory.DyadicTower.stage_connected,
     ``HigherToposTheory.DyadicTower.comparison_not_injective,
     ``HigherToposTheory.DyadicTower.components_limit_singleton]
+-- CompactlyGeneratedBaseChange (HTT Remark 7.1.5.4)
+example : List Lean.Name :=
+  [``HigherToposTheory.CompactlyGeneratedBaseChange.eq_of_comp_puncturedIntervalIncl,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.epi_cgPuncturedIntervalIncl,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.isPushout_cgPuncturedIntervalSlice,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.isPullback_cgEmpty_cgPuncturedIntervalIncl,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.isPullback_cgPoint_id,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.not_isPushout_cgEmptyToPointSlice,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.endpointFiberFunctor,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.isPullback_endpointFiberFunctor,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.endpointFiberFunctor_map_proj,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.not_isPushout_endpointFiberFunctor_puncturedInterval,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.not_preservesColimit_endpointFiberFunctor,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.not_isLeftAdjoint_endpointFiberFunctor,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.isoEndpointFiberFunctor_of_isPullback,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.not_preservesColimit_of_isPullback,
+    ``HigherToposTheory.CompactlyGeneratedBaseChange.not_isLeftAdjoint_of_isPullback]
