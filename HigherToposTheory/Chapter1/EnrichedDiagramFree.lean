@@ -245,6 +245,16 @@ def fromFree (f : X ⟶ F.toEnrichedFunctor.obj b) : T.freeDiagram X b ⟶ F :=
 def generator (X : A) : X ⟶ T.tensor X (b ⟶[V] b) :=
   (eHomEquiv V).symm (eId V b ≫ T.unit X (b ⟶[V] b))
 
+/-- `eHomEquiv_comp_eHomWhiskerLeft` under the name that modules with `import all` use. -/
+private theorem element_postcomp {B D E : A} (f : B ⟶ D) (g : D ⟶ E) :
+    eHomEquiv V (f ≫ g) = eHomEquiv V f ≫ eHomWhiskerLeft V B g :=
+  eHomEquiv_comp_eHomWhiskerLeft f g
+
+/-- `eHomEquiv_comp_eHomWhiskerRight` under the name that modules with `import all` use. -/
+private theorem element_precomp {B D E : A} (f : B ⟶ D) (g : D ⟶ E) :
+    eHomEquiv V (f ≫ g) = eHomEquiv V g ≫ eHomWhiskerRight V f E :=
+  eHomEquiv_comp_eHomWhiskerRight f g
+
 @[simp]
 theorem generator_fromFree (f : X ⟶ F.toEnrichedFunctor.obj b) :
     T.generator b X ≫ component (T.fromFree b f) b = f := by

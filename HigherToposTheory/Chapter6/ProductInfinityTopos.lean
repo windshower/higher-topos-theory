@@ -53,6 +53,11 @@ private theorem IsKappaContinuousOfSize.of_le {C D : SSet.{u + 1}} {F : C ⟶ D}
   exists_colimit hK d := hF.exists_colimit (IsKappaFiltered.of_le hK hF.isRegular h) d
   preserves_colimit hK c hc := hF.preserves_colimit (IsKappaFiltered.of_le hK hF.isRegular h) c hc
 
+/-- `isLeftExact_of_isIso` under the name that modules with `import all` use. -/
+private theorem isLeftExact_isIso_aux {C D : SSet.{u}} [C.Quasicategory] [D.Quasicategory]
+    (F : C ⟶ D) [IsIso F] : IsLeftExact F :=
+  isLeftExact_of_isIso F
+
 /-- The presheaves of Definition 6.1.0.4 have finite limits. -/
 private theorem admitsFiniteLimits_presheaves (C : SSet.{u}) :
     AdmitsFiniteColimits (PresheafAmbient.presheaves.{u, u + 1} C).op := by

@@ -98,6 +98,14 @@ private instance : (toEnriched (B := B)).EssSurj :=
 
 private instance : (toEnriched (B := B)).IsEquivalence where
 
+/-- `selfEnrichedTensors` under the name that modules with `import all` use. -/
+private def selfTensors : EnrichedTensors SSet.{u} SSet.{u} :=
+  selfEnrichedTensors SSet.{u}
+
+/-- `selfEnrichedCotensors` under the name that modules with `import all` use. -/
+private def selfCotensors : EnrichedCotensors SSet.{u} SSet.{u} :=
+  selfEnrichedCotensors fun _ ↦ inferInstance
+
 local instance : ModelCategory SSet.{u} := kanQuillenModelCategory
 
 private theorem whiskerRight_trivialCofibration {X Y : SSet.{u}} (f : X ⟶ Y) (K : SSet.{u})
