@@ -1814,12 +1814,6 @@ public import HigherToposTheory.Chapter6.LocalModelStructure.Stalks
 public import HigherToposTheory.Chapter6.LocalMorphismClasses
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
 public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
-public import HigherToposTheory.Chapter5.HomotopyPullbackColimits
-public import HigherToposTheory.Chapter6.SmallLimitReduction
-public import HigherToposTheory.Chapter6.LTopSubcategory
-public import HigherToposTheory.Chapter6.CatInfinityStrictLimits
-public import HigherToposTheory.Chapter6.LTopProducts
-public import HigherToposTheory.Chapter6.LTopLimits
 public import HigherToposTheory.Chapter5.IndKanExtension
 public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter5.IndIdempotentCompletionEquivalence
