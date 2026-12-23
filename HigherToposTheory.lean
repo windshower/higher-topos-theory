@@ -2027,3 +2027,4 @@ public import HigherToposTheory.Chapter5.AccessibleLocalizations
 public import HigherToposTheory.Chapter6.LiteralAccessibility
 public import HigherToposTheory.Chapter7.CellLikeFiberVsToposComparison
 public import HigherToposTheory.Chapter7.SheafCohomologyInjectiveComparison
+public import HigherToposTheory.Chapter7.CellLikeShapeEquivalence
