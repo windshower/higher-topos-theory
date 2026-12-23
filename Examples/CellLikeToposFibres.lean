@@ -19,7 +19,8 @@ HTT Proposition 7.3.6.4 for two bases.
   exist, and `𝒮` has enough points. A proper geometric morphism `X ⟶ 𝒮` is cell-like if and only if
   `X` has trivial shape.
 2. The sheaves on the two-point space `{0, 1}` are the pullback of `Shv({0, 1}) ⟶ 𝒮` along the
-  identity, and they do not have trivial shape. So this geometric morphism is not cell-like.
+  identity, and they do not have trivial shape. So this geometric morphism is not cell-like. It is
+  not proved here that it is proper.
 3. The base `Shv(ℚ)`, for a proper geometric morphism from any ∞-topos. The space `ℚ` is not locally
   compact.
 -/

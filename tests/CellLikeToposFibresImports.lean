@@ -4,7 +4,7 @@ import HigherToposTheory.Chapter7.CellLikeToposFibres
 
 /-!
 A `module` import of `HigherToposTheory.Chapter7.CellLikeToposFibres` gives HTT Proposition 7.3.6.4.
-It applies to a composite of cell-like geometric morphisms.
+It applies to a proper composite of two geometric morphisms with fully faithful inverse images.
 -/
 
 open CategoryTheory HigherToposTheory HigherToposTheory.CellLikeFiberVsToposComparison
