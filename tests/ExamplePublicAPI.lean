@@ -2929,3 +2929,15 @@ example : List Lean.Name :=
     ``HigherToposTheory.BarycentricEpsilonMaps.carrierHomotopy,
     ``HigherToposTheory.BarycentricEpsilonMaps.carrierHomotopy_apply_val,
     ``HigherToposTheory.BarycentricEpsilonMaps.carrierHomotopy_support_subset]
+-- CompactMetricTowerRealization (metrizable correction to HTT Remark 7.2.3.3)
+example : List Lean.Name :=
+  [``HigherToposTheory.CompactMetricTower.hasCoveringDimLE_iff_hasMeshApproximations,
+    ``HigherToposTheory.CompactMetricTower.arbitrary_controlled_bond,
+    ``HigherToposTheory.CompactMetricTower.realize_controlled_tower,
+    ``HigherToposTheory.CompactMetricTower.realize_of_one_step,
+    ``HigherToposTheory.CompactMetricTower.threads_universal,
+    ``HigherToposTheory.CompactMetricTower.compact_metric_dimension_presentation,
+    ``HigherToposTheory.CompactMetricTower.diagram,
+    ``HigherToposTheory.CompactMetricTower.cone,
+    ``HigherToposTheory.CompactMetricTower.isLimit,
+    ``HigherToposTheory.CompactMetricTower.compact_metric_isLimit]
