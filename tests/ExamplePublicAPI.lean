@@ -2821,3 +2821,20 @@ example : List Lean.Name := [
   ``HigherToposTheory.trivialKanFibrations_initialFiber_of_isCartesianFibration_of_kanComplex,
   ``HigherToposTheory.kanComplex_and_isWeaklyContractible_initialFiber_of_isRightFibration,
   ``HigherToposTheory.exists_isKappaFiltered_isCartesianFibration_initialFiber_not_kanComplex]
+-- EnrichedDiagramClassesComplete (HTT Definition A.3.3.1)
+example : List Lean.Name := [
+  ``EnrichedFunctorCategory.injectiveCofibrations_iff,
+  ``EnrichedFunctorCategory.projectiveFibrations_iff,
+  ``EnrichedFunctorCategory.diagramWeakEquivalences_iff,
+  ``EnrichedFunctorCategory.injectiveFibrations_iff,
+  ``EnrichedFunctorCategory.projectiveCofibrations_iff,
+  ``EnrichedFunctorCategory.injectiveTrivialCofibrations_eq,
+  ``EnrichedFunctorCategory.projectiveTrivialFibrations_eq,
+  ``EnrichedFunctorCategory.projectiveCofibrations_le_injectiveCofibrations,
+  ``EnrichedFunctorCategory.projectiveTrivialCofibrations_le_injectiveTrivialCofibrations,
+  ``EnrichedFunctorCategory.injectiveTrivialFibrations_le_projectiveTrivialFibrations,
+  ``EnrichedFunctorCategory.projectiveModel_classes_eq,
+  ``EnrichedFunctorCategory.injectiveModel_classes_eq,
+  ``EnrichedFunctorCategory.identity_quillenEquivalence_enrichedDiagramModels,
+  ``EnrichedFunctorCategory.exists_enrichedDiagramModelStructures_classes,
+  ``EnrichedFunctorCategory.exists_enrichedDiagramRestrictionQuillen_classes]
