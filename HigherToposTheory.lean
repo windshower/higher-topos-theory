@@ -650,6 +650,8 @@ public import HigherToposTheory.Chapter3.EnrichedModel.EnrichedLocalization
 public import HigherToposTheory.Chapter3.EnrichedModel.HomotopyCategoryFunctor
 public import HigherToposTheory.Chapter3.EnrichedModel.EnrichedLocalizationUniversal
 public import HigherToposTheory.Chapter3.EnrichedModel.CylinderLocalization
+public import HigherToposTheory.Chapter3.EnrichedModel.TrivialFibrationArrows
+public import HigherToposTheory.Chapter3.EnrichedModel.CylinderLocalizationEquivalence
 public import HigherToposTheory.Chapter3.EnrichedModel.KanEnrichedWeakEquivalence
 public import HigherToposTheory.Chapter3.EnrichedModel.LocalFibrations
 public import HigherToposTheory.Chapter3.EnrichedModel.KanLocalFibrations
