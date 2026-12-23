@@ -957,6 +957,13 @@ public import HigherToposTheory.Chapter5.LeftKanExtensionComparison
 public import HigherToposTheory.Chapter5.HomotopyReflection
 public import HigherToposTheory.Chapter5.GeneratedCocompletion
 public import HigherToposTheory.Chapter5.FullSubcategoryCocompletion
+public import HigherToposTheory.Chapter5.FreeCocompletionCriterion
+public import HigherToposTheory.Chapter5.ColimitClosure
+public import HigherToposTheory.Chapter5.ConeMorphisms
+public import HigherToposTheory.Chapter5.CylinderUniverseLift
+public import HigherToposTheory.Chapter5.ReflectorUnitEdges
+public import HigherToposTheory.Chapter5.StronglySaturatedUniverseLift
+public import HigherToposTheory.Chapter5.FreeCocompletionExistence
 public import HigherToposTheory.Chapter5.SiftedCocompletion
 public import HigherToposTheory.Chapter5.SiftedColimitCriterion
 public import HigherToposTheory.Chapter5.FiniteCoproductCocompletion
