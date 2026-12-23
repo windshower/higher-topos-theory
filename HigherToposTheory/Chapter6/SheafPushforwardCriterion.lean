@@ -21,6 +21,7 @@ import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 import HigherToposTheory.Chapter7.InfinityToposConnectiveTruncatedFactorization
 import LeanFormalizations.Quasicategories.ArrowHomotopyFull
 import LeanFormalizations.Quasicategories.HomotopyCategoryEdges
+import all HigherToposTheory.Chapter6.GrothendieckTopologies
 import all HigherToposTheory.Chapter6.InitialSheaves
 import all HigherToposTheory.Chapter6.GeneratedSieveImage
 import all HigherToposTheory.Chapter6.VanishingHomotopyTruncatedMaps
