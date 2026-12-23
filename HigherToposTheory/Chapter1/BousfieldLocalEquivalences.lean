@@ -53,6 +53,15 @@ private theorem mono_whiskerLeft (K : SSet.{s}) {U V : SSet.{s}} (k : U ⟶ V) [
     · apply (cancel_mono k).1
       simpa using congrArg (· ≫ CartesianMonoidalCategory.snd _ _) h
 
+/-- Enriched composition is balanced: a map `f` between the middle objects may be moved
+from the first factor to the second. This is `EnrichedFunctorCategory.eComp_middle` for
+simplicial categories. -/
+@[reassoc]
+theorem eHomWhiskerLeft_whiskerRight_eComp {X Y Y' Z : C} (f : Y ⟶ Y') :
+    eHomWhiskerLeft SSet.{s} X f ▷ _ ≫ eComp SSet.{s} X Y' Z =
+      _ ◁ eHomWhiskerRight SSet.{s} f Z ≫ eComp SSet.{s} X Y Z :=
+  EnrichedFunctorCategory.eComp_middle f
+
 private theorem uncurried_naturality {A B P Q : C} {K : SSet.{s}} (i : A ⟶ B) (f : P ⟶ Q) (X : C)
     (a : K ⟶ (A ⟶[SSet.{s}] P)) (b : K ⟶ (B ⟶[SSet.{s}] Q))
     (h : a ≫ eHomWhiskerLeft SSet.{s} A f = b ≫ eHomWhiskerRight SSet.{s} i Q) :
