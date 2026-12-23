@@ -112,14 +112,14 @@ theorem exists_smallSpaceFactorization_of_essentiallySmall {A : SSet.{u + 1}}
 
 /-! ### Left cones under universe lift and limit preservation by `spacesValueUniverseLift` -/
 
-private def uliftLeftConeIso (K : SSet.{u + 1}) :
+private def spacesUliftLeftConeIso (K : SSet.{u + 1}) :
     U.{u}.obj (simplicialLeftCone K) ≅ simplicialLeftCone (U.{u}.obj K) :=
   uliftJoinIso.{u + 1, u + 2} Δ[0] K ≪≫
     simplicialJoinBifunctor.mapIso ((uliftStdIso.{u + 1, u + 2} ⦋0⦌).prod (Iso.refl (U.{u}.obj K)))
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem uliftLeftConeIso_inr (K : SSet.{u + 1}) :
-    U.{u}.map (simplicialLeftConeDiagram.app K) ≫ (uliftLeftConeIso K).hom =
+private theorem spacesUliftLeftConeIso_inr (K : SSet.{u + 1}) :
+    U.{u}.map (simplicialLeftConeDiagram.app K) ≫ (spacesUliftLeftConeIso K).hom =
       simplicialLeftConeDiagram.app (U.{u}.obj K) := by
   have h := uliftJoinIso_inr.{u + 1, u + 2} (Δ[0] : SSet.{u + 1}) K
   change (SSet.uliftFunctor.{u + 2, u + 1}.map (LeanFormalizations.Quasicategories.simplicialJoinInr Δ[0] K) ≫
@@ -134,13 +134,13 @@ private theorem uliftLeftConeIso_inr (K : SSet.{u + 1}) :
 def liftLeftCone {K B : SSet.{u + 1}} (q : simplicialLeftCone K ⟶ B) :
     simplicialLeftCone ((SSet.uliftFunctor.{u + 2, u + 1}).obj K) ⟶
       (SSet.uliftFunctor.{u + 2, u + 1}).obj B :=
-  (uliftLeftConeIso K).inv ≫ (SSet.uliftFunctor.{u + 2, u + 1}).map q
+  (spacesUliftLeftConeIso K).inv ≫ (SSet.uliftFunctor.{u + 2, u + 1}).map q
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem liftLeftCone_diagram {K B : SSet.{u + 1}} (q : simplicialLeftCone K ⟶ B) :
     simplicialLeftConeDiagram.app (U.{u}.obj K) ≫ liftLeftCone q =
       U.{u}.map (simplicialLeftConeDiagram.app K ≫ q) := by
-  rw [liftLeftCone, ← uliftLeftConeIso_inr, Category.assoc, Iso.hom_inv_id_assoc,
+  rw [liftLeftCone, ← spacesUliftLeftConeIso_inr, Category.assoc, Iso.hom_inv_id_assoc,
     CategoryTheory.Functor.map_comp]
 
 private def uliftOpIso (X : SSet.{u + 1}) : U.{u}.obj X.op ≅ (U.{u}.obj X).op :=
@@ -266,23 +266,23 @@ theorem isLimitDiagram_liftLeftCone_iff {K B : SSet.{u + 1}} (q : simplicialLeft
     ← IndAmbient.isColimitDiagram_liftCone_iff.{u + 1, u + 2}]
   let α : simplicialRightCone (U.{u}.obj K).op ≅ simplicialRightCone (U.{u}.obj K.op) :=
     (simplicialLeftConeOpIso (U.{u}.obj K)).symm ≪≫
-      SSet.opFunctor.mapIso (uliftLeftConeIso K).symm ≪≫
+      SSet.opFunctor.mapIso (spacesUliftLeftConeIso K).symm ≪≫
       (uliftOpIso (simplicialLeftCone K)).symm ≪≫
       U.{u}.mapIso (simplicialLeftConeOpIso K) ≪≫
       uliftJoinStdIso.{u + 1, u + 2} K.op ⦋0⦌
   have hα : simplicialRightConeDiagram.app (U.{u}.obj K).op ≫ α.hom =
       (uliftOpIso K).inv ≫ simplicialRightConeDiagram.app (U.{u}.obj K.op) := by
-    have hinr : simplicialLeftConeDiagram.app (U.{u}.obj K) ≫ (uliftLeftConeIso K).inv =
+    have hinr : simplicialLeftConeDiagram.app (U.{u}.obj K) ≫ (spacesUliftLeftConeIso K).inv =
         U.{u}.map (simplicialLeftConeDiagram.app K) := by
       rw [Iso.comp_inv_eq]
-      exact (uliftLeftConeIso_inr K).symm
+      exact (spacesUliftLeftConeIso_inr K).symm
     have hnat : SSet.opFunctor.map (U.{u}.map (simplicialLeftConeDiagram.app K)) ≫
         (uliftOpIso (simplicialLeftCone K)).inv =
         (uliftOpIso K).inv ≫ U.{u}.map (SSet.opFunctor.map (simplicialLeftConeDiagram.app K)) := by
       rw [Iso.comp_inv_eq, Category.assoc, uliftOpIso_naturality, Iso.inv_hom_id_assoc]
     have hstep1 : simplicialRightConeDiagram.app (U.{u}.obj K).op ≫
         (simplicialLeftConeOpIso (U.{u}.obj K)).inv ≫
-        SSet.opFunctor.map (uliftLeftConeIso K).inv ≫
+        SSet.opFunctor.map (spacesUliftLeftConeIso K).inv ≫
         (uliftOpIso (simplicialLeftCone K)).inv =
         (uliftOpIso K).inv ≫ U.{u}.map (SSet.opFunctor.map (simplicialLeftConeDiagram.app K)) := by
       rw [← Category.assoc, simplicialLeftConeOpIso_inv_diagram, ← Category.assoc,
@@ -298,13 +298,13 @@ theorem isLimitDiagram_liftLeftCone_iff {K B : SSet.{u + 1}} (q : simplicialLeft
     simp only [Iso.trans_hom, Iso.symm_hom, CategoryTheory.Functor.mapIso_hom]
     calc simplicialRightConeDiagram.app (U.{u}.obj K).op ≫
           (simplicialLeftConeOpIso (U.{u}.obj K)).inv ≫
-          SSet.opFunctor.map (uliftLeftConeIso K).inv ≫
+          SSet.opFunctor.map (spacesUliftLeftConeIso K).inv ≫
           (uliftOpIso (simplicialLeftCone K)).inv ≫
           U.{u}.map (simplicialLeftConeOpIso K).hom ≫
           (uliftJoinStdIso.{u + 1, u + 2} K.op ⦋0⦌).hom
         = (simplicialRightConeDiagram.app (U.{u}.obj K).op ≫
             (simplicialLeftConeOpIso (U.{u}.obj K)).inv ≫
-            SSet.opFunctor.map (uliftLeftConeIso K).inv ≫
+            SSet.opFunctor.map (spacesUliftLeftConeIso K).inv ≫
             (uliftOpIso (simplicialLeftCone K)).inv) ≫
             U.{u}.map (simplicialLeftConeOpIso K).hom ≫
             (uliftJoinStdIso.{u + 1, u + 2} K.op ⦋0⦌).hom := by simp only [Category.assoc]
@@ -321,7 +321,7 @@ theorem isLimitDiagram_liftLeftCone_iff {K B : SSet.{u + 1}} (q : simplicialLeft
       (uliftOpIso B).hom = oppositeLimitConeDiagram (liftLeftCone q) := by
     have h1 : α.hom ≫ (uliftJoinStdIso.{u + 1, u + 2} K.op ⦋0⦌).inv =
         (simplicialLeftConeOpIso (U.{u}.obj K)).inv ≫
-          SSet.opFunctor.map (uliftLeftConeIso K).inv ≫
+          SSet.opFunctor.map (spacesUliftLeftConeIso K).inv ≫
           (uliftOpIso (simplicialLeftCone K)).inv ≫
           U.{u}.map (simplicialLeftConeOpIso K).hom := by
       dsimp only [α]
@@ -333,7 +333,7 @@ theorem isLimitDiagram_liftLeftCone_iff {K B : SSet.{u + 1}} (q : simplicialLeft
           unfold IndAmbient.liftCone
           simp only [Category.assoc]
       _ = (simplicialLeftConeOpIso (U.{u}.obj K)).inv ≫
-            SSet.opFunctor.map (uliftLeftConeIso K).inv ≫
+            SSet.opFunctor.map (spacesUliftLeftConeIso K).inv ≫
             (uliftOpIso (simplicialLeftCone K)).inv ≫
             (U.{u}.map (simplicialLeftConeOpIso K).hom ≫
               U.{u}.map ((simplicialLeftConeOpIso K).inv ≫ SSet.opFunctor.map q)) ≫
@@ -341,12 +341,12 @@ theorem isLimitDiagram_liftLeftCone_iff {K B : SSet.{u + 1}} (q : simplicialLeft
           rw [h1, oppositeLimitConeDiagram]
           simp only [Category.assoc]
       _ = (simplicialLeftConeOpIso (U.{u}.obj K)).inv ≫
-            SSet.opFunctor.map (uliftLeftConeIso K).inv ≫
+            SSet.opFunctor.map (spacesUliftLeftConeIso K).inv ≫
             (uliftOpIso (simplicialLeftCone K)).inv ≫
             (U.{u}.map (SSet.opFunctor.map q) ≫ (uliftOpIso B).hom) := by
           rw [← U.{u}.map_comp, Iso.hom_inv_id_assoc]
       _ = (simplicialLeftConeOpIso (U.{u}.obj K)).inv ≫
-            SSet.opFunctor.map (uliftLeftConeIso K).inv ≫
+            SSet.opFunctor.map (spacesUliftLeftConeIso K).inv ≫
             SSet.opFunctor.map (U.{u}.map q) := by
           rw [uliftOpIso_naturality, Iso.inv_hom_id_assoc]
       _ = oppositeLimitConeDiagram (liftLeftCone q) := by
@@ -701,11 +701,11 @@ theorem isLimitDiagram_spacesValueUniverseLift_iff {K : SSet.{u + 1}}
             _ = aIso.inv ≫ (r₂ ≫ bIso.hom) ≫ bIso.inv := by rw [w]
             _ = aIso.inv ≫ r₂ := by simp) h
   have h34 : HasSimplicialHomotopyInverse r₃ ↔ HasSimplicialHomotopyInverse r₄ := by
-    let e := uliftLeftConeIso K
+    let e := spacesUliftLeftConeIso K
     have hl : e.inv ≫ U.{u}.map q ≫ spacesValueUniverseLift.{u} =
         liftLeftCone q ≫ spacesValueUniverseLift.{u} := by
-      change (uliftLeftConeIso K).inv ≫ U.{u}.map q ≫ spacesValueUniverseLift.{u} =
-        ((uliftLeftConeIso K).inv ≫ U.{u}.map q) ≫ spacesValueUniverseLift.{u}
+      change (spacesUliftLeftConeIso K).inv ≫ U.{u}.map q ≫ spacesValueUniverseLift.{u} =
+        ((spacesUliftLeftConeIso K).inv ≫ U.{u}.map q) ≫ spacesValueUniverseLift.{u}
       rw [Category.assoc]
     let aIso : sectionSpace pointedSpacesProjection.{u + 1} (U.{u}.map q ≫ spacesValueUniverseLift.{u}) ≅
         sectionSpace pointedSpacesProjection.{u + 1}
@@ -728,7 +728,7 @@ theorem isLimitDiagram_spacesValueUniverseLift_iff {K : SSet.{u + 1}}
       have hcomm : simplicialLeftConeDiagram.app (U.{u}.obj K) ≫ e.inv =
           U.{u}.map (simplicialLeftConeDiagram.app K) := by
         rw [Iso.comp_inv_eq]
-        exact (uliftLeftConeIso_inr K).symm
+        exact (spacesUliftLeftConeIso_inr K).symm
       have hlhs : (sectionSpaceHomEquiv pointedSpacesProjection.{u + 1} _ _ (r₃ ≫ bIso.hom)).val =
           (U.{u}.map (simplicialLeftConeDiagram.app K) ▷ _) ≫
             (sectionSpaceHomEquiv pointedSpacesProjection.{u + 1} _ _ (𝟙 _)).val := by
@@ -775,7 +775,7 @@ theorem preservesSmallLimits_spacesValueUniverseLift :
     (isLimitDiagram_restrict_iff_of_op_cofinal
       (isCofinal_of_isIso (SSet.opFunctor.map e.hom)) q).1 hq
   let q₀ : simplicialLeftCone K₀ ⟶ spaces.{u} :=
-    fullyFaithfulSSetULift.preimage ((uliftLeftConeIso K₀).hom ≫ q')
+    fullyFaithfulSSetULift.preimage ((spacesUliftLeftConeIso K₀).hom ≫ q')
   have hq₀ : liftLeftCone q₀ = q' := by
     rw [liftLeftCone, fullyFaithfulSSetULift.map_preimage, Iso.inv_hom_id_assoc]
   have hq₀Lim : IsLimitDiagram q₀ := (isLimitDiagram_liftLeftCone_iff q₀).1 (hq₀.symm ▸ hq')
