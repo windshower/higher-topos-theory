@@ -767,6 +767,7 @@ public import HigherToposTheory.Chapter2.NCategoryTruncation
 public import HigherToposTheory.Chapter2.KanTruncationCharacterization
 public import HigherToposTheory.Chapter4.QuillenTheoremA
 public import HigherToposTheory.Chapter4.Idempotents
+public import HigherToposTheory.Chapter4.FiniteFreeDiskReplacement
 public import HigherToposTheory.Chapter1.IdempotentChainDescent
 public import HigherToposTheory.Chapter1.CellTreeIdempotentDescent
 public import HigherToposTheory.Chapter4.IntervalIdempotentObstruction

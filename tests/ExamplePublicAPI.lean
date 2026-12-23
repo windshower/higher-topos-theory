@@ -4078,3 +4078,8 @@ example : List Lean.Name :=
     ``HigherToposTheory.HomotopyVsCohomologicalDim.hasHomotopyDimensionLE_of_hasTruncatedConnectiveGlobalSections,
     ``HigherToposTheory.HomotopyVsCohomologicalDim.hasHomotopyDimensionLE_iff_hasTruncatedConnectiveGlobalSections_of_finite,
     ``HigherToposTheory.HomotopyVsCohomologicalDim.hasHomotopyDimensionLE_iff_hasEilenbergMacLaneCohomologicalDimLE]
+-- FiniteFreeDiskReplacement
+open HigherToposTheory.FreeDiskReplacement in
+example : List Lean.Name :=
+  [``nonempty_stab_of_isStablyFree, ``freeComplex, ``inclusion_projection, ``diskHomotopy,
+    ``homotopyEquiv, ``exists_bounded_free_replacement]
