@@ -580,6 +580,7 @@ public import HigherToposTheory.Chapter3.UniversalRightFibrationAmbient
 public import HigherToposTheory.Chapter3.SmallUniversalCartesianPullback
 public import HigherToposTheory.Chapter3.CatInfinity
 public import HigherToposTheory.Chapter3.CatInfinityTriangles
+public import HigherToposTheory.Chapter3.CatInfinityOpposite
 public import HigherToposTheory.Chapter3.NaturallyMarkedTotalNonfibrancy
 public import HigherToposTheory.Chapter3.UniversalRightFibrationRepresentability
 public import HigherToposTheory.Chapter3.SmallLeftFibrationClassification
@@ -1946,6 +1947,7 @@ public import HigherToposTheory.Chapter5.PresheafRestrictionKanExtension
 public import HigherToposTheory.Chapter6.EfficientGroupoidRelations
 public import HigherToposTheory.Chapter6.OrdinaryEfficientGroupoids
 public import HigherToposTheory.Chapter5.LocalObjectsAndEquivalences
+public import HigherToposTheory.Chapter6.ElementaryToposCartesianClosed
 public import HigherToposTheory.Chapter5.PresentableSubcategories
 public import HigherToposTheory.Chapter7.SheafLimitEquivalence
 public import HigherToposTheory.Chapter5.AccessibleFunctorCategories
@@ -2073,3 +2075,5 @@ public import HigherToposTheory.Chapter7.LowDegreeNonabelianCohomologyDim
 public import HigherToposTheory.Chapter7.CohomologyProductFunctoriality
 public import HigherToposTheory.Chapter5.PresheafPresentabilityUniversal
 public import HigherToposTheory.Chapter5.ColimitPreservingSubcategoryCriteria
+public import HigherToposTheory.Chapter5.CatInfinityEdgeFunctors
+public import HigherToposTheory.Chapter5.PresentableFibrationClassifiers

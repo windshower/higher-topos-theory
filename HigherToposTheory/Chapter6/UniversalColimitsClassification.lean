@@ -590,27 +590,31 @@ theorem ClassifiesCartesianFibration.isPresentable_fiber_iff
 
 set_option maxHeartbeats 600000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- For any Cartesian fibration `p : E ⟶ S` classified by `χ`, an associated pullback functor
-`g : E_{e(1)} ⟶ E_{e(0)}` along an edge `e : Δ[1] ⟶ S` preserves `u`-small colimits if and only
-if the functor `ambientOppositeEdgeFunctor (e' ≫ χ)` classified by `χ` along `e'` preserves
-`u`-small colimits. -/
-theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
-    {E S : SSet.{max u v}} {p : E ⟶ S}
-    {χ : (SSet.uliftFunctor.{max u v + 1, max u v}).obj S ⟶ ambientOppositeCatInfinity.{max u v}}
+/-- Let `χ` classify a Cartesian fibration `p : E ⟶ S`, and let `g` be a pullback functor of `p`
+along an edge `e` of `S`. Up to homotopy and categorical equivalences, the universe lift of `g` is
+the universe lift of the functor that `χ` assigns to `e`: both are equivalent to one functor `h`. -/
+theorem ClassifiesCartesianFibration.exists_edgePullback_cospan
+    {E S : SSet.{v}} {p : E ⟶ S}
+    {χ : (SSet.uliftFunctor.{v + 1, v}).obj S ⟶ ambientOppositeCatInfinity.{v}}
     (hχ : ClassifiesCartesianFibration p χ)
-    (e : (Δ[1] : SSet.{max u v}) ⟶ S)
+    (e : (Δ[1] : SSet.{v}) ⟶ S)
     (g : pullback p (edgeEndpointPoint e 1) ⟶ pullback p (edgeEndpointPoint e 0))
     (hg : (IntervalCorrespondence.ofEdge p e).IsAssociatedRight g) :
-    let e' : (Δ[1] : SSet.{max u v + 1}) ⟶ (SSet.uliftFunctor.{max u v + 1, max u v}).obj S :=
-      (uliftStdIso.{max u v, max u v + 1} ⦋1⦌).inv ≫ (SSet.uliftFunctor.{max u v + 1, max u v}).map e
-    PresheafAmbient.PreservesSmallColimits.{u, max u v} g ↔
-      PresheafAmbient.PreservesSmallColimits.{u, max u v} (ambientOppositeEdgeFunctor (e' ≫ χ)) := by
-  intro e'
-  let L := SSet.uliftFunctor.{max u v + 1, max u v}
-  let qAmb := ambientUniversalProjection.{max u v}.hom
+    let L := SSet.uliftFunctor.{v + 1, v}
+    let F := ambientOppositeEdgeFunctor (((uliftStdIso.{v, v + 1} ⦋1⦌).inv ≫ L.map e) ≫ χ)
+    ∃ (A₁ A₀ : SSet.{v + 1}) (_ : A₁.Quasicategory) (_ : A₀.Quasicategory) (h : A₁ ⟶ A₀)
+      (a₁ : L.obj (pullback p (edgeEndpointPoint e 1)) ⟶ A₁)
+      (a₀ : L.obj (pullback p (edgeEndpointPoint e 0)) ⟶ A₀)
+      (b₁ : L.obj _ ⟶ A₁) (b₀ : L.obj _ ⟶ A₀),
+      SSet.categoricalEquivalences a₁ ∧ SSet.categoricalEquivalences a₀ ∧
+      SSet.categoricalEquivalences b₁ ∧ SSet.categoricalEquivalences b₀ ∧
+      AreHomotopic (a₁ ≫ h) (L.map g ≫ a₀) ∧ AreHomotopic (b₁ ≫ h) (L.map F ≫ b₀) := by
+  intro L
+  let e' : (Δ[1] : SSet.{v + 1}) ⟶ L.obj S := (uliftStdIso.{v, v + 1} ⦋1⦌).inv ≫ L.map e
+  let qAmb := ambientUniversalProjection.{v}.hom
   obtain ⟨hp, f, hw, hfCart, hfCat⟩ := hχ
   have hpL : IsCartesianFibration (L.map p) := isCartesianFibration_uliftFunctor_map hp
-  have hqAmb : IsCartesianFibration qAmb := isCartesianFibration_ambientUniversalProjection.{max u v}
+  have hqAmb : IsCartesianFibration qAmb := isCartesianFibration_ambientUniversalProjection.{v}
   have hqPb : IsCartesianFibration (pullback.snd qAmb χ) :=
     isCartesianFibration_of_isPullback (IsPullback.of_hasPullback qAmb χ) hqAmb
   have hqEdge : IsCartesianFibration (pullback.snd qAmb (e' ≫ χ)) :=
@@ -649,11 +653,6 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
     (IntervalCorrespondence.ofEdge qAmb (e' ≫ χ)).exists_isAssociatedRight hqEdge
   obtain ⟨u₁, u₀, hu₁, hu₀, hHomUniv⟩ :=
     ambientUniversalEdgePullback_areHomotopic (e' ≫ χ) gUniv hgUniv
-  have hUnivIff :
-      PresheafAmbient.PreservesSmallColimits.{u, max u v} (ambientOppositeEdgeFunctor (e' ≫ χ)) ↔
-        PresheafAmbient.PreservesSmallColimits.{u, max u v + 1} gUniv :=
-    (preservesSmallColimits_ulift_iff.{u, v} (ambientOppositeEdgeFunctor (e' ≫ χ))).symm.trans
-      (preservesSmallColimits_iff_of_homotopic_equivalences hu₁ hu₀ hHomUniv)
   -- Step 2: lift `g` to `g'` for `L.map p` along `e'`.
   let φ (i : Fin 2) : L.obj (pullback p (edgeEndpointPoint e i)) ≅
       pullback (L.map p) (edgeEndpointPoint e' i) :=
@@ -664,18 +663,9 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
     (φ 1).inv ≫ L.map g ≫ (φ 0).hom
   have hg' : (IntervalCorrespondence.ofEdge (L.map p) e').IsAssociatedRight g' :=
     ulift_isAssociatedRight e g hg
-  have hLiftIff :
-      PresheafAmbient.PreservesSmallColimits.{u, max u v} g ↔
-        PresheafAmbient.PreservesSmallColimits.{u, max u v + 1} g' := by
-    refine (preservesSmallColimits_ulift_iff.{u, v} g).symm.trans ?_
-    refine preservesSmallColimits_iff_of_homotopic_equivalences
-      (SSet.categoricalEquivalences.of_isIso (φ 1).hom)
-      (SSet.categoricalEquivalences.of_isIso (φ 0).hom) ?_
-    have hEq : (φ 1).hom ≫ g' = L.map g ≫ (φ 0).hom := by
-      dsimp only [g']
-      simp only [Iso.hom_inv_id_assoc]
-    rw [hEq]
-    exact AreHomotopic.refl _
+  have hEq : (φ 1).hom ≫ g' = L.map g ≫ (φ 0).hom := by
+    dsimp only [g']
+    simp only [Iso.hom_inv_id_assoc]
   -- Step 3: push the Cartesian cylinder of `g'` through `f` to `pullback qAmb (e' ≫ χ)` and compare
   -- with `gUniv` via `areHomotopic_of_cartesian_cylinders`.
   let pasteEdge :
@@ -713,7 +703,7 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
         (IsPullback.of_hasPullback qAmb χ).flip).flip.isoPullback).hom ≫
       eqToHom (congrArg (fun t ↦ pullback qAmb t) (hPtComp i))
   have hfFib_cat (i : Fin 2) : SSet.categoricalEquivalences (fFib i) := by
-    have hAll : ∀ t : (Δ[0] : SSet.{max u v + 1}) ⟶ L.obj S,
+    have hAll : ∀ t : (Δ[0] : SSet.{v + 1}) ⟶ L.obj S,
         SimplicialMap.IsCategoricalEquivalence (baseChangeMap hw t) :=
       ((cartesianFibrationEquivalence_tfae hpL hqPb f hw hfCart).out 1 2).1 hfCat
     exact SSet.categoricalEquivalences.comp_mem _ _
@@ -737,7 +727,7 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
         exact (Category.assoc e0.inv _ _).trans
           ((congrArg (e0.inv ≫ ·) (SimplicialCorrespondence.edgeEndpointFiberIso_hom_fst qAmb (e' ≫ χ) 0).symm).trans
             (e0.inv_hom_id_assoc _))
-      have hEq : ∀ {t₁ t₂ : (Δ[0] : SSet.{max u v + 1}) ⟶ ambientOppositeCatInfinity.{max u v}}
+      have hEq : ∀ {t₁ t₂ : (Δ[0] : SSet.{v + 1}) ⟶ ambientOppositeCatInfinity.{v}}
           (h : t₁ = t₂),
           eqToHom (congrArg (fun t ↦ pullback qAmb t) h) ≫ pullback.fst qAmb t₂ =
             pullback.fst qAmb t₁ := by
@@ -803,7 +793,7 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
         exact (Category.assoc e1.inv _ _).trans
           ((congrArg (e1.inv ≫ ·) (SimplicialCorrespondence.edgeEndpointFiberIso_hom_fst qAmb (e' ≫ χ) 1).symm).trans
             (e1.inv_hom_id_assoc _))
-      have hEq : ∀ {t₁ t₂ : (Δ[0] : SSet.{max u v + 1}) ⟶ ambientOppositeCatInfinity.{max u v}}
+      have hEq : ∀ {t₁ t₂ : (Δ[0] : SSet.{v + 1}) ⟶ ambientOppositeCatInfinity.{v}}
           (h : t₁ = t₂),
           eqToHom (congrArg (fun t ↦ pullback qAmb t) h) ≫ pullback.fst qAmb t₂ =
             pullback.fst qAmb t₁ := by
@@ -855,22 +845,22 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
             ((congrArg (fFib 1 ≫ ·) hR.symm).trans (Category.assoc _ _ _).symm))))
   obtain ⟨G', hG'⟩ := hg'
   obtain ⟨GU, hGU⟩ := hgUniv
-  let G'hom : pullback (L.map p) (edgeEndpointPoint e' 1) ⊗ (Δ[1] : SSet.{max u v + 1}) ⟶
+  let G'hom : pullback (L.map p) (edgeEndpointPoint e' 1) ⊗ (Δ[1] : SSet.{v + 1}) ⟶
       pullback (L.map p) e' := G'.hom
-  let GUhom : pullback qAmb (edgeEndpointPoint (e' ≫ χ) 1) ⊗ (Δ[1] : SSet.{max u v + 1}) ⟶
+  let GUhom : pullback qAmb (edgeEndpointPoint (e' ≫ χ) 1) ⊗ (Δ[1] : SSet.{v + 1}) ⟶
       pullback qAmb (e' ≫ χ) := GU.hom
-  let H₁ : pullback (L.map p) (edgeEndpointPoint e' 1) ⊗ (Δ[1] : SSet.{max u v + 1}) ⟶
+  let H₁ : pullback (L.map p) (edgeEndpointPoint e' 1) ⊗ (Δ[1] : SSet.{v + 1}) ⟶
       pullback qAmb (e' ≫ χ) :=
     G'hom ≫ fEdge
-  let H₂ : pullback (L.map p) (edgeEndpointPoint e' 1) ⊗ (Δ[1] : SSet.{max u v + 1}) ⟶
+  let H₂ : pullback (L.map p) (edgeEndpointPoint e' 1) ⊗ (Δ[1] : SSet.{v + 1}) ⟶
       pullback qAmb (e' ≫ χ) :=
-    (fFib 1 ▷ (Δ[1] : SSet.{max u v + 1})) ≫ GUhom
+    (fFib 1 ▷ (Δ[1] : SSet.{v + 1})) ≫ GUhom
   have hOver₁ : H₁ ≫ pullback.snd qAmb (e' ≫ χ) = snd _ Δ[1] := by
     dsimp only [H₁]; rw [Category.assoc, hfEdge_snd]; exact G'.over
   have hOver₂ : H₂ ≫ pullback.snd qAmb (e' ≫ χ) = snd _ Δ[1] := by
     dsimp only [H₂]
     exact (Category.assoc _ _ _).trans
-      ((congrArg ((fFib 1 ▷ (Δ[1] : SSet.{max u v + 1})) ≫ ·) GU.over).trans (whiskerRight_snd _ _))
+      ((congrArg ((fFib 1 ▷ (Δ[1] : SSet.{v + 1})) ≫ ·) GU.over).trans (whiskerRight_snd _ _))
   have hTgt : IntervalCorrespondence.intervalFace _ 1 ≫ H₁ =
       IntervalCorrespondence.intervalFace _ 1 ≫ H₂ := by
     dsimp only [H₁, H₂]
@@ -878,11 +868,11 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
         (IntervalCorrespondence.ofEdge (L.map p) e').targetInclusion ≫ fEdge := by
       rw [← Category.assoc]
       exact congrArg (· ≫ fEdge) G'.atTarget
-    have hFace : IntervalCorrespondence.intervalFace _ 1 ≫ (fFib 1 ▷ (Δ[1] : SSet.{max u v + 1})) =
+    have hFace : IntervalCorrespondence.intervalFace _ 1 ≫ (fFib 1 ▷ (Δ[1] : SSet.{v + 1})) =
         fFib 1 ≫ IntervalCorrespondence.intervalFace _ 1 := by
       apply CartesianMonoidalCategory.hom_ext <;> simp [SSet.comp_const]
     have hR : IntervalCorrespondence.intervalFace _ 1 ≫
-        (fFib 1 ▷ (Δ[1] : SSet.{max u v + 1})) ≫ GUhom =
+        (fFib 1 ▷ (Δ[1] : SSet.{v + 1})) ≫ GUhom =
         fFib 1 ≫ (IntervalCorrespondence.ofEdge qAmb (e' ≫ χ)).targetInclusion :=
       (Category.assoc _ _ _).symm.trans
         ((congrArg (· ≫ GUhom) hFace).trans
@@ -919,7 +909,7 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
   have hCart₂ (x : (pullback (L.map p) (edgeEndpointPoint e' 1)) _⦋0⦌) :
       IsCartesianEdge (pullback.snd qAmb (e' ≫ χ)) (IntervalCorrespondence.intervalEdge x ≫ H₂) := by
     dsimp only [H₂]
-    have hEdge : IntervalCorrespondence.intervalEdge x ≫ (fFib 1 ▷ (Δ[1] : SSet.{max u v + 1})) =
+    have hEdge : IntervalCorrespondence.intervalEdge x ≫ (fFib 1 ▷ (Δ[1] : SSet.{v + 1})) =
         IntervalCorrespondence.intervalEdge ((fFib 1).app (op ⦋0⦌) x) := by
       apply CartesianMonoidalCategory.hom_ext <;> simp [SSet.const_comp]
     rw [← Category.assoc, hEdge]
@@ -953,7 +943,7 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
     have hFace0 : IntervalCorrespondence.intervalFace _ 0 ≫ H₂ =
         fFib 1 ≫ gUniv ≫ (IntervalCorrespondence.ofEdge qAmb (e' ≫ χ)).sourceInclusion := by
       dsimp only [H₂]
-      have hFace : IntervalCorrespondence.intervalFace _ 0 ≫ (fFib 1 ▷ (Δ[1] : SSet.{max u v + 1})) =
+      have hFace : IntervalCorrespondence.intervalFace _ 0 ≫ (fFib 1 ▷ (Δ[1] : SSet.{v + 1})) =
           fFib 1 ≫ IntervalCorrespondence.intervalFace _ 0 := by
         apply CartesianMonoidalCategory.hom_ext <;> simp [SSet.comp_const]
       exact (Category.assoc _ _ _).symm.trans
@@ -974,11 +964,48 @@ theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
   have hHomG' : AreHomotopic (fFib 1 ≫ gUniv) (g' ≫ fFib 0) := by
     rw [← hEq1, ← hEq2]
     exact (hHomFib.comp_right e0.hom).symm
-  have hMidIff :
-      PresheafAmbient.PreservesSmallColimits.{u, max u v + 1} g' ↔
-        PresheafAmbient.PreservesSmallColimits.{u, max u v + 1} gUniv :=
-    preservesSmallColimits_iff_of_homotopic_equivalences (hfFib_cat 1) (hfFib_cat 0) hHomG'
-  exact hLiftIff.trans (hMidIff.trans hUnivIff.symm)
+  refine ⟨_, _, inferInstance, inferInstance, gUniv, (φ 1).hom ≫ fFib 1, (φ 0).hom ≫ fFib 0, u₁, u₀,
+    SSet.categoricalEquivalences.comp_mem _ _ (SSet.categoricalEquivalences.of_isIso _)
+      (hfFib_cat 1),
+    SSet.categoricalEquivalences.comp_mem _ _ (SSet.categoricalEquivalences.of_isIso _)
+      (hfFib_cat 0), hu₁, hu₀, ?_, hHomUniv⟩
+  have hSquare : (φ 1).hom ≫ g' ≫ fFib 0 = L.map g ≫ (φ 0).hom ≫ fFib 0 :=
+    (Category.assoc _ _ _).symm.trans
+      ((congrArg (· ≫ fFib 0) hEq).trans (Category.assoc _ _ _))
+  have hHom := hHomG'.comp_left (φ 1).hom
+  rw [hSquare] at hHom
+  exact hHom
+
+/-- For any Cartesian fibration `p : E ⟶ S` classified by `χ`, an associated pullback functor
+`g : E_{e(1)} ⟶ E_{e(0)}` along an edge `e : Δ[1] ⟶ S` preserves `u`-small colimits if and only
+if the functor `ambientOppositeEdgeFunctor (e' ≫ χ)` classified by `χ` along `e'` preserves
+`u`-small colimits. -/
+theorem ClassifiesCartesianFibration.edgePullback_preservesSmallColimits_iff
+    {E S : SSet.{max u v}} {p : E ⟶ S}
+    {χ : (SSet.uliftFunctor.{max u v + 1, max u v}).obj S ⟶ ambientOppositeCatInfinity.{max u v}}
+    (hχ : ClassifiesCartesianFibration p χ)
+    (e : (Δ[1] : SSet.{max u v}) ⟶ S)
+    (g : pullback p (edgeEndpointPoint e 1) ⟶ pullback p (edgeEndpointPoint e 0))
+    (hg : (IntervalCorrespondence.ofEdge p e).IsAssociatedRight g) :
+    let e' : (Δ[1] : SSet.{max u v + 1}) ⟶ (SSet.uliftFunctor.{max u v + 1, max u v}).obj S :=
+      (uliftStdIso.{max u v, max u v + 1} ⦋1⦌).inv ≫ (SSet.uliftFunctor.{max u v + 1, max u v}).map e
+    PresheafAmbient.PreservesSmallColimits.{u, max u v} g ↔
+      PresheafAmbient.PreservesSmallColimits.{u, max u v} (ambientOppositeEdgeFunctor (e' ≫ χ)) := by
+  intro e'
+  have : InnerFibration p := hχ.1.innerFibration
+  have (t : (Δ[0] : SSet.{max u v}) ⟶ S) : (pullback p t).Quasicategory :=
+    SSet.quasicategory_of_innerFibration (pullback.snd p t)
+  have := (ambientOppositeEdgeSource (e' ≫ χ)).2
+  have := (ambientOppositeEdgeTarget (e' ≫ χ)).2
+  have (C : SSet.{max u v}) [C.Quasicategory] :
+      ((SSet.uliftFunctor.{max u v + 1, max u v}).obj C).Quasicategory :=
+    (quasicategory_ulift_iff C).2 inferInstance
+  obtain ⟨A₁, A₀, _, _, h, a₁, a₀, b₁, b₀, ha₁, ha₀, hb₁, hb₀, ha, hb⟩ :=
+    hχ.exists_edgePullback_cospan e g hg
+  exact (preservesSmallColimits_ulift_iff.{u, v} g).symm.trans
+    ((preservesSmallColimits_iff_of_homotopic_equivalences ha₁ ha₀ ha).trans
+      ((preservesSmallColimits_iff_of_homotopic_equivalences hb₁ hb₀ hb).symm.trans
+        (preservesSmallColimits_ulift_iff.{u, v} (ambientOppositeEdgeFunctor (e' ≫ χ)))))
 
 /-! ### Section 3: HTT Definition 5.5.3.1 (`prLOp`, `largePrLOp`, and `FactorsThroughPrLOp`) -/
 
