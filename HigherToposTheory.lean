@@ -2070,3 +2070,4 @@ public import HigherToposTheory.Chapter6.ElementaryToposCartesianClosed
 public import HigherToposTheory.Chapter7.NormalizedRealCoarsening
 public import HigherToposTheory.Chapter7.ClassicalProperBaseChangeBridge
 public import HigherToposTheory.Chapter7.LowDegreeNonabelianCohomologyDim
+public import HigherToposTheory.Chapter7.CohomologyProductFunctoriality
