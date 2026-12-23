@@ -2213,3 +2213,4 @@ public import HigherToposTheory.Chapter7.RTopMappingSpaces
 public import HigherToposTheory.Chapter7.PresentableLeftExactFilteredColimits
 public import HigherToposTheory.Chapter6.InfinityToposGiraudAxioms
 public import HigherToposTheory.Chapter6.GiraudTheorem
+public import HigherToposTheory.Chapter6.GiraudTheoremCharacterizations
