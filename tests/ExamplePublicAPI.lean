@@ -1497,6 +1497,10 @@ example : List Lean.Name :=
   , ``HigherToposTheory.ToposSpaceTensoring.tensoringFunctor
   , ``HigherToposTheory.ToposSpaceTensoring.leftProjectionConeEdge
   , ``HigherToposTheory.ToposSpaceTensoring.rightProjectionConeEdge
+  , ``HigherToposTheory.ToposSpaceTensoring.δ_one_comp_leftProjectionConeEdge
+  , ``HigherToposTheory.ToposSpaceTensoring.δ_zero_comp_leftProjectionConeEdge
+  , ``HigherToposTheory.ToposSpaceTensoring.δ_one_comp_rightProjectionConeEdge
+  , ``HigherToposTheory.ToposSpaceTensoring.δ_zero_comp_rightProjectionConeEdge
   , ``HigherToposTheory.ToposSpaceTensoring.leftProjectionNatTrans
   , ``HigherToposTheory.ToposSpaceTensoring.rightProjectionNatTrans
   , ``HigherToposTheory.ToposSpaceTensoring.leftProjectionArrow

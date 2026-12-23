@@ -12,13 +12,16 @@ public import HigherToposTheory.Chapter6.SmallUniversalColimits
 import HigherToposTheory.Chapter2.OvercategoryChange
 import HigherToposTheory.Chapter4.CoproductColimits
 import HigherToposTheory.Chapter4.OppositeLimitDiagrams
+import all HigherToposTheory.Chapter4.PushoutPasting
 import HigherToposTheory.Chapter5.AdjointColimitPreservation
 import HigherToposTheory.Chapter5.CompactArrowObjects
 import HigherToposTheory.Chapter5.PresheafLimitsColimits
+import all HigherToposTheory.Chapter5.PrintedYonedaLimits
+import all HigherToposTheory.Chapter5.SiftedColimitProducts
 import HigherToposTheory.Chapter6.LeftExactLocalizations.Forward
 import HigherToposTheory.Chapter6.SelfProductSquares
 import HigherToposTheory.Chapter6.SliceCounitSquares
-import HigherToposTheory.Chapter6.SliceGeometricMorphism
+import all HigherToposTheory.Chapter6.SliceGeometricMorphism
 import HigherToposTheory.Chapter6.SliceTopoi
 import HigherToposTheory.Chapter6.SquareShapeComparison
 import HigherToposTheory.Chapter6.ToposFibrations
@@ -62,6 +65,11 @@ Let `π_X : X ⊗ S ⟶ X` and `π_S : X ⊗ S ⟶ S` denote the projection func
    and that `⊗_C` preserves small colimits separately in each variable
    (`preservesSmallColimits_presheavesTensoringRight_geometricMorphism`,
    `preservesSmallColimits_presheavesTensoringLeft_geometricMorphism`).
+
+The private Book declarations `isLimitDiagram_iff_of_iso` (`Chapter4/PushoutPasting`),
+`limitDiagram_of_pointwise` (`Chapter5/PrintedYonedaLimits`), `swapDiagrams` and its lemmas
+(`Chapter5/SiftedColimitProducts`), and `exists_isInfinityColimit_of_admitsSmallColimits`
+(`Chapter6/SliceGeometricMorphism`) are reused through `import all`.
 -/
 
 public section
@@ -200,8 +208,7 @@ theorem isLimitDiagram_functorSimplicialSet_of_pointwise {K S D : SSet.{v}} [D.Q
     (c : simplicialLeftCone K ⟶ functorSimplicialSet S D)
     (h : ∀ s : S _⦋0⦌, IsLimitDiagram (c ≫ evalAtVertex s D)) :
     IsLimitDiagram c :=
-  (isLimitDiagram_functorSimplicialSet_iff c fun s ↦
-    ⟨c ≫ evalAtVertex s D, (Category.assoc _ _ _).symm, h s⟩).2 h
+  limitDiagram_of_pointwise c h
 
 /-- Two limit cones over the same diagram in a quasicategory have isomorphic cone points in the
 homotopy category. -/
@@ -242,42 +249,23 @@ theorem limitConeApex_nonempty_iso {K C : SSet.{v}} [C.Quasicategory]
   curry ((β_ A B).hom ≫ uncurry g)
 
 theorem transposeMap_evalAtVertex {A B X : SSet.{v}} (g : A ⟶ (ihom B).obj X) (a : A _⦋0⦌) :
-    transposeMap g ≫ evalAtVertex a X = functorSimplicialSetVertexEquiv B X (g.app (op ⦋0⦌) a) := by
-  rw [transposeMap, comp_evalAtVertex, uncurry_curry, ← Category.assoc]
-  rw [show functorSimplicialSetVertexEquiv B X (g.app (op ⦋0⦌) a) =
-      lift (𝟙 B) (stdSimplex.isTerminalObj₀.from B) ≫
-        uncurry (SSet.yonedaEquiv.symm (g.app (op ⦋0⦌) a)) from by
-    change (((Iso.refl B ⊗ᵢ _) ≪≫ ρ_ B).homCongr (Iso.refl X))
-      (((ihom.adjunction B).homEquiv (Δ[0] : SSet.{v}) X).symm
-        (SSet.yonedaEquiv.symm (g.app (op ⦋0⦌) a))) = _
-    rw [Iso.homCongr_apply]
-    simp only [Iso.refl_hom, Category.comp_id, Iso.trans_inv]
-    change ((ρ_ B).inv ≫ (B ◁ (stdSimplex.isTerminalObj₀.uniqueUpToIso
-        CartesianMonoidalCategory.isTerminalTensorUnit).inv)) ≫
-      uncurry (SSet.yonedaEquiv.symm (g.app (op ⦋0⦌) a)) = _
-    congr 1]
-  rw [show g.app (op ⦋0⦌) a = SSet.yonedaEquiv (SSet.const a ≫ g) from by
-    rw [SSet.yonedaEquiv_comp, SSet.yonedaEquiv_const],
-    Equiv.symm_apply_apply, uncurry_natural_left, ← Category.assoc]
-  congr 1
+    transposeMap g ≫ evalAtVertex a X = functorSimplicialSetVertexEquiv B X (g.app (op ⦋0⦌) a) :=
+  swapDiagrams_evaluation g a
 
 theorem precomp_transposeMap {A A' B X : SSet.{v}} (i : A' ⟶ A) (g : A ⟶ (ihom B).obj X) :
     transposeMap (i ≫ g) = transposeMap g ≫ (pre i).app X := by
-  apply uncurry_injective
-  rw [transposeMap, uncurry_curry, uncurry_natural_left, uncurry_pre_app, transposeMap,
-    uncurry_curry, ← Category.assoc, ← Category.assoc]
-  congr 1
+  have h := precomp_swapDiagrams i (swapDiagrams g)
+  rw [swapDiagrams_swapDiagrams] at h
+  exact (congrArg swapDiagrams h).trans (swapDiagrams_swapDiagrams _)
 
 theorem transposeMap_transposeMap {A B X : SSet.{v}} (g : A ⟶ (ihom B).obj X) :
-    transposeMap (transposeMap g) = g := by
-  apply uncurry_injective
-  simp only [transposeMap, uncurry_curry, ← Category.assoc]
-  rw [show (β_ B A).hom ≫ (β_ A B).hom = 𝟙 _ from by simp, Category.id_comp]
+    transposeMap (transposeMap g) = g :=
+  swapDiagrams_swapDiagrams g
 
 theorem transposeMap_vertex {A B X : SSet.{v}} (g : A ⟶ (ihom B).obj X) (b : B _⦋0⦌) :
     functorSimplicialSetVertexEquiv A X ((transposeMap g).app (op ⦋0⦌) b) =
-      g ≫ evalAtVertex b X := by
-  rw [← transposeMap_evalAtVertex, transposeMap_transposeMap]
+      g ≫ evalAtVertex b X :=
+  swapDiagrams_point g b
 
 theorem uncurry_const_functorVertex {A X : SSet.{v}} (g : A ⟶ X) :
     uncurry (SSet.const ((functorSimplicialSetVertexEquiv A X).symm g) :
@@ -334,68 +322,6 @@ theorem pre_comp_evalAtVertex {A B X : SSet.{v}} (h : A ⟶ B) (a : A _⦋0⦌) 
       lift (SSet.const (h.app (op ⦋0⦌) a)) (𝟙 ((ihom B).obj X)) from by
     apply CartesianMonoidalCategory.hom_ext <;> simp [SSet.const_comp]]
   rw [← comp_evalAtVertex, Category.id_comp]
-
-private theorem isInfinityLimit_eq_diagram {K C : SSet.{v}} {p q : K ⟶ C} (hpq : p = q)
-    (g : simplicialJoin (Δ[0] : SSet.{v}) K ⟶ C)
-    (hp : simplicialJoinInr (Δ[0] : SSet.{v}) K ≫ g = p)
-    (hq : simplicialJoinInr (Δ[0] : SSet.{v}) K ≫ g = q) :
-    IsFinal (simplicialOvercategory p) ((simplicialOvercategoryVertexEquiv p).symm ⟨g, hp⟩) ↔
-      IsFinal (simplicialOvercategory q) ((simplicialOvercategoryVertexEquiv q).symm ⟨g, hq⟩) := by
-  subst hpq
-  rfl
-
-/-- Reindexing a limit diagram along an isomorphism `K' ≅ K` preserves `IsLimitDiagram`. -/
-private theorem isLimitDiagram_iff_of_iso {K K' C : SSet.{v}} (e : K' ≅ K)
-    (f : simplicialJoin (Δ[0] : SSet.{v}) K ⟶ C) :
-    IsLimitDiagram f ↔
-      IsLimitDiagram (simplicialJoinBifunctor.map (𝟙 (Δ[0] : SSet.{v}) ×ₘ e.hom) ≫ f) := by
-  let p := simplicialJoinInr (Δ[0] : SSet.{v}) K ≫ f
-  let g := simplicialJoinBifunctor.map (𝟙 (Δ[0] : SSet.{v}) ×ₘ e.hom) ≫ f
-  have hcomp : simplicialJoinInr (Δ[0] : SSet.{v}) K' ≫ g = e.hom ≫ p := by
-    dsimp only [g, p]
-    rw [← Category.assoc, simplicialJoinInr_naturality, Category.assoc]
-  let eOver : simplicialOvercategory p ≅ simplicialOvercategory (e.hom ≫ p) :=
-    { hom := simplicialOvercategoryChange (r := e.hom ≫ p) p e.hom (𝟙 C) (by simp)
-      inv := simplicialOvercategoryChange (r := p) (e.hom ≫ p) e.inv (𝟙 C) (by
-        rw [Category.comp_id, ← Category.assoc, e.inv_hom_id, Category.id_comp])
-      hom_inv_id := by
-        apply Yoneda.fullyFaithful.map_injective; ext T x
-        change (x ≫ _) ≫ _ = x
-        apply (simplicialOvercategoryHomEquiv p T.unop).injective; apply Subtype.ext
-        simp only [simplicialOvercategoryHomEquiv_change, Category.comp_id, ← Category.assoc,
-          ← Functor.map_comp]
-        have hId : (𝟙 T.unop ×ₘ e.inv) ≫ (𝟙 T.unop ×ₘ e.hom) = 𝟙 (T.unop, K) :=
-          Prod.ext (Category.id_comp _) e.inv_hom_id
-        rw [hId, CategoryTheory.Functor.map_id, Category.id_comp]
-      inv_hom_id := by
-        apply Yoneda.fullyFaithful.map_injective; ext T x
-        change (x ≫ _) ≫ _ = x
-        apply (simplicialOvercategoryHomEquiv (e.hom ≫ p) T.unop).injective; apply Subtype.ext
-        simp only [simplicialOvercategoryHomEquiv_change, Category.comp_id, ← Category.assoc,
-          ← Functor.map_comp]
-        have hId : (𝟙 T.unop ×ₘ e.hom) ≫ (𝟙 T.unop ×ₘ e.inv) = 𝟙 (T.unop, K') :=
-          Prod.ext (Category.id_comp _) e.hom_inv_id
-        rw [hId, CategoryTheory.Functor.map_id, Category.id_comp] }
-  have hc : eOver.hom.app (op ⦋0⦌) ((simplicialOvercategoryVertexEquiv p).symm ⟨f, rfl⟩) =
-      (simplicialOvercategoryVertexEquiv (e.hom ≫ p)).symm ⟨g, hcomp⟩ := by
-    apply (simplicialOvercategoryVertexEquiv (e.hom ≫ p)).injective
-    apply Subtype.ext
-    rw [Equiv.apply_symm_apply]
-    have h1 : SSet.yonedaEquiv.symm
-        (eOver.hom.app (op ⦋0⦌) ((simplicialOvercategoryVertexEquiv p).symm ⟨f, rfl⟩)) =
-        SSet.yonedaEquiv.symm ((simplicialOvercategoryVertexEquiv p).symm ⟨f, rfl⟩) ≫ eOver.hom := by
-      apply SSet.yonedaEquiv.injective
-      rw [Equiv.apply_symm_apply, SSet.yonedaEquiv_comp, Equiv.apply_symm_apply]
-    rw [simplicialOvercategoryVertexEquiv_apply_val, h1, simplicialOvercategoryHomEquiv_change,
-      Category.comp_id, ← simplicialOvercategoryVertexEquiv_apply_val, Equiv.apply_symm_apply]
-  have hiso : IsFinal (simplicialOvercategory p) ((simplicialOvercategoryVertexEquiv p).symm ⟨f, rfl⟩) ↔
-      IsFinal (simplicialOvercategory (e.hom ≫ p))
-        (eOver.hom.app (op ⦋0⦌) ((simplicialOvercategoryVertexEquiv p).symm ⟨f, rfl⟩)) := by
-    refine ⟨fun h ↦ IsFinal.map_iso h eOver, fun h ↦ ?_⟩
-    have h' := IsFinal.map_iso h eOver.symm
-    rwa [Iso.symm_hom, Iso.hom_inv_id_app_apply] at h'
-  rw [IsLimitDiagram, IsLimitDiagram, IsInfinityLimit, IsInfinityLimit, hiso, hc]
-  exact isInfinityLimit_eq_diagram hcomp.symm g hcomp rfl
 
 /-- Isomorphism `Δ⁰ ⨿ Δ⁰ ≅ N(Discrete (ULift Bool))`. -/
 private def binaryProductShapeIsoNerveBool :
@@ -1200,14 +1126,6 @@ theorem IsTensoringCone.preservesColimits_tensorLeft {K X S : SSet.{v}} [X.Quasi
   exact (hasUniversalColimitsOfShape_iff_cartesianTransformation hPb hColimK).1 hUnivK α hCart
     (h1.symm ▸ hf d hd)
 
-private theorem exists_isInfinityColimit_of_admitsSmallColimits {C : SSet.{u + 1}}
-    (hC : AdmitsSmallColimits.{u} C) (K : SSet.{u + 1}) [FunctorToTypes.Small.{u} K] (d : K ⟶ C) :
-    ∃ q, IsInfinityColimit d q := by
-  obtain ⟨q, hq, hc⟩ := hC d
-  refine ⟨(simplicialUndercategoryVertexEquiv d).symm ⟨q, hq⟩,
-    (isInfinityColimit_iff_isColimitDiagram d _).2 ?_⟩
-  rwa [Equiv.apply_symm_apply]
-
 /-- **HTT Notation 7.3.3.6 (Separate colimit preservation, first variable)**: for every ∞-topos `X`,
 every geometric morphism `p : X ⟶ spaces`, every tensoring cone `c` for `p^*`, and every `s ∈ S`,
 the functor `(- ⊗ s) : X ⟶ X` preserves all small colimits. -/
@@ -1526,19 +1444,6 @@ is `presheafTensoring A (tensoringFunctor c)`. -/
       snd ((ihom A).obj X ⊗ (ihom A).obj S) (simplicialLeftCone binaryProductShape.{v})) ≫
     uncurry (c : simplicialLeftCone binaryProductShape.{v} ⟶ (ihom (X ⊗ S)).obj X)))
 
-private def presheafTensoringConeAux (A : SSet.{v}) {X S : SSet.{v}}
-    (c : simplicialLeftCone binaryProductShape.{v} ⟶ (ihom (X ⊗ S)).obj X) :
-    simplicialLeftCone binaryProductShape.{v} ⟶
-      (ihom ((ihom A).obj X ⊗ (ihom A).obj S)).obj ((ihom A).obj X) :=
-  curry (curry (lift
-    (lift (fst A (((ihom A).obj X ⊗ (ihom A).obj S) ⊗ simplicialLeftCone binaryProductShape.{v}))
-      (snd A (((ihom A).obj X ⊗ (ihom A).obj S) ⊗ simplicialLeftCone binaryProductShape.{v}) ≫
-        fst ((ihom A).obj X ⊗ (ihom A).obj S) (simplicialLeftCone binaryProductShape.{v})) ≫
-      uncurry (ihomProdIso A X S).hom)
-    (snd A (((ihom A).obj X ⊗ (ihom A).obj S) ⊗ simplicialLeftCone binaryProductShape.{v}) ≫
-      snd ((ihom A).obj X ⊗ (ihom A).obj S) (simplicialLeftCone binaryProductShape.{v})) ≫
-    uncurry c))
-
 theorem presheafTensoringCone_eval (A : SSet.{v}) {X S : SSet.{v}}
     (c : simplicialLeftCone binaryProductShape.{v} ⟶ functorSimplicialSet (X ⊗ S) X)
     (F : (functorSimplicialSet A X) _⦋0⦌) (G : (functorSimplicialSet A S) _⦋0⦌) :
@@ -1550,9 +1455,12 @@ theorem presheafTensoringCone_eval (A : SSet.{v}) {X S : SSet.{v}}
   let F' : ((ihom A).obj X) _⦋0⦌ := F
   let G' : ((ihom A).obj S) _⦋0⦌ := G
   let pFG : ((ihom A).obj X ⊗ (ihom A).obj S) _⦋0⦌ := (F', G')
-  change presheafTensoringConeAux A c' ≫ evalAtVertex pFG ((ihom A).obj X) =
+  change (presheafTensoringCone A c' :
+      simplicialLeftCone binaryProductShape.{v} ⟶
+        (ihom ((ihom A).obj X ⊗ (ihom A).obj S)).obj ((ihom A).obj X)) ≫
+      evalAtVertex pFG ((ihom A).obj X) =
     c' ≫ (pre (lift fX fS)).app X
-  dsimp only [presheafTensoringConeAux]
+  dsimp only [presheafTensoringCone]
   apply uncurry_injective
   rw [comp_evalAtVertex, uncurry_curry, uncurry_natural_left, uncurry_curry,
     uncurry_pre_app, ← Category.assoc]
@@ -1564,26 +1472,28 @@ theorem tensoringFunctor_presheafTensoringCone (A : SSet.{v}) {X S : SSet.{v}}
     (c : simplicialLeftCone binaryProductShape.{v} ⟶ functorSimplicialSet (X ⊗ S) X) :
     tensoringFunctor (presheafTensoringCone A c) = presheafTensoring A (tensoringFunctor c) := by
   let c' : simplicialLeftCone binaryProductShape.{v} ⟶ (ihom (X ⊗ S)).obj X := c
+  let pCone : simplicialLeftCone binaryProductShape.{v} ⟶
+      (ihom ((ihom A).obj X ⊗ (ihom A).obj S)).obj ((ihom A).obj X) :=
+    presheafTensoringCone A c
   let apex : (Δ[0] : SSet.{v}) ⟶ simplicialLeftCone binaryProductShape.{v} :=
     simplicialJoinInl (Δ[0] : SSet.{v}) binaryProductShape.{v}
-  have hApp : (apex ≫ presheafTensoringConeAux A c').app (op ⦋0⦌) (stdSimplex.obj₀Equiv.symm 0) =
-      SSet.yonedaEquiv (apex ≫ presheafTensoringConeAux A c') := by
+  have hApp : (apex ≫ pCone).app (op ⦋0⦌) (stdSimplex.obj₀Equiv.symm 0) =
+      SSet.yonedaEquiv (apex ≫ pCone) := by
     have hconst : (SSet.const (stdSimplex.obj₀Equiv.symm 0) : (Δ[0] : SSet.{v}) ⟶ Δ[0]) = 𝟙 _ :=
       stdSimplex.isTerminalObj₀.hom_ext _ _
-    have h0 := congrArg SSet.yonedaEquiv
-      (congrArg (· ≫ (apex ≫ presheafTensoringConeAux A c')) hconst)
+    have h0 := congrArg SSet.yonedaEquiv (congrArg (· ≫ (apex ≫ pCone)) hconst)
     rw [Category.id_comp, SSet.yonedaEquiv_comp, SSet.yonedaEquiv_const] at h0
     exact h0
   have h1 := transposeMap_evalAtVertex (A := (Δ[0] : SSet.{v}))
     (B := (ihom A).obj X ⊗ (ihom A).obj S)
     (X := (ihom A).obj X)
-    (apex ≫ presheafTensoringConeAux A c')
+    (apex ≫ pCone)
     (stdSimplex.obj₀Equiv.symm 0)
   have hLHS : tensoringFunctor (presheafTensoringCone A c) =
-      transposeMap (apex ≫ presheafTensoringConeAux A c') ≫
+      transposeMap (apex ≫ pCone) ≫
         evalAtVertex (stdSimplex.obj₀Equiv.symm 0) ((ihom A).obj X) := by
     change functorSimplicialSetVertexEquiv ((ihom A).obj X ⊗ (ihom A).obj S) ((ihom A).obj X)
-        (SSet.yonedaEquiv (apex ≫ presheafTensoringConeAux A c')) = _
+        (SSet.yonedaEquiv (apex ≫ pCone)) = _
     exact hApp ▸ h1.symm
   have hapex : uncurry (apex ≫ c') = fst (X ⊗ S) Δ[0] ≫ tensoringFunctor c := by
     have h0 : apex ≫ c' =
@@ -1597,9 +1507,9 @@ theorem tensoringFunctor_presheafTensoringCone (A : SSet.{v}) {X S : SSet.{v}}
   rw [hLHS]
   apply uncurry_injective
   rw [transposeMap, comp_evalAtVertex, uncurry_curry, ← Category.assoc,
-    uncurry_natural_left, uncurry_natural_left, uncurry_natural_left,
-    presheafTensoringConeAux, uncurry_curry, uncurry_curry, uncurry_natural_right,
-    ← Category.assoc, ← Category.assoc]
+    uncurry_natural_left, uncurry_natural_left, uncurry_natural_left]
+  dsimp only [pCone, presheafTensoringCone]
+  rw [uncurry_curry, uncurry_curry, uncurry_natural_right, ← Category.assoc, ← Category.assoc]
   have hMid :
       (A ◁ lift (SSet.const (stdSimplex.obj₀Equiv.symm 0)) (𝟙 _) ≫
         A ◁ (β_ (Δ[0] : SSet.{v}) ((ihom A).obj X ⊗ (ihom A).obj S)).hom) ≫
@@ -1652,14 +1562,18 @@ theorem IsTensoringCone.isTensoringCone_presheafTensoringCone (A : SSet.{v}) {X 
   let : (functorSimplicialSet A X).Quasicategory := functorSimplicialSet_quasicategory A X
   refine ⟨?_, ?_⟩
   · let c' : simplicialLeftCone binaryProductShape.{v} ⟶ (ihom (X ⊗ S)).obj X := c
-    change simplicialLeftConeDiagram.app binaryProductShape.{v} ≫ presheafTensoringConeAux A c' =
+    let pCone : simplicialLeftCone binaryProductShape.{v} ⟶
+        (ihom ((ihom A).obj X ⊗ (ihom A).obj S)).obj ((ihom A).obj X) :=
+      presheafTensoringCone A c
+    change simplicialLeftConeDiagram.app binaryProductShape.{v} ≫ pCone =
       tensorPairDiagram ((ihom A).map f)
     apply coprod.hom_ext
     · rw [← Category.assoc, tensorPairDiagram, coprod.inl_desc]
       apply uncurry_injective
       apply uncurry_injective
-      rw [uncurry_natural_left, uncurry_natural_left, uncurry_const_functorVertex,
-        presheafTensoringConeAux, uncurry_curry, uncurry_curry]
+      rw [uncurry_natural_left, uncurry_natural_left, uncurry_const_functorVertex]
+      dsimp only [pCone, presheafTensoringCone]
+      rw [uncurry_curry, uncurry_curry]
       have hinl : (coprod.inl : (Δ[0] : SSet.{v}) ⟶ binaryProductShape.{v}) ≫
           simplicialLeftConeDiagram.app binaryProductShape.{v} ≫ c' =
           SSet.const ((functorSimplicialSetVertexEquiv (X ⊗ S) X).symm (fst X S)) := by
@@ -1693,8 +1607,9 @@ theorem IsTensoringCone.isTensoringCone_presheafTensoringCone (A : SSet.{v}) {X 
     · rw [← Category.assoc, tensorPairDiagram, coprod.inr_desc]
       apply uncurry_injective
       apply uncurry_injective
-      rw [uncurry_natural_left, uncurry_natural_left, uncurry_const_functorVertex,
-        presheafTensoringConeAux, uncurry_curry, uncurry_curry]
+      rw [uncurry_natural_left, uncurry_natural_left, uncurry_const_functorVertex]
+      dsimp only [pCone, presheafTensoringCone]
+      rw [uncurry_curry, uncurry_curry]
       have hinr : (coprod.inr : (Δ[0] : SSet.{v}) ⟶ binaryProductShape.{v}) ≫
           simplicialLeftConeDiagram.app binaryProductShape.{v} ≫ c' =
           SSet.const ((functorSimplicialSetVertexEquiv (X ⊗ S) X).symm (snd X S ≫ f)) := by
