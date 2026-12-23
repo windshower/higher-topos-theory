@@ -32,6 +32,12 @@ Formalization of:
   presentable quasicategory is presentable (`IsPresentableQuasicategory.of_isLocalizationFunctor`,
   `IsPresentableQuasicategory.of_isLocalizationFunctor_isSmallKappaContinuous`, and
   `IsPresentableQuasicategory.essentialImageSubcategory_of_isSmallKappaContinuous`).
+
+Scope note: `IsAccessibleQuasicategory` and `IsPresentableQuasicategory` on `origin/main` use the
+compact-generation accessibility characterization of HTT Proposition 5.4.2.2(3) (with local
+smallness) rather than the literal `Ind_κ` equivalence of printed HTT Definition 5.4.2.1 /
+Definition 5.5.0.1. Full credit against printed Definitions 5.4.2.1 and 5.5.0.1 is conditional on
+the reverse equivalence HTT Proposition 5.4.2.2 `(3) ⇒ (1)` (Hub `#3041`, Book `#1515`).
 -/
 
 public section
