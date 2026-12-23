@@ -28,8 +28,8 @@ Bousfield localization `A'` of `A` such that
 `exists_bousfieldLocalization_of_reflective` proves this when `C'` is the full subcategory of the
 objects local for a small family `S` of edges of `N(A°)`. The printed hypothesis is instead that `L`
 is accessible. The book passes from it to a small `S` by HTT Proposition 5.5.4.2, applied to
-`N(A°)`, which is presentable by HTT Proposition A.3.7.6. Neither of these two results is proved in
-this library. This is the only difference from the printed proposition.
+`N(A°)`, which is presentable by HTT Proposition A.3.7.6. The first step is carried out in
+`Chapter6/AccessibleBousfieldLocalizations`, for an accessible `N(A°)`.
 
 The model structure `A'` is the localization of `A` at the morphisms given by `S`
 (`exists_bousfieldLocalization`, HTT A.3.7.3). That theorem replaces them by cofibrations between
