@@ -3633,3 +3633,67 @@ example : List Lean.Name :=
    ``HigherToposTheory.PostnikovTowers.categoricalEquivalences_postnikovPretowersMap,
    ``HigherToposTheory.PostnikovTowers.hasConvergentPostnikovTowers_iff_of_categoricalEquivalence,
    ``HigherToposTheory.PostnikovTowers.hasConvergentPostnikovTowers_point]
+
+-- TruncationTowerFibration (HTT Remark 5.5.6.24)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.TruncationTowerFibration.ExtendedNat
+  , ``HigherToposTheory.TruncationTowerFibration.Index
+  , ``HigherToposTheory.TruncationTowerFibration.totalSubcomplex
+  , ``HigherToposTheory.TruncationTowerFibration.total
+  , ``HigherToposTheory.TruncationTowerFibration.proj
+  , ``HigherToposTheory.TruncationTowerFibration.PretowerNerve
+  , ``HigherToposTheory.TruncationTowerFibration.PretowerIndex
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerNerveInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerNerveVertex
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerVertex
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerIndexNat
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerEdge
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerTotal
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerProj
+  , ``HigherToposTheory.TruncationTowerFibration.innerFibration_proj
+  , ``HigherToposTheory.TruncationTowerFibration.isCartesianFibration_proj
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianEdge_of_nat_target_iff
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianEdge_of_top_target_iff
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_proj
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_proj_of_isInfinityTopos
+  , ``HigherToposTheory.TruncationTowerFibration.isCartesianFibration_pretowerProj
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_pretowerProj
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_pretowerProj_of_isInfinityTopos
+  , ``HigherToposTheory.TruncationTowerFibration.topFiberInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.topFiberIso
+  , ``HigherToposTheory.TruncationTowerFibration.natFiberInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.natFiberIso
+  , ``HigherToposTheory.TruncationTowerFibration.truncatedInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.topToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isCartesianFibration_topToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedRight_topToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedLeft_topToNatCorrespondence_iff
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_topToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.natToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isCartesianFibration_natToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedRight_natToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedLeft_natToNatCorrespondence_iff
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedLeft_natToNatCorrespondence_of_truncation
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_natToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianSection_proj_iff_isPostnikovTower
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowersIsoCocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovEvalTop_comm_cocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.isCategoricalEquivalence_cocartesianSectionsEvaluation_top
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerCategory
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerVertexDiagram
+  , ``HigherToposTheory.TruncationTowerFibration.IsPostnikovPretower
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovPretowerProperty
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovPretowers
+  , ``HigherToposTheory.TruncationTowerFibration.IsPostnikovPretower.isTruncatedObject
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianEdge_pretowerProj_iff
+  , ``HigherToposTheory.TruncationTowerFibration.IsPostnikovPretower.isLocalizationMorphism_natToNat
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianSection_pretowerProj_iff_isPostnikovPretower
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovPretowersIsoCocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowerToPretower
+  , ``HigherToposTheory.TruncationTowerFibration.cocartesianSectionsToPretower
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowerForget_comm_cocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowerToPretower_comm_cocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowerForget_eq_iso_comp_cocartesianSectionsToPretower
+  , ``HigherToposTheory.TruncationTowerFibration.hasConvergentPostnikovTowers_iff_categoricalEquivalences_cocartesianSectionsToPretower
+  ]
