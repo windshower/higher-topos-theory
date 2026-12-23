@@ -2110,3 +2110,4 @@ public import HigherToposTheory.Chapter7.GrothendieckAbelianPresentability
 public import HigherToposTheory.Chapter7.OrdinaryNerveFilteredColimits
 public import HigherToposTheory.Chapter7.GrothendieckAbelianCategories
 public import HigherToposTheory.Chapter7.LeftExactLocalizationFilteredColimits
+public import HigherToposTheory.Chapter5.KappaRightExactFilteredColimits
