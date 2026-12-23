@@ -1829,6 +1829,7 @@ public import HigherToposTheory.Chapter6.SlicewiseEquivalences
 public import HigherToposTheory.Chapter6.EtaleComposites
 public import HigherToposTheory.Chapter6.SliceMappingSpaces
 public import HigherToposTheory.Chapter6.SlicePushouts
+public import HigherToposTheory.Chapter2.SimplicialSubcategories
 public import HigherToposTheory.Chapter3.MarkedUnstraighteningDetection
 public import HigherToposTheory.Chapter3.MarkedProjectiveEnrichedModel
 public import HigherToposTheory.Chapter3.MarkedStraighteningQuillen
@@ -1900,6 +1901,14 @@ public import HigherToposTheory.Chapter6.LTopSubcategory
 public import HigherToposTheory.Chapter6.CatInfinityStrictLimits
 public import HigherToposTheory.Chapter6.LTopProducts
 public import HigherToposTheory.Chapter6.LTopLimits
+public import HigherToposTheory.Chapter6.StrictKanHomotopyPullbacks
+public import HigherToposTheory.Chapter6.LTopCoherentNerve
+public import HigherToposTheory.Chapter6.StrictPushoutSquares
+public import HigherToposTheory.Chapter6.LTopPushouts
+public import HigherToposTheory.Chapter6.LTopEdges
+public import HigherToposTheory.Chapter6.SquareCorners
+public import HigherToposTheory.Chapter6.LTopSlicePushouts
+public import HigherToposTheory.Chapter6.LTopSliceMappingSpaces
 public import HigherToposTheory.Chapter5.IndKanExtension
 public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter5.IndIdempotentCompletionEquivalence
