@@ -1506,6 +1506,7 @@ example : List Lean.Name :=
   , ``presheaves_admitsSmallColimits
   , ``presheaves_hasSmallUniversalColimits
   , ``presheaves_hasCartesianArrowPushouts
+  ]
 -- JardineLocalModelStructure
 open HigherToposTheory.LocalModelStructure in
 example : List Lean.Name :=
@@ -1597,18 +1598,159 @@ example : List Lean.Name :=
     ``exists_fiberwiseHomotopy_section_not_leftAnodyne,
     ``exists_fiberwiseHomotopy_section_not_rightAnodyne]
 
+-- ReedyModelStructure and ReedyCoendQuillenBifunctor
+example : List Lean.Name :=
+  [``HigherToposTheory.ReedyCategory.HasTrivialEndomorphisms,
+    ``HigherToposTheory.ReedyCategory.hasTrivialEndomorphisms_toBookReedyCategory,
+    ``HigherToposTheory.ReedyCategory.simplexReedyCategory_hasTrivialEndomorphisms,
+    ``HigherToposTheory.ReedyCategory.relativeMatchingMap,
+    ``HigherToposTheory.ReedyCategory.reedyCofibrations,
+    ``HigherToposTheory.ReedyCategory.reedyFibrations,
+    ``HigherToposTheory.ReedyCategory.reedyTrivialCofibrations_iff,
+    ``HigherToposTheory.ReedyCategory.reedyTrivialFibrations_iff,
+    ``HigherToposTheory.ReedyCategory.reedyModelCategory,
+    ``HigherToposTheory.ReedyCategory.reedyModelCategoryAxioms,
+    ``HigherToposTheory.ReedyCategory.exists_reedyModelCategory,
+    ``HigherToposTheory.ReedyCategory.coendBifunctor,
+    ``HigherToposTheory.ReedyCategory.coendBifunctorIsoCoequalizer,
+    ``HigherToposTheory.ReedyCategory.pushoutProductModelAxiom_coendBifunctor,
+    ``HigherToposTheory.ReedyCategory.isLeftQuillenBifunctor_coendBifunctor]
+
+-- SmallLeftKanAdjoint, SmallSetLocalityTransfer and GroupoidObjectsLocality (locality parts of HTT Lemmas 5.5.4.17-5.5.4.19, Prop. 6.1.2.9)
+example : List Lean.Name :=
+  [``HigherToposTheory.SmallSetLocality.isIso_geometricPrecompose_iff_representedEdge,
+    ``HigherToposTheory.SmallSetLocality.isEquivalenceEdge_representedEdge_rightAdjoint_iff,
+    ``HigherToposTheory.SmallSetLocality.isLocal_rightAdjoint_iff,
+    ``HigherToposTheory.SmallSetLocality.small_postcomp_image,
+    ``HigherToposTheory.SmallSetLocality.isLocal_iUnion_iff,
+    ``HigherToposTheory.SmallSetLocality.small_iUnion_edges,
+    ``HigherToposTheory.SmallSetLocality.isStronglySaturated_representedEquivalences,
+    ``HigherToposTheory.SmallSetLocality.exists_leftKanExtension_leftAdjoint_of_admitsSmallColimits,
+    ``HigherToposTheory.SmallSetLocality.counitArrowFunctor,
+    ``HigherToposTheory.SmallSetLocality.counitEdge,
+    ``HigherToposTheory.SmallSetLocality.counitArrowFunctor_arrowEndpoint_zero,
+    ``HigherToposTheory.SmallSetLocality.counitArrowFunctor_arrowEndpoint_one,
+    ``HigherToposTheory.SmallSetLocality.isEquivalenceEdge_representedEdge_counit_iff_isIso_homotopyHomMap,
+    ``HigherToposTheory.SmallSetLocality.isLimitDiagram_iff_forall_isIso_homotopyHomMap_const,
+    ``HigherToposTheory.SmallSetLocality.HasSmallColimitGenerators,
+    ``HigherToposTheory.SmallSetLocality.HasSmallColimitGenerators.of_isKappaAccessibleQuasicategory,
+    ``HigherToposTheory.SmallSetLocality.constDiagramFunctor,
+    ``HigherToposTheory.SmallSetLocality.constDiagramFunctor_app_zero,
+    ``HigherToposTheory.SmallSetLocality.constDiagramFunctor_evalAtVertex,
+    ``HigherToposTheory.SmallSetLocality.constDiagramFunctor_pre,
+    ``HigherToposTheory.SmallSetLocality.exists_small_local_set_limitConeObjects,
+    ``HigherToposTheory.SmallSetLocality.limitConeObjects_eq_isLocal,
+    ``HigherToposTheory.SmallSetLocality.exists_small_local_set_iInf,
+    ``HigherToposTheory.SmallLeftKanAdjoint.exists_pointwiseLeftKanExtension_leftAdjoint,
+    ``HigherToposTheory.SmallLeftKanAdjoint.hasPointwiseExtensions_of_admitsSmallColimits,
+    ``HigherToposTheory.exists_small_local_set_groupoidObjects,
+    ``HigherToposTheory.exists_small_local_set_groupoidObjects_of_isKappaAccessible,
+    ``HigherToposTheory.HasAccessibleSmallSetLocalizations,
+    ``HigherToposTheory.groupoidObjects_stronglyReflective_of_smallSetLocalization]
+
+-- ZeroToposTheorem (HTT Theorem 6.4.2.1 & Remark 6.4.2.2)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.HasSmallColimitsOfSize
+  , ``HigherToposTheory.hasSmallColimitsOfSize_iff_admitsSmallColimits
+  , ``HigherToposTheory.isLocallySmallQuasicategory_of_small
+  , ``HigherToposTheory.isPresentableQuasicategory_iff_exists_completeLattice
+  , ``HigherToposTheory.essentiallySmall_of_isPresentableQuasicategory_zero
+  , ``HigherToposTheory.isEssentiallySmallQuasicategory_of_isPresentableQuasicategory_zero
+  , ``HigherToposTheory.hasSmallUniversalColimits_nerve_ulift_iff_isLocale
+  , ``HigherToposTheory.hasSmallUniversalColimits_iff_isLiteralZeroTopos_of_presentable_zeroCat
+  , ``HigherToposTheory.exists_restricted_leftExactLocalization_truncatedObjects
+  , ``HigherToposTheory.isLiteralZeroTopos_of_exists_infinityTopos
+  , ``HigherToposTheory.uliftHomotopyFunctor
+  , ``HigherToposTheory.yonedaHomotopyFunctor
+  , ``HigherToposTheory.inducedSieveOfEdge
+  , ``HigherToposTheory.coveringSieveMonomorphisms
+  , ``HigherToposTheory.IsGrothendieckSheaf
+  , ``HigherToposTheory.grothendieckSheaves
+  , ``HigherToposTheory.subterminalGrothendieckSheaves
+  , ``HigherToposTheory.isLocal_of_isLimitDiagram
+  , ``HigherToposTheory.isTruncatedObject_grothendieckSheaves_iff
+  , ``HigherToposTheory.IsSieveClosed
+  , ``HigherToposTheory.isGrothendieckSheaf_iff_isSieveClosed
+  , ``HigherToposTheory.grothendieckTopologyNucleus
+  , ``HigherToposTheory.mem_range_grothendieckTopologyNucleus_iff
+  , ``HigherToposTheory.exists_categoricalEquivalence_subterminalGrothendieckSheaves_locale
+  , ``HigherToposTheory.isLiteralZeroTopos_of_exists_subterminalGrothendieckSheaves
+  , ``HigherToposTheory.canonicalLocaleGrothendieckTopology
+  , ``HigherToposTheory.canonicalLocaleTopology
+  , ``HigherToposTheory.canonicalLocaleClosedOrderIso
+  , ``HigherToposTheory.exists_subterminalGrothendieckSheaves_of_isLiteralZeroTopos
+  , ``HigherToposTheory.zeroTopos_unconditional_tfae
+  , ``HigherToposTheory.zeroTopos_theorem_6421_tfae
+  ]
+
+-- TopologicalStronglySaturated
+example : List Lean.Name :=
+  [``HigherToposTheory.SubobjectVertex,
+    ``HigherToposTheory.Subobject,
+    ``HigherToposTheory.SubobjectVertex.arrow,
+    ``HigherToposTheory.SubobjectVertex.arrow_mem_monomorphismArrows,
+    ``HigherToposTheory.SubobjectVertex.ofArrow,
+    ``HigherToposTheory.IsTopologicalStronglySaturated,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.stronglySaturatedClosure_inter_monomorphisms,
+    ``HigherToposTheory.IsTopologicalLocalization,
+    ``HigherToposTheory.isStableUnderSmallColimits_monomorphism_in_saturated,
+    ``HigherToposTheory.small_subobject_of_generatesUnderSmallColimits,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_small_subobjects,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_locallySmall,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_localization_printedPresheaves,
+    ``HigherToposTheory.exists_small_generators_of_accessible,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_accessible,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_presentable,
+    ``HigherToposTheory.IsInfinityTopos.exists_small_monomorphism_generators,
+    ``HigherToposTheory.IsInfinityTopos.isSmallGeneratedStronglySaturated,
+    ``HigherToposTheory.IsInfinityTopos.exists_small_monomorphism_generators_of_topologicalLocalization]
+
 -- LocalicTopoi
 example : List Lean.Name :=
   [``HasLocalicEnvelope, ``IsNTopos.hasLocalicEnvelope_self, ``isNTopos_truncatedPresheaves,
     ``truncationRestriction, ``truncationRestriction_vertex, ``geometricVertex,
-    ``isGeometricPushforward_of_categoricalEquivalences]
+    ``isGeometricPushforward_of_categoricalEquivalences,
+    ``isGeometricPushforward_iff_exists_geometricMorphism, ``functorOfVertex_geometricVertex,
+    ``productGeometricMorphism, ``factorInclusion]
 
--- ZeroTopoiGeometricMorphisms
+-- EffectiveGroupoidsInSpaces
 example : List Lean.Name :=
-  [``exists_geometricMorphisms_nerve_iso, ``specializationOrderIsoFrameHom,
-    ``specializationOrderIsoFrameHom_apply, ``SpecializationOrderedMap.toContinuousMap,
-    ``posetNerveEval_le_of_categoricalEquivalences, ``fullSubcategory_quasicategory,
-    ``functorSimplicialSet_quasicategory]
+  [``HigherToposTheory.htt61320,
+    ``HigherToposTheory.IsGeometricRealization.isCechNerve_spaces,
+    ``HigherToposTheory.IsGeometricRealization.isLimitDiagram_augmentationPullbackSquare_spaces,
+    ``HigherToposTheory.AugmentedSimplicialObjectIn.isCartesianEdge_decalage_augmentation_iff,
+    ``HigherToposTheory.AugmentedSimplicialObjectIn.decalageTransformation_restrict,
+    ``HigherToposTheory.RelativeNerve.isKanHomotopyCartesian_relativeNerveArrowFiber,
+    ``HigherToposTheory.RelativeNerve.isKanHomotopyCartesian_relativeNerveArrowFiber_of_kan,
+    ``HigherToposTheory.RelativeNerve.isKanHomotopyCartesian_relativeNerveCocone,
+    ``HigherToposTheory.liftedNerveEdgeHom,
+    ``HigherToposTheory.liftedNerveRightConeIso,
+    ``HigherToposTheory.isCartesianEdge_liftedNerveCocone_spaces]
+
+-- Filtered colimits in left exact localizations (HTT Example 7.3.4.6)
+example : List Lean.Name := [
+  ``IsLocalizationEndofunctor.leftExactColimitSection,
+  ``IsLocalizationEndofunctor.hasLeftExactFilteredColimits_essentialImage,
+  ``IsLocalizationEndofunctor.admitsFiniteColimits_op_essentialImage,
+  ``IsLocalizationEndofunctor.filteredColimitsAreLeftExact_essentialImage]
+
+-- Filtered colimits in ∞-topoi (HTT Example 7.3.4.7)
+example : List Lean.Name := [
+  ``IsQuasicategoryLeftAdjoint.leftExactColimitSection_of_reflective,
+  ``IsQuasicategoryLeftAdjoint.admitsFiniteColimits_op_of_reflective,
+  ``FunctorFilteredColimits.LeftExactColimit.nonempty_of_iso,
+  ``FunctorFilteredColimits.LeftExactColimit.nonempty_ulift,
+  ``isLeftExact_uliftFunctor_map,
+  ``hasLeftExactFilteredColimits_printedPresheaves,
+  ``PresheafAmbient.hasLeftExactFilteredColimits_presheaves,
+  ``PresheafAmbient.hasLeftExactFilteredColimits_presheaves_self,
+  ``IsInfinityTopos.leftExactColimit_of_presheaves,
+  ``IsInfinityTopos.hasLeftExactFilteredColimits_of_presheaves,
+  ``IsInfinityTopos.hasLeftExactFilteredColimits,
+  ``IsInfinityTopos.hasLeftExactFilteredColimits_self,
+  ``IsInfinityTopos.filteredColimitsAreLeftExact]
+
 -- Hypercoverings (HTT Definition 6.5.3.2 & Remark 6.5.3.3)
 example : List Lean.Name :=
   [``HigherToposTheory.coskeletonPrevDegree,
@@ -1651,6 +1793,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.isHypercovering_of_isCechNerveOf_isFinal,
     ``HigherToposTheory.isEffectiveHypercovering_of_isCechNerveOf_isFinal,
     ``HigherToposTheory.isEffectiveHypercovering_const_of_isFinal]
+
 -- AccessibleCoproducts (HTT Lemma 5.4.7.1, Definition 5.4.2.1)
 example : List Lean.Name :=
   [``HigherToposTheory.sigmaObjEquiv,
@@ -1694,6 +1837,111 @@ example : List Lean.Name :=
     ``HigherToposTheory.isKappaAccessibleQuasicategory_indObjects,
     ``HigherToposTheory.IsIndKappaAccessible.isKappaAccessibleQuasicategory,
     ``HigherToposTheory.IsIndAccessible.isAccessibleQuasicategory]
+
+-- EfficientGroupoidRelations and OrdinaryEfficientGroupoids (HTT 6.4.3.1, 6.4.3.2, 6.4.3.3)
+example : List Lean.Name := [
+  ``groupoidPairCone,
+  ``groupoidPairVertex,
+  ``IsNEfficientGroupoid,
+  ``IsNEfficientGroupoid.isGroupoidObject,
+  ``IsNEfficientGroupoid.mono,
+  ``IsEfficientGroupoid,
+  ``isEfficientGroupoid_coe,
+  ``isEfficientGroupoid_top,
+  ``IsEfficientGroupoid.mono,
+  ``exists_groupoidMatchingEdge_to_productCone,
+  ``isNEfficientGroupoid_iff_isTruncatedMorphism_of_productCone,
+  ``isNEfficientGroupoid_iff_isTruncatedMorphism_of_homotopyFactors,
+  ``groupoidMatchingMap,
+  ``isNEfficientGroupoid_iff_representable,
+  ``effectiveGroupoidsAreNEfficient_iff_forall_isNEfficientGroupoid,
+  ``effectiveGroupoidsAreEfficient_iff_forall_isEfficientGroupoid,
+  ``categoricallyEquivalentToNCategory_iff_forall_effectiveGroupoid_isNEfficient,
+  ``ordinarySimplicialObjectToNerve,
+  ``ordinarySimplicialObjectEquiv,
+  ``nerveConeIso,
+  ``nerveConeDiagram,
+  ``isLimitDiagram_nerveConeDiagram_iff,
+  ``isLimitDiagram_faceSquareDiagram_nerve_iff,
+  ``nerveRightMappingSpaceIsoConst,
+  ``isTruncatedObject_groupoidPairVertex_nerve_iff,
+  ``isNEfficientGroupoid_two_nerve_iff,
+  ``isHomEquivalenceRelation_iff_isEquivalenceRelation,
+  ``InternalEquivalenceRelation,
+  ``equivalenceRelationOfOneEfficientGroupoid,
+  ``oneEfficientGroupoidToRelation,
+  ``oneEfficientGroupoidToRelation_fullyFaithful,
+  ``groupoidSimplicialObjectOfRelation,
+  ``isNEfficientGroupoid_one_of_relation,
+  ``oneEfficientGroupoidEquivalence,
+  ``oneEfficientGroupoidSubcomplex,
+  ``oneEfficientGroupoidSubcomplexIso,
+  ``oneEfficientGroupoidNerveComparison,
+  ``isCategoricalEquivalence_oneEfficientGroupoidNerveComparison]
+
+-- LocalObjectsAndEquivalences (HTT Definition 5.5.4.1)
+example : List Lean.Name :=
+  [``IsSLocalObject,
+    ``IsSEquivalence,
+    ``localObjectProperty,
+    ``localObjectsSubcategory,
+    ``isSLocalObject_iff_isLocal,
+    ``isSEquivalence_iff_isLocalEquivalence,
+    ``isSLocalObject_iff_nativePrecomposition,
+    ``isSEquivalence_iff_nativePrecomposition,
+    ``isSLocalObject_iff_eHomWhiskerRight,
+    ``isSEquivalence_iff_eHomWhiskerRight,
+    ``isSLocalObject_range_iff_localizationLeftAdjoints,
+    ``sEquivalences_eq_arrowsInvertedBy,
+    ``isLocalizationMorphism_localObjectProperty_iff,
+    ``IsSLocalObject.of_iso,
+    ``isSLocalObject_iff_of_iso,
+    ``isClosedUnderIsomorphisms_localObjectProperty,
+    ``isSEquivalence_of_mem,
+    ``isSEquivalence_of_isEquivalenceEdge,
+    ``isSEquivalence_empty_iff,
+    ``isSEquivalence_twoOfThree,
+    ``IsSEquivalence.of_isEdgeRetract,
+    ``isSEquivalence_iff_of_homMk_eq,
+    ``isEquivalenceEdge_of_isSEquivalence,
+    ``isSEquivalence_iff_isEquivalenceEdge_of_isSLocalObject,
+    ``IsSLocalObject.anti,
+    ``localObjects_anti,
+    ``IsSEquivalence.mono,
+    ``sEquivalences_mono,
+    ``isSLocalObject_sEquivalences_iff,
+    ``localObjects_sEquivalences,
+    ``isSEquivalence_sEquivalences_iff,
+    ``galoisConnection_localObjects]
+
+-- PresentableSubcategories (HTT Definition 5.5.3.1)
+example : List Lean.Name :=
+  [``HigherToposTheory.PreservesSmallLimits,
+    ``HigherToposTheory.IsAccessibleFunctor,
+    ``HigherToposTheory.prLAt,
+    ``HigherToposTheory.prRAt,
+    ``HigherToposTheory.prL,
+    ``HigherToposTheory.prR,
+    ``HigherToposTheory.mem_prL_obj_zero_iff,
+    ``HigherToposTheory.mem_prR_obj_zero_iff,
+    ``HigherToposTheory.mem_prL_obj_one_iff,
+    ``HigherToposTheory.mem_prR_obj_one_iff,
+    ``HigherToposTheory.mem_prL_edgeEquiv_symm_iff,
+    ``HigherToposTheory.mem_prR_edgeEquiv_symm_iff,
+    ``HigherToposTheory.quasicategory_prL,
+    ``HigherToposTheory.quasicategory_prR,
+    ``HigherToposTheory.innerFibration_prL_ι,
+    ``HigherToposTheory.innerFibration_prR_ι,
+    ``HigherToposTheory.mem_prL_of_isIso_source,
+    ``HigherToposTheory.mem_prR_of_isIso_source,
+    ``HigherToposTheory.prLPullbackIso,
+    ``HigherToposTheory.prRPullbackIso,
+    ``HigherToposTheory.prLOpIso,
+    ``HigherToposTheory.prLOpIso_hom_ι,
+    ``HigherToposTheory.quasicategory_largePrLOp,
+    ``HigherToposTheory.mem_prL_of_isQuasicategoryLeftAdjoint,
+    ``HigherToposTheory.mem_prR_of_isQuasicategoryLeftAdjoint]
+
 -- TruncatedHomotopyDetection
 example : List Lean.Name :=
   [``HigherToposTheory.isTruncatedMorphism_iff_forall_hasTrivialHomotopyGroup,
@@ -1704,6 +1952,63 @@ example : List Lean.Name :=
     ``HigherToposTheory.exists_truncatedMorphism_spaces_trivialHomotopyGroups_not_equiv,
     ``HigherToposTheory.exists_infinityConnective_not_isTruncatedMorphism_sheavesOfSpace_pseudoSphere,
     ``HigherToposTheory.exists_infinityTopos_infinityConnective_not_isTruncatedMorphism]
+
+-- SheafLimitEquivalence (HTT 7.3.3.2, 7.3.3.3)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.limitConeApex
+  , ``HigherToposTheory.coneVertex
+  , ``HigherToposTheory.coneComparisonApexEdge
+  , ``HigherToposTheory.exists_coneComparisonEdge
+  , ``HigherToposTheory.coneComparisonApexEdge_homMk_unique
+  , ``HigherToposTheory.isLimitDiagram_iff_isEquivalence_coneComparison
+  , ``HigherToposTheory.isLimitDiagram_iff_isEquivalenceEdge_coneComparison
+  , ``HigherToposTheory.posetRightCone
+  , ``HigherToposTheory.presheafOp
+  , ``HigherToposTheory.isSheaf_iff_isColimitDiagram_op
+  , ``HigherToposTheory.isLimitDiagram_posetCone_iff_isEquivalence_comparison
+  , ``HigherToposTheory.isSheaf_iff_comparisonMap_isEquivalence
+  , ``HigherToposTheory.isSheaf_iff_exists_limit_and_comparison
+  , ``HigherToposTheory.openGrothendieckTopology
+  , ``HigherToposTheory.mem_openGrothendieckTopology_iff_isCoveringSieve
+  , ``HigherToposTheory.nerveOpensOpLiftIso
+  , ``HigherToposTheory.presheavesOpensIso
+  , ``HigherToposTheory.presheavesOpensIso_hom_vertex
+  , ``HigherToposTheory.mem_sheavesOnSite_iff_isSheaf
+  , ``HigherToposTheory.sheavesOnSite_eq_preimage_sheavesOfSpace
+  , ``HigherToposTheory.sheavesOnSiteIsoSheavesOfSpace
+  , ``HigherToposTheory.sheavesOnSiteIsoSheavesOfSpace_hom_ι
+  , ``HigherToposTheory.sheavesOnSiteIsoSheavesOfSpace_inv_ι
+  , ``HigherToposTheory.sheavesOnSiteIsoSheavesOfSpaceULift
+  , ``HigherToposTheory.categoricalEquivalences_sheavesOnSiteToSheavesOfSpace ]
+
+-- RightFibrationCategory (HTT Notation 2.2.3.8)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.sliceSimplicialCategory,
+    ``HigherToposTheory.rightFibrationProperty,
+    ``HigherToposTheory.RFib,
+    ``HigherToposTheory.RFib.mem_iff,
+    ``HigherToposTheory.RFib.mem_overMk_iff,
+    ``HigherToposTheory.RFib.simplicialCategory,
+    ``HigherToposTheory.RFib.sHomIsoSectionSpace,
+    ``HigherToposTheory.RFib.kanComplex_sHom,
+    ``HigherToposTheory.RFib.quasicategory_simplicialNerve,
+    ``HigherToposTheory.RFib.mem_of_isFibrant,
+    ``HigherToposTheory.RFib.isFibrant_of_mem,
+    ``HigherToposTheory.RFib.mem_iff_isFibrant,
+    ``HigherToposTheory.RFib.mem_overMk_iff_isFibrant,
+    ``HigherToposTheory.RFib.mem_iff_isCofibrant_and_isFibrant,
+    ``HigherToposTheory.RFib.mem_iff_contravariantBifibrant,
+    ``HigherToposTheory.RFib.toContravariantBifibrant,
+    ``HigherToposTheory.RFib.toContravariantBifibrant_comp,
+    ``HigherToposTheory.RFib.contravariantBifibrantToRightFibration_comp,
+    ``HigherToposTheory.RFib.equivContravariantBifibrant,
+    ``HigherToposTheory.RFib.equivContravariantFibrant,
+    ``HigherToposTheory.RFib.isClosedUnderIsomorphisms,
+    ``HigherToposTheory.RFib.mem_pullback,
+    ``HigherToposTheory.RFib.pullback,
+    ``HigherToposTheory.RFib.pullbackEnriched,
+    ``HigherToposTheory.RFib.pullbackNerveMap ]
+
 -- FlatModuleIndCompletion
 example : List Lean.Name := [
   ``HigherToposTheory.FlatModuleIndCompletion.BalancedTensor,
@@ -1719,6 +2024,88 @@ example : List Lean.Name := [
   ``HigherToposTheory.FlatModuleIndCompletion.firstFactor_not_free,
   ``HigherToposTheory.FlatModuleIndCompletion.firstFactorFlat_not_mem_essImage_finiteFree,
   ``HigherToposTheory.FlatModuleIndCompletion.exists_compact_flatModule_not_free]
+
+-- AccessibleFunctorCategories (HTT Notation 5.4.2.12)
+example : List Lean.Name :=
+  [``HigherToposTheory.AccessibleFunctors.IsAccessibleFunctor,
+    ``HigherToposTheory.accessibleFunctorProperty,
+    ``HigherToposTheory.accessibleFunctors,
+    ``HigherToposTheory.accessibleFunctors_quasicategory,
+    ``HigherToposTheory.isFullyFaithful_accessibleFunctors_ι,
+    ``HigherToposTheory.isClosedUnderIsomorphisms_accessibleFunctorProperty,
+    ``HigherToposTheory.mem_accessibleFunctors_of_iso,
+    ``HigherToposTheory.mem_accessibleFunctors_obj_zero,
+    ``HigherToposTheory.mem_accessibleFunctors_obj_zero_iff_functionSpace,
+    ``HigherToposTheory.mem_accessibleFunctors_obj,
+    ``HigherToposTheory.mem_accessibleFunctors_obj_one,
+    ``HigherToposTheory.accessibleFunctorsVertexEquiv,
+    ``HigherToposTheory.accessibleFunctorsEdgeEquiv,
+    ``HigherToposTheory.accessibleFunctorsIdVertex,
+    ``HigherToposTheory.functorSimplicialSetComp,
+    ``HigherToposTheory.accessibleFunctorsComp,
+    ``HigherToposTheory.accessibleFunctorsComp_ι,
+    ``HigherToposTheory.accessibleFunctorsComp_vertex,
+    ``HigherToposTheory.accessibleFunctorsPre,
+    ``HigherToposTheory.accessibleFunctorsPost]
+
+-- LocalicTopoi
+example : List Lean.Name :=
+  [``HasLocalicEnvelope, ``IsNTopos.hasLocalicEnvelope_self, ``isNTopos_truncatedPresheaves,
+    ``truncationRestriction, ``truncationRestriction_vertex, ``geometricVertex,
+    ``isGeometricPushforward_of_categoricalEquivalences]
+
+-- ZeroTopoiGeometricMorphisms
+example : List Lean.Name :=
+  [``exists_geometricMorphisms_nerve_iso, ``specializationOrderIsoFrameHom,
+    ``specializationOrderIsoFrameHom_apply, ``SpecializationOrderedMap.toContinuousMap,
+    ``posetNerveEval_le_of_categoricalEquivalences, ``fullSubcategory_quasicategory,
+    ``functorSimplicialSet_quasicategory]
+
+-- WalkingArrowProductNoncofibrancy (HTT Remark 1.2.7.1, simplicial witness)
+example : List Lean.Name :=
+  [``HigherToposTheory.WalkingArrowProduct.labelMap_lifts_monos,
+    ``HigherToposTheory.WalkingArrowProduct.labelMap_rlp_monomorphisms,
+    ``HigherToposTheory.WalkingArrowProduct.noSquareLift,
+    ``HigherToposTheory.WalkingArrowProduct.enriched_no_section,
+    ``HigherToposTheory.WalkingArrowProduct.enriched_hom_rlp,
+    ``HigherToposTheory.WalkingArrowProduct.squareIsProduct,
+    ``HigherToposTheory.WalkingArrowProduct.intervalIso,
+    ``HigherToposTheory.WalkingArrowProduct.squareIsoProduct,
+    ``HigherToposTheory.WalkingArrowProduct.rightClass_iff_bergnerGenerators_rlp,
+    ``HigherToposTheory.WalkingArrowProduct.obj_lift_iff_llp,
+    ``HigherToposTheory.WalkingArrowProduct.w_lifts,
+    ``HigherToposTheory.WalkingArrowProduct.interval_lifts,
+    ``HigherToposTheory.WalkingArrowProduct.walkingArrow_llp_bergnerGenerators_rlp,
+    ``HigherToposTheory.WalkingArrowProduct.interval_llp_bergnerGenerators_rlp,
+    ``HigherToposTheory.WalkingArrowProduct.viaAVertex_ne_viaBVertex,
+    ``HigherToposTheory.WalkingArrowProduct.viaEdge_δ1,
+    ``HigherToposTheory.WalkingArrowProduct.viaEdge_δ0,
+    ``HigherToposTheory.WalkingArrowProduct.resolution_map_viaAVertex_eq_viaBVertex,
+    ``HigherToposTheory.WalkingArrowProduct.resolution_right,
+    ``HigherToposTheory.WalkingArrowProduct.resolution_mem_bergnerGenerators_rlp,
+    ``HigherToposTheory.WalkingArrowProduct.resolution_mem_bergnerWeakEquivalences,
+    ``HigherToposTheory.WalkingArrowProduct.square_not_lifts,
+    ``HigherToposTheory.WalkingArrowProduct.square_not_llp_bergnerGenerators_rlp,
+    ``HigherToposTheory.WalkingArrowProduct.not_llp_bergnerGenerators_rlp_of_isProduct,
+    ``HigherToposTheory.WalkingArrowProduct.walkingArrowProduct_not_llp_bergnerGenerators_rlp,
+    ``HigherToposTheory.WalkingArrowProduct.walkingArrow_isCofibrant,
+    ``HigherToposTheory.WalkingArrowProduct.not_isCofibrant_of_isProduct,
+    ``HigherToposTheory.WalkingArrowProduct.walkingArrowProduct_not_isCofibrant,
+    ``HigherToposTheory.WalkingArrowProduct.walkingArrow_cofibrant_and_product_not_cofibrant]
+
+-- Non-vacuity check: Bergner model category actually exists via `exists_bergnerModelCategory_quillenEquivalence`
+example : ∃ M : HomotopicalAlgebra.ModelCategory SmallSimplicialCategory.{0},
+    letI := M
+    HomotopicalAlgebra.IsCofibrant HigherToposTheory.WalkingArrowProduct.W.{0} ∧
+      ¬ HomotopicalAlgebra.IsCofibrant
+          (SimplicialCategoryProduct.obj
+            HigherToposTheory.WalkingArrowProduct.W.{0}
+            HigherToposTheory.WalkingArrowProduct.W.{0}) := by
+  obtain ⟨M, -, hC, -⟩ :=
+    HigherToposTheory.JoyalBergner.exists_bergnerModelCategory_quillenEquivalence.{0}
+  let := M
+  exact ⟨M, HigherToposTheory.WalkingArrowProduct.walkingArrow_cofibrant_and_product_not_cofibrant hC⟩
+
 -- ShapeMappingTests
 example : List Lean.Name :=
   [``HigherToposTheory.ShapeMappingTests.productOver,
@@ -1773,6 +2160,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.ShapeMappingTests.pre_bijective_mapπ₀_of_homotopyEquiv,
     ``HigherToposTheory.ShapeMappingTests.exists_homotopyEquiv_iff_twoTargetPiZeroTest,
     ``HigherToposTheory.ShapeMappingTests.exists_homotopyEquiv_iff_twoTargetSimplicialHomotopyInverse]
+
 -- SemisimplicialObjects (HTT Notation 6.5.3.6)
 example : List Lean.Name :=
   [``HigherToposTheory.semiSimplexToSimplex_obj_bijective,
@@ -1816,369 +2204,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.semisimplicialObjectOfFunctor,
     ``HigherToposTheory.semisimplicialObjectOfFunctor_degree,
     ``HigherToposTheory.toSemisimplicial_of_ordinarySimplicialObject]
-    ``isGeometricPushforward_of_categoricalEquivalences,
-    ``isGeometricPushforward_iff_exists_geometricMorphism, ``functorOfVertex_geometricVertex,
-    ``productGeometricMorphism, ``factorInclusion]
--- ReedyModelStructure and ReedyCoendQuillenBifunctor
-example : List Lean.Name :=
-  [``HigherToposTheory.ReedyCategory.HasTrivialEndomorphisms,
-    ``HigherToposTheory.ReedyCategory.hasTrivialEndomorphisms_toBookReedyCategory,
-    ``HigherToposTheory.ReedyCategory.simplexReedyCategory_hasTrivialEndomorphisms,
-    ``HigherToposTheory.ReedyCategory.relativeMatchingMap,
-    ``HigherToposTheory.ReedyCategory.reedyCofibrations,
-    ``HigherToposTheory.ReedyCategory.reedyFibrations,
-    ``HigherToposTheory.ReedyCategory.reedyTrivialCofibrations_iff,
-    ``HigherToposTheory.ReedyCategory.reedyTrivialFibrations_iff,
-    ``HigherToposTheory.ReedyCategory.reedyModelCategory,
-    ``HigherToposTheory.ReedyCategory.reedyModelCategoryAxioms,
-    ``HigherToposTheory.ReedyCategory.exists_reedyModelCategory,
-    ``HigherToposTheory.ReedyCategory.coendBifunctor,
-    ``HigherToposTheory.ReedyCategory.coendBifunctorIsoCoequalizer,
-    ``HigherToposTheory.ReedyCategory.pushoutProductModelAxiom_coendBifunctor,
-    ``HigherToposTheory.ReedyCategory.isLeftQuillenBifunctor_coendBifunctor]
--- SmallLeftKanAdjoint, SmallSetLocalityTransfer and GroupoidObjectsLocality (locality parts of HTT Lemmas 5.5.4.17-5.5.4.19, Prop. 6.1.2.9)
-example : List Lean.Name :=
-  [``HigherToposTheory.SmallSetLocality.isIso_geometricPrecompose_iff_representedEdge,
-    ``HigherToposTheory.SmallSetLocality.isEquivalenceEdge_representedEdge_rightAdjoint_iff,
-    ``HigherToposTheory.SmallSetLocality.isLocal_rightAdjoint_iff,
-    ``HigherToposTheory.SmallSetLocality.small_postcomp_image,
-    ``HigherToposTheory.SmallSetLocality.isLocal_iUnion_iff,
-    ``HigherToposTheory.SmallSetLocality.small_iUnion_edges,
-    ``HigherToposTheory.SmallSetLocality.isStronglySaturated_representedEquivalences,
-    ``HigherToposTheory.SmallSetLocality.exists_leftKanExtension_leftAdjoint_of_admitsSmallColimits,
-    ``HigherToposTheory.SmallSetLocality.counitArrowFunctor,
-    ``HigherToposTheory.SmallSetLocality.counitEdge,
-    ``HigherToposTheory.SmallSetLocality.counitArrowFunctor_arrowEndpoint_zero,
-    ``HigherToposTheory.SmallSetLocality.counitArrowFunctor_arrowEndpoint_one,
-    ``HigherToposTheory.SmallSetLocality.isEquivalenceEdge_representedEdge_counit_iff_isIso_homotopyHomMap,
-    ``HigherToposTheory.SmallSetLocality.isLimitDiagram_iff_forall_isIso_homotopyHomMap_const,
-    ``HigherToposTheory.SmallSetLocality.HasSmallColimitGenerators,
-    ``HigherToposTheory.SmallSetLocality.HasSmallColimitGenerators.of_isKappaAccessibleQuasicategory,
-    ``HigherToposTheory.SmallSetLocality.constDiagramFunctor,
-    ``HigherToposTheory.SmallSetLocality.constDiagramFunctor_app_zero,
-    ``HigherToposTheory.SmallSetLocality.constDiagramFunctor_evalAtVertex,
-    ``HigherToposTheory.SmallSetLocality.constDiagramFunctor_pre,
-    ``HigherToposTheory.SmallSetLocality.exists_small_local_set_limitConeObjects,
-    ``HigherToposTheory.SmallSetLocality.limitConeObjects_eq_isLocal,
-    ``HigherToposTheory.SmallSetLocality.exists_small_local_set_iInf,
-    ``HigherToposTheory.SmallLeftKanAdjoint.exists_pointwiseLeftKanExtension_leftAdjoint,
-    ``HigherToposTheory.SmallLeftKanAdjoint.hasPointwiseExtensions_of_admitsSmallColimits,
-    ``HigherToposTheory.exists_small_local_set_groupoidObjects,
-    ``HigherToposTheory.exists_small_local_set_groupoidObjects_of_isKappaAccessible,
-    ``HigherToposTheory.HasAccessibleSmallSetLocalizations,
-    ``HigherToposTheory.groupoidObjects_stronglyReflective_of_smallSetLocalization]
--- ZeroToposTheorem (HTT Theorem 6.4.2.1 & Remark 6.4.2.2)
-example : List Lean.Name :=
-  [ ``HigherToposTheory.HasSmallColimitsOfSize
-  , ``HigherToposTheory.hasSmallColimitsOfSize_iff_admitsSmallColimits
-  , ``HigherToposTheory.isLocallySmallQuasicategory_of_small
-  , ``HigherToposTheory.isPresentableQuasicategory_iff_exists_completeLattice
-  , ``HigherToposTheory.essentiallySmall_of_isPresentableQuasicategory_zero
-  , ``HigherToposTheory.isEssentiallySmallQuasicategory_of_isPresentableQuasicategory_zero
-  , ``HigherToposTheory.hasSmallUniversalColimits_nerve_ulift_iff_isLocale
-  , ``HigherToposTheory.hasSmallUniversalColimits_iff_isLiteralZeroTopos_of_presentable_zeroCat
-  , ``HigherToposTheory.exists_restricted_leftExactLocalization_truncatedObjects
-  , ``HigherToposTheory.isLiteralZeroTopos_of_exists_infinityTopos
-  , ``HigherToposTheory.uliftHomotopyFunctor
-  , ``HigherToposTheory.yonedaHomotopyFunctor
-  , ``HigherToposTheory.inducedSieveOfEdge
-  , ``HigherToposTheory.coveringSieveMonomorphisms
-  , ``HigherToposTheory.IsGrothendieckSheaf
-  , ``HigherToposTheory.grothendieckSheaves
-  , ``HigherToposTheory.subterminalGrothendieckSheaves
-  , ``HigherToposTheory.isLocal_of_isLimitDiagram
-  , ``HigherToposTheory.isTruncatedObject_grothendieckSheaves_iff
-  , ``HigherToposTheory.IsSieveClosed
-  , ``HigherToposTheory.isGrothendieckSheaf_iff_isSieveClosed
-  , ``HigherToposTheory.grothendieckTopologyNucleus
-  , ``HigherToposTheory.mem_range_grothendieckTopologyNucleus_iff
-  , ``HigherToposTheory.exists_categoricalEquivalence_subterminalGrothendieckSheaves_locale
-  , ``HigherToposTheory.isLiteralZeroTopos_of_exists_subterminalGrothendieckSheaves
-  , ``HigherToposTheory.canonicalLocaleGrothendieckTopology
-  , ``HigherToposTheory.canonicalLocaleTopology
-  , ``HigherToposTheory.canonicalLocaleClosedOrderIso
-  , ``HigherToposTheory.exists_subterminalGrothendieckSheaves_of_isLiteralZeroTopos
-  , ``HigherToposTheory.zeroTopos_unconditional_tfae
-  , ``HigherToposTheory.zeroTopos_theorem_6421_tfae
-  ]
--- TopologicalStronglySaturated
-example : List Lean.Name :=
-  [``HigherToposTheory.SubobjectVertex,
-    ``HigherToposTheory.Subobject,
-    ``HigherToposTheory.SubobjectVertex.arrow,
-    ``HigherToposTheory.SubobjectVertex.arrow_mem_monomorphismArrows,
-    ``HigherToposTheory.SubobjectVertex.ofArrow,
-    ``HigherToposTheory.IsTopologicalStronglySaturated,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.stronglySaturatedClosure_inter_monomorphisms,
-    ``HigherToposTheory.IsTopologicalLocalization,
-    ``HigherToposTheory.isStableUnderSmallColimits_monomorphism_in_saturated,
-    ``HigherToposTheory.small_subobject_of_generatesUnderSmallColimits,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_small_subobjects,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_locallySmall,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_localization_printedPresheaves,
-    ``HigherToposTheory.exists_small_generators_of_accessible,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_accessible,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_presentable,
-    ``HigherToposTheory.IsInfinityTopos.exists_small_monomorphism_generators,
-    ``HigherToposTheory.IsInfinityTopos.isSmallGeneratedStronglySaturated,
-    ``HigherToposTheory.IsInfinityTopos.exists_small_monomorphism_generators_of_topologicalLocalization]
--- EffectiveGroupoidsInSpaces
-example : List Lean.Name :=
-  [``HigherToposTheory.htt61320,
-    ``HigherToposTheory.IsGeometricRealization.isCechNerve_spaces,
-    ``HigherToposTheory.IsGeometricRealization.isLimitDiagram_augmentationPullbackSquare_spaces,
-    ``HigherToposTheory.AugmentedSimplicialObjectIn.isCartesianEdge_decalage_augmentation_iff,
-    ``HigherToposTheory.AugmentedSimplicialObjectIn.decalageTransformation_restrict,
-    ``HigherToposTheory.RelativeNerve.isKanHomotopyCartesian_relativeNerveArrowFiber,
-    ``HigherToposTheory.RelativeNerve.isKanHomotopyCartesian_relativeNerveArrowFiber_of_kan,
-    ``HigherToposTheory.RelativeNerve.isKanHomotopyCartesian_relativeNerveCocone,
-    ``HigherToposTheory.liftedNerveEdgeHom,
-    ``HigherToposTheory.liftedNerveRightConeIso,
-    ``HigherToposTheory.isCartesianEdge_liftedNerveCocone_spaces]
--- Filtered colimits in left exact localizations (HTT Example 7.3.4.6)
-example : List Lean.Name := [
-  ``IsLocalizationEndofunctor.leftExactColimitSection,
-  ``IsLocalizationEndofunctor.hasLeftExactFilteredColimits_essentialImage,
-  ``IsLocalizationEndofunctor.admitsFiniteColimits_op_essentialImage,
-  ``IsLocalizationEndofunctor.filteredColimitsAreLeftExact_essentialImage]
 
--- Filtered colimits in ∞-topoi (HTT Example 7.3.4.7)
-example : List Lean.Name := [
-  ``IsQuasicategoryLeftAdjoint.leftExactColimitSection_of_reflective,
-  ``IsQuasicategoryLeftAdjoint.admitsFiniteColimits_op_of_reflective,
-  ``FunctorFilteredColimits.LeftExactColimit.nonempty_of_iso,
-  ``FunctorFilteredColimits.LeftExactColimit.nonempty_ulift,
-  ``isLeftExact_uliftFunctor_map,
-  ``hasLeftExactFilteredColimits_printedPresheaves,
-  ``PresheafAmbient.hasLeftExactFilteredColimits_presheaves,
-  ``PresheafAmbient.hasLeftExactFilteredColimits_presheaves_self,
-  ``IsInfinityTopos.leftExactColimit_of_presheaves,
-  ``IsInfinityTopos.hasLeftExactFilteredColimits_of_presheaves,
-  ``IsInfinityTopos.hasLeftExactFilteredColimits,
-  ``IsInfinityTopos.hasLeftExactFilteredColimits_self,
-  ``IsInfinityTopos.filteredColimitsAreLeftExact]
--- EfficientGroupoidRelations and OrdinaryEfficientGroupoids (HTT 6.4.3.1, 6.4.3.2, 6.4.3.3)
-example : List Lean.Name := [
-  ``groupoidPairCone,
-  ``groupoidPairVertex,
-  ``IsNEfficientGroupoid,
-  ``IsNEfficientGroupoid.isGroupoidObject,
-  ``IsNEfficientGroupoid.mono,
-  ``IsEfficientGroupoid,
-  ``isEfficientGroupoid_coe,
-  ``isEfficientGroupoid_top,
-  ``IsEfficientGroupoid.mono,
-  ``exists_groupoidMatchingEdge_to_productCone,
-  ``isNEfficientGroupoid_iff_isTruncatedMorphism_of_productCone,
-  ``isNEfficientGroupoid_iff_isTruncatedMorphism_of_homotopyFactors,
-  ``groupoidMatchingMap,
-  ``isNEfficientGroupoid_iff_representable,
-  ``effectiveGroupoidsAreNEfficient_iff_forall_isNEfficientGroupoid,
-  ``effectiveGroupoidsAreEfficient_iff_forall_isEfficientGroupoid,
-  ``categoricallyEquivalentToNCategory_iff_forall_effectiveGroupoid_isNEfficient,
-  ``ordinarySimplicialObjectToNerve,
-  ``ordinarySimplicialObjectEquiv,
-  ``nerveConeIso,
-  ``nerveConeDiagram,
-  ``isLimitDiagram_nerveConeDiagram_iff,
-  ``isLimitDiagram_faceSquareDiagram_nerve_iff,
-  ``nerveRightMappingSpaceIsoConst,
-  ``isTruncatedObject_groupoidPairVertex_nerve_iff,
-  ``isNEfficientGroupoid_two_nerve_iff,
-  ``isHomEquivalenceRelation_iff_isEquivalenceRelation,
-  ``InternalEquivalenceRelation,
-  ``equivalenceRelationOfOneEfficientGroupoid,
-  ``oneEfficientGroupoidToRelation,
-  ``oneEfficientGroupoidToRelation_fullyFaithful,
-  ``groupoidSimplicialObjectOfRelation,
-  ``isNEfficientGroupoid_one_of_relation,
-  ``oneEfficientGroupoidEquivalence,
-  ``oneEfficientGroupoidSubcomplex,
-  ``oneEfficientGroupoidSubcomplexIso,
-  ``oneEfficientGroupoidNerveComparison,
-  ``isCategoricalEquivalence_oneEfficientGroupoidNerveComparison]
--- LocalObjectsAndEquivalences (HTT Definition 5.5.4.1)
-example : List Lean.Name :=
-  [``IsSLocalObject,
-    ``IsSEquivalence,
-    ``localObjectProperty,
-    ``localObjectsSubcategory,
-    ``isSLocalObject_iff_isLocal,
-    ``isSEquivalence_iff_isLocalEquivalence,
-    ``isSLocalObject_iff_nativePrecomposition,
-    ``isSEquivalence_iff_nativePrecomposition,
-    ``isSLocalObject_iff_eHomWhiskerRight,
-    ``isSEquivalence_iff_eHomWhiskerRight,
-    ``isSLocalObject_range_iff_localizationLeftAdjoints,
-    ``sEquivalences_eq_arrowsInvertedBy,
-    ``isLocalizationMorphism_localObjectProperty_iff,
-    ``IsSLocalObject.of_iso,
-    ``isSLocalObject_iff_of_iso,
-    ``isClosedUnderIsomorphisms_localObjectProperty,
-    ``isSEquivalence_of_mem,
-    ``isSEquivalence_of_isEquivalenceEdge,
-    ``isSEquivalence_empty_iff,
-    ``isSEquivalence_twoOfThree,
-    ``IsSEquivalence.of_isEdgeRetract,
-    ``isSEquivalence_iff_of_homMk_eq,
-    ``isEquivalenceEdge_of_isSEquivalence,
-    ``isSEquivalence_iff_isEquivalenceEdge_of_isSLocalObject,
-    ``IsSLocalObject.anti,
-    ``localObjects_anti,
-    ``IsSEquivalence.mono,
-    ``sEquivalences_mono,
-    ``isSLocalObject_sEquivalences_iff,
-    ``localObjects_sEquivalences,
-    ``isSEquivalence_sEquivalences_iff,
-    ``galoisConnection_localObjects]
--- PresentableSubcategories (HTT Definition 5.5.3.1)
-example : List Lean.Name :=
-  [``HigherToposTheory.PreservesSmallLimits,
-    ``HigherToposTheory.IsAccessibleFunctor,
-    ``HigherToposTheory.prLAt,
-    ``HigherToposTheory.prRAt,
-    ``HigherToposTheory.prL,
-    ``HigherToposTheory.prR,
-    ``HigherToposTheory.mem_prL_obj_zero_iff,
-    ``HigherToposTheory.mem_prR_obj_zero_iff,
-    ``HigherToposTheory.mem_prL_obj_one_iff,
-    ``HigherToposTheory.mem_prR_obj_one_iff,
-    ``HigherToposTheory.mem_prL_edgeEquiv_symm_iff,
-    ``HigherToposTheory.mem_prR_edgeEquiv_symm_iff,
-    ``HigherToposTheory.quasicategory_prL,
-    ``HigherToposTheory.quasicategory_prR,
-    ``HigherToposTheory.innerFibration_prL_ι,
-    ``HigherToposTheory.innerFibration_prR_ι,
-    ``HigherToposTheory.mem_prL_of_isIso_source,
-    ``HigherToposTheory.mem_prR_of_isIso_source,
-    ``HigherToposTheory.prLPullbackIso,
-    ``HigherToposTheory.prRPullbackIso,
-    ``HigherToposTheory.prLOpIso,
-    ``HigherToposTheory.prLOpIso_hom_ι,
-    ``HigherToposTheory.quasicategory_largePrLOp,
-    ``HigherToposTheory.mem_prL_of_isQuasicategoryLeftAdjoint,
-    ``HigherToposTheory.mem_prR_of_isQuasicategoryLeftAdjoint]
--- SheafLimitEquivalence (HTT 7.3.3.2, 7.3.3.3)
-example : List Lean.Name :=
-  [ ``HigherToposTheory.limitConeApex
-  , ``HigherToposTheory.coneVertex
-  , ``HigherToposTheory.coneComparisonApexEdge
-  , ``HigherToposTheory.exists_coneComparisonEdge
-  , ``HigherToposTheory.coneComparisonApexEdge_homMk_unique
-  , ``HigherToposTheory.isLimitDiagram_iff_isEquivalence_coneComparison
-  , ``HigherToposTheory.isLimitDiagram_iff_isEquivalenceEdge_coneComparison
-  , ``HigherToposTheory.posetRightCone
-  , ``HigherToposTheory.presheafOp
-  , ``HigherToposTheory.isSheaf_iff_isColimitDiagram_op
-  , ``HigherToposTheory.isLimitDiagram_posetCone_iff_isEquivalence_comparison
-  , ``HigherToposTheory.isSheaf_iff_comparisonMap_isEquivalence
-  , ``HigherToposTheory.isSheaf_iff_exists_limit_and_comparison
-  , ``HigherToposTheory.openGrothendieckTopology
-  , ``HigherToposTheory.mem_openGrothendieckTopology_iff_isCoveringSieve
-  , ``HigherToposTheory.nerveOpensOpLiftIso
-  , ``HigherToposTheory.presheavesOpensIso
-  , ``HigherToposTheory.presheavesOpensIso_hom_vertex
-  , ``HigherToposTheory.mem_sheavesOnSite_iff_isSheaf
-  , ``HigherToposTheory.sheavesOnSite_eq_preimage_sheavesOfSpace
-  , ``HigherToposTheory.sheavesOnSiteIsoSheavesOfSpace
-  , ``HigherToposTheory.sheavesOnSiteIsoSheavesOfSpace_hom_ι
-  , ``HigherToposTheory.sheavesOnSiteIsoSheavesOfSpace_inv_ι
-  , ``HigherToposTheory.sheavesOnSiteIsoSheavesOfSpaceULift
-  , ``HigherToposTheory.categoricalEquivalences_sheavesOnSiteToSheavesOfSpace ]
--- RightFibrationCategory (HTT Notation 2.2.3.8)
-example : List Lean.Name :=
-  [ ``HigherToposTheory.sliceSimplicialCategory,
-    ``HigherToposTheory.rightFibrationProperty,
-    ``HigherToposTheory.RFib,
-    ``HigherToposTheory.RFib.mem_iff,
-    ``HigherToposTheory.RFib.mem_overMk_iff,
-    ``HigherToposTheory.RFib.simplicialCategory,
-    ``HigherToposTheory.RFib.sHomIsoSectionSpace,
-    ``HigherToposTheory.RFib.kanComplex_sHom,
-    ``HigherToposTheory.RFib.quasicategory_simplicialNerve,
-    ``HigherToposTheory.RFib.mem_of_isFibrant,
-    ``HigherToposTheory.RFib.isFibrant_of_mem,
-    ``HigherToposTheory.RFib.mem_iff_isFibrant,
-    ``HigherToposTheory.RFib.mem_overMk_iff_isFibrant,
-    ``HigherToposTheory.RFib.mem_iff_isCofibrant_and_isFibrant,
-    ``HigherToposTheory.RFib.mem_iff_contravariantBifibrant,
-    ``HigherToposTheory.RFib.toContravariantBifibrant,
-    ``HigherToposTheory.RFib.toContravariantBifibrant_comp,
-    ``HigherToposTheory.RFib.contravariantBifibrantToRightFibration_comp,
-    ``HigherToposTheory.RFib.equivContravariantBifibrant,
-    ``HigherToposTheory.RFib.equivContravariantFibrant,
-    ``HigherToposTheory.RFib.isClosedUnderIsomorphisms,
-    ``HigherToposTheory.RFib.mem_pullback,
-    ``HigherToposTheory.RFib.pullback,
-    ``HigherToposTheory.RFib.pullbackEnriched,
-    ``HigherToposTheory.RFib.pullbackNerveMap ]
--- AccessibleFunctorCategories (HTT Notation 5.4.2.12)
-example : List Lean.Name :=
-  [``HigherToposTheory.AccessibleFunctors.IsAccessibleFunctor,
-    ``HigherToposTheory.accessibleFunctorProperty,
-    ``HigherToposTheory.accessibleFunctors,
-    ``HigherToposTheory.accessibleFunctors_quasicategory,
-    ``HigherToposTheory.isFullyFaithful_accessibleFunctors_ι,
-    ``HigherToposTheory.isClosedUnderIsomorphisms_accessibleFunctorProperty,
-    ``HigherToposTheory.mem_accessibleFunctors_of_iso,
-    ``HigherToposTheory.mem_accessibleFunctors_obj_zero,
-    ``HigherToposTheory.mem_accessibleFunctors_obj_zero_iff_functionSpace,
-    ``HigherToposTheory.mem_accessibleFunctors_obj,
-    ``HigherToposTheory.mem_accessibleFunctors_obj_one,
-    ``HigherToposTheory.accessibleFunctorsVertexEquiv,
-    ``HigherToposTheory.accessibleFunctorsEdgeEquiv,
-    ``HigherToposTheory.accessibleFunctorsIdVertex,
-    ``HigherToposTheory.functorSimplicialSetComp,
-    ``HigherToposTheory.accessibleFunctorsComp,
-    ``HigherToposTheory.accessibleFunctorsComp_ι,
-    ``HigherToposTheory.accessibleFunctorsComp_vertex,
-    ``HigherToposTheory.accessibleFunctorsPre,
-    ``HigherToposTheory.accessibleFunctorsPost]
--- WalkingArrowProductNoncofibrancy (HTT Remark 1.2.7.1, simplicial witness)
-example : List Lean.Name :=
-  [``HigherToposTheory.WalkingArrowProduct.labelMap_lifts_monos,
-    ``HigherToposTheory.WalkingArrowProduct.labelMap_rlp_monomorphisms,
-    ``HigherToposTheory.WalkingArrowProduct.noSquareLift,
-    ``HigherToposTheory.WalkingArrowProduct.enriched_no_section,
-    ``HigherToposTheory.WalkingArrowProduct.enriched_hom_rlp,
-    ``HigherToposTheory.WalkingArrowProduct.squareIsProduct,
-    ``HigherToposTheory.WalkingArrowProduct.intervalIso,
-    ``HigherToposTheory.WalkingArrowProduct.squareIsoProduct,
-    ``HigherToposTheory.WalkingArrowProduct.rightClass_iff_bergnerGenerators_rlp,
-    ``HigherToposTheory.WalkingArrowProduct.obj_lift_iff_llp,
-    ``HigherToposTheory.WalkingArrowProduct.w_lifts,
-    ``HigherToposTheory.WalkingArrowProduct.interval_lifts,
-    ``HigherToposTheory.WalkingArrowProduct.walkingArrow_llp_bergnerGenerators_rlp,
-    ``HigherToposTheory.WalkingArrowProduct.interval_llp_bergnerGenerators_rlp,
-    ``HigherToposTheory.WalkingArrowProduct.viaAVertex_ne_viaBVertex,
-    ``HigherToposTheory.WalkingArrowProduct.viaEdge_δ1,
-    ``HigherToposTheory.WalkingArrowProduct.viaEdge_δ0,
-    ``HigherToposTheory.WalkingArrowProduct.resolution_map_viaAVertex_eq_viaBVertex,
-    ``HigherToposTheory.WalkingArrowProduct.resolution_right,
-    ``HigherToposTheory.WalkingArrowProduct.resolution_mem_bergnerGenerators_rlp,
-    ``HigherToposTheory.WalkingArrowProduct.resolution_mem_bergnerWeakEquivalences,
-    ``HigherToposTheory.WalkingArrowProduct.square_not_lifts,
-    ``HigherToposTheory.WalkingArrowProduct.square_not_llp_bergnerGenerators_rlp,
-    ``HigherToposTheory.WalkingArrowProduct.not_llp_bergnerGenerators_rlp_of_isProduct,
-    ``HigherToposTheory.WalkingArrowProduct.walkingArrowProduct_not_llp_bergnerGenerators_rlp,
-    ``HigherToposTheory.WalkingArrowProduct.walkingArrow_isCofibrant,
-    ``HigherToposTheory.WalkingArrowProduct.not_isCofibrant_of_isProduct,
-    ``HigherToposTheory.WalkingArrowProduct.walkingArrowProduct_not_isCofibrant,
-    ``HigherToposTheory.WalkingArrowProduct.walkingArrow_cofibrant_and_product_not_cofibrant]
-
--- Non-vacuity check: Bergner model category actually exists via `exists_bergnerModelCategory_quillenEquivalence`
-example : ∃ M : HomotopicalAlgebra.ModelCategory SmallSimplicialCategory.{0},
-    letI := M
-    HomotopicalAlgebra.IsCofibrant HigherToposTheory.WalkingArrowProduct.W.{0} ∧
-      ¬ HomotopicalAlgebra.IsCofibrant
-          (SimplicialCategoryProduct.obj
-            HigherToposTheory.WalkingArrowProduct.W.{0}
-            HigherToposTheory.WalkingArrowProduct.W.{0}) := by
-  obtain ⟨M, -, hC, -⟩ :=
-    HigherToposTheory.JoyalBergner.exists_bergnerModelCategory_quillenEquivalence.{0}
-  let := M
-  exact ⟨M, HigherToposTheory.WalkingArrowProduct.walkingArrow_cofibrant_and_product_not_cofibrant hC⟩
 -- BoundedMultiplicativeSeminorms (HTT 7.3.6.10 analytic prerequisite)
 example : List Lean.Name :=
   [``HigherToposTheory.BoundedSpectrum.Control,
@@ -2265,6 +2291,40 @@ example : List Lean.Name :=
     ``HigherToposTheory.BoundedSpectrum.product_homeo,
     ``HigherToposTheory.BoundedSpectrum.trivialValue,
     ``HigherToposTheory.BoundedSpectrum.trivialLaws]
+
+-- TopologicalIntervalResolution (HTT Remark 1.2.7.1)
+example : List Lean.Name :=
+  [``HigherToposTheory.TopologicalCategory.IntervalResolution.intervalResolution,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.commutingSquare,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.walkingArrow,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.projection,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.longHomHomeo,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.compactSpace_resolutionHom,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.t2Space_resolutionHom,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.cgProduct_resolutionHom_topology_eq,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.homProj_homotopyEquiv,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.homProj_isWeakHomotopyEquivalence,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.homProj_lifts_homotopies,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.homProj_hasLiftingProperty_diskBoundary,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.cgProj_hasLiftingProperty_boundary,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.cgProj_trivialFibration_singular,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.projection_isGeometricEquivalence,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.commutingSquareIsProduct,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.noSection,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.walkingArrow_lifts,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.objectLLP_iff_initial,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.cofibrant_not_product,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.acyclicSerreRight_product_obstruction,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillenTrivialFibrations_eq_rlp,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillenTrivialFibrations_objHomOnto,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillenTrivialFibrations_isGeometricEquivalence,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillen_product_obstruction,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillen_hasLiftingProperty_obstruction,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.noStrictTransformation,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.onlyProjectedTransformation,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.postcompTransformation_not_surjective,
+    ``HigherToposTheory.TopologicalCategory.IntervalResolution.commutingPath]
+
 -- StronglySaturatedClasses (HTT Definition 5.5.4.5)
 example : List Lean.Name :=
   [``HigherToposTheory.StronglySaturatedClasses.squareTopEdge,
@@ -2285,6 +2345,57 @@ example : List Lean.Name :=
     ``HigherToposTheory.StronglySaturatedClasses.IsStronglySaturatedClass.mem_of_isEquivalenceEdge,
     ``HigherToposTheory.StronglySaturatedClasses.isLeast_isStronglySaturatedClass_equivalences,
     ``HigherToposTheory.StronglySaturatedClasses.isStronglySaturatedClass_isLocalEquivalence]
+
+-- OppositeDiagramNotation (HTT Notation 3.2.5.9)
+example : List Lean.Name :=
+  [``HigherToposTheory.oppositeSimplicialDiagram,
+    ``HigherToposTheory.oppositeSimplicialDiagram_obj,
+    ``HigherToposTheory.oppositeSimplicialDiagram_map,
+    ``HigherToposTheory.oppositeSimplicialDiagramFunctor,
+    ``HigherToposTheory.oppositeSimplicialDiagramOpOpIso,
+    ``HigherToposTheory.oppositeSimplicialDiagramFunctorCompIso,
+    ``HigherToposTheory.oppositeSimplicialDiagramEquivalence,
+    ``HigherToposTheory.oppositeMarkedDiagram,
+    ``HigherToposTheory.oppositeMarkedDiagram_obj,
+    ``HigherToposTheory.oppositeMarkedDiagram_map,
+    ``HigherToposTheory.oppositeMarkedDiagramFunctor,
+    ``HigherToposTheory.oppositeMarkedDiagramOpOpIso,
+    ``HigherToposTheory.oppositeMarkedDiagramFunctorCompIso,
+    ``HigherToposTheory.oppositeMarkedDiagramEquivalence,
+    ``HigherToposTheory.oppositeMarkedDiagram_comp_forget,
+    ``HigherToposTheory.oppositeMarkedDiagramForgetIso,
+    ``HigherToposTheory.oppositeMarkedDiagramFunctorForgetIso,
+    ``HigherToposTheory.MarkedSSet.flatOppositeNatIso,
+    ``HigherToposTheory.MarkedSSet.sharpOppositeNatIso,
+    ``HigherToposTheory.oppositeMarkedDiagramFlatIso,
+    ``HigherToposTheory.oppositeMarkedDiagramFunctorFlatIso,
+    ``HigherToposTheory.oppositeMarkedDiagramSharpIso,
+    ``HigherToposTheory.oppositeMarkedDiagramFunctorSharpIso,
+    ``HigherToposTheory.isCocartesianFibration_op,
+    ``HigherToposTheory.MarkedSSet.naturalToPointOppositeIso,
+    ``HigherToposTheory.MarkedSSet.naturalCocartesianOppositeIso,
+    ``HigherToposTheory.MarkedSSet.naturalOppositeIso,
+    ``HigherToposTheory.naturalQuasicategoryDiagram,
+    ``HigherToposTheory.oppositeMarkedDiagramNaturalQuasicategoryIso,
+    ``HigherToposTheory.naturalCartesianDiagram,
+    ``HigherToposTheory.naturalCocartesianDiagram,
+    ``HigherToposTheory.oppositeMarkedDiagramNaturalCartesianIso,
+    ``HigherToposTheory.oppositeMarkedDiagramNaturalCocartesianIso]
+
+-- OpposedUnstraighteningQuillen (HTT Remark 3.2.5.1)
+example : List Lean.Name :=
+  [``HigherToposTheory.RelativeNerve.straighteningDiagram,
+    ``HigherToposTheory.RelativeNerve.unstraighteningDiagram,
+    ``HigherToposTheory.RelativeNerve.straighteningDiagramAdjunction,
+    ``HigherToposTheory.RelativeNerve.unstraighteningDiagramOppositeIso,
+    ``HigherToposTheory.RelativeNerve.unstraighteningDiagramLeftIso,
+    ``HigherToposTheory.RelativeNerve.isQuillenAdjunction_straighteningDiagram,
+    ``HigherToposTheory.RelativeNerve.exists_straighteningDiagramQuillenAdjunction,
+    ``HigherToposTheory.RelativeNerve.relativeNerveToUnstraighteningDiagram,
+    ``HigherToposTheory.RelativeNerve.oppositeOver_map_relativeNerveToUnstraighteningDiagram,
+    ``HigherToposTheory.RelativeNerve.relativeNerveToUnstraighteningDiagram_cocartesianEquivalence,
+    ``HigherToposTheory.RelativeNerve.relativeNerveToUnstraighteningDiagram_cocartesianEquivalence_of_isFibrant]
+
 -- EssentiallySmallInfinityCategories (HTT Definition 5.4.1.3)
 example : List Lean.Name :=
   [``HigherToposTheory.EssentiallySmallInfinityCategories.IsEssentiallyKappaSmall,
@@ -2339,6 +2450,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.EssentiallySmallInfinityCategories.not_isEssentiallyKappaSmall_nerve_discrete_out,
     ``HigherToposTheory.EssentiallySmallInfinityCategories.not_isEssentiallySmall_nerve_discrete_of_not_small,
     ``HigherToposTheory.EssentiallySmallInfinityCategories.not_isEssentiallySmall_nerve_discrete_type]
+
 -- TerminalExtension (HTT Remark A.1.2.1)
 example : List Lean.Name :=
   [``HigherToposTheory.TerminalExtension.HasExtensionProperty,
@@ -2347,6 +2459,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.TerminalExtension.hasLiftingProperty_iff_hasExtensionProperty,
     ``HigherToposTheory.TerminalExtension.hasLiftingProperty_iff_surjective_precomp,
     ``HigherToposTheory.TerminalExtension.hasLiftingProperty_iff_of_isTerminal]
+
 -- ReedyGoodFiltrations (HTT Notation A.2.9.11)
 example : List Lean.Name :=
   [``HigherToposTheory.ReedyGoodFiltrations.GoodFiltration,
@@ -2382,6 +2495,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.ReedyGoodFiltrations.goodFiltrationEquiv,
     ``HigherToposTheory.ReedyGoodFiltrations.GoodFiltration.orthogonalFactorizationSystem_stage,
     ``HigherToposTheory.ReedyGoodFiltrations.GoodFiltration.orthogonalFactorizationSystem_earlier]
+
 -- PresentableFibrations (HTT Definition 5.5.3.2)
 example : List Lean.Name :=
   [``HigherToposTheory.PresentableFibrations.strictFiber,
@@ -2413,6 +2527,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.exists_edge_adjointPair,
     ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.associatedLeft_preservesColimits,
     ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.associatedRight_preservesLimits]
+
 -- MarkedCartesianExcellentModel
 example : List Lean.Name :=
   [``HigherToposTheory.MarkedCartesianExcellentModel.changeBaseWalkingIsomorphismIso,
@@ -2436,168 +2551,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.MarkedCartesianExcellentModel.invertibilityHypothesis_markedCartesian,
     ``HigherToposTheory.MarkedCartesianExcellentModel.isExcellentModelCategory_markedCartesian_of_classes,
     ``HigherToposTheory.MarkedCartesianExcellentModel.isExcellentModelCategory_markedCartesian]
--- LeftExactInfinityCategories (HTT Definition 6.3.4.3)
-example : List Lean.Name :=
-  [``HigherToposTheory.LeftExactInfinityCategories.AdmitsFiniteLimits,
-    ``HigherToposTheory.LeftExactInfinityCategories.admitsFiniteLimits_iff_exists_isInfinityLimit,
-    ``HigherToposTheory.LeftExactInfinityCategories.admitsFiniteLimits_iff_exists_isLimitDiagram,
-    ``HigherToposTheory.LeftExactInfinityCategories.admitsFiniteLimits_iff_of_categoricalEquivalences,
-    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_id,
-    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_comp,
-    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_of_categoricalEquivalences,
-    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_iff_of_areHomotopic,
-    ``HigherToposTheory.LeftExactInfinityCategories.edgeToCoherent,
-    ``HigherToposTheory.LeftExactInfinityCategories.edgeFunctor,
-    ``HigherToposTheory.LeftExactInfinityCategories.simplexEdgeFunctor,
-    ``HigherToposTheory.LeftExactInfinityCategories.functorEdge,
-    ``HigherToposTheory.LeftExactInfinityCategories.edgeFunctor_functorEdge_eq,
-    ``HigherToposTheory.LeftExactInfinityCategories.edgeFunctor_id,
-    ``HigherToposTheory.LeftExactInfinityCategories.areHomotopic_edgeFunctor_of_compStruct,
-    ``HigherToposTheory.LeftExactInfinityCategories.homMk_eq_iff_areHomotopic_edgeFunctor,
-    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_edgeFunctor_iff_of_homMk_eq,
-    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_edgeFunctor_of_compStruct,
-    ``HigherToposTheory.LeftExactInfinityCategories.HCatInfinityLex,
-    ``HigherToposTheory.LeftExactInfinityCategories.mem_hCatInfinityLex_hom_iff_exists,
-    ``HigherToposTheory.LeftExactInfinityCategories.hCatInfinityLexIncl,
-    ``HigherToposTheory.LeftExactInfinityCategories.hCatInfinityLexIncl_obj_injective,
-    ``HigherToposTheory.LeftExactInfinityCategories.hCatInfinityLexNerveIncl,
-    ``HigherToposTheory.LeftExactInfinityCategories.innerFibration_hCatInfinityLexNerveIncl,
-    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLex,
-    ``HigherToposTheory.LeftExactInfinityCategories.mem_catInfinityLex_obj,
-    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLexPullback,
-    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLexNerveLift,
-    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLex_isPullback,
-    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLexPullbackIso,
-    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLexPullbackIso_hom_fst,
-    ``HigherToposTheory.LeftExactInfinityCategories.innerFibration_catInfinityLex_ι,
-    ``HigherToposTheory.LeftExactInfinityCategories.quasicategory_catInfinityLex,
-    ``HigherToposTheory.LeftExactInfinityCategories.mem_catInfinityLex_obj_zero,
-    ``HigherToposTheory.LeftExactInfinityCategories.vertex_mem_catInfinityLex_iff,
-    ``HigherToposTheory.LeftExactInfinityCategories.mem_catInfinityLex_obj_one,
-    ``HigherToposTheory.LeftExactInfinityCategories.edge_mem_catInfinityLex_iff,
-    ``HigherToposTheory.LeftExactInfinityCategories.edge_mem_catInfinityLex_iff_preservesFiniteLimitDiagrams,
-    ``HigherToposTheory.LeftExactInfinityCategories.mem_catInfinityLex_obj_iff_vertices_and_edges,
-    ``HigherToposTheory.LeftExactInfinityCategories.id_edge_mem_catInfinityLex,
-    ``HigherToposTheory.LeftExactInfinityCategories.compStruct_mem_catInfinityLex,
-    ``HigherToposTheory.LeftExactInfinityCategories.categoricalEquivalences_mem_catInfinityLex_iff]
--- CWComplexHomotopyCategory (HTT Example 1.1.3.3)
-example : List Lean.Name :=
-  [``HigherToposTheory.CWComplexHomotopyCategory.CWTopCat,
-    ``HigherToposTheory.CWComplexHomotopyCategory.HomotopyCategoryOfSpaces,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homotopicSetoid,
-    ``HigherToposTheory.CWComplexHomotopyCategory.ofCW,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homClass,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homClass_eq_iff,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homClass_id,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homClass_comp,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses_homClass,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses_symm_mk,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses_id,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses_comp,
-    ``HigherToposTheory.CWComplexHomotopyCategory.isIso_homClass_iff_homotopyEquiv,
-    ``HigherToposTheory.CWComplexHomotopyCategory.classicalCWToAbstract,
-    ``HigherToposTheory.CWComplexHomotopyCategory.cw_postcomp_homotopic_surjective,
-    ``HigherToposTheory.CWComplexHomotopyCategory.cw_postcomp_homotopic_injective,
-    ``HigherToposTheory.CWComplexHomotopyCategory.cw_postcomp_homotopyClasses_bijective,
-    ``HigherToposTheory.CWComplexHomotopyCategory.cwWhitehead,
-    ``HigherToposTheory.CWComplexHomotopyCategory.cwWhitehead_toFun,
-    ``HigherToposTheory.CWComplexHomotopyCategory.isIso_homClass_iff_weakHomotopyEquivalence,
-    ``HigherToposTheory.CWComplexHomotopyCategory.realizationClassicalCW,
-    ``HigherToposTheory.CWComplexHomotopyCategory.ofRealization,
-    ``HigherToposTheory.CWComplexHomotopyCategory.ofRealization_obj,
-    ``HigherToposTheory.CWComplexHomotopyCategory.toGeometricHomotopyCategory_map_eq_of_homotopic,
-    ``HigherToposTheory.CWComplexHomotopyCategory.toGeometricHomotopyCategoryFunctor,
-    ``HigherToposTheory.CWComplexHomotopyCategory.toGeometricHomotopyCategoryFunctor_obj,
-    ``HigherToposTheory.CWComplexHomotopyCategory.toGeometricHomotopyCategoryFunctor_map,
-    ``HigherToposTheory.CWComplexHomotopyCategory.cwApproximationFunctor,
-    ``HigherToposTheory.CWComplexHomotopyCategory.cgWeakEquivalences_isInvertedBy_cwApproximationFunctor,
-    ``HigherToposTheory.CWComplexHomotopyCategory.fromGeometricHomotopyCategoryFunctor,
-    ``HigherToposTheory.CWComplexHomotopyCategory.fromGeometricHomotopyCategoryFunctorIso,
-    ``HigherToposTheory.CWComplexHomotopyCategory.cwCounitNatIso,
-    ``HigherToposTheory.CWComplexHomotopyCategory.geometricCounitNatIso,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homotopyCategoryOfSpacesEquivGeometric,
-    ``HigherToposTheory.CWComplexHomotopyCategory.homotopyCategoryOfSpacesEquivSimplicial,
-    ``HigherToposTheory.CWComplexHomotopyCategory.cwApproximationFunctor_isLocalization]
--- CoherentSimplexHomSpaces (HTT Remark 1.1.5.2)
-example : List Lean.Name :=
-  [``HigherToposTheory.CoherentSimplexHomSpaces.objEquiv,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedObjEquiv,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedVertex_label,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.SubsetPoset,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.minSubset_isBot,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.maxSubset_isTop,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.homIsoNerveSubsetPoset,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedHomIsoNerveSubsetPoset,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.isEmpty_subsetPoset_of_lt,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.hom_isInitial_of_lt,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.isEmpty_hom_of_lt,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedHom_isInitial_of_lt,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.hom_isTerminal_self,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.homIsoPoint_self,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.subsetPosetOrderIsoCube,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.card_subsetPoset_of_lt,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.nerveCubeIso,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.homIsoCube,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedHomIsoCube,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.unionOrderHom,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.nerveUnion,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.eComp_comp_homIsoNerveSubsetPoset,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedComp_comp_homIsoNerveSubsetPoset,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.eId_comp_homIsoNerveSubsetPoset,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.endpointVertex_comp_homIsoNerveSubsetPoset,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.endpointVertex_comp_eq_iff,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.homVertex_eq_iteratedEndpointComposite_existsUnique,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.nonDegenerateEdge_of_lt_lt,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.comparisonFunctor_unique,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.nerveSubsetPoset_isWeaklyContractible_of_le,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.nerveSubsetPoset_isWeaklyContractible_of_top,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.hom_isWeaklyContractible_of_le,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.comparisonFunctor_map_weakEquivalence,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.comparisonFunctor_isGeometricEquivalence,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.comparisonFunctor_bergnerWeakEquivalence,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedComparisonFunctor_map_weakEquivalence,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedComparisonFunctor_isGeometricEquivalence,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialOrdinal,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialAugmentation,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialAugmentation_unique,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_latchingMapIso,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_relativeLatching_cofibration,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_obj_cofibrant,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.exists_cosimplicialModelCategory_cofibrantReplacement,
-    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_reedyCofibrantReplacement]
--- TopologicalIntervalResolution (HTT Remark 1.2.7.1)
-example : List Lean.Name :=
-  [``HigherToposTheory.TopologicalCategory.IntervalResolution.intervalResolution,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.commutingSquare,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.walkingArrow,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.projection,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.longHomHomeo,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.compactSpace_resolutionHom,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.t2Space_resolutionHom,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.cgProduct_resolutionHom_topology_eq,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.homProj_homotopyEquiv,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.homProj_isWeakHomotopyEquivalence,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.homProj_lifts_homotopies,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.homProj_hasLiftingProperty_diskBoundary,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.cgProj_hasLiftingProperty_boundary,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.cgProj_trivialFibration_singular,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.projection_isGeometricEquivalence,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.commutingSquareIsProduct,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.noSection,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.walkingArrow_lifts,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.objectLLP_iff_initial,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.cofibrant_not_product,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.acyclicSerreRight_product_obstruction,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillenTrivialFibrations_eq_rlp,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillenTrivialFibrations_objHomOnto,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillenTrivialFibrations_isGeometricEquivalence,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillen_product_obstruction,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.quillen_hasLiftingProperty_obstruction,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.noStrictTransformation,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.onlyProjectedTransformation,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.postcompTransformation_not_surjective,
-    ``HigherToposTheory.TopologicalCategory.IntervalResolution.commutingPath]
+
 -- NToposGeometricMorphisms (HTT Definition 6.4.5.1)
 example : List Lean.Name :=
   [ ``HigherToposTheory.NToposGeometricMorphisms.IsTopos,
@@ -2661,51 +2615,136 @@ example : List Lean.Name :=
     ``HigherToposTheory.NToposGeometricMorphisms.edge_mem_topR_iff,
     ``HigherToposTheory.NToposGeometricMorphisms.edgeOfFunctor,
     ``HigherToposTheory.NToposGeometricMorphisms.edgeOfFunctor_mem_topR_iff ]
--- OppositeDiagramNotation (HTT Notation 3.2.5.9)
+
+-- LeftExactInfinityCategories (HTT Definition 6.3.4.3)
 example : List Lean.Name :=
-  [``HigherToposTheory.oppositeSimplicialDiagram,
-    ``HigherToposTheory.oppositeSimplicialDiagram_obj,
-    ``HigherToposTheory.oppositeSimplicialDiagram_map,
-    ``HigherToposTheory.oppositeSimplicialDiagramFunctor,
-    ``HigherToposTheory.oppositeSimplicialDiagramOpOpIso,
-    ``HigherToposTheory.oppositeSimplicialDiagramFunctorCompIso,
-    ``HigherToposTheory.oppositeSimplicialDiagramEquivalence,
-    ``HigherToposTheory.oppositeMarkedDiagram,
-    ``HigherToposTheory.oppositeMarkedDiagram_obj,
-    ``HigherToposTheory.oppositeMarkedDiagram_map,
-    ``HigherToposTheory.oppositeMarkedDiagramFunctor,
-    ``HigherToposTheory.oppositeMarkedDiagramOpOpIso,
-    ``HigherToposTheory.oppositeMarkedDiagramFunctorCompIso,
-    ``HigherToposTheory.oppositeMarkedDiagramEquivalence,
-    ``HigherToposTheory.oppositeMarkedDiagram_comp_forget,
-    ``HigherToposTheory.oppositeMarkedDiagramForgetIso,
-    ``HigherToposTheory.oppositeMarkedDiagramFunctorForgetIso,
-    ``HigherToposTheory.MarkedSSet.flatOppositeNatIso,
-    ``HigherToposTheory.MarkedSSet.sharpOppositeNatIso,
-    ``HigherToposTheory.oppositeMarkedDiagramFlatIso,
-    ``HigherToposTheory.oppositeMarkedDiagramFunctorFlatIso,
-    ``HigherToposTheory.oppositeMarkedDiagramSharpIso,
-    ``HigherToposTheory.oppositeMarkedDiagramFunctorSharpIso,
-    ``HigherToposTheory.isCocartesianFibration_op,
-    ``HigherToposTheory.MarkedSSet.naturalToPointOppositeIso,
-    ``HigherToposTheory.MarkedSSet.naturalCocartesianOppositeIso,
-    ``HigherToposTheory.MarkedSSet.naturalOppositeIso,
-    ``HigherToposTheory.naturalQuasicategoryDiagram,
-    ``HigherToposTheory.oppositeMarkedDiagramNaturalQuasicategoryIso,
-    ``HigherToposTheory.naturalCartesianDiagram,
-    ``HigherToposTheory.naturalCocartesianDiagram,
-    ``HigherToposTheory.oppositeMarkedDiagramNaturalCartesianIso,
-    ``HigherToposTheory.oppositeMarkedDiagramNaturalCocartesianIso]
--- OpposedUnstraighteningQuillen (HTT Remark 3.2.5.1)
+  [``HigherToposTheory.LeftExactInfinityCategories.AdmitsFiniteLimits,
+    ``HigherToposTheory.LeftExactInfinityCategories.admitsFiniteLimits_iff_exists_isInfinityLimit,
+    ``HigherToposTheory.LeftExactInfinityCategories.admitsFiniteLimits_iff_exists_isLimitDiagram,
+    ``HigherToposTheory.LeftExactInfinityCategories.admitsFiniteLimits_iff_of_categoricalEquivalences,
+    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_id,
+    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_comp,
+    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_of_categoricalEquivalences,
+    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_iff_of_areHomotopic,
+    ``HigherToposTheory.LeftExactInfinityCategories.edgeToCoherent,
+    ``HigherToposTheory.LeftExactInfinityCategories.edgeFunctor,
+    ``HigherToposTheory.LeftExactInfinityCategories.simplexEdgeFunctor,
+    ``HigherToposTheory.LeftExactInfinityCategories.functorEdge,
+    ``HigherToposTheory.LeftExactInfinityCategories.edgeFunctor_functorEdge_eq,
+    ``HigherToposTheory.LeftExactInfinityCategories.edgeFunctor_id,
+    ``HigherToposTheory.LeftExactInfinityCategories.areHomotopic_edgeFunctor_of_compStruct,
+    ``HigherToposTheory.LeftExactInfinityCategories.homMk_eq_iff_areHomotopic_edgeFunctor,
+    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_edgeFunctor_iff_of_homMk_eq,
+    ``HigherToposTheory.LeftExactInfinityCategories.isLeftExact_edgeFunctor_of_compStruct,
+    ``HigherToposTheory.LeftExactInfinityCategories.HCatInfinityLex,
+    ``HigherToposTheory.LeftExactInfinityCategories.mem_hCatInfinityLex_hom_iff_exists,
+    ``HigherToposTheory.LeftExactInfinityCategories.hCatInfinityLexIncl,
+    ``HigherToposTheory.LeftExactInfinityCategories.hCatInfinityLexIncl_obj_injective,
+    ``HigherToposTheory.LeftExactInfinityCategories.hCatInfinityLexNerveIncl,
+    ``HigherToposTheory.LeftExactInfinityCategories.innerFibration_hCatInfinityLexNerveIncl,
+    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLex,
+    ``HigherToposTheory.LeftExactInfinityCategories.mem_catInfinityLex_obj,
+    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLexPullback,
+    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLexNerveLift,
+    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLex_isPullback,
+    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLexPullbackIso,
+    ``HigherToposTheory.LeftExactInfinityCategories.catInfinityLexPullbackIso_hom_fst,
+    ``HigherToposTheory.LeftExactInfinityCategories.innerFibration_catInfinityLex_ι,
+    ``HigherToposTheory.LeftExactInfinityCategories.quasicategory_catInfinityLex,
+    ``HigherToposTheory.LeftExactInfinityCategories.mem_catInfinityLex_obj_zero,
+    ``HigherToposTheory.LeftExactInfinityCategories.vertex_mem_catInfinityLex_iff,
+    ``HigherToposTheory.LeftExactInfinityCategories.mem_catInfinityLex_obj_one,
+    ``HigherToposTheory.LeftExactInfinityCategories.edge_mem_catInfinityLex_iff,
+    ``HigherToposTheory.LeftExactInfinityCategories.edge_mem_catInfinityLex_iff_preservesFiniteLimitDiagrams,
+    ``HigherToposTheory.LeftExactInfinityCategories.mem_catInfinityLex_obj_iff_vertices_and_edges,
+    ``HigherToposTheory.LeftExactInfinityCategories.id_edge_mem_catInfinityLex,
+    ``HigherToposTheory.LeftExactInfinityCategories.compStruct_mem_catInfinityLex,
+    ``HigherToposTheory.LeftExactInfinityCategories.categoricalEquivalences_mem_catInfinityLex_iff]
+
+-- CWComplexHomotopyCategory (HTT Example 1.1.3.3)
 example : List Lean.Name :=
-  [``HigherToposTheory.RelativeNerve.straighteningDiagram,
-    ``HigherToposTheory.RelativeNerve.unstraighteningDiagram,
-    ``HigherToposTheory.RelativeNerve.straighteningDiagramAdjunction,
-    ``HigherToposTheory.RelativeNerve.unstraighteningDiagramOppositeIso,
-    ``HigherToposTheory.RelativeNerve.unstraighteningDiagramLeftIso,
-    ``HigherToposTheory.RelativeNerve.isQuillenAdjunction_straighteningDiagram,
-    ``HigherToposTheory.RelativeNerve.exists_straighteningDiagramQuillenAdjunction,
-    ``HigherToposTheory.RelativeNerve.relativeNerveToUnstraighteningDiagram,
-    ``HigherToposTheory.RelativeNerve.oppositeOver_map_relativeNerveToUnstraighteningDiagram,
-    ``HigherToposTheory.RelativeNerve.relativeNerveToUnstraighteningDiagram_cocartesianEquivalence,
-    ``HigherToposTheory.RelativeNerve.relativeNerveToUnstraighteningDiagram_cocartesianEquivalence_of_isFibrant]
+  [``HigherToposTheory.CWComplexHomotopyCategory.CWTopCat,
+    ``HigherToposTheory.CWComplexHomotopyCategory.HomotopyCategoryOfSpaces,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homotopicSetoid,
+    ``HigherToposTheory.CWComplexHomotopyCategory.ofCW,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homClass,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homClass_eq_iff,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homClass_id,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homClass_comp,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses_homClass,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses_symm_mk,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses_id,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homEquivHomotopyClasses_comp,
+    ``HigherToposTheory.CWComplexHomotopyCategory.isIso_homClass_iff_homotopyEquiv,
+    ``HigherToposTheory.CWComplexHomotopyCategory.classicalCWToAbstract,
+    ``HigherToposTheory.CWComplexHomotopyCategory.cw_postcomp_homotopic_surjective,
+    ``HigherToposTheory.CWComplexHomotopyCategory.cw_postcomp_homotopic_injective,
+    ``HigherToposTheory.CWComplexHomotopyCategory.cw_postcomp_homotopyClasses_bijective,
+    ``HigherToposTheory.CWComplexHomotopyCategory.cwWhitehead,
+    ``HigherToposTheory.CWComplexHomotopyCategory.cwWhitehead_toFun,
+    ``HigherToposTheory.CWComplexHomotopyCategory.isIso_homClass_iff_weakHomotopyEquivalence,
+    ``HigherToposTheory.CWComplexHomotopyCategory.realizationClassicalCW,
+    ``HigherToposTheory.CWComplexHomotopyCategory.ofRealization,
+    ``HigherToposTheory.CWComplexHomotopyCategory.ofRealization_obj,
+    ``HigherToposTheory.CWComplexHomotopyCategory.toGeometricHomotopyCategory_map_eq_of_homotopic,
+    ``HigherToposTheory.CWComplexHomotopyCategory.toGeometricHomotopyCategoryFunctor,
+    ``HigherToposTheory.CWComplexHomotopyCategory.toGeometricHomotopyCategoryFunctor_obj,
+    ``HigherToposTheory.CWComplexHomotopyCategory.toGeometricHomotopyCategoryFunctor_map,
+    ``HigherToposTheory.CWComplexHomotopyCategory.cwApproximationFunctor,
+    ``HigherToposTheory.CWComplexHomotopyCategory.cgWeakEquivalences_isInvertedBy_cwApproximationFunctor,
+    ``HigherToposTheory.CWComplexHomotopyCategory.fromGeometricHomotopyCategoryFunctor,
+    ``HigherToposTheory.CWComplexHomotopyCategory.fromGeometricHomotopyCategoryFunctorIso,
+    ``HigherToposTheory.CWComplexHomotopyCategory.cwCounitNatIso,
+    ``HigherToposTheory.CWComplexHomotopyCategory.geometricCounitNatIso,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homotopyCategoryOfSpacesEquivGeometric,
+    ``HigherToposTheory.CWComplexHomotopyCategory.homotopyCategoryOfSpacesEquivSimplicial,
+    ``HigherToposTheory.CWComplexHomotopyCategory.cwApproximationFunctor_isLocalization]
+
+-- CoherentSimplexHomSpaces (HTT Remark 1.1.5.2)
+example : List Lean.Name :=
+  [``HigherToposTheory.CoherentSimplexHomSpaces.objEquiv,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedObjEquiv,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedVertex_label,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.SubsetPoset,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.minSubset_isBot,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.maxSubset_isTop,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.homIsoNerveSubsetPoset,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedHomIsoNerveSubsetPoset,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.isEmpty_subsetPoset_of_lt,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.hom_isInitial_of_lt,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.isEmpty_hom_of_lt,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedHom_isInitial_of_lt,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.hom_isTerminal_self,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.homIsoPoint_self,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.subsetPosetOrderIsoCube,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.card_subsetPoset_of_lt,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.nerveCubeIso,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.homIsoCube,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedHomIsoCube,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.unionOrderHom,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.nerveUnion,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.eComp_comp_homIsoNerveSubsetPoset,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedComp_comp_homIsoNerveSubsetPoset,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.eId_comp_homIsoNerveSubsetPoset,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.endpointVertex_comp_homIsoNerveSubsetPoset,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.endpointVertex_comp_eq_iff,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.homVertex_eq_iteratedEndpointComposite_existsUnique,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.nonDegenerateEdge_of_lt_lt,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.comparisonFunctor_unique,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.nerveSubsetPoset_isWeaklyContractible_of_le,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.nerveSubsetPoset_isWeaklyContractible_of_top,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.hom_isWeaklyContractible_of_le,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.comparisonFunctor_map_weakEquivalence,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.comparisonFunctor_isGeometricEquivalence,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.comparisonFunctor_bergnerWeakEquivalence,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedComparisonFunctor_map_weakEquivalence,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.realizedComparisonFunctor_isGeometricEquivalence,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialOrdinal,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialAugmentation,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialAugmentation_unique,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_latchingMapIso,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_relativeLatching_cofibration,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_obj_cofibrant,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.exists_cosimplicialModelCategory_cofibrantReplacement,
+    ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_reedyCofibrantReplacement]
