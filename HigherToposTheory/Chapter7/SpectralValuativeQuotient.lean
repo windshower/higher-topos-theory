@@ -260,17 +260,7 @@ section ClosedRelation
 variable {X : Type u} {W : Type v} [TopologicalSpace X] [TopologicalSpace W]
 
 private theorem closed_proj [CompactSpace W] {S : Set (X × W)} (h : IsClosed S) :
-    IsClosed (Prod.fst '' S) := by
-  rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
-  intro x hx
-  have dis : ({x} : Set X) ×ˢ (univ : Set W) ⊆ Sᶜ := by
-    rintro ⟨a, b⟩ ⟨hax, _⟩ hs
-    exact hx ⟨(a, b), hs, hax⟩
-  obtain ⟨u, w, hu, _, hx', hw, huw⟩ :=
-    generalized_tube_lemma isCompact_singleton isCompact_univ h.isOpen_compl dis
-  refine ⟨u, ?_, hu, hx' (mem_singleton _)⟩
-  rintro a hau ⟨⟨a', b⟩, hs, rfl⟩
-  exact huw (show (a', b) ∈ u ×ˢ w from ⟨hau, hw (mem_univ b)⟩) hs
+    IsClosed (Prod.fst '' S) := isClosedMap_fst_of_compactSpace S h
 
 /-- An explicit interface to the constructible (patch) topology: a parameter space
 surjecting onto `X` such that every open neighborhood shrinks to an open set whose
