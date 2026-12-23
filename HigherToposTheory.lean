@@ -1705,6 +1705,11 @@ public import HigherToposTheory.Chapter6.PresheafConeComparison
 public import HigherToposTheory.Chapter6.RightKanExtensionLocality
 public import HigherToposTheory.Chapter6.SheavesOnDisjointFamilies
 public import HigherToposTheory.Chapter6.CanonicalSheafProducts
+public import HigherToposTheory.Chapter6.SaturatedPushoutSquares
+public import HigherToposTheory.Chapter7.ClosedSubtoposLocalization
+public import HigherToposTheory.Chapter7.ClosedSubtoposSheaves
+public import HigherToposTheory.Chapter6.CotopologicalLocalizations
+public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter6.SliceProducts
 public import HigherToposTheory.Chapter6.SphereHomotopyGroups
 public import HigherToposTheory.Chapter6.SphereHomotopyGroupsDiagonal
