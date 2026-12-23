@@ -1316,6 +1316,7 @@ public import HigherToposTheory.Chapter5.FixedShapeLimitCompletion
 public import HigherToposTheory.Chapter5.TruncatedMorphisms
 public import HigherToposTheory.Chapter5.SpacesEdgeTransport
 public import HigherToposTheory.Chapter5.SpacesCotensorPoints
+public import HigherToposTheory.Chapter5.SpacesFunctionCotensor
 public import HigherToposTheory.Chapter5.StronglySaturatedLocalEquivalences
 public import HigherToposTheory.Chapter5.StronglySaturatedClosure
 public import HigherToposTheory.Chapter5.SaturatedArrowRetracts
@@ -1536,6 +1537,7 @@ public import HigherToposTheory.Chapter5.JoyalHomotopyPullbacks
 public import HigherToposTheory.Chapter7.KSheafLocality
 public import HigherToposTheory.Chapter7.OpenInfSheaves
 public import HigherToposTheory.Chapter7.SpacesPointClasses
+public import HigherToposTheory.Chapter7.SpacesSphereHomotopyGroups
 public import HigherToposTheory.Chapter7.SheafSliceLimits
 public import HigherToposTheory.Chapter7.SheafPullbackSections
 public import HigherToposTheory.Chapter7.FibreLocalFillers
@@ -1655,6 +1657,7 @@ public import HigherToposTheory.Chapter7.BasisSheafEquivalence
 public import HigherToposTheory.Chapter7.RelativeSingularToposEquivalence
 public import HigherToposTheory.Chapter7.RelativeSingularToposCorollary
 public import HigherToposTheory.Foundations.SimplicialHomotopyGroups
+public import HigherToposTheory.Foundations.SimplicialHomotopyGroupsPointedSpheres
 public import HigherToposTheory.Foundations.HomotopyAdditionTheorem
 public import HigherToposTheory.Foundations.SimplicialHomotopyInvariance
 public import HigherToposTheory.Foundations.SimplicialHomotopyFibration
