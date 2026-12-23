@@ -350,7 +350,7 @@ private theorem toTerminalHomCategory_ext [HasTerminal V] {C : EnrichedCat.{w, u
 variable [HasInitial V] [HasTerminal V]
   [∀ X : V, PreservesColimit (Functor.empty.{0} V) (tensorLeft X)]
   [∀ X : V, PreservesColimit (Functor.empty.{0} V) (tensorRight X)]
-  [HasCoproducts.{w} (EnrichedCat.{w,u,w} V)] [HasPushouts (EnrichedCat.{w,u,w} V)]
+  [HasPushouts (EnrichedCat.{w,u,w} V)]
   {E M : EnrichedCat.{w, u, w} V} (i : walkingArrow (𝟙_ V) ⟶ E)
   {W : Type w} (ψ : W → (walkingArrow (𝟙_ V) ⟶ M))
 
@@ -481,7 +481,6 @@ variable [ModelCategory V] (hV : IsExcellentModelCategory V)
   [∀ X : V, PreservesColimit (Functor.empty.{0} V) (tensorLeft X)]
   [∀ X : V, PreservesColimit (Functor.empty.{0} V) (tensorRight X)]
   [(weakEquivalences V).IsMonoidal] [ModelCategory (EnrichedCat.{w, u, w} V)]
-  [HasCoproducts.{w} (EnrichedCat.{w, u, w} V)]
   (hC : cofibrations (EnrichedCat.{w, u, w} V) = enrichedCofibrations V)
   (hW : weakEquivalences (EnrichedCat.{w, u, w} V) = enrichedWeakEquivalences V)
   (hProper : IsLeftProper (EnrichedCat.{w, u, w} V)) (hInvert : EnrichedInvertibility (V := V))
@@ -570,7 +569,7 @@ private theorem weakEquivalence_section_map (b b' : D) :
 
 omit [∀ X : V, PreservesColimit (Functor.empty.{0} V) (tensorLeft X)]
   [∀ X : V, PreservesColimit (Functor.empty.{0} V) (tensorRight X)] [MonoidalClosed V]
-  [SymmetricCategory V] [HasCoproducts.{w} (EnrichedCat.{w, u, w} V)] in
+  [SymmetricCategory V] in
 include hW in
 /-- An enriched weak equivalence reflects isomorphisms of the homotopy category. -/
 private theorem nonempty_iso_of_obj_eq {A B : EnrichedCat.{w, u, w} V} (p : A ⟶ B)
@@ -650,7 +649,7 @@ theorem IsExcellentModelCategory.weakEquivalence_cylinderLocalization {V : Type 
     [ModelCategory V] (h : IsExcellentModelCategory V)
     [∀ X : V, PreservesColimit (Functor.empty.{0} V) (tensorLeft X)]
     [∀ X : V, PreservesColimit (Functor.empty.{0} V) (tensorRight X)]
-    [(weakEquivalences V).IsMonoidal] [HasCoproducts.{w} (EnrichedCat.{w, u, w} V)] :
+    [(weakEquivalences V).IsMonoidal] :
     letI := h.enrichedModel
     ∀ {C D E : EnrichedCat.{w, u, w} V} (F : C ⟶ D) (i : walkingArrow (𝟙_ V) ⟶ E)
       (e : E ⟶ walkingIsomorphism V) (he : i ≫ e = walkingArrowToIsomorphism V)
