@@ -2034,3 +2034,4 @@ public import HigherToposTheory.Chapter5.ColimitPreservingBifunctors
 public import HigherToposTheory.Chapter6.DiscreteEssentialImageLevelShift
 public import HigherToposTheory.Chapter5.ColimitPreservingFunctorPresentability
 public import HigherToposTheory.Chapter6.LocalicAlgebraicComparison
+public import HigherToposTheory.Chapter5.IndCanonicalRepresentative
