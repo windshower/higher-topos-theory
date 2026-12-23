@@ -256,8 +256,8 @@ private theorem ambientLocallyPresentable (C : SmallSimplicialCategory.{u}) :
   let : IsCardinalLocallyPresentable (EnrichedFunctorCategory SSet.{u} Cᵒᵖ SSet.{u})
       Cardinal.aleph0.{u} :=
     EnrichedFunctorCategory.isCardinalLocallyPresentable Cᵒᵖ
-      SimplicialPresheafDiagram.selfTensors.{u} Cardinal.aleph0.{u}
-      SimplicialPresheafDiagram.selfCotensors.{u}
+      (selfEnrichedTensors SSet.{u}) Cardinal.aleph0.{u}
+      (selfEnrichedCotensors fun _ ↦ inferInstance)
   let e := (SimplicialPresheafDiagram.toEnriched (B := C)).asEquivalence.symm
   have : e.inverse.IsCardinalAccessible Cardinal.aleph0.{u} := ⟨fun _ _ _ ↦ inferInstance⟩
   exact e.toAdjunction.isCardinalLocallyPresentable Cardinal.aleph0.{u}
