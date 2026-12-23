@@ -1160,6 +1160,11 @@ public import HigherToposTheory.Chapter4.FatJoinFibres
 public import HigherToposTheory.Chapter4.FatJoinSimplices
 public import HigherToposTheory.Chapter4.JoinParameterComparison
 public import HigherToposTheory.Chapter4.NaturalJoinMappingComparison
+public import HigherToposTheory.Chapter4.JoinMappingBridge
+public import HigherToposTheory.Chapter4.JoinMappingBridgeStructure
+public import HigherToposTheory.Chapter4.JoinMappingFourArrowChain
+public import HigherToposTheory.Chapter4.JoinMappingBridgeCylinder
+public import HigherToposTheory.Chapter4.JoinMappingChainCompatibility
 public import HigherToposTheory.Chapter4.FatJoinGeneral
 public import HigherToposTheory.Chapter4.FatConeCartesianEdges
 public import HigherToposTheory.Chapter5.CartesianCorrespondenceMapping
