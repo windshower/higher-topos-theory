@@ -1,11 +1,14 @@
 module
 
-import HigherToposTheory
+import HigherToposTheory.Chapter7.NormalizedRealCoarsening
+import Mathlib.Algebra.Group.ULift
+import Mathlib.Order.Lattice
 
 /-!
 # Examples for Normalized Real Coarsening (`HigherToposTheory.Chapter7.NormalizedRealCoarsening`)
 
-Exercises the public `module` API via `import HigherToposTheory` on non-vacuous witnesses:
+Exercises the public `module` API via `import HigherToposTheory.Chapter7.NormalizedRealCoarsening`
+on non-vacuous witnesses:
 1. Non-Archimedean lexicographic group `ℤ ×ₗ ℤ` (nontrivial infinitesimal kernel, exact first
    projection formula, strict positivity characterization).
 2. Non-Archimedean mixed dense-discrete group `ℚ ×ₗ ℤ` (non-integer real values together with a
@@ -131,58 +134,16 @@ example :
 
 /-! ### 6. Universe-polymorphism witness in `Type 1` -/
 
-private structure LiftLex : Type 1 where
-  val : ℤ ×ₗ ℤ
-
-private local instance : AddCommGroup LiftLex where
-  add x y := ⟨x.val + y.val⟩
-  add_assoc x y z := congrArg LiftLex.mk (add_assoc x.val y.val z.val)
-  zero := ⟨0⟩
-  zero_add x := congrArg LiftLex.mk (zero_add x.val)
-  add_zero x := congrArg LiftLex.mk (add_zero x.val)
-  nsmul n x := ⟨n • x.val⟩
-  nsmul_zero x := congrArg LiftLex.mk (zero_nsmul x.val)
-  nsmul_succ n x := congrArg LiftLex.mk (succ_nsmul x.val n)
-  neg x := ⟨-x.val⟩
-  zsmul n x := ⟨n • x.val⟩
-  zsmul_zero' x := congrArg LiftLex.mk (zero_zsmul x.val)
-  zsmul_succ' n x := congrArg LiftLex.mk (by
-    show ((n + 1 : ℕ) : ℤ) • x.val = (n : ℤ) • x.val + x.val
-    rw [natCast_zsmul, natCast_zsmul, succ_nsmul])
-  zsmul_neg' n x := congrArg LiftLex.mk (by
-    show Int.negSucc n • x.val = -(((n + 1 : ℕ) : ℤ) • x.val)
-    rw [Int.negSucc_eq, neg_zsmul, Nat.cast_add, Nat.cast_one])
-  neg_add_cancel x := congrArg LiftLex.mk (neg_add_cancel x.val)
-  add_comm x y := congrArg LiftLex.mk (add_comm x.val y.val)
-
-private local instance : LinearOrder LiftLex where
-  le x y := x.val ≤ y.val
-  lt x y := x.val < y.val
-  le_refl x := le_refl x.val
-  le_trans _ _ _ := le_trans
-  lt_iff_le_not_ge x y := lt_iff_le_not_ge (a := x.val) (b := y.val)
-  le_antisymm x y h1 h2 := by cases x; cases y; exact congrArg LiftLex.mk (le_antisymm h1 h2)
-  le_total x y := le_total x.val y.val
-  toDecidableLE x y := inferInstanceAs (Decidable (x.val ≤ y.val))
-
-private local instance : IsOrderedAddMonoid LiftLex where
-  add_le_add_left _ _ hab c := IsOrderedAddMonoid.add_le_add_left (α := ℤ ×ₗ ℤ) _ _ hab c.val
+local instance : IsOrderedAddMonoid (ULift.{1} (ℤ ×ₗ ℤ)) where
+  add_le_add_left _ _ hab c := IsOrderedAddMonoid.add_le_add_left (α := ℤ ×ₗ ℤ) _ _ hab c.down
 
 example :
-    ∃! f : LiftLex →+o ℝ, f ⟨lexUnit⟩ = 1 :=
+    ∃! f : ULift.{1} (ℤ ×ₗ ℤ) →+o ℝ, f ⟨lexUnit⟩ = 1 :=
   existsUnique_normalized
-    (u := (⟨lexUnit⟩ : LiftLex))
+    (u := (⟨lexUnit⟩ : ULift.{1} (ℤ ×ₗ ℤ)))
     lexUnit_pos
     (fun x => by
-      obtain ⟨k, hk⟩ := lexUnit_cofinal x.val
-      refine ⟨k, ?_⟩
-      change x.val ≤ (k • (⟨lexUnit⟩ : LiftLex)).val
-      have hval : ∀ m : ℤ, (m • (⟨lexUnit⟩ : LiftLex)).val = m • lexUnit := by
-        let φ : LiftLex →+ (ℤ ×ₗ ℤ) :=
-          { toFun := LiftLex.val, map_zero' := rfl, map_add' := fun _ _ => rfl }
-        intro m
-        exact map_zsmul φ m ⟨lexUnit⟩
-      rw [hval]
-      exact hk)
+      obtain ⟨k, hk⟩ := lexUnit_cofinal x.down
+      exact ⟨k, hk⟩)
 
 end HigherToposTheory.NormalizedRealCoarseningExamples
