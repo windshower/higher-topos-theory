@@ -5522,6 +5522,37 @@ example : List Lean.Name :=
     ``HigherToposTheory.CohomologyProductFunctoriality.cohomologyAddCommGroup,
     ``HigherToposTheory.CohomologyProductFunctoriality.cohomologyCommGroup_mul,
     ``HigherToposTheory.CohomologyProductFunctoriality.cohomologyOneAbelianFunctor]
+-- PresentableFibrations (HTT Definition 5.5.3.2)
+example : List Lean.Name :=
+  [``HigherToposTheory.PresentableFibrations.strictFiber,
+    ``HigherToposTheory.PresentableFibrations.IsPresentableFibration,
+    ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.innerFibration,
+    ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.fiberQuasicategory,
+    ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.fiberPresentable_point,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_forall_point,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_toPoint_iff,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_fst_of_presentable,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_snd_of_presentable,
+    ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.of_isPullback,
+    ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.pullback,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_of_arrowIso,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_of_iso_over,
+    ``HigherToposTheory.PresentableFibrations.isCocartesianFibration_iff_of_categoricalEquivalences_over,
+    ``HigherToposTheory.PresentableFibrations.isCartesianFibration_iff_of_categoricalEquivalences_over,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_of_categoricalEquivalences_over_of_cartesian,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_of_categoricalEquivalences_over_of_cocartesian,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_of_fiberwise_categoricalEquivalences,
+    ``HigherToposTheory.PresentableFibrations.isCartesianFibration_iff_exists_rightAdjoint,
+    ``HigherToposTheory.PresentableFibrations.isCartesianFibration_iff_forall_isCartesianFibration_pullback,
+    ``HigherToposTheory.PresentableFibrations.isCartesianFibration_iff_forall_associatedLeft_hasRightAdjoint,
+    ``HigherToposTheory.PresentableFibrations.isCartesianFibration_iff_forall_exists_associatedLeft_hasRightAdjoint,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_of_cartesian_associatedRight_hasLeftAdjoint,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_of_cartesian_exists_quasicategoryAdjunction,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_of_cocartesian_associatedLeft_hasRightAdjoint,
+    ``HigherToposTheory.PresentableFibrations.isPresentableFibration_iff_of_cocartesian_exists_quasicategoryAdjunction,
+    ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.exists_edge_adjointPair,
+    ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.associatedLeft_preservesColimits,
+    ``HigherToposTheory.PresentableFibrations.IsPresentableFibration.associatedRight_preservesLimits]
 -- PresheafPresentabilityUniversal (HTT Remark 5.5.3.7)
 example : List Lean.Name := [
   ``HigherToposTheory.PresheafPresentabilityUniversal.admitsSmallColimits_printedPresheaves,
@@ -6167,3 +6198,40 @@ example : List Lean.Name :=
     ``HigherToposTheory.nerveSubcategory,
     ``HigherToposTheory.IsSimplicialSubcategoryData.range_simplicialNerve_simplicialSubcategoryInclusion,
     ``HigherToposTheory.IsSimplicialSubcategoryData.simplicialSubcategoryNerveIso]
+-- SemitoposSlices (HTT Definition 6.2.3.1, Remark 6.2.3.3)
+example : List Lean.Name :=
+  [``IsSemitopos,
+    ``isSemitopos_iff,
+    ``IsSemitopos.isEffectiveGroupoid_of_isCechNerve,
+    ``IsSemitopos.admitsSmallColimits,
+    ``IsSemitopos.isCartesianFibration_arrowTarget,
+    ``IsRightFibration.isLimitDiagram_iff_comp_horn₂₂,
+    ``IsRightFibration.isLimitDiagram_iff_comp_faceCospan,
+    ``IsRightFibration.isCartesianTransformation_iff_comp,
+    ``IsRightFibration.isCechNerve_iff_comp,
+    ``HasSmallUniversalColimits.simplicialOvercategory,
+    ``effectiveCechNerves_simplicialOvercategory,
+    ``IsSemitopos.simplicialOvercategory_of_point,
+    ``IsSemitopos.simplicialOvercategory]
+-- InfinityToposIsSemitopos (HTT Remark 6.2.3.2)
+example : List Lean.Name :=
+  [``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_iff,
+    ``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos.admitsSmallColimits,
+    ``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos.isCartesianFibration_arrowTarget,
+    ``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos.isEffectiveGroupoid_of_isCechNerve,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isEffectiveGroupoid_of_isCechNerve,
+    ``HigherToposTheory.InfinityToposIsSemitopos.effectiveCechNerves_of_smallUniversalColimits,
+    ``HigherToposTheory.InfinityToposIsSemitopos.hasSmallUniversalColimits_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isLocallySmallQuasicategory_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isKappaAccessibleQuasicategory_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isPresentableQuasicategory_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.effectiveCechNerves_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.hasSmallUniversalColimits_of_categoricalEquivalences,
+    ``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos.of_categoricalEquivalences,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_iff_of_categoricalEquivalences,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isInfinityTopos_presheaves,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_spaces,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_presheaves,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_printedPresheaves]

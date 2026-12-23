@@ -82,11 +82,12 @@ Formalization of [HTT Remark 6.2.3.2](https://www.math.ias.edu/~lurie/papers/HTT
 All declarations are scoped in `HigherToposTheory.InfinityToposIsSemitopos` so this module is
 completely standalone on `origin/main` with zero namespace collisions.
 
-> **Scope note (HTT 5.4.2.2 dependency):** `SlicePresentability.lean` defines
+> **Scope note (accessibility):** `SlicePresentability.lean` defines
 > `IsPresentableQuasicategory` via compact-generation accessibility
 > (`IsKappaAccessibleQuasicategory`, HTT 5.4.2.2(3)), whereas printed HTT 5.4.2.1 defines
-> accessibility via Ind-presentations. Because the comparison HTT 5.4.2.2 is tracked separately
-> under Hub `#3041`, `docs/ledger.csv` records row `6.2.3.2` with an explicit note citing `#3041`.
+> accessibility via Ind-presentations. For ∞-topoi in `SSet.{u + 1}` the statement with the
+> printed definition is `IsInfinityTopos.isIndAccessible_and_universal_and_effective` in
+> `HigherToposTheory.Chapter6.LiteralPresentability`.
 -/
 
 public section
