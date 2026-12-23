@@ -1830,6 +1830,10 @@ public import HigherToposTheory.Chapter7.SliceHomotopyDimensionCW
 public import HigherToposTheory.Chapter5.IndYonedaColimits
 public import HigherToposTheory.Chapter5.IndNCategories
 public import HigherToposTheory.Chapter5.IndOrdinaryCategories
+public import HigherToposTheory.Chapter2.SimplicialSubcategoryNerve
+public import HigherToposTheory.Chapter5.SubcategoryLimitTransfer
+public import HigherToposTheory.Chapter5.CompactlyGeneratedCategories
+public import HigherToposTheory.Chapter5.PrRKappaLimits
 public import HigherToposTheory.Chapter4.RightAnodynePushoutGluing
 public import HigherToposTheory.Chapter3.MarkedRelativeNerveUnstraightening
 public import HigherToposTheory.Chapter1.QuillenAdjunctionMates

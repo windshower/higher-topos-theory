@@ -6081,3 +6081,58 @@ example : List Lean.Name :=
     ``HigherToposTheory.TruncatedMorphismDescent.rightFibrationClassifierPreservesSmallLimits_of_smallTruncatedDescent,
     ``HigherToposTheory.TruncatedMorphismDescent.truncatedMorphismDescent_tfae,
     ``HigherToposTheory.TruncatedMorphismDescent.truncatedMorphismDescent_nat_tfae]
+-- CompactlyGeneratedCategories
+example : List Lean.Name :=
+  [``HigherToposTheory.IsKappaCompactlyGeneratedQuasicategory,
+    ``HigherToposTheory.PreservesSmallLimitDiagrams,
+    ``HigherToposTheory.catInfinity.edgeSatisfies_iff,
+    ``HigherToposTheory.catInfinity.edgeEquiv_constantNerveEdge,
+    ``HigherToposTheory.mem_catInfinitySubcategory_zero_iff,
+    ``HigherToposTheory.mem_catInfinitySubcategory_one_iff,
+    ``HigherToposTheory.prRKappa,
+    ``HigherToposTheory.prLKappa,
+    ``HigherToposTheory.prLKappaSimplicial,
+    ``HigherToposTheory.prLKappaNerveIso,
+    ``HigherToposTheory.catInfinitySubcategory_nerveIso,
+    ``HigherToposTheory.catInfinitySubcategory_isEdgeDetermined,
+    ``HigherToposTheory.prRKappa_isEdgeDetermined]
+
+-- SubcategoryLimitTransfer
+example : List Lean.Name :=
+  [``HigherToposTheory.joinBoundaryInclusion,
+    ``HigherToposTheory.exists_edge_joinBoundary_or_inl,
+    ``HigherToposTheory.exists_edge_joinBoundary_of_two_le,
+    ``HigherToposTheory.IsEdgeDeterminedSubcomplex,
+    ``HigherToposTheory.simplicialOvercategoryVertexEquiv_postcomp,
+    ``HigherToposTheory.isInfinityLimit_of_isEdgeDeterminedSubcomplex,
+    ``HigherToposTheory.isLimitDiagram_of_isEdgeDeterminedSubcomplex,
+    ``HigherToposTheory.simplicialJoinInl_app_mem_of_endpoints,
+    ``HigherToposTheory.isFinal_iff_isInitial_op,
+    ``HigherToposTheory.isFinal_app_iff_of_isFinal,
+    ``HigherToposTheory.isLimitDiagram_comp_ι_of_isLimitDiagram]
+
+-- PrRKappaLimits
+example : List Lean.Name :=
+  [``HigherToposTheory.prR,
+    ``HigherToposTheory.largePrR,
+    ``HigherToposTheory.prL,
+    ``HigherToposTheory.largePrL,
+    ``HigherToposTheory.catKappaFiltered,
+    ``HigherToposTheory.catInfinitySubcategory_mono,
+    ``HigherToposTheory.prRKappa_le_prR,
+    ``HigherToposTheory.range_le_prRKappa,
+    ``HigherToposTheory.LargeCatInfinityHasSmallLimits,
+    ``HigherToposTheory.IsClosedUnderSmallLimitDiagrams,
+    ``HigherToposTheory.LimitOfPrRKappaIsKappaAccessible,
+    ``HigherToposTheory.prRKappa_isClosedUnderSmallLimitDiagrams,
+    ``HigherToposTheory.exists_isLimitDiagram_largePrRKappa,
+    ``HigherToposTheory.preservesSmallLimitDiagrams_largePrRKappa_ι,
+    ``HigherToposTheory.largePrRKappa_hasSmallLimits_and_preserves]
+
+-- SimplicialSubcategoryNerve
+example : List Lean.Name :=
+  [``HigherToposTheory.vertexSpannedSubcomplex,
+    ``HigherToposTheory.IsSimplicialSubcategoryData.simplicialSubcategory,
+    ``HigherToposTheory.nerveSubcategory,
+    ``HigherToposTheory.IsSimplicialSubcategoryData.range_simplicialNerve_simplicialSubcategoryInclusion,
+    ``HigherToposTheory.IsSimplicialSubcategoryData.simplicialSubcategoryNerveIso]
