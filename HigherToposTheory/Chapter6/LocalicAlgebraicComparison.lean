@@ -15,7 +15,7 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 import HigherToposTheory.Chapter5.AdjointColimitPreservation
 import HigherToposTheory.Chapter5.AdjunctionEquivalences
 import HigherToposTheory.Chapter5.AdjunctionFullSubcategories
-import HigherToposTheory.Chapter5.LeftAdjointUniqueness
+import HigherToposTheory.Chapter5.LeftAdjointSpaces
 import HigherToposTheory.Chapter5.PresheafRecognition
 import HigherToposTheory.Chapter5.RightAdjointUniqueness
 import HigherToposTheory.Chapter5.TruncatedMorphisms
@@ -275,7 +275,7 @@ private theorem categoricalEquivalences_leftAdjoint_of_rightAdjoint {C D : SSet.
     (areHomotopic_iff_functionSpaceIsoClass_eq _ _).2 hRS
   have adjS : IsQuasicategoryLeftAdjoint S R :=
     isQuasicategoryLeftAdjoint_of_areHomotopic_id hRS' hSR'
-  have hLS : AreHomotopic L S := adj.areHomotopic_leftAdjoint adjS
+  have hLS : AreHomotopic L S := adj.areHomotopic_of_commonRightAdjoint adjS
   obtain ⟨R', hLR', hR'L⟩ := (categoricalEquivalences_iff_exists_inverse S).1 hS
   have hLR'' : AreHomotopic (L ≫ R') (𝟙 C) :=
     (hLS.comp_right R').trans ((areHomotopic_iff_functionSpaceIsoClass_eq _ _).2 hLR')

@@ -10,7 +10,7 @@ public import HigherToposTheory.Chapter7.InverseImageSheaves
 
 import HigherToposTheory.Chapter5.AdjunctionEquivalences
 import HigherToposTheory.Chapter5.FullyFaithfulLeftAdjoints
-import HigherToposTheory.Chapter5.LeftAdjointUniqueness
+import HigherToposTheory.Chapter5.LeftAdjointSpaces
 import HigherToposTheory.Chapter5.RightAdjointUniqueness
 import HigherToposTheory.Chapter6.GeometricMorphismUniqueness
 import HigherToposTheory.Chapter6.ProductInfinityTopos
