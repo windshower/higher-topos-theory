@@ -150,8 +150,8 @@ example :
     ⟨pointFiber_cohomology_stalk_equiv posP_isProperMap true adjI adjJ adjP'
       isFinal_openSubterminal_top isFinal_openSubterminal_top K⟩⟩
 
-/-- For every degree `n : ℕ`, the final degree-`n` Eilenberg–MacLane object on `ULift PosX`
-satisfies the unconditional stalk formula at `false : PosY`. -/
+/-- For every degree `n : ℕ`, both the final object on `ULift PosX` and its pullback along
+`fiberInclusion posP false` are degree-`n` Eilenberg–MacLane objects. -/
 example (n : ℕ) :
     let t := openSubterminal (⊤ : Opens (ULift.{1} PosX))
     let e := Edge.id t

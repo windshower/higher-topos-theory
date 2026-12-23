@@ -23,7 +23,7 @@ import Mathlib.Topology.Compactness.LocallyCompact
 
 This module formalizes the formal deduction in
 [HTT Remark 7.3.1.19](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=774)
-(Lurie, *Higher Topos Theory*, April 9, 2017, printed pp. 756–757 / PDF p. 774), bridging
+(Lurie, *Higher Topos Theory*, April 9, 2017, printed pp. 756–757 / PDF pp. 774–775), bridging
 nonabelian proper base change (HTT Corollary 7.3.1.18) to truncated sheaves, Eilenberg–MacLane
 objects, sheaf cohomology, homotopy sheaves, full-subcategory descent, and the classical stalk
 formula on fibers.
@@ -58,10 +58,13 @@ formula on fibers.
    - Conditional specialization to arbitrary pullback squares of locally compact Hausdorff spaces
      assuming Corollary 7.3.1.18 (`topological_eilenbergMacLane_baseChange`,
      `topological_cohomology_baseChange_equiv`).
-   - **Unconditional** specialization on `origin/main` to closed embeddings (via
-     `isLeftAdjointableSquare_sheafDirectImage_spaces` and `isLeftAdjointableSquare_sheafDirectImage`
-     for general coefficient quasicategories `C`), including the classical point-fiber stalk formula
-     `pointFiber_eilenbergMacLane_stalk_formula` and `pointFiber_cohomology_stalk_equiv`.
+   - **Unconditional** specialization on `origin/main` to closed embeddings: for `spaces` (via
+     `isLeftAdjointableSquare_sheafDirectImage_spaces`), closed-embedding base change and the
+     classical point-fiber stalk formulas `pointFiber_eilenbergMacLane_stalk_formula` and
+     `pointFiber_cohomology_stalk_equiv`; for general coefficient quasicategories `C` admitting
+     small limits and left exact filtered colimits (via `isLeftAdjointableSquare_sheafDirectImage`),
+     closed-embedding base change on preserved full subcategories
+     (`closedEmbedding_fullSubcategory_baseChange`).
 
 ## Comparison with the printed statement
 
@@ -977,10 +980,13 @@ theorem pointFiber_eilenbergMacLane_stalk_formula {p : C(X, Y)} (hp : IsProperMa
             hNat2).trans
           (Category.assoc _ _ _).symm)))
 
-/-- **Unconditional classical stalk-to-fiber cohomology bijection.**
-For a proper map `p : X ⟶ Y` of locally compact Hausdorff spaces and `y : Y`, the degree-`n`
-sheaf cohomology of the stalk `i^*(p_* K)` at `y` is in canonical bijection with the sheaf
-cohomology of `j^* K` on the compact fiber `X_y = p ⁻¹' {y}`. -/
+/-- **Unconditional classical stalk-to-fiber bijection.**
+For a proper map `p : X ⟶ Y` of locally compact Hausdorff spaces, `y : Y`, and any sheaf of spaces
+`K`, this gives the canonical bijection `Hom(1, i^*(p_* K)) ≃ Hom(1, j^* K)` between global
+sections of the stalk `i^*(p_* K)` at `y` and global sections of `j^* K` on the compact fiber
+`X_y = p ⁻¹' {y}`. When `K = K(A, n)` is an Eilenberg–MacLane object, the left-hand side computes
+the stalk of the `n`-th higher direct image `R^n p_* A` at `y` (not the degree-`n` cohomology of a
+sheaf on a point, which vanishes for `n > 0`). -/
 def pointFiber_cohomology_stalk_equiv {p : C(X, Y)} (hp : IsProperMap p) (y : Y)
     (adjI : mapHomotopyCategory
         (sheafPullback (uliftContinuousMap.{u, u + 1} (pointInclusion y))) ⊣
