@@ -2101,3 +2101,5 @@ public import HigherToposTheory.Chapter6.ZeroToposDisjointCoproducts
 public import HigherToposTheory.Chapter6.LargeUniverseToposSheaves
 public import HigherToposTheory.Chapter6.LocalMorphismClasses.Core
 public import HigherToposTheory.Chapter6.LocalMorphismClasses.ShapeHelpers
+public import HigherToposTheory.Chapter6.EtaleSliceFibration
+public import HigherToposTheory.Chapter6.EtaleToposSubcategory
