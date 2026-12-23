@@ -2116,3 +2116,7 @@ public import HigherToposTheory.Chapter7.LeftExactLocalizationFilteredColimits
 public import HigherToposTheory.Chapter5.KappaRightExactFilteredColimits
 public import HigherToposTheory.Chapter5.TruncationLeftExactComparison
 public import HigherToposTheory.Chapter6.GeometricMorphismTruncation
+public import HigherToposTheory.Chapter2.CoherentNerveMappingVertices
+public import HigherToposTheory.Chapter2.SubcategoryMappingSpaces
+public import HigherToposTheory.Chapter3.CatInfinityMappingSpaces
+public import HigherToposTheory.Chapter7.RTopMappingSpaces
