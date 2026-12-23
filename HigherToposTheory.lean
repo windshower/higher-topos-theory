@@ -2120,3 +2120,4 @@ public import HigherToposTheory.Chapter2.CoherentNerveMappingVertices
 public import HigherToposTheory.Chapter2.SubcategoryMappingSpaces
 public import HigherToposTheory.Chapter3.CatInfinityMappingSpaces
 public import HigherToposTheory.Chapter7.RTopMappingSpaces
+public import HigherToposTheory.Chapter7.PresentableLeftExactFilteredColimits
