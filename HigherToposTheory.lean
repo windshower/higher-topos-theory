@@ -1931,3 +1931,4 @@ public import HigherToposTheory.Chapter7.DyadicGroupoidTower
 public import HigherToposTheory.Chapter7.CompactlyGeneratedBaseChange
 public import HigherToposTheory.Chapter7.AlexandrovCrownMonodromy
 public import HigherToposTheory.Chapter7.BasisSheafRestrictionFailure
+public import HigherToposTheory.Chapter5.AdjointKappaContinuity
