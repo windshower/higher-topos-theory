@@ -1540,6 +1540,10 @@ example : List Lean.Name :=
   , ``isPerfectMorphismClass_localEquivalences
   ]
 
+-- SimplexUnstraighteningEquivalence (HTT Lemma 2.2.3.10)
+example : List Lean.Name :=
+  [``HigherToposTheory.simplexUnstraightening_isGeometricEquivalence]
+
 -- IndKanExtension (HTT Lemma 5.3.5.8)
 example : List Lean.Name :=
   [ ``HigherToposTheory.isKappaFiltered_printedYonedaDensityIndex_iff_indKanExtension
