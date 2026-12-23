@@ -3544,3 +3544,12 @@ example : List Lean.Name :=
     ``KappaIdeal.exists_upperBound,
     ``KappaIdeal.mem_iff_of_isLUB,
     ``exists_categoricalEquivalences_indObjects_nerve_kappaIdeal]
+-- CellLikeANRMaps
+example : List Lean.Name :=
+  [``HigherToposTheory.IsAbsoluteNeighborhoodRetract,
+    ``HigherToposTheory.isAbsoluteNeighborhoodRetract_of_tietzeExtension,
+    ``HigherToposTheory.IsSectionsEquivalence,
+    ``HigherToposTheory.isFullyFaithful_sheafPullback_iff_forall_isSectionsEquivalence,
+    ``HigherToposTheory.hasTrivialSheafShape_fibre_of_isFullyFaithful_of_isAbsoluteNeighborhoodRetract,
+    ``HigherToposTheory.RestrictsToHomotopyEquivalences,
+    ``HigherToposTheory.cellLike_tfae]

@@ -1683,6 +1683,7 @@ public import HigherToposTheory.Chapter5.OppositeFunctorHomotopies
 public import HigherToposTheory.Chapter7.InverseImageSheaves
 public import HigherToposTheory.Chapter7.StrictSheafMorphisms
 public import HigherToposTheory.Chapter7.CellLikeSheafMaps
+public import HigherToposTheory.Chapter7.CellLikeANRMaps
 public import HigherToposTheory.Chapter7.ContractibleSpaceShape
 public import HigherToposTheory.Chapter5.PresheafRecognition
 public import HigherToposTheory.Chapter5.RightFibrationCompleteCompactness
