@@ -1559,6 +1559,8 @@ public import HigherToposTheory.Foundations.GroupObjectDescent
 public import HigherToposTheory.Chapter6.ConstantConeMappingSets
 public import HigherToposTheory.Chapter6.SphereCotensorGroupObjects
 public import HigherToposTheory.Chapter7.SphereHomotopyGroupObjects
+public import HigherToposTheory.Chapter6.PointedCotensorMaps
+public import HigherToposTheory.Chapter7.SphereComultiplication
 public import HigherToposTheory.Foundations.SimplicialHomotopyGroupsEquivalences
 public import HigherToposTheory.Chapter1.StrictNerveSimplices
 public import HigherToposTheory.Chapter4.SpacesCompositionPrisms

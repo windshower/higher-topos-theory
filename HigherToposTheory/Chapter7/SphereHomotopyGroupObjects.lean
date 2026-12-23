@@ -48,8 +48,11 @@ determine it, because `(t, b)` can have automorphisms which are not homomorphism
 The `0`-truncation `τ` is `1`-connective. The `1`-connective morphisms are stable under products,
 because they are stable under base change and composition, and precomposition with a `1`-connective
 morphism is bijective on maps to discrete objects. So the multiplication descends from `e ⊗ e` to
-`t ⊗ t`. This uses only the case of the products `t ⊗ t` and `(t ⊗ t) ⊗ t`; HTT Lemma 6.5.1.2 is not
-proved here.
+`t ⊗ t` (`IsInfinityTopos.bijective_tensorHom_zeroTruncation_comp`). This uses only the case of the
+products `t ⊗ t` and `(t ⊗ t) ⊗ t`; HTT Lemma 6.5.1.2 is not proved here.
+
+HTT defines the multiplication by the comultiplication of the sphere. This gives the same
+multiplication, see `HigherToposTheory.Chapter7.SphereComultiplication`.
 
 The homotopy groups of a morphism `f : x ⟶ y` are those of the object `f` of the ∞-topos `X_{/y}`,
 so the results apply to them. The transport to the slice over `x` is not treated.
@@ -243,6 +246,23 @@ theorem IsInfinityTopos.existsUnique_grpObj_zeroTruncation (hX : IsInfinityTopos
   have b₁ := h₁.bijective_comp hC ht ht
   exact existsUnique_grpObj_isMonHom b₁.1 (b₁.2 _) (h₂.bijective_comp hC ht₂ ht)
     ((h₂.tensorHom hC h₁).bijective_comp hC (isTruncatedObject_tensor hC ht₂ ht) ht).1
+
+/-- **Maps from a product of two `0`-truncations.** Let `τ : e ⟶ t` be a `0`-truncation in an
+∞-topos. Then every map from `e ⊗ e` to a discrete object `z` factors uniquely through
+`τ ⊗ τ : e ⊗ e ⟶ t ⊗ t`. -/
+theorem IsInfinityTopos.bijective_tensorHom_zeroTruncation_comp (hX : IsInfinityTopos.{u, u + 1} X)
+    {e t z : X _⦋0⦌} {τ : Edge e t}
+    (hτ : IsLocalizationMorphism (truncatedObjectProperty 0 X) (SSet.yonedaEquiv.symm τ.edge))
+    (hz : IsTruncatedObject 0 z) :
+    Function.Bijective fun r : HomotopyCategory.mk t ⊗ HomotopyCategory.mk t ⟶
+      HomotopyCategory.mk z ↦ (homMk τ ⊗ₘ homMk τ) ≫ r := by
+  have hC := hX.connectivityAmbient
+  have := hC.quasicategory
+  have ht : truncatedObjectProperty 0 X (HomotopyCategory.mk t) :=
+    ((isLocalizationMorphism_iff_forall_isIso_nativePrecomposition _ τ).1 hτ).1
+  have h₁ : IsConn (connectivityDegreeOfInt (0 + 1)) (homMk τ) :=
+    ⟨τ, rfl, hX.isNConnective_of_isLocalizationMorphism (by norm_num) hτ⟩
+  exact (h₁.tensorHom hC h₁).bijective_comp hC (isTruncatedObject_tensor hC ht ht) hz
 
 /-- The `0`-truncation of a commutative group object is commutative. -/
 theorem IsInfinityTopos.isCommMonObj_zeroTruncation [BraidedCategory X.HomotopyCategory]

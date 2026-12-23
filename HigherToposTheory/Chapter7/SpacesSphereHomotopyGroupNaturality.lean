@@ -1,6 +1,7 @@
 module
 
 public import HigherToposTheory.Chapter7.SpacesFibrePoints
+public import HigherToposTheory.Chapter7.SpacesSphereHomotopyGroupIsomorphism
 import all HigherToposTheory.Chapter7.SpacesFibrePoints
 import all HigherToposTheory.Chapter7.SpacesSphereEvaluation
 import all HigherToposTheory.Chapter7.SpacesSphereHomotopyGroups
@@ -23,6 +24,8 @@ that the bijection from `πₙ(X, x)` to the path components of `x^* t` given by
   square of `φ`, `φ'`, `ψ` and the identity of the point commutes.
 - `simplicialHomotopyGroupEquiv_map`: the square of the two bijections, the map
   `πₙ(X, x) ⟶ πₙ(Y, y)` and the induced map on path components commutes.
+- `fibreMap_mul`: for `n > 0` the induced map on path components is a homomorphism, for the group
+  structures of `HigherToposTheory.Chapter7.SpacesSphereHomotopyGroupIsomorphism`.
 -/
 
 public section
@@ -30,7 +33,7 @@ public section
 open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory MonoidalClosed Opposite SSet
 open LeanFormalizations.Quasicategories (boundaryLastVertex)
 open SSet.HomotopyCategory (homMk)
-open scoped Simplicial
+open scoped Simplicial MonObj
 
 universe u
 
@@ -205,6 +208,54 @@ theorem simplicialHomotopyGroupEquiv_map
   refine congrArg (· ≫ _) ?_
   exact (homMk_spaceOverEdge_comp_spacesOverMapEdge _ _ _ _ _ hz).trans
     (homMk_spacesOverMapEdge_comp_spaceOverEdge _ _ _ _ _ (Category.id_comp _)).symm
+
+/-- **The induced map on fibres is a homomorphism**, for spheres of positive dimension. Suppose that
+`t` and `t'` are group objects for which the `0`-truncations `τ` and `τ'` from the cotensors with
+the sphere are homomorphisms, and let the path components of the fibres `x^* t` and `y^* t'` have
+the group structures whose multiplications are induced by those of `t` and `t'`. If `ψ : t ⟶ t'` is
+the morphism over `h : X ⟶ Y` which is compatible with `σ` and `σ'`, then the map on path components
+induced by `ψ` is a homomorphism. -/
+theorem fibreMap_mul {n : ℕ}
+    {q : simplicialJoin (Δ[0] : SSet.{u + 1}) (∂Δ[n + 1 + 1] : SSet.{u + 1}) ⟶ spaces.{u}}
+    {q' : simplicialJoin (Δ[0] : SSet.{u + 1}) (∂Δ[n + 1 + 1] : SSet.{u + 1}) ⟶ spaces.{u}}
+    (hq : simplicialJoinInr _ _ ≫ q = SSet.const (spaces.ofKan X)) (hlim : IsLimitDiagram q)
+    (hq' : simplicialJoinInr _ _ ≫ q' = SSet.const (spaces.ofKan Y)) (hlim' : IsLimitDiagram q')
+    [CartesianMonoidalCategory (simplicialOvercategory (SSet.const (spaces.ofKan X) :
+      (Δ[0] : SSet.{u + 1}) ⟶ spaces.{u})).HomotopyCategory]
+    [CartesianMonoidalCategory (simplicialOvercategory (SSet.const (spaces.ofKan Y) :
+      (Δ[0] : SSet.{u + 1}) ⟶ spaces.{u})).HomotopyCategory]
+    {τ : Edge (cotensorEvaluation q hq (boundaryLastVertex (n + 1))) t}
+    {τ' : Edge (cotensorEvaluation q' hq' (boundaryLastVertex (n + 1))) t'}
+    {σ : Edge (sphereVertex X (n + 1)) t} {σ' : Edge (sphereVertex Y (n + 1)) t'}
+    [GrpObj (HomotopyCategory.mk t)] [GrpObj (HomotopyCategory.mk t')]
+    (hG : letI := sphereEvaluationGrpObj hq hlim; IsMonHom (homMk τ))
+    (hG' : letI := sphereEvaluationGrpObj hq' hlim'; IsMonHom (homMk τ'))
+    (hστ : homMk σ = sphereCotensorComparison hq hlim ≫ homMk τ)
+    (hστ' : homMk σ' = sphereCotensorComparison hq' hlim' ≫ homMk τ')
+    (hσ : IsLocalizationMorphism (truncatedObjectProperty 0 _) (SSet.yonedaEquiv.symm σ.edge))
+    (hσ' : IsLocalizationMorphism (truncatedObjectProperty 0 _) (SSet.yonedaEquiv.symm σ'.edge))
+    [Group ((fibreComponentsFunctor P).obj (HomotopyCategory.mk t))]
+    [Group ((fibreComponentsFunctor P').obj (HomotopyCategory.mk t'))]
+    (hM : ∀ c, (fibreComponentsFunctor P).map μ[HomotopyCategory.mk t] c =
+      (fibreComponentsFunctor P).map (fst _ _) c * (fibreComponentsFunctor P).map (snd _ _) c)
+    (hM' : ∀ c, (fibreComponentsFunctor P').map μ[HomotopyCategory.mk t'] c =
+      (fibreComponentsFunctor P').map (fst _ _) c * (fibreComponentsFunctor P').map (snd _ _) c)
+    (hψ : homotopyCategoryMap (ArrowsOver.ofSource _) (homMk σ) ≫ ψ =
+      homMk (sphereSquare h (n + 1)) ≫ homotopyCategoryMap (ArrowsOver.ofTarget _) (homMk σ'))
+    (a b : (fibreComponentsFunctor P).obj (HomotopyCategory.mk t)) :
+    letI f : (fibreComponentsFunctor P).obj (HomotopyCategory.mk t) →
+      (fibreComponentsFunctor P').obj (HomotopyCategory.mk t') := fibreMap hy P P' ψ
+    f (a * b) = f a * f b := by
+  let := X.property
+  let := Y.property
+  obtain ⟨g, rfl⟩ := (fibreHomotopyGroupEquiv P hσ).surjective a
+  obtain ⟨g', rfl⟩ := (fibreHomotopyGroupEquiv P hσ).surjective b
+  rw [← simplicialHomotopyGroupEquiv_mul P hq hlim hG hστ hσ hM]
+  refine (simplicialHomotopyGroupEquiv_map hy P P' ψ hσ hσ' hψ (g * g')).symm.trans ?_
+  rw [SimplicialHomotopyGroup.map_mul]
+  refine (simplicialHomotopyGroupEquiv_mul P' hq' hlim' hG' hστ' hσ' hM' _ _).trans ?_
+  exact congrArg₂ (· * ·) (simplicialHomotopyGroupEquiv_map hy P P' ψ hσ hσ' hψ g)
+    (simplicialHomotopyGroupEquiv_map hy P P' ψ hσ hσ' hψ g')
 
 end Fibre
 

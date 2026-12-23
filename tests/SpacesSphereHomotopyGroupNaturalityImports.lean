@@ -30,5 +30,6 @@ example {X Y : KanCat.{u}} (h : X ⟶ Y) {n : ℕ}
 
 example : List Lean.Name := [
   ``existsUnique_fibreMap,
+  ``fibreMap_mul,
   ``homMk_spaceOverEdge_comp_spacesOverMapEdge,
   ``ArrowsOver.bijective_homMk_comp_ofTarget]
