@@ -888,6 +888,9 @@ public import HigherToposTheory.Chapter6.Hypercoverings
 public import HigherToposTheory.Chapter6.SimplicialObjectFaceSquare
 public import HigherToposTheory.Chapter6.PullbackStableArrowClasses
 public import HigherToposTheory.Chapter6.ClassifyingObjects
+public import HigherToposTheory.Chapter6.SpacesSubobjectClassifier
+public import HigherToposTheory.Chapter6.SpacesEdgeHomotopy
+public import HigherToposTheory.Chapter6.SpacesSubobjectClassifierFinality
 public import HigherToposTheory.Chapter6.LeftExactLocalizations
 public import HigherToposTheory.Chapter6.OrdinaryEffectiveEpimorphisms
 public import HigherToposTheory.Chapter6.CategoryOfSimplicesFiberProduct
@@ -1333,6 +1336,7 @@ public import HigherToposTheory.Chapter5.TruncatedMorphisms
 public import HigherToposTheory.Chapter5.SpacesEdgeTransport
 public import HigherToposTheory.Chapter5.SpacesCotensorPoints
 public import HigherToposTheory.Chapter5.SpacesFunctionCotensor
+public import HigherToposTheory.Chapter5.SpacesEdges
 public import HigherToposTheory.Chapter5.StronglySaturatedLocalEquivalences
 public import HigherToposTheory.Chapter5.StronglySaturatedClosure
 public import HigherToposTheory.Chapter5.SaturatedArrowRetracts
@@ -1444,6 +1448,7 @@ public import HigherToposTheory.Chapter6.UniversalColimits
 public import HigherToposTheory.Chapter6.SmallUniversalColimits
 public import HigherToposTheory.Chapter6.SpacesDescent
 public import HigherToposTheory.Chapter6.DisjointCoproductPullback
+public import HigherToposTheory.Chapter6.EquivalencePullbackSquares
 public import HigherToposTheory.Chapter6.TruncatedCoproductMorphisms
 public import HigherToposTheory.Chapter6.TruncatedMorphismDescent
 public import HigherToposTheory.Chapter6.UniversalColimitsLocalization
