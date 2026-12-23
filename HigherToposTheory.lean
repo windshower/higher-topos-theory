@@ -2002,3 +2002,4 @@ public import HigherToposTheory.Chapter7.BandedGroupoidEvaluation
 public import HigherToposTheory.Chapter5.FiniteProductEnvelopeSubcategory
 public import HigherToposTheory.Chapter7.ToposCohomologyGroups
 public import HigherToposTheory.Chapter6.GeometricMorphismsNotSmall
+public import HigherToposTheory.Chapter7.ToposSpaceTensoring
