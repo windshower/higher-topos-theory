@@ -995,6 +995,7 @@ public import HigherToposTheory.Chapter5.CylinderUniverseLift
 public import HigherToposTheory.Chapter5.ReflectorUnitEdges
 public import HigherToposTheory.Chapter5.StronglySaturatedUniverseLift
 public import HigherToposTheory.Chapter5.FreeCocompletionExistence
+public import HigherToposTheory.Chapter5.SmallSetLocalizations
 public import HigherToposTheory.Chapter5.SiftedCocompletion
 public import HigherToposTheory.Chapter5.SiftedColimitCriterion
 public import HigherToposTheory.Chapter5.FiniteCoproductCocompletion

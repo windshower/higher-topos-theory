@@ -57,7 +57,7 @@ section Local
 variable {D : SSet.{u}} [D.Quasicategory] {S : Set ((Δ[1] : SSet.{u}) ⟶ D)}
 
 /-- Locality is invariant under equivalence of objects. -/
-private theorem isLocal_of_iso {z z' : D _⦋0⦌}
+theorem isLocal_of_iso {z z' : D _⦋0⦌}
     (i : HomotopyCategory.mk z ≅ HomotopyCategory.mk z') (hz : IsLocal S z) : IsLocal S z' := by
   intro f hf
   obtain ⟨g, hg⟩ := exists_edge_of_homotopyCategory_hom i.hom
@@ -73,7 +73,7 @@ private theorem isLocal_of_iso {z z' : D _⦋0⦌}
 
 /-- If every object maps by an arrow in `S` to an object local for `S`, then every
 `S`-equivalence lies in `S`. -/
-private theorem mem_of_isLocalEquivalence (hD : AdmitsSmallColimits.{w, u} D)
+theorem mem_of_isLocalEquivalence (hD : AdmitsSmallColimits.{w, u} D)
     (hS : IsStronglySaturated.{u, w} S)
     (hloc : ∀ x : D _⦋0⦌, ∃ (y : D _⦋0⦌) (e : D.Edge x y),
       SSet.yonedaEquiv.symm e.edge ∈ S ∧ IsLocal S y)
