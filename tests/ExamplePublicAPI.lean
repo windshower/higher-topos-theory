@@ -1557,6 +1557,27 @@ example : List Lean.Name := [
   ``EnrichedModel.restriction_preserves_projectiveCofibrations_of_representable,
   ``EnrichedModel.unit_projectiveCofibration_of_representableUnit]
 
+-- MarkedStraighteningEquivalenceCriterion (HTT Lemma 3.2.4.1)
+example : List Lean.Name := [
+  ``HigherToposTheory.MarkedSSet.sharpEnrichedTensors,
+  ``HigherToposTheory.MarkedSSet.sharpEnrichedCotensors,
+  ``HigherToposTheory.MarkedSSet.sharpEnrichedTensors_isModelCompatible,
+  ``HigherToposTheory.MarkedSimplicialPresheafDiagram.enrichedFunctorEquivalence,
+  ``HigherToposTheory.MarkedSimplicialPresheafDiagram.sharpDiagramTensorHomAdjunction,
+  ``HigherToposTheory.MarkedSimplicialPresheafDiagram.sharpDiagramEnrichedModelTensors,
+  ``HigherToposTheory.MarkedSSet.sharpSliceTensorCotensor,
+  ``HigherToposTheory.MarkedSSet.isCofibrant_markedSSetOver,
+  ``HigherToposTheory.MarkedSSet.sharpSliceTensorCotensor_isModelCompatible,
+  ``HigherToposTheory.MarkedSSet.sharpSliceEnrichedModelTensors,
+  ``HigherToposTheory.straighteningToAmbient,
+  ``HigherToposTheory.markedSharpTensorComparison,
+  ``HigherToposTheory.coherentMarkedUnstraighteningEnriched,
+  ``HigherToposTheory.coherentMarkedUnstraighteningEnriched_underlyingIso,
+  ``HigherToposTheory.coherentMarkedStraighteningEnrichedAdjunction,
+  ``HigherToposTheory.isQuillenAdjunction_enriched,
+  ``HigherToposTheory.markedStraightening_quillenEquivalence_iff_bifibrantEnrichedWeakEquivalence,
+  ``HigherToposTheory.markedStraightening_quillenEquivalence_iff_bifibrantSimplicialEquivalence,
+  ``HigherToposTheory.markedStraightening_quillenEquivalence_iff_bifibrantNerveEquivalence]
 -- IndKanExtension (HTT Lemma 5.3.5.8)
 example : List Lean.Name :=
   [ ``HigherToposTheory.isKappaFiltered_printedYonedaDensityIndex_iff_indKanExtension

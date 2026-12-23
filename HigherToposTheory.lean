@@ -1780,6 +1780,11 @@ public import HigherToposTheory.Chapter6.LocalModelStructure.Main
 public import HigherToposTheory.Chapter6.CartesianEdgeColimits
 public import HigherToposTheory.Chapter6.SmallColimitDescent
 public import HigherToposTheory.Chapter2.SimplexUnstraighteningEquivalence
+public import HigherToposTheory.Chapter3.MarkedSharpEnrichment
+public import HigherToposTheory.Chapter3.MarkedDiagramProjectiveModel
+public import HigherToposTheory.Chapter3.MarkedDiagramSimplicialModel
+public import HigherToposTheory.Chapter3.SharpSliceSimplicialModel
+public import HigherToposTheory.Chapter3.MarkedStraighteningEquivalenceCriterion
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
 public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
 public import HigherToposTheory.Chapter5.IndKanExtension
