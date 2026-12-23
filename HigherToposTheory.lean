@@ -1381,9 +1381,6 @@ public import HigherToposTheory.Chapter6.EffectiveGroupoidEfficiency
 public import HigherToposTheory.Chapter6.InfinitySubobjects
 public import HigherToposTheory.Chapter6.EffectiveEpimorphismCriteria
 public import HigherToposTheory.Chapter6.CanonicalTopologies
-public import HigherToposTheory.Chapter6.EffectiveEpimorphismDescent
-public import HigherToposTheory.Chapter6.EffectiveGroupoidEfficiency
-public import HigherToposTheory.Chapter1.CellTreePairDescent
 public import HigherToposTheory.Chapter1.LowerSubtreeUnion
 public import HigherToposTheory.Chapter1.SplitIdempotentColimits
 public import HigherToposTheory.Chapter1.RelativeCellTree
@@ -1817,6 +1814,12 @@ public import HigherToposTheory.Chapter6.LocalModelStructure.Stalks
 public import HigherToposTheory.Chapter6.LocalMorphismClasses
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
 public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
+public import HigherToposTheory.Chapter5.HomotopyPullbackColimits
+public import HigherToposTheory.Chapter6.SmallLimitReduction
+public import HigherToposTheory.Chapter6.LTopSubcategory
+public import HigherToposTheory.Chapter6.CatInfinityStrictLimits
+public import HigherToposTheory.Chapter6.LTopProducts
+public import HigherToposTheory.Chapter6.LTopLimits
 public import HigherToposTheory.Chapter5.IndKanExtension
 public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter5.IndIdempotentCompletionEquivalence
@@ -1975,9 +1978,6 @@ public import HigherToposTheory.Chapter7.PointedGroupEMDefinition
 public import HigherToposTheory.Chapter7.InfinityToposArrowTruncation
 public import HigherToposTheory.Chapter7.HypercompletionExistence
 public import HigherToposTheory.Chapter7.ProperGeometricMorphisms
-public import HigherToposTheory.Chapter5.IndIdempotentCompletion
-public import HigherToposTheory.Chapter5.SmallAccessibleIdempotentComplete
-public import HigherToposTheory.Chapter7.SmallProObjects
 public import HigherToposTheory.Chapter5.RepresentableEvaluationFunctors
 public import HigherToposTheory.Chapter6.LeftExactPresheafExtensions
 public import HigherToposTheory.Chapter6.AccessiblePresheafLocalizations
