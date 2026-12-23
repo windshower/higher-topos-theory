@@ -1365,11 +1365,14 @@ public import HigherToposTheory.Chapter6.CechDecalage
 public import HigherToposTheory.Chapter6.SquareShapeCharts
 public import HigherToposTheory.Chapter6.SquareShapeComparison
 public import HigherToposTheory.Chapter6.CechShiftedSquares
+public import HigherToposTheory.Chapter6.EffectiveEpimorphismDescent
+public import HigherToposTheory.Chapter6.EffectiveGroupoidEfficiency
 public import HigherToposTheory.Chapter6.InfinitySubobjects
 public import HigherToposTheory.Chapter6.EffectiveEpimorphismCriteria
 public import HigherToposTheory.Chapter6.CanonicalTopologies
 public import HigherToposTheory.Chapter6.EffectiveEpimorphismDescent
 public import HigherToposTheory.Chapter6.EffectiveGroupoidEfficiency
+public import HigherToposTheory.Chapter1.CellTreePairDescent
 public import HigherToposTheory.Chapter1.LowerSubtreeUnion
 public import HigherToposTheory.Chapter1.SplitIdempotentColimits
 public import HigherToposTheory.Chapter1.RelativeCellTree
@@ -1797,6 +1800,7 @@ public import HigherToposTheory.Chapter3.SharpSliceSimplicialModel
 public import HigherToposTheory.Chapter3.MarkedStraighteningEquivalenceCriterion
 public import HigherToposTheory.Chapter6.LocalModelStructure.SheafToposPoints
 public import HigherToposTheory.Chapter6.LocalModelStructure.Stalks
+public import HigherToposTheory.Chapter6.LocalMorphismClasses
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
 public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
 public import HigherToposTheory.Chapter5.IndKanExtension

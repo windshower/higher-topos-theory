@@ -1552,6 +1552,16 @@ example : List Lean.Name :=
     ``CartesianEdgeColimits.mixedEdge_source,
     ``CartesianEdgeColimits.mixedEdge_target]
 
+-- LocalMorphismClasses (HTT Proposition 6.2.3.14)
+example : List Lean.Name :=
+  [``IsInfinityTopos.isLocalMorphismClass_iff_descendsAlongEffectiveEpimorphisms,
+    ``IsInfinityTopos.isLocalMorphismClass_iff_isCartesianColimitStable,
+    ``IsLocalMorphismClass,
+    ``IsCoproductStableArrowClass,
+    ``IsCartesianPushoutStableArrowClass,
+    ``IsCartesianColimitStableArrowClass,
+    ``DescendsAlongEffectiveEpimorphisms]
+
 -- InfinityToposDescentMoving
 example : List Lean.Name :=
   [ ``IsInfinityTopos.universalColimits_and_cartesianArrowPushouts
