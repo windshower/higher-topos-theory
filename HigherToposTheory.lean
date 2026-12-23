@@ -2015,6 +2015,8 @@ public import HigherToposTheory.Chapter7.PolyhedralCoveringDimension
 public import HigherToposTheory.Chapter7.SignLocalSystemBands
 public import HigherToposTheory.Chapter5.AccessibleFunctorsDefinition
 public import HigherToposTheory.Chapter6.GrothendieckSiteSheaves
+public import HigherToposTheory.Chapter6.LargeSheafTopoi
+public import HigherToposTheory.Chapter6.LargeUniverseToposSheaves
 public import HigherToposTheory.Chapter5.PresheafPresentability
 public import HigherToposTheory.Chapter5.CompactFilteredLifts
 public import HigherToposTheory.Chapter5.KappaFilteredColimitObjects
