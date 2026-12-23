@@ -1169,7 +1169,7 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 6.3.5.12,Remark,6.3.5,640,622,proved,HigherToposTheory.AdjunctionUnitTransformation.AdjunctSquaresPreservePullbacks | HigherToposTheory.AdjunctionUnitTransformation.AdjunctSquaresPreservePullbacks.isLimitDiagram_productSpan | HigherToposTheory.IsEtaleInverseImage.adjunctSquaresPreservePullbacks,"The special case of the push-pull formula over a final object: f(g x × z) is the product of x and f z, for adjunct squares. The general formula is condition (3) of 6.3.5.11."
 6.3.5.13,Theorem,6.3.5,641,623,planned,,
 6.3.5.14,Proposition,6.3.5,641,623,planned,,
-6.3.5.15,Lemma,6.3.5,643,625,planned,,
+6.3.5.15,Lemma,6.3.5,643,625,planned,HigherToposTheory.hasEssentiallySmallFibers_geometricRealization | HigherToposTheory.isEssentiallyCardinalSmallSpace_univ_iff | HigherToposTheory.hasEssentiallyCardinalSmallFibers_univ_iff,"Partial. Only the last step of the proof of (∗) is formalized: for a simplicial object of large spaces whose components are essentially small and whose structure maps have essentially small homotopy fibers, the map from degree zero to the geometric realization has essentially small homotopy fibers. This is Lemma 6.3.5.27 for the universe cardinal, which is identified with essential smallness. The construction of the groupoid object, the sheaves on LTop^op and the inputs 6.3.1.13, 6.3.5.7, 6.3.5.21, 6.3.5.24, 6.3.5.25 and 6.3.5.28 are not formalized."
 6.3.5.16,Notation,6.3.5,644,626,planned,,
 6.3.5.17,Remark,6.3.5,644,626,planned,,
 6.3.5.18,Remark,6.3.5,645,627,planned,,
