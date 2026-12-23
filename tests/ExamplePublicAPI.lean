@@ -1596,6 +1596,11 @@ example : List Lean.Name := [
 -- SimplexUnstraighteningEquivalence (HTT Lemma 2.2.3.10)
 example : List Lean.Name :=
   [``HigherToposTheory.simplexUnstraightening_isGeometricEquivalence]
+-- LocalEquivalencesOnStalks (HTT Remark 6.5.2.2)
+open HigherToposTheory.LocalModelStructure in
+example : List Lean.Name :=
+  [``isLocalEquivalence_iff_of_isConservativeFamilyOfPoints,
+    ``simplicialGeometricWeakEquivalences_invertedBy_components]
 
 -- IndKanExtension (HTT Lemma 5.3.5.8)
 example : List Lean.Name :=
