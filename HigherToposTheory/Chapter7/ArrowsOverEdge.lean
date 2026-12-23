@@ -255,6 +255,12 @@ def ofTarget : simplicialOvercategory (SSet.const z₁ : (Δ[0] : SSet.{u}) ⟶ 
 /-- The source `a` of an arrow `a ⟶ z` over `e`. -/
 abbrev source : ArrowsOver e ⟶ C := toArrow e ≫ arrowEndpoint C 0
 
+theorem ofSource_toArrow : ofSource e ≫ toArrow e = overcategoryArrow (SSet.const z₀) :=
+  pullback.lift_fst _ _ _
+
+theorem ofTarget_toArrow : ofTarget e ≫ toArrow e = overcategoryArrow (SSet.const z₁) :=
+  pullback.lift_fst _ _ _
+
 theorem ofSource_source : ofSource e ≫ source e = simplicialOvercategoryProjection _ := by
   rw [ofSource, source, pullback.lift_fst_assoc, overcategoryArrow_source]
 

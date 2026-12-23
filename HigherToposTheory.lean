@@ -1543,6 +1543,11 @@ public import HigherToposTheory.Chapter7.SpacesPointClasses
 public import HigherToposTheory.Chapter7.ArrowsOverEdge
 public import HigherToposTheory.Chapter7.SpacesSphereHomotopyGroups
 public import HigherToposTheory.Chapter7.SpacesSphereHomotopyGroupsDetermined
+public import HigherToposTheory.Foundations.SimplicialHomotopyGroupsSphereClasses
+public import HigherToposTheory.Foundations.GroupObjectDescent
+public import HigherToposTheory.Chapter6.ConstantConeMappingSets
+public import HigherToposTheory.Chapter6.SphereCotensorGroupObjects
+public import HigherToposTheory.Chapter7.SphereHomotopyGroupObjects
 public import HigherToposTheory.Chapter7.SheafSliceLimits
 public import HigherToposTheory.Chapter7.SheafPullbackSections
 public import HigherToposTheory.Chapter7.FibreLocalFillers

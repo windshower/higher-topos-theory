@@ -39,7 +39,8 @@ automorphism of `(t, b)`. So `σ` is part of the data.
 The compatibility of `σ` with `b` is stated in the slice over `X` for some section of `X ^ Sⁿ ⟶ X`,
 and pointwise for the constant spheres. We do not prove that the section is the strict section by
 constant spheres. Naturality in `(X, x)` and the comparison of the group structures for `n ≥ 1` are
-not treated here. The group structure on `t` is not formalized.
+not treated here. The group structure on `t` is in
+`HigherToposTheory.Chapter7.SphereHomotopyGroupObjects`.
 -/
 
 public section
@@ -230,6 +231,16 @@ def pointedSphereComponents
   spacesπ₀.map (ArrowsOver.sourceHom (ArrowsOver.source_ofSource _)
     (ArrowsOver.source_ofSource_vertex w) κ)
 
+/-- `pointedSphereComponents κ` is `π₀` of the map of total spaces given by `κ`. -/
+theorem pointedSphereComponents_eq
+    {w : (simplicialOvercategory (SSet.const (spaces.ofKan onePointSpace.{u}) :
+      (Δ[0] : SSet.{u + 1}) ⟶ spaces.{u})) _⦋0⦌}
+    (κ : HomotopyCategory.mk ((ArrowsOver.ofSource (spacesEdgeOfHom (pointHom x))).app (op ⦋0⦌)
+        (pointedSphereVertex X n x)) ⟶
+      HomotopyCategory.mk ((ArrowsOver.ofSource (spacesEdgeOfHom (pointHom x))).app (op ⦋0⦌) w)) :
+    pointedSphereComponents κ = spacesπ₀.map (ArrowsOver.sourceHom (ArrowsOver.source_ofSource _)
+      (ArrowsOver.source_ofSource_vertex w) κ) := by rfl
+
 /-- The map `κ` factors as an equivalence from the pointed spheres to `x^* (X ^ Sⁿ)`, followed by
 the pullback of `σ`. -/
 private theorem exists_sphereFibreMap_factorization :
@@ -349,7 +360,7 @@ theorem simplicialHomotopyGroupEquiv_naturality
       (NatTrans.congr_app (ArrowsOver.ofSource_source _) (op ⦋1⦌)) _
 
 /-- **Uniqueness of the truncation edge.** Two `0`-truncations `σ : v ⟶ t` and `σ' : v ⟶ t'` differ
-by a unique morphism `t ⟶ t'` of the homotopy category, and this morphism is an isomorphism. -/
+by a unique isomorphism `t ⟶ t'` of the homotopy category. -/
 theorem existsUnique_comp_eq_of_isLocalizationMorphism {D : SSet.{u}} [D.Quasicategory]
     {v t t' : D _⦋0⦌} {σ : Edge v t} {σ' : Edge v t'}
     (hσ : IsLocalizationMorphism (truncatedObjectProperty 0 _) (SSet.yonedaEquiv.symm σ.edge))
