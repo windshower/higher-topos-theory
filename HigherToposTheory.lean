@@ -1995,3 +1995,4 @@ public import HigherToposTheory.Chapter6.InfinityToposIsSemitopos
 public import HigherToposTheory.Chapter7.HomotopyVsCohomologicalDim
 public import HigherToposTheory.Chapter7.BandedGroupoidEvaluation
 public import HigherToposTheory.Chapter5.FiniteProductEnvelopeSubcategory
+public import HigherToposTheory.Chapter7.ToposCohomologyGroups
