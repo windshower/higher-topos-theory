@@ -4615,3 +4615,23 @@ example : List Lean.Name :=
     ``HigherToposTheory.CellLikeShapeEquivalence.isShapeEquivalence_sheafGeometricMorphism_of_isFullyFaithful,
     ``HigherToposTheory.CellLikeShapeEquivalence.areHomotopic_shape_sheafGlobalSections_of_isFullyFaithful,
     ``HigherToposTheory.CellLikeShapeEquivalence.hasTrivialShape_sheafGlobalSections_iff_of_isFullyFaithful]
+-- AccessibleProducts (HTT Lemma 5.4.7.2)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.AccessibleProducts.isSmallKappaContinuous_of_le,
+    ``HigherToposTheory.AccessibleProducts.IsAccessibleFunctor,
+    ``HigherToposTheory.AccessibleProducts.IsAccessibleFunctor.of_isSmallKappaContinuous,
+    ``HigherToposTheory.AccessibleProducts.IsAccessibleFunctor.id_of_hasSmallKappaFilteredColimits,
+    ``HigherToposTheory.AccessibleProducts.IsAccessibleFunctor.id,
+    ``HigherToposTheory.AccessibleProducts.IsAccessibleFunctor.comp,
+    ``HigherToposTheory.AccessibleProducts.small_pi_simplicialSet,
+    ``HigherToposTheory.AccessibleProducts.rightMappingSpacePiIso,
+    ``HigherToposTheory.AccessibleProducts.isLocallySmallQuasicategory_pi,
+    ``HigherToposTheory.AccessibleProducts.homotopyCategory_pi_iso_of_factors,
+    ``HigherToposTheory.AccessibleProducts.isKappaAccessibleQuasicategory_pi,
+    ``HigherToposTheory.AccessibleProducts.isAccessibleQuasicategory_pi,
+    ``HigherToposTheory.AccessibleProducts.isAccessibleQuasicategory_pi_small,
+    ``HigherToposTheory.AccessibleProducts.isAccessibleFunctor_pi_iff,
+    ``HigherToposTheory.AccessibleProducts.isAccessibleFunctor_piProjection,
+    ``HigherToposTheory.AccessibleProducts.accessibleProducts_lemma,
+    ``HigherToposTheory.AccessibleProducts.isAccessibleQuasicategory_pi_of_smallIndex,
+    ``HigherToposTheory.AccessibleProducts.isAccessibleFunctor_pi_of_smallIndex_iff ]
