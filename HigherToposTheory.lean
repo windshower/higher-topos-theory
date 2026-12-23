@@ -1935,3 +1935,4 @@ public import HigherToposTheory.Chapter5.AdjointKappaContinuity
 public import HigherToposTheory.Chapter7.PolyhedralCoveringDimension
 public import HigherToposTheory.Chapter7.SignLocalSystemBands
 public import HigherToposTheory.Chapter5.AccessibleFunctorsDefinition
+public import HigherToposTheory.Chapter6.GrothendieckSiteSheaves
