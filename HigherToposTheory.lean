@@ -1825,7 +1825,6 @@ public import HigherToposTheory.Chapter5.IndFinitePosetDiagrams
 public import HigherToposTheory.Chapter5.IndSmallColimitCocompletion
 public import HigherToposTheory.Chapter5.IndFunctorRightAdjoint
 public import HigherToposTheory.Chapter6.SemitoposSlices
-public import HigherToposTheory.Chapter5.PresentablePosets
 public import HigherToposTheory.Chapter5.PresentableUndercategories
 public import HigherToposTheory.Chapter6.UniversalColimitsClassification
 public import HigherToposTheory.Chapter6.UniversalColimitsUnconditional
@@ -1988,7 +1987,6 @@ public import HigherToposTheory.Chapter5.SmallSetLocalityTransfer
 public import HigherToposTheory.Chapter6.GroupoidObjectsLocality
 public import HigherToposTheory.Chapter6.ZeroToposTheorem
 public import HigherToposTheory.Chapter6.TopologicalStronglySaturated
-public import HigherToposTheory.Chapter6.TopologicalStronglySaturated
 
 public import HigherToposTheory.Chapter6.EffectiveGroupoidsInSpaces
 public import HigherToposTheory.Chapter6.GroupoidRealizationSquare
@@ -1997,8 +1995,6 @@ public import HigherToposTheory.Chapter6.GiraudDisjointnessFromDescent
 public import HigherToposTheory.Chapter6.GiraudFromDescent
 public import HigherToposTheory.Chapter6.RelativeNerveCartesianRealization
 public import HigherToposTheory.Chapter6.SpacesCartesianRealization
-public import HigherToposTheory.Chapter6.CotopologicalLocalizations
-public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter6.SliceProducts
 public import HigherToposTheory.Chapter6.SphereHomotopyGroups
 public import HigherToposTheory.Chapter6.SphereHomotopyGroupsDiagonal
@@ -2062,7 +2058,6 @@ public import HigherToposTheory.Chapter6.CanonicalTopologyAdjoint
 public import HigherToposTheory.Chapter5.PresheafRestrictionKanExtension
 public import HigherToposTheory.Chapter6.EfficientGroupoidRelations
 public import HigherToposTheory.Chapter6.OrdinaryEfficientGroupoids
-public import HigherToposTheory.Chapter5.LocalObjectsAndEquivalences
 public import HigherToposTheory.Chapter5.PresentableSubcategories
 public import HigherToposTheory.Chapter7.SheafLimitEquivalence
 public import HigherToposTheory.Chapter5.AccessibleFunctorCategories
