@@ -158,8 +158,9 @@ private theorem eq_of_edge_eq {X Y : SSet.{u + 1}} (p : GeometricMorphism.{u, u 
   obtain ⟨h₁, h₀, h⟩ := edgeFunctor_geometricMorphismEdge p
   exact ⟨h₁, h₀, by simpa using h⟩
 
-/-- The comparison isomorphism of a square of `RTop` whose sides are given geometric morphisms. -/
-private theorem exists_iso_of_sides {X' X Y' Y : SSet.{u + 1}}
+/-- The comparison isomorphism of a square of `RTop` whose sides are given geometric morphisms. The
+square is left adjointable if and only if this isomorphism is. -/
+theorem exists_iso_of_sides {X' X Y' Y : SSet.{u + 1}}
     (q' : GeometricMorphism.{u, u + 1} X' X) (p' : GeometricMorphism.{u, u + 1} X' Y')
     (p : GeometricMorphism.{u, u + 1} X Y) (q : GeometricMorphism.{u, u + 1} Y' Y)
     {σ : (Δ[1] : SSet.{u + 2}) ⊗ Δ[1] ⟶ rTop.{u}}
