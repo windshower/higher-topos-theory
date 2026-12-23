@@ -1182,6 +1182,7 @@ public import HigherToposTheory.Chapter4.FatConeCartesianEdges
 public import HigherToposTheory.Chapter5.CartesianCorrespondenceMapping
 public import HigherToposTheory.Chapter5.CartesianSectionMappingSpaces
 public import HigherToposTheory.Chapter5.ReflectiveCartesianSections
+public import HigherToposTheory.Chapter5.PresentableSectionLocalization
 public import HigherToposTheory.Chapter5.MixedSliceCartesian
 public import HigherToposTheory.Chapter4.RelativeFatJoin
 public import HigherToposTheory.Chapter4.ParametrizedFatUndercategoryCartesian
