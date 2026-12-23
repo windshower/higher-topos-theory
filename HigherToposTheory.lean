@@ -1952,3 +1952,4 @@ public import HigherToposTheory.Chapter7.GeometricMorphismImagePresentable
 public import HigherToposTheory.Chapter7.PointedGroupEMDefinition
 public import HigherToposTheory.Chapter7.InfinityToposArrowTruncation
 public import HigherToposTheory.Chapter7.HypercompletionExistence
+public import HigherToposTheory.Chapter7.ProperGeometricMorphisms
