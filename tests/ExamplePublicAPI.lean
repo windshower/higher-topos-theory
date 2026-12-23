@@ -5072,3 +5072,9 @@ example : List Lean.Name :=
     ``HigherToposTheory.RepresentableToposSheaves.isUniversalAt_colimitLeg,
     ``HigherToposTheory.RepresentableToposSheaves.isUniversal_colimitLeg,
     ``HigherToposTheory.RepresentableToposSheaves.isUniversalAt_colimitLeg_horn20_spaces]
+-- Locality of zero-truncated targets through the ordinary homotopy category (Hub #3944)
+example : List Lean.Name :=
+  [``HigherToposTheory.isIso_homotopyHomPrecompose_iff_bijective,
+    ``HigherToposTheory.isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose,
+    ``HigherToposTheory.LocalEquivalences.isEquivalenceEdge_representedEdge_iff_bijective,
+    ``HigherToposTheory.LocalEquivalences.isLocal_iff_bijective_homMk_comp]

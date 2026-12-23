@@ -61,25 +61,6 @@ noncomputable section
 
 /-! ### Direct images of hypercomplete objects -/
 
-open LocalEquivalences in
-private theorem isEquivalenceEdge_representedEdge_iff {C : SSet.{u}} [C.Quasicategory]
-    {a b : C _⦋0⦌} (e : Edge a b) (z : C _⦋0⦌) :
-    IsEquivalenceEdge (representedEdge z (SSet.yonedaEquiv.symm e.edge)) ↔
-      IsIso (homotopyHomPrecompose (homotopyEnrichmentEdge e)
-        (SimplicialMap.homotopyEnrichmentVertex C z)) := by
-  let f := SSet.yonedaEquiv.symm e.edge
-  have step {a' b' : C _⦋0⦌} (e' : Edge a' b')
-      (ha : f.app (op ⦋0⦌) (stdSimplex.obj₀Equiv.symm 0) = a')
-      (hb : f.app (op ⦋0⦌) (stdSimplex.obj₀Equiv.symm 1) = b')
-      (he' : (edgeOfSimplicialMap f).edge = e'.edge) :
-      IsEquivalenceEdge (representedEdge z f) ↔ IsIso (homotopyHomPrecompose
-        (homotopyEnrichmentEdge e') (SimplicialMap.homotopyEnrichmentVertex C z)) := by
-    subst a' b'
-    rw [← Edge.ext he', homotopyEnrichmentEdge_raw,
-      ← isIso_nativePrecomposition_iff_representedEdge]
-    exact isIso_nativePrecomposition_iff_isIso_eHomWhiskerRight z f
-  exact step e (edgeMap_source e) (edgeMap_target e) (Equiv.apply_symm_apply _ _)
-
 private theorem mem_infinityConnectiveEdges {C : SSet.{u}} {a b : C _⦋0⦌} {e : Edge a b}
     (he : IsNConnective ⊤ e) :
     SSet.yonedaEquiv.symm e.edge ∈ infinityConnectiveEdges C := by
@@ -97,8 +78,8 @@ theorem mem_hypercompletion_of_iso {C : SSet.{u}} [C.Quasicategory] {x y : C _�
   let e := Edge.mk' (SSet.yonedaEquiv j)
   have hj' : SSet.yonedaEquiv.symm e.edge = j := Equiv.symm_apply_apply _ j
   have h₁ : IsIso (eHomWhiskerRight _ (eEdge e) (eVertex C x)) :=
-    (isEquivalenceEdge_representedEdge_iff e x).1 (hj'.symm ▸ hx j hj)
-  exact hj' ▸ (isEquivalenceEdge_representedEdge_iff e y).2
+    (isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose e x).1 (hj'.symm ▸ hx j hj)
+  exact hj' ▸ (isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose e y).2
     (isIso_preHom_of_targetIso _ (enrichedVertexIso i))
 
 /-- An object equivalent to a final object is final. -/
@@ -132,7 +113,7 @@ theorem mem_hypercompletion_of_isFinal {C : SSet.{u}} [C.Quasicategory] {t : C _
   have h := (SimplicialMap.isHFinal_iff_isFinal t).2 ht
   exact Eq.mp (congrArg (fun j ↦ IsEquivalenceEdge (LocalEquivalences.representedEdge t j))
     (Equiv.symm_apply_apply _ j))
-    ((isEquivalenceEdge_representedEdge_iff (Edge.mk' (SSet.yonedaEquiv j)) t).2
+    ((isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose (Edge.mk' (SSet.yonedaEquiv j)) t).2
       (isIso_of_isTerminal (h _).some (h _).some _))
 
 /-- An `∞`-connective morphism with a hypercomplete target is a localization with respect to the
@@ -143,7 +124,7 @@ theorem IsNConnective.isLocalizationMorphism_hypercompletion {C : SSet.{u}} [C.Q
     IsLocalizationMorphism (fun x ↦ LocalEquivalences.IsLocal (infinityConnectiveEdges C)
       (HomotopyCategory.objEquiv x)) (SSet.yonedaEquiv.symm e.edge) :=
   (isLocalizationMorphism_iff_isIso_precompose_edge _ e).2 ⟨(mem_hypercompletion_vertex_iff b).1 hb,
-    fun z hz ↦ (isEquivalenceEdge_representedEdge_iff e z).1
+    fun z hz ↦ (isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose e z).1
       (hz _ (mem_infinityConnectiveEdges he))⟩
 
 /-- **The direct image of a geometric morphism preserves hypercomplete objects**, because the
@@ -162,11 +143,11 @@ theorem GeometricMorphism.mem_hypercompletion_pushforward {X Y : SSet.{u + 1}}
   let e := Edge.mk' (SSet.yonedaEquiv j)
   have he : IsNConnective ⊤ (e.map f.inverseImage) :=
     isNConnective_top_map hY hX f.adjunction f.leftExact hj
-  have h := (isEquivalenceEdge_representedEdge_iff _ E).1 (hE _ (mem_infinityConnectiveEdges he))
+  have h := (isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose _ E).1 (hE _ (mem_infinityConnectiveEdges he))
   have h₁ (y : Y _⦋0⦌) := η.isIso_geometricHomMap hη y E
   have h₃ := unitHom_precomp η e E
   refine Eq.mp (congrArg (fun j ↦ IsEquivalenceEdge (LocalEquivalences.representedEdge _ j))
-    (Equiv.symm_apply_apply _ j)) ((isEquivalenceEdge_representedEdge_iff e _).2 ?_)
+    (Equiv.symm_apply_apply _ j)) ((isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose e _).2 ?_)
   have h₄ := h₁ (Y.δ 1 (SSet.yonedaEquiv j))
   have h₅ := h₁ (Y.δ 0 (SSet.yonedaEquiv j))
   refine (isIso_comp_left_iff (η.geometricHomMap _ E) _).1 ?_

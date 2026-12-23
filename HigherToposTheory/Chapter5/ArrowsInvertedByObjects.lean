@@ -75,6 +75,28 @@ theorem isIso_nativePrecomposition_iff_isIso_eHomWhiskerRight [C.Quasicategory]
   have h₅ := h₂.trans (h₄.symm.trans h₃.symm)
   exact h₅.trans h₁.symm
 
+set_option backward.isDefEq.respectTransparency false in
+open LocalEquivalences in
+/-- Invertibility of the represented edge is invertibility of precomposition on the
+actual enriched Hom of the quasicategory. -/
+theorem isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose {C : SSet.{u}} [C.Quasicategory]
+    {a b : C _⦋0⦌} (e : Edge a b) (z : C _⦋0⦌) :
+    IsEquivalenceEdge (representedEdge z (SSet.yonedaEquiv.symm e.edge)) ↔
+      IsIso (homotopyHomPrecompose (homotopyEnrichmentEdge e)
+        (SimplicialMap.homotopyEnrichmentVertex C z)) := by
+  let f := SSet.yonedaEquiv.symm e.edge
+  have step {a' b' : C _⦋0⦌} (e' : Edge a' b')
+      (ha : f.app (op ⦋0⦌) (stdSimplex.obj₀Equiv.symm 0) = a')
+      (hb : f.app (op ⦋0⦌) (stdSimplex.obj₀Equiv.symm 1) = b')
+      (he' : (edgeOfSimplicialMap f).edge = e'.edge) :
+      IsEquivalenceEdge (representedEdge z f) ↔ IsIso (homotopyHomPrecompose
+        (homotopyEnrichmentEdge e') (SimplicialMap.homotopyEnrichmentVertex C z)) := by
+    subst a' b'
+    rw [← Edge.ext he', homotopyEnrichmentEdge_raw,
+      ← isIso_nativePrecomposition_iff_representedEdge]
+    exact isIso_nativePrecomposition_iff_isIso_eHomWhiskerRight z f
+  exact step e (edgeMap_source e) (edgeMap_target e) (Equiv.apply_symm_apply _ _)
+
 open LocalEquivalences in
 /-- The arrows of a quasicategory `C` that are inverted by all the objects with the property `P`:
 composition with such an arrow is an equivalence on the mapping spaces into every object `z` with

@@ -2041,3 +2041,4 @@ public import HigherToposTheory.Chapter5.IndCanonicalRepresentative
 public import HigherToposTheory.Chapter7.FilteredDiagonalBaseChange
 public import HigherToposTheory.Chapter6.RepresentableToposSheaves
 public import HigherToposTheory.Chapter7.ConnectiveMorphismsAccessible
+public import HigherToposTheory.Chapter6.TruncatedObjectLocality
