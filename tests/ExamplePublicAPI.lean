@@ -5078,3 +5078,37 @@ example : List Lean.Name :=
     ``HigherToposTheory.isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose,
     ``HigherToposTheory.LocalEquivalences.isEquivalenceEdge_representedEdge_iff_bijective,
     ``HigherToposTheory.LocalEquivalences.isLocal_iff_bijective_homMk_comp]
+-- ZeroToposTheorem (HTT Theorem 6.4.2.1 & Remark 6.4.2.2)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.HasSmallColimitsOfSize
+  , ``HigherToposTheory.hasSmallColimitsOfSize_iff_admitsSmallColimits
+  , ``HigherToposTheory.isLocallySmallQuasicategory_of_small
+  , ``HigherToposTheory.isPresentableQuasicategory_iff_exists_completeLattice
+  , ``HigherToposTheory.essentiallySmall_of_isPresentableQuasicategory_zero
+  , ``HigherToposTheory.isEssentiallySmallQuasicategory_of_isPresentableQuasicategory_zero
+  , ``HigherToposTheory.hasSmallUniversalColimits_nerve_ulift_iff_isLocale
+  , ``HigherToposTheory.hasSmallUniversalColimits_iff_isLiteralZeroTopos_of_presentable_zeroCat
+  , ``HigherToposTheory.exists_restricted_leftExactLocalization_truncatedObjects
+  , ``HigherToposTheory.isLiteralZeroTopos_of_exists_infinityTopos
+  , ``HigherToposTheory.uliftHomotopyFunctor
+  , ``HigherToposTheory.yonedaHomotopyFunctor
+  , ``HigherToposTheory.inducedSieveOfEdge
+  , ``HigherToposTheory.coveringSieveMonomorphisms
+  , ``HigherToposTheory.IsGrothendieckSheaf
+  , ``HigherToposTheory.grothendieckSheaves
+  , ``HigherToposTheory.subterminalGrothendieckSheaves
+  , ``HigherToposTheory.isLocal_of_isLimitDiagram
+  , ``HigherToposTheory.isTruncatedObject_grothendieckSheaves_iff
+  , ``HigherToposTheory.IsSieveClosed
+  , ``HigherToposTheory.isGrothendieckSheaf_iff_isSieveClosed
+  , ``HigherToposTheory.grothendieckTopologyNucleus
+  , ``HigherToposTheory.mem_range_grothendieckTopologyNucleus_iff
+  , ``HigherToposTheory.exists_categoricalEquivalence_subterminalGrothendieckSheaves_locale
+  , ``HigherToposTheory.isLiteralZeroTopos_of_exists_subterminalGrothendieckSheaves
+  , ``HigherToposTheory.canonicalLocaleGrothendieckTopology
+  , ``HigherToposTheory.canonicalLocaleTopology
+  , ``HigherToposTheory.canonicalLocaleClosedOrderIso
+  , ``HigherToposTheory.exists_subterminalGrothendieckSheaves_of_isLiteralZeroTopos
+  , ``HigherToposTheory.zeroTopos_unconditional_tfae
+  , ``HigherToposTheory.zeroTopos_theorem_6421_tfae
+  ]
