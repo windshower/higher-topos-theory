@@ -4083,3 +4083,33 @@ open HigherToposTheory.FreeDiskReplacement in
 example : List Lean.Name :=
   [``nonempty_stab_of_isStablyFree, ``freeComplex, ``inclusion_projection, ``diskHomotopy,
     ``homotopyEquiv, ``exists_bounded_free_replacement]
+-- InftyCorrespondences (HTT Remark 2.3.1.4)
+example : List Lean.Name :=
+  [``SimplicialCorrespondence.correspondenceFiber_quasicategory,
+    ``SimplicialCorrespondence.fiberMap,
+    ``SimplicialCorrespondence.fiberMap_fst,
+    ``SimplicialCorrespondence.fiberMap_snd,
+    ``SimplicialCorrespondence.fiberMap_id,
+    ``SimplicialCorrespondence.fiberMap_comp,
+    ``SimplicialCorrespondence.Equivalence,
+    ``SimplicialCorrespondence.Equivalence.refl,
+    ``SimplicialCorrespondence.Equivalence.trans,
+    ``SimplicialCorrespondence.categoricalFibrations_projection,
+    ``SimplicialCorrespondence.Equivalence.exists_symm,
+    ``SimplicialCorrespondence.Equivalent,
+    ``SimplicialCorrespondence.Equivalent.refl,
+    ``SimplicialCorrespondence.Equivalent.symm,
+    ``SimplicialCorrespondence.Equivalent.trans,
+    ``SimplicialCorrespondence.setoid,
+    ``CorrespondenceClass,
+    ``spacesFunctorSetoid,
+    ``SpacesFunctorClass,
+    ``correspondenceToSpacesFunctor,
+    ``spacesFunctorToCorrespondence,
+    ``spacesFunctorToCorrespondence_correspondenceToSpacesFunctor,
+    ``correspondenceToSpacesFunctor_spacesFunctorToCorrespondence,
+    ``correspondenceToSpacesFunctor_exists_mappingSpace_weakEquiv,
+    ``correspondenceEquivSpacesFunctor,
+    ``correspondenceEquivSpacesFunctor_apply,
+    ``correspondenceEquivSpacesFunctor_symm_apply,
+    ``correspondenceEquivFunctorIsoClasses]

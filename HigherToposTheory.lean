@@ -483,6 +483,8 @@ public import HigherToposTheory.Chapter2.BifibrationOpposite
 public import HigherToposTheory.Chapter2.BifibrationTerminalFactors
 public import HigherToposTheory.Chapter2.ArrowBifibrations
 public import HigherToposTheory.Chapter2.SimplicialCorrespondences
+public import HigherToposTheory.Chapter2.InftyCorrespondences.BimoduleCollage
+public import HigherToposTheory.Chapter2.InftyCorrespondences
 public import HigherToposTheory.Chapter2.CartesianFiberSequences
 public import HigherToposTheory.Chapter2.CartesianRightMappingSquare
 public import HigherToposTheory.Chapter2.EnrichedCartesianSquares
