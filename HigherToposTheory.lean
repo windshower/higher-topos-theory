@@ -2112,3 +2112,5 @@ public import HigherToposTheory.Chapter7.OrdinaryNerveFilteredColimits
 public import HigherToposTheory.Chapter7.GrothendieckAbelianCategories
 public import HigherToposTheory.Chapter7.LeftExactLocalizationFilteredColimits
 public import HigherToposTheory.Chapter5.KappaRightExactFilteredColimits
+public import HigherToposTheory.Chapter5.TruncationLeftExactComparison
+public import HigherToposTheory.Chapter6.GeometricMorphismTruncation

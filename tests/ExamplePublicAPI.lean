@@ -5950,3 +5950,21 @@ example : List Lean.Name :=
     ``HigherToposTheory.ColimitPreservingFunctorPresentability.evalAtRepresentablePoint,
     ``HigherToposTheory.ColimitPreservingFunctorPresentability.categoricalEquivalences_evalAtRepresentablePoint,
     ``HigherToposTheory.ColimitPreservingFunctorPresentability.isPresentableQuasicategory_colimitPreservingFunctors_presheavesPoint]
+-- GeometricMorphismTruncation
+example : List Lean.Name :=
+  [``IsLeftExact.preservesTruncatedObjects,
+    ``IsLeftExact.areHomotopic_truncation_comp,
+    ``IsLeftExact.areHomotopic_truncation_comp_ι,
+    ``IsInfinityTopos.areHomotopic_truncation_comp,
+    ``GeometricMorphism.isLeftExact_pushforward,
+    ``GeometricMorphism.isTruncatedObject_inverseImage,
+    ``GeometricMorphism.isTruncatedObject_pushforward,
+    ``GeometricMorphism.isTruncatedMorphism_inverseImage,
+    ``GeometricMorphism.isTruncatedMorphism_pushforward,
+    ``GeometricMorphism.areHomotopic_truncation_inverseImage,
+    ``GeometricMorphism.areHomotopic_truncation_inverseImage_ι,
+    ``GeometricMorphism.exists_truncation_inverseImage,
+    ``IsInfinityTopos.exists_rightAdjoints_slice,
+    ``isInfinityTopos_simplicialOvercategory,
+    ``isInfinityTopos_spaces,
+    ``truncatedObjectsMap_ι]
