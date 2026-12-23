@@ -1271,6 +1271,7 @@ public import HigherToposTheory.Chapter4.BifibrationProjectionSmooth
 public import HigherToposTheory.Chapter5.TruncatedObjects
 public import HigherToposTheory.Chapter5.DiagramsIntoTruncated
 public import HigherToposTheory.Chapter5.TruncationEssentialImage
+public import HigherToposTheory.Chapter5.TruncationFunctorPresentability
 public import HigherToposTheory.Chapter7.ParacompactOpenBasis
 public import HigherToposTheory.Chapter7.CylinderNeighborhoodRetraction
 public import HigherToposTheory.Chapter7.CompletelyRegularCompactification
