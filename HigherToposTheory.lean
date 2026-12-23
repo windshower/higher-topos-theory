@@ -1919,3 +1919,5 @@ public import HigherToposTheory.Chapter1.PosetRealizationGeometry
 public import HigherToposTheory.Chapter1.FiniteSimplicialApproximation
 public import HigherToposTheory.Chapter1.FiniteCellAssembly
 public import HigherToposTheory.Chapter1.FiniteCWSimplicialModels
+public import HigherToposTheory.Chapter6.SheafifiedChartMatching
+public import HigherToposTheory.Chapter6.SheafifiedChartExtensions
