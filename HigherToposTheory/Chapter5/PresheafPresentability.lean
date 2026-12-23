@@ -25,6 +25,15 @@ Formalization of:
   generally `printedPresheaves A` is presentable for every small simplicial set `A : SSet.{u}`,
   together with one-step universe-lifted variants.
 
+## Scope Note
+
+`IsAccessibleQuasicategory` and `IsPresentableQuasicategory` (`SlicePresentability.lean`) use
+the compact-generation accessibility characterization of HTT Proposition 5.4.2.2(3) (with local
+smallness) rather than the literal `Ind_κ` equivalence of printed HTT Definition 5.4.2.1.
+Full ledger credit against printed 5.4.2.7, 5.5.0.1, and 5.5.1.8 is conditional on the reverse
+bridge HTT Proposition 5.4.2.2 `(3) ⇒ (1)` / Proposition 5.3.5.12 (Hub `#3041`, `#3953`,
+Book `#1515`).
+
 ## Proof outline
 
 For a small simplicial set `A : SSet.{u}` and a regular cardinal `κ : Cardinal.{u}`:
