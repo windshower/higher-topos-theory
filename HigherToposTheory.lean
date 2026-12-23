@@ -1952,6 +1952,7 @@ public import HigherToposTheory.Chapter6.AccessibleDiagramCategories
 public import HigherToposTheory.Chapter6.EquivalenceTestFactorizations
 public import HigherToposTheory.Chapter6.CompactlyFactorizableClasses
 public import HigherToposTheory.Chapter6.InvertedArrowsSmallGeneration
+public import HigherToposTheory.Chapter6.AccessibleInvertedObjects
 public import HigherToposTheory.Chapter6.StronglySaturatedPreimageSmallGeneration
 public import HigherToposTheory.Chapter5.LocalObjectLimits
 public import HigherToposTheory.Chapter6.LocalizedOuterCones
@@ -2037,3 +2038,6 @@ public import HigherToposTheory.Chapter6.LocalicAlgebraicComparison
 public import HigherToposTheory.Chapter5.IndCanonicalRepresentative
 public import HigherToposTheory.Chapter7.FilteredDiagonalBaseChange
 public import HigherToposTheory.Chapter6.RepresentableToposSheaves
+public import HigherToposTheory.Chapter7.InfinityToposArrowTruncation
+public import HigherToposTheory.Chapter7.HypercompletionExistence
+public import HigherToposTheory.Chapter7.ConnectiveMorphismsAccessible
