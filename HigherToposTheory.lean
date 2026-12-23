@@ -2168,3 +2168,6 @@ public import HigherToposTheory.Chapter6.CartesianSectionsColimitFormula
 public import HigherToposTheory.Chapter1.EnrichedPresheafEmbedding
 public import HigherToposTheory.Chapter5.AccessibleCompactEmbedding
 public import HigherToposTheory.Chapter6.LiteralPresentability
+public import HigherToposTheory.Chapter6.CartesianSectionDescent
+public import HigherToposTheory.Chapter6.UniversalColimitsLocalClass
+public import HigherToposTheory.Chapter6.UniversalColimitsClassifier

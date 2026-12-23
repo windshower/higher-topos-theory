@@ -2054,6 +2054,28 @@ example : List Lean.Name :=
     ``HigherToposTheory.isEffectiveHypercovering_of_isCechNerveOf_isFinal,
     ``HigherToposTheory.isEffectiveHypercovering_const_of_isFinal]
 
+-- LocalMorphismClasses (HTT Definition 6.1.3.8)
+example : List Lean.Name :=
+  [``HigherToposTheory.LocalMorphismClasses.equivalenceArrows,
+    ``HigherToposTheory.LocalMorphismClasses.IsColimitDescentArrowClass,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass,
+    ``HigherToposTheory.LocalMorphismClasses.IsArrowClassCartesianConeColimit,
+    ``HigherToposTheory.LocalMorphismClasses.IsStableUnderSmallCoproducts,
+    ``HigherToposTheory.LocalMorphismClasses.IsStableUnderCartesianArrowPushouts,
+    ``HigherToposTheory.LocalMorphismClasses.IsCoproductAndPushoutDescentArrowClass,
+    ``HigherToposTheory.LocalMorphismClasses.isLocalMorphismClass_iff_arrowClassCartesianConeColimit,
+    ``HigherToposTheory.LocalMorphismClasses.isLocalMorphismClass_iff_coproductAndPushoutDescent,
+    ``HigherToposTheory.LocalMorphismClasses.isLocalMorphismClass_equivalenceArrows,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.mem_iff_of_homotopyCategory_iso,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.sInter,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.iInter,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.inter,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_of_descent,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_of_isLeftExact,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_of_isInverseImageFunctor,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_geometricMorphism,
+    ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_of_reflectsPullbacks,
+    ``HigherToposTheory.LocalMorphismClasses.isLocalMorphismClass_univ_spaces]
 -- ElementaryToposCartesianClosed (HTT Remark 6.1.3.11)
 example : List Lean.Name :=
   [``HigherToposTheory.ElementaryToposCartesianClosed.IsLocallyCartesianClosed,
@@ -6235,6 +6257,35 @@ example : List Lean.Name :=
     ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_spaces,
     ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_presheaves,
     ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_printedPresheaves]
+-- CartesianClassifierUniqueness (HTT Remark 3.3.2.3)
+example : List Lean.Name :=
+  [``HigherToposTheory.areHomotopic_iff_pullbacks_equivalent,
+    ``HigherToposTheory.areHomotopic_of_pullbacks_equivalent,
+    ``HigherToposTheory.isCartesianFibration_ambientPullback,
+    ``HigherToposTheory.ClassifiesCartesianFibration.areHomotopic,
+    ``HigherToposTheory.ClassifiesCartesianFibration.of_areHomotopic,
+    ``HigherToposTheory.ambientOppositeCatInfinityKappa,
+    ``HigherToposTheory.IsEssentiallyKappaSmallQuasicategory,
+    ``HigherToposTheory.exists_classifiesCartesianFibration_kappa_iff,
+    ``HigherToposTheory.ClassifiesCartesianFibration.areHomotopic_kappa,
+    ``HigherToposTheory.ClassifiesLargeCartesianFibration,
+    ``HigherToposTheory.classifiesCartesianFibration_iff,
+    ``HigherToposTheory.exists_classifiesLargeCartesianFibration_iff,
+    ``HigherToposTheory.ClassifiesLargeCartesianFibration.areHomotopic,
+    ``HigherToposTheory.ClassifiesLargeCartesianFibration.of_areHomotopic,
+    ``HigherToposTheory.ClassifiesLargeCartesianFibration.exists_fiber_equivalence,
+    ``HigherToposTheory.isEssentiallySmallQuasicategory_iff_exists_ulift,
+    ``HigherToposTheory.IsUniversalCartesianFibration,
+    ``HigherToposTheory.isUniversalCartesianFibration_ambient,
+    ``HigherToposTheory.IsUniversalCartesianFibration.exists_equivalence,
+    ``HigherToposTheory.CartesianFibrationsEquivalent.pullback_snd,
+    ``HigherToposTheory.CartesianFibrationsEquivalent.pullback_of_areHomotopic,
+    ``HigherToposTheory.areHomotopic_nerve_of_enrichedTransformation,
+    ``HigherToposTheory.exists_nerve_lift,
+    ``HigherToposTheory.areHomotopic_of_comp_nerve,
+    ``HigherToposTheory.exists_areHomotopic_of_vertices,
+    ``HigherToposTheory.exists_common_diagram,
+    ``HigherToposTheory.exists_unstraightening_fiber_equivalence]
 -- HTT 3.3.3.1
 example : List Lean.Name :=
   [``cartesianClassifierPullback_rlp,
