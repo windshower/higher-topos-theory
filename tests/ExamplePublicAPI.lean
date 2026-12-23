@@ -14,6 +14,10 @@ example : List Lean.Name := [
   ``MarkedSSet.exists_cartesianModelCategory,
   ``MarkedSSet.markedAnodyne_markedFinalVertex,
   ``MarkedSSet.isCartesianEquivalence_of_markedAnodyne]
+-- Weak exponentials (HTT A.3.6.1, A.3.6.5, A.3.6.10)
+example : List Lean.Name := [
+  ``exponentialComparison, ``IsExponentialEvaluation, ``isExponentialEvaluation_of_cover,
+  ``hasBinaryProducts_localization]
 -- Diagram slice adjunction
 example : List Lean.Name := [
   ``DiagramSliceAdjunction.exists_rightAdjoint_postcomposition,

@@ -197,6 +197,8 @@ public import HigherToposTheory.Chapter1.RelativeKanHomotopy
 public import HigherToposTheory.Chapter1.CofibrantPushoutWeakEquivalence
 public import HigherToposTheory.Chapter1.HomotopyPushout
 public import HigherToposTheory.Chapter1.SimplicialSetProjectivePosetColimits
+public import HigherToposTheory.Chapter1.WeakExponentialMappingPullback
+public import HigherToposTheory.Chapter1.WeakExponentials
 public import HigherToposTheory.Chapter1.ProjectiveCofibrantSpans
 public import HigherToposTheory.Chapter1.CubicalBoundaryLifting
 public import HigherToposTheory.Chapter1.CubeBoundarySphere
