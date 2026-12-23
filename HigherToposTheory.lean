@@ -59,6 +59,7 @@ public import HigherToposTheory.Chapter1.ReedyLatchingEnlargement
 public import HigherToposTheory.Chapter1.SimplicialRelativeDegeneracies
 public import HigherToposTheory.Chapter1.BisimplicialReedyInjective
 public import HigherToposTheory.Chapter1.CosimplicialSimplexReedy
+public import HigherToposTheory.Chapter1.ReedyCoendExamples
 public import HigherToposTheory.Chapter1.ReedySimplexCategory
 public import HigherToposTheory.Chapter1.ReedyFactorizationNerve
 public import HigherToposTheory.Chapter1.ReedyStagePushout
