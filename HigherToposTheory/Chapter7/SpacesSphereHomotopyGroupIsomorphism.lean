@@ -36,8 +36,8 @@ The case `n = 0` is a statement on pointed sets, see
 `HigherToposTheory.Chapter7.SpacesSphereHomotopyGroupNaturality`.
 
 The group structure on `t` comes from the simplicial homotopy groups of the spaces of maps to `X`.
-HTT uses the map from `Sⁿ` to the wedge of two spheres. The comparison of the two is not proved
-here.
+HTT uses the comultiplication, a map from `Sⁿ` to the wedge of two spheres. The two multiplications
+agree by `HigherToposTheory.Chapter7.SphereComultiplication`.
 
 ## Method
 
