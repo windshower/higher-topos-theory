@@ -4032,3 +4032,25 @@ example : List Lean.Name :=
     ``HigherToposTheory.SimplicialProductPreservingModel.discreteStrictDiagramEquiv_isQuillenAdjunction,
     ``HigherToposTheory.SimplicialProductPreservingModel.discreteStrictDiagramEquiv_isQuillenEquivalence,
     ``HigherToposTheory.SimplicialProductPreservingModel.discreteStrictDiagramEquiv_inclusion]
+-- InfinityToposIsSemitopos (HTT Remark 6.2.3.2)
+example : List Lean.Name :=
+  [``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_iff,
+    ``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos.admitsSmallColimits,
+    ``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos.isCartesianFibration_arrowTarget,
+    ``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos.isEffectiveGroupoid_of_isCechNerve,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isEffectiveGroupoid_of_isCechNerve,
+    ``HigherToposTheory.InfinityToposIsSemitopos.effectiveCechNerves_of_smallUniversalColimits,
+    ``HigherToposTheory.InfinityToposIsSemitopos.hasSmallUniversalColimits_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isLocallySmallQuasicategory_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isKappaAccessibleQuasicategory_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isPresentableQuasicategory_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.effectiveCechNerves_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_of_isInfinityTopos,
+    ``HigherToposTheory.InfinityToposIsSemitopos.hasSmallUniversalColimits_of_categoricalEquivalences,
+    ``HigherToposTheory.InfinityToposIsSemitopos.IsSemitopos.of_categoricalEquivalences,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_iff_of_categoricalEquivalences,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isInfinityTopos_presheaves,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_spaces,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_presheaves,
+    ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_printedPresheaves]

@@ -1994,3 +1994,4 @@ public import HigherToposTheory.Chapter1.SimplicialHomotopyColimitRealization
 public import HigherToposTheory.Chapter3.BicartesianDualClassification
 public import HigherToposTheory.Chapter6.UniversalToposSheafMorphisms
 public import HigherToposTheory.Chapter5.SimplicialProductPreservingModel
+public import HigherToposTheory.Chapter6.InfinityToposIsSemitopos
