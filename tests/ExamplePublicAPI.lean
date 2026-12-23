@@ -6235,3 +6235,48 @@ example : List Lean.Name :=
     ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_spaces,
     ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_presheaves,
     ``HigherToposTheory.InfinityToposIsSemitopos.isSemitopos_printedPresheaves]
+-- HTT 3.3.3.1
+example : List Lean.Name :=
+  [``cartesianClassifierPullback_rlp,
+    ``rightFibrationPointwiseEquivalence_classifierCoefficientMap,
+    ``cartesianClassifierCoefficientProvider,
+    ``isColimitDiagram_iff_cartesianSectionRestriction,
+    ``isLimitDiagram_opposite_iff_cartesianSectionPullbackRestriction]
+
+-- HTT 3.3.3.2
+example : List Lean.Name :=
+  [``MarkedSSet.categoricalEquivalences_markedMapOverPostcomp,
+    ``MarkedSSet.markedMapOverPointIso,
+    ``cartesianFibrationClassifiedBy_cartesianClassifierPullback,
+    ``cartesianClassifierPullbackRestrictionIso,
+    ``exists_categoricalEquivalence_limit_cartesianSections,
+    ``exists_categoricalEquivalence_limit_cartesianSections_of_catInfinity,
+    ``isLimitDiagram_comp_iso_iff,
+    ``isLimitDiagram_oppositeCoconeDiagram_catInfinity_iff,
+    ``MarkedSSet.markedMapOverPrecomp_comp_postcomp,
+    ``MarkedSSet.markedSectionPullbackIso_naturality,
+    ``MarkedSSet.markedSectionRestriction_naturality,
+    ``LimitSectionCondition,
+    ``coneVertexEvaluation,
+    ``coneSectionRestriction,
+    ``limitSectionsNatIso,
+    ``limitSectionsNatIso_hom_app,
+    ``limitSectionCondition_of_isLimitDiagram,
+    ``cartesianFibrationClassifiedBy_of_isCartesianEquivalence,
+    ``coneSectionsFunctor_obj,
+    ``coneVertexSectionsFunctor_obj,
+    ``restrictedSectionsFunctor_obj,
+    ``coneSectionsFunctor_map,
+    ``coneVertexSectionsFunctor_map,
+    ``restrictedSectionsFunctor_map,
+    ``coneSectionsFunctor_map_eq,
+    ``coneVertexSectionsFunctor_map_eq,
+    ``restrictedSectionsFunctor_map_eq,
+    ``coneVertexEvaluation_app,
+    ``coneSectionRestriction_app,
+    ``limitValueToConeVertexSections,
+    ``categoricalEquivalences_limitValueToConeVertexSections,
+    ``limitConeFibration,
+    ``limitValueSectionsIso,
+    ``limitValueSectionsIso_hom,
+    ``limitCartesianSectionsIso]
