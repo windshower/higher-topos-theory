@@ -1027,6 +1027,8 @@ public import HigherToposTheory.Chapter5.CompactArrowObjects
 public import HigherToposTheory.Chapter5.CompactObjectRetracts
 public import HigherToposTheory.Chapter5.CompactObjectsInProducts
 public import HigherToposTheory.Chapter5.CompactDiagramObjectsRelative
+public import HigherToposTheory.Chapter5.CompactPushouts
+public import HigherToposTheory.Chapter5.CompactSmallColimits
 public import HigherToposTheory.Chapter5.UndercategoryFilteredColimits
 public import HigherToposTheory.Chapter5.UndercategoryMappingFiber
 public import HigherToposTheory.Chapter5.PushoutUndercategoryMapping

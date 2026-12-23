@@ -1092,6 +1092,12 @@ example : List Lean.Name := [
   ``IsKappaCompactObject,
   ``IsQuasicategoryLeftAdjoint.isKappaCompactObject_image]
 
+-- Compact small colimits
+example : List Lean.Name := [
+  ``IsColimitDiagram.isKappaCompactObject_of_vertexwise,
+  ``IsColimitDiagram.isKappaCompactObject_and_lift_of_vertexwise,
+  ``IsColimitDiagram.isKappaCompactObject_pushout]
+
 -- Raw coherent boundary homotopy
 example : List Lean.Name := [
   ``CoherentBoundaryHomotopy.nerve_relativeLeftHomotopy_of_endpoint_raw,
