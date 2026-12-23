@@ -798,7 +798,7 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 5.4.2.13,Remark,5.4.2,444,426,planned,,
 5.4.2.14,Definition,5.4.2,445,427,planned,,
 5.4.2.15,Proposition,5.4.2,445,427,planned,,
-5.4.2.16,Proposition,5.4.2,445,427,planned,,
+5.4.2.16,Proposition,5.4.2,445,427,proved,HigherToposTheory.idempotentCompleteProperty | HigherToposTheory.catInfinityIdempotentComplete | HigherToposTheory.isLocalizationMorphism_idempotentCompletion | HigherToposTheory.isReflectiveSubcategory_catInfinityIdempotentComplete | HigherToposTheory.exists_idempotentCompletionFunctor,The full subcategory Cat_infty^vee of idempotent-complete small infinity-categories is reflective in Cat_infty and its inclusion admits a localization left adjoint. Proved unconditionally for all universes by combining Propositions 5.1.4.2 and 5.1.4.10 (shrunk to a small idempotent completion) with Propositions 5.1.4.9 and 5.2.7.8.
 5.4.2.17,Proposition,5.4.2,445,427,planned,,
 5.4.2.18,Remark,5.4.2,446,428,planned,,
 5.4.3.1,Lemma,5.4.3,446,428,proved,HigherToposTheory.exists_smallFilteredSubposet_kanColimit,Uses the small Kan model criterion of Corollary 5.4.1.5 (3).
