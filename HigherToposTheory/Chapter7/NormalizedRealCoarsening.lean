@@ -27,7 +27,7 @@ not claim Huber-pair continuity, Berkovich point classification, sheaves, or HTT
 - `Cofinal u`: `∀ x : G, ∃ k : ℤ, x ≤ k • u` (equivalently, `u` is a strong order unit when
   `0 ≤ u`: `cofinal_iff_strongOrderUnit`). Every positive element of an Archimedean group is
   cofinal (`cofinal_of_archimedean`).
-- `floor_bounds`: every `x : G` lies in a unique integer bracket `k • u ≤ x < (k + 1) • u`.
+- `floor_bounds`: every `x : G` lies in an integer bracket `k • u ≤ x < (k + 1) • u`.
 - `lower u x` and `shadow u x := sSup (lower u x)`: the real supremum of the rational lower cut
   `{ (a : ℝ) / b | 0 < b ∧ a • u ≤ b • x }`.
 - `coarsen hu h : G →+o ℝ`: the normalized monotone additive homomorphism sending `u` to `1`
@@ -98,7 +98,7 @@ theorem cofinal_of_archimedean [Archimedean G] {u : G} (hu : 0 < u) : Cofinal u 
   intro x
   exact Archimedean.arch x hu
 
-/-- Every element `x : G` lies in a unique integer multiple bracket `k • u ≤ x < (k + 1) • u`
+/-- Every element `x : G` lies in an integer multiple bracket `k • u ≤ x < (k + 1) • u`
 relative to a positive strong order unit `u`. -/
 theorem floor_bounds {u : G} (hu : 0 < u) (h : Cofinal u) (x : G) :
     ∃ k : ℤ, k • u ≤ x ∧ x < (k + 1) • u := by
