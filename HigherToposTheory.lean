@@ -2042,3 +2042,7 @@ public import HigherToposTheory.Chapter7.FilteredDiagonalBaseChange
 public import HigherToposTheory.Chapter6.RepresentableToposSheaves
 public import HigherToposTheory.Chapter7.ConnectiveMorphismsAccessible
 public import HigherToposTheory.Chapter6.TruncatedObjectLocality
+public import HigherToposTheory.Chapter7.MonomorphismPullbackSquares
+public import HigherToposTheory.Chapter7.CoherentNerveMonomorphisms
+public import HigherToposTheory.Chapter7.RTopMonomorphisms
+public import HigherToposTheory.Chapter7.ClosedSubtoposFiberProduct
