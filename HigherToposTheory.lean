@@ -1721,6 +1721,7 @@ public import HigherToposTheory.Chapter5.DiagramLinks
 public import HigherToposTheory.Chapter5.IndFinitePosetDiagrams
 public import HigherToposTheory.Chapter5.IndSmallColimitCocompletion
 public import HigherToposTheory.Chapter5.IndFunctorRightAdjoint
+public import HigherToposTheory.Chapter6.SemitoposSlices
 public import HigherToposTheory.Chapter6.UniversalColimitsClassification
 public import HigherToposTheory.Chapter6.UniversalColimitsUnconditional
 public import HigherToposTheory.Chapter5.PrintedYonedaNaturality
