@@ -6,6 +6,7 @@ public import HigherToposTheory.Chapter6.GeometricMorphismComposition
 public import HigherToposTheory.Chapter6.DiagonalConnectivity
 public import HigherToposTheory.Chapter6.EffectiveEpimorphisms
 public import HigherToposTheory.Chapter6.OrdinarySimplicialObjects
+import HigherToposTheory.Chapter5.ArrowsInvertedByObjects
 import HigherToposTheory.Chapter6.ToposFibrations
 import HigherToposTheory.Chapter6.SliceTopoi
 import HigherToposTheory.Chapter7.InfinityToposConnectivity
@@ -292,7 +293,7 @@ theorem mem_sheavesOnSite_of_isEffectiveEpimorphism {C : SSet.{u}} [C.Quasicateg
   -- By adjunction, `f_* x` is local for `w`.
   have hloc := (LocalizationLeftAdjoints.isIso_map_edge_iff_preHom_rightAdjoint hAdj'
     (edgeOfMap w)).1 hIso x
-  have := (isEquivalenceEdge_representedEdge_iff (edgeOfMap w) _).2 hloc
+  have := (isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose (edgeOfMap w) _).2 hloc
   rwa [show SSet.yonedaEquiv.symm (edgeOfMap w).edge = w from Equiv.symm_apply_apply _ _] at this
 
 /-- **HTT Lemma 6.2.3.19, (1) ⇒ (2).** If `f_*` takes values in sheaves, then for every small
@@ -388,7 +389,7 @@ theorem isEffectiveEpimorphism_of_mem_sheavesOnSite {C : SSet.{u}} [C.Quasicateg
     have hx := (mem_sheavesOnSite_iff J _).1 (h1 x) w ⟨hwm, c, generated f, hf, hcor⟩
     rw [show w = SSet.yonedaEquiv.symm (edgeOfMap w).edge from
       (Equiv.symm_apply_apply _ _).symm] at hx
-    exact (isEquivalenceEdge_representedEdge_iff (edgeOfMap w) _).1 hx
+    exact (isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose (edgeOfMap w) _).1 hx
   have hpe : (edgeOfMap w).map F' = (p.map fInv).ofEq (congrArg (F'.app (op ⦋0⦌)) hw0).symm
       (congrArg (F'.app (op ⦋0⦌)) hw1).symm := by
     rw [hwe]; exact Edge.ext rfl
