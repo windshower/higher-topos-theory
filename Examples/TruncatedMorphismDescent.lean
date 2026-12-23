@@ -201,8 +201,10 @@ example :
     exact ((isTruncatedMorphism_neg_two_iff_isIso e).2 hEq).mono (by decide)
   refine ⟨h1, (hTFAE.out 1 2).1 h1, (hTFAE.out 1 3).1 h1, (hTFAE.out 1 4).1 h1,
     (hTFAE.out 1 5).1 h1,
-    isCartesianFibration_truncatedArrowTarget (-1) pullbacks_coherentIso,
-    isRightFibration_truncatedArrowPullbackTarget (-1) pullbacks_coherentIso,
+    HigherToposTheory.TruncatedMorphismDescent.isCartesianFibration_truncatedArrowTarget (-1)
+      pullbacks_coherentIso,
+    HigherToposTheory.TruncatedMorphismDescent.isRightFibration_truncatedArrowPullbackTarget (-1)
+      pullbacks_coherentIso,
     hMem, coherentIso_x₀_ne_x₁⟩
 
 /-! ### 2. Positive witness: `spaces.{u}` (HTT Lemma 6.1.3.14(2)) -/
