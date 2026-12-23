@@ -1986,3 +1986,4 @@ public import HigherToposTheory.Chapter5.PosetNerveCompactObjects
 public import HigherToposTheory.Chapter5.IndPosets
 public import HigherToposTheory.Chapter5.PostnikovTowers
 public import HigherToposTheory.Chapter5.TruncationTowerFibration
+public import HigherToposTheory.Chapter6.EtaleSliceFibration
