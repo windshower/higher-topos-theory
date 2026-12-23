@@ -855,6 +855,7 @@ public import HigherToposTheory.Chapter6.SemisimplicialObjects
 public import HigherToposTheory.Chapter6.FiniteSemisimplexMatching
 public import HigherToposTheory.Chapter6.OrdinarySimplicialObjects
 public import HigherToposTheory.Chapter6.SimplicialCoskeleton
+public import HigherToposTheory.Chapter6.GeneralizedHypercoverings
 public import HigherToposTheory.Chapter6.Hypercoverings
 public import HigherToposTheory.Chapter6.SimplicialObjectFaceSquare
 public import HigherToposTheory.Chapter6.PullbackStableArrowClasses
