@@ -57,10 +57,10 @@ import LeanFormalizations.Quasicategories.CardinalSmallness
 
 ## Scope note
 
-`IsPresentableQuasicategory` on `main` uses the compact-generation characterization of
-accessibility (HTT Proposition 5.4.2.2(3)), pending HTT Definition 5.4.2.1 (`Ind_κ`
-accessibility, Hub `#3041`), and the ∞-categorical adjunction into `Pr^L` (HTT Definition
-5.5.3.1) is not yet on `main`.
+`IsPresentableQuasicategory` uses the compact-generation characterization of accessibility (HTT
+Proposition 5.4.2.2(3)). The statements with the literal HTT Definition 5.4.2.1 (`Ind_κ`
+accessibility) are in `HigherToposTheory.Chapter6.LiteralPresentability`. The adjunction as a
+statement about functors of ∞-categories into `Pr^L` (HTT Definition 5.5.3.1) is not proved here.
 -/
 
 public section

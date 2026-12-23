@@ -38,9 +38,10 @@ This module formalizes
 The fiberwise presentability predicate `IsPresentableQuasicategory.{u, v}` (mounted in
 `HigherToposTheory.Chapter6.SlicePresentability`) uses the compact-generation form
 `IsKappaAccessibleQuasicategory` of HTT Proposition 5.4.2.2(3) together with local `u`-smallness
-and `u`-small colimits (`PresheafAmbient.AdmitsSmallColimits`). Pending the `(3) ⇒ (1)`
-implication of HTT Proposition 5.4.2.2 identifying compact generation with literal Ind-completion
-`Ind_κ(C⁰)` (HTT Definition 5.4.2.1), row `5.5.3.2` of `docs/ledger.csv` remains `planned`.
+and `u`-small colimits (`PresheafAmbient.AdmitsSmallColimits`). For maps in
+`SSet.{u + 1}` this is the printed definition, with accessibility in the literal sense of HTT
+Definition 5.4.2.1 (`Ind_κ(C⁰)` for a small `C⁰`): see `isPresentableFibration_iff_isIndAccessible`
+in `HigherToposTheory.Chapter6.LiteralPresentability`.
 
 ## Main results
 
@@ -107,9 +108,10 @@ is a presentable ∞-category (`IsPresentableQuasicategory.{u, v}`).
 
 **Accessibility convention note:** `IsPresentableQuasicategory.{u, v}` uses the compact-generation
 form `IsKappaAccessibleQuasicategory` of HTT Proposition 5.4.2.2(3) together with local `u`-smallness
-and `u`-small colimits (`PresheafAmbient.AdmitsSmallColimits`). Pending the `(3) ⇒ (1)` implication
-of HTT Proposition 5.4.2.2 relating compact generation to literal Ind-completion `Ind_κ(C⁰)` (HTT
-Definition 5.4.2.1), row `5.5.3.2` of `docs/ledger.csv` remains `planned`. -/
+and `u`-small colimits (`PresheafAmbient.AdmitsSmallColimits`). For maps in `SSet.{u + 1}` this is
+the printed definition, with accessibility in the literal sense of HTT Definition 5.4.2.1: see
+`isPresentableFibration_iff_isIndAccessible` in
+`HigherToposTheory.Chapter6.LiteralPresentability`. -/
 structure IsPresentableFibration {X S : SSet.{v}} (p : X ⟶ S) : Prop where
   /-- `p` is a Cartesian fibration. -/
   isCartesian : IsCartesianFibration p
