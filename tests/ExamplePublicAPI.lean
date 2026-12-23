@@ -3057,3 +3057,16 @@ example : List Lean.Name :=
     ``HigherToposTheory.AlexandrovCrown.principal_sheets_distinct,
     ``HigherToposTheory.AlexandrovCrown.chart,
     ``HigherToposTheory.AlexandrovCrown.chart_natural]
+-- LargeCorepresentedFunctor (HTT Remark 5.1.6.1)
+example : List Lean.Name :=
+  [``HigherToposTheory.printedYonedaEmbedding,
+    ``HigherToposTheory.printedYonedaEvaluationVertex,
+    ``HigherToposTheory.printedYonedaEvaluationLabel,
+    ``HigherToposTheory.printedYonedaEmbedding_evaluation,
+    ``HigherToposTheory.printedYonedaRightMappingFamily_evaluation,
+    ``HigherToposTheory.printedYonedaEvaluationLabel_obj,
+    ``HigherToposTheory.ordinaryNerveRightMappingSpace,
+    ``HigherToposTheory.ordinaryNerveHomConstant,
+    ``HigherToposTheory.ordinaryNerveRightMappingIso,
+    ``HigherToposTheory.IsEssentiallySmallSpace,
+    ``HigherToposTheory.not_quasicategory_horn_two_one]
