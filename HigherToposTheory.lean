@@ -2071,7 +2071,6 @@ public import HigherToposTheory.Chapter6.PresentableOrdinaryCategories
 public import HigherToposTheory.Chapter7.CellLikeProperMorphisms
 public import HigherToposTheory.Chapter6.AccessibleBousfieldLocalizations
 public import HigherToposTheory.Chapter7.CellLikeToposFibres
-public import HigherToposTheory.Chapter6.ElementaryToposCartesianClosed
 public import HigherToposTheory.Chapter7.NormalizedRealCoarsening
 public import HigherToposTheory.Chapter7.ClassicalProperBaseChangeBridge
 public import HigherToposTheory.Chapter7.LowDegreeNonabelianCohomologyDim
