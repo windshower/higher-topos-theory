@@ -1910,3 +1910,4 @@ public import HigherToposTheory.Chapter3.MarkedCartesianExcellentModel
 public import HigherToposTheory.Chapter6.LeftExactInfinityCategories
 public import HigherToposTheory.Chapter1.CWComplexHomotopyCategory
 public import HigherToposTheory.Chapter1.CoherentSimplexHomSpaces
+public import HigherToposTheory.Chapter1.TopologicalIntervalResolution
