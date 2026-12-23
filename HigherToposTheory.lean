@@ -2050,3 +2050,4 @@ public import HigherToposTheory.Chapter6.PresentableNCategories
 public import HigherToposTheory.Chapter6.CoproductDiagramLegs
 public import HigherToposTheory.Chapter7.GeometricMorphismClasses
 public import HigherToposTheory.Chapter7.CoproductHomotopyDimension
+public import HigherToposTheory.Chapter6.OvercategoryAccessibility

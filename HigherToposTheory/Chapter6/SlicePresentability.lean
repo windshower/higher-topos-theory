@@ -11,7 +11,9 @@ import HigherToposTheory.Chapter5.IndAmbientCones
 import HigherToposTheory.Chapter5.IndAmbientArrows
 import HigherToposTheory.Chapter4.FiniteColimits
 import HigherToposTheory.Chapter4.FixedTargetSliceComparison
+import HigherToposTheory.Chapter3.CartesianFibrationEquivalenceCriteria
 import HigherToposTheory.Chapter3.MarkedCartesianFibrations
+import HigherToposTheory.Chapter3.SharpCategoricalEquivalences
 import HigherToposTheory.Chapter2.OvercategoryRightFibration
 import HigherToposTheory.Chapter2.InitialFinalObjects
 import HigherToposTheory.Chapter2.StrongFinality
@@ -20,10 +22,12 @@ import HigherToposTheory.Chapter2.CartesianBaseChangeEquivalence
 import all HigherToposTheory.Chapter5.OvercategoryCompleteCompactness
 import all HigherToposTheory.Chapter5.AdjointCompactObjects
 import all HigherToposTheory.Chapter5.LocallySmallQuasicategories
+import all HigherToposTheory.Chapter5.PresheafOvercategoryEquivalence
 import all HigherToposTheory.Chapter2.RightMappingComparison
 import LeanFormalizations.Quasicategories.FilteredUniverse
 import LeanFormalizations.Quasicategories.ConeApexLeftAnodyne
 import LeanFormalizations.Quasicategories.OneSidedFibrationKanFibers
+import LeanFormalizations.Quasicategories.SimplicialJoinSmallness
 import LeanFormalizations.InfinityCosmos.CoherentEndpointPushoutProduct
 
 /-!
@@ -37,6 +41,10 @@ Formalization of the presentability definitions and slice stability needed for H
   colimits (`PresheafAmbient.AdmitsSmallColimits`).
 - **Invariance**: presentability and small-colimit preservation are invariant under categorical
   equivalences and under universe lifts `SSet.uliftFunctor` at fixed smallness universe `u`.
+- **HTT Corollary 5.4.6.7 (`isKappaAccessibleQuasicategory_simplicialOvercategory_of_small`)**: if
+  `C` is locally small and `κ`-accessible, then so is `simplicialOvercategory p` for every small
+  diagram `p : K ⟶ C`. Accessibility has the form (3) of HTT Proposition 5.4.2.2;
+  `Chapter6/OvercategoryAccessibility` states the corollary with HTT Definition 5.4.2.1.
 - **HTT Proposition 5.5.3.10 (for a vertex `p : Δ[0] ⟶ C`)**: if `C` is presentable, then
   `simplicialOvercategory p` and `fixedTargetArrowFiber p` are presentable.
 - **Terminal slice equivalence**: if `C` admits finite limits (`AdmitsFiniteColimits C.op`), then
@@ -1197,7 +1205,7 @@ theorem IsPresentableQuasicategory.ulift_iff (C : SSet.{max u v}) [C.Quasicatego
   and_congr (IsAccessibleQuasicategory.ulift_iff.{u, v} C)
     (admitsSmallColimits_ulift_iff.{u, v} C)
 
-/-! ### Section 4: HTT Proposition 5.5.3.10 for slice quasicategories over a vertex -/
+/-! ### Section 4: Slices of small diagrams, and HTT Proposition 5.5.3.10 over a vertex -/
 
 /-- Overcategories inherit `u`-small `κ`-filtered colimits from the ambient quasicategory. -/
 theorem hasSmallKappaFilteredColimits_simplicialOvercategory {S C : SSet.{v}} [C.Quasicategory]
@@ -1436,15 +1444,138 @@ theorem isEssentiallySmallQuasicategory_of_rightFibration {E S : SSet.{v}} [S.Qu
       (SimplicialMap.IsCategoricalEquivalence.of_categoricalEquivalences _ hr)
   exact ⟨Q, small_of_isKappaSmall hQsmall, hQq, g ≫ pullback.fst q r, (hg.comp hFst).categoricalEquivalences⟩
 
-/-- Local `u`-smallness passes to vertex overcategories `simplicialOvercategory p`. -/
-theorem isLocallySmallQuasicategory_simplicialOvercategory {C : SSet.{v}} [C.Quasicategory]
-    (hC : IsLocallySmallQuasicategory.{u, v} C) (p : (Δ[0] : SSet.{v}) ⟶ C) :
-    IsLocallySmallQuasicategory.{u, v} (simplicialOvercategory p) := by
+/-- Overcategories of small diagrams in a degreewise small simplicial set are degreewise small. -/
+private theorem small_simplicialOvercategory {K C : SSet.{v}} [hK : FunctorToTypes.Small.{u} K]
+    [FunctorToTypes.Small.{u} C] (p : K ⟶ C) :
+    FunctorToTypes.Small.{u} (simplicialOvercategory p) := by
+  have : Small.{u} K.N := small_nonDegenerate_of_small hK
+  let τ : Cardinal.{u} := max Cardinal.aleph0 (Order.succ (Cardinal.mk (Shrink.{u} K.N)))
+  have hτ : Cardinal.aleph0 ≤ τ := le_max_left _ _
+  have hKτ : IsKappaSmall K τ :=
+    isKappaSmall_of_small_of_lt ((Order.lt_succ _).trans_le (le_max_right _ _))
+  rintro ⟨d⟩
+  induction d using SimplexCategory.rec with
+  | _ n =>
+    have hJ : FunctorToTypes.Small.{u} (HigherToposTheory.simplicialJoin (Δ[n] : SSet.{v}) K) :=
+      small_of_isKappaSmall (IsKappaSmall.join hτ (hasCardinalLT_of_finite _ τ hτ) hKτ)
+    let : ∀ m : ℕ, Small.{u} ((HigherToposTheory.simplicialJoin (Δ[n] : SSet.{v}) K) _⦋m⦌ →
+        C _⦋m⦌) := fun m ↦
+      let _ : Small.{u} ((HigherToposTheory.simplicialJoin (Δ[n] : SSet.{v}) K) _⦋m⦌) :=
+        hJ (op ⦋m⦌)
+      let _ : Small.{u} (C _⦋m⦌) := inferInstance
+      inferInstance
+    apply small_of_injective (f := fun (s : (simplicialOvercategory p) _⦋n⦌) (m : ℕ)
+      (z : (HigherToposTheory.simplicialJoin (Δ[n] : SSet.{v}) K) _⦋m⦌) ↦
+        (simplicialOvercategoryHomEquiv p Δ[n] (SSet.yonedaEquiv.symm s)).val.app (op ⦋m⦌) z)
+    intro s t h
+    apply SSet.yonedaEquiv.symm.injective
+    apply (simplicialOvercategoryHomEquiv p Δ[n]).injective
+    apply Subtype.ext
+    apply SSet.hom_ext
+    rintro ⟨d⟩
+    induction d using SimplexCategory.rec with
+    | _ m => exact ConcreteCategory.hom_ext _ _ fun z ↦ congrFun (congrFun h m) z
+
+/-- Essential smallness of a Kan complex descends along a categorical equivalence. -/
+private theorem isEssentiallySmallSpace_of_isCategoricalEquivalence {X Y : SSet.{v}}
+    [X.KanComplex] [Y.KanComplex] {f : X ⟶ Y} (hf : SimplicialMap.IsCategoricalEquivalence f)
+    (hY : IsEssentiallySmallSpace.{u, v} Y) : IsEssentiallySmallSpace.{u, v} X := by
+  obtain ⟨g, hg₁, hg₂⟩ := (SSet.categoricalEquivalences_iff_exists_inverse f).1
+    hf.categoricalEquivalences
+  have hg : SSet.categoricalEquivalences g :=
+    (SSet.categoricalEquivalences_iff_exists_inverse g).2 ⟨f, hg₂, hg₁⟩
+  obtain ⟨K, hKs, hKk, h, hh⟩ := hY
+  exact ⟨K, hKs, hKk, h ≫ g, simplicialGeometricWeakEquivalences.comp_mem _ _ hh
+    (simplicialGeometricWeakEquivalences_of_categoricalEquivalences hg)⟩
+
+/-- The strict fibre of `C_{/p} ⟶ C` over an object `x`, the space of cones over `p` with vertex
+`x`, is essentially small if `C` is locally small and `p` is a small diagram. -/
+theorem isEssentiallySmallSpace_simplicialOvercategoryFiber {K C : SSet.{v}} [C.Quasicategory]
+    (hC : IsLocallySmallQuasicategory.{u, v} C) [hK : FunctorToTypes.Small.{u} K] (p : K ⟶ C)
+    (x : C _⦋0⦌) :
+    IsEssentiallySmallSpace.{u, v} (simplicialOvercategoryFiber p (SSet.const x)) := by
+  -- `E` is the full subcategory on `x` and the values of `p`, and `D` is a small model of it.
+  obtain ⟨S, hS, hxS, hpS⟩ : ∃ S : Set (C _⦋0⦌), Small.{u} S ∧ x ∈ S ∧
+      ∀ k : K _⦋0⦌, p.app (op ⦋0⦌) k ∈ S :=
+    have : Small.{u} (K _⦋0⦌) := hK (op ⦋0⦌)
+    ⟨insert x (Set.range (p.app (op ⦋0⦌))), inferInstance, Or.inl rfl, fun k ↦ Or.inr ⟨k, rfl⟩⟩
+  let R : ObjectProperty C.HomotopyCategory := fun y ↦ HomotopyCategory.objEquiv y ∈ S
+  let E := fullSubcategory C R
+  obtain ⟨p₀, rfl⟩ : ∃ p₀ : K ⟶ E.toSSet, p₀ ≫ E.ι = p :=
+    ⟨Subcomplex.lift p (range_le_fullSubcategory_of_vertices R p hpS),
+      Subcomplex.lift_ι _ _⟩
+  obtain ⟨D, hDs, hDq, e, he⟩ :=
+    (locallySmallQuasicategory_iff_fullSubcategory_essentiallySmall C).1 hC S hS
+  let : D.Quasicategory := hDq
+  let : FunctorToTypes.Small.{u} D := hDs
+  let : E.toSSet.Quasicategory := fullSubcategory_quasicategory R
+  let x₀ : E.toSSet _⦋0⦌ := ⟨x, (mem_fullSubcategory_obj_zero R _).2 hxS⟩
+  obtain ⟨q, hq₁, hq₂⟩ := (SSet.categoricalEquivalences_iff_exists_inverse e).1 he
+  have hq : SSet.categoricalEquivalences q :=
+    (SSet.categoricalEquivalences_iff_exists_inverse q).2 ⟨e, hq₂, hq₁⟩
+  -- The fibre over `x` does not change when `C` is replaced by `E`.
+  let π := simplicialOvercategoryProjection (p₀ ≫ E.ι)
+  let π₀ := simplicialOvercategoryProjection p₀
+  let i : (Δ[0] : SSet.{v}) ⟶ E.toSSet := SSet.const x₀
+  have sq : IsPullback (simplicialOvercategoryPostcomp p₀ E.ι) π₀ π E.ι :=
+    IsPullback.of_iso_pullback
+      ⟨simplicialOvercategoryPostcomp_projection p₀ E.ι⟩
+      (fullSubcategoryOvercategoryIsoPullback R p₀)
+      (fullSubcategoryOvercategoryIsoPullback_hom_fst R p₀) (pullback.lift_snd _ _ _)
+  have sq' := ((IsPullback.of_hasPullback π₀ i).flip.paste_vert sq.flip).flip
+  have hi : i ≫ E.ι = SSet.const x := SSet.const_comp x₀ E.ι
+  rw [hi] at sq'
+  refine essentiallySmallSpace_iso sq'.isoPullback ?_
+  -- Over `E`, the slice is equivalent to the pullback of the slice of `D`.
+  let ρ := simplicialOvercategoryProjection (p₀ ≫ q)
+  have hπ₀ := isRightFibration_simplicialOvercategoryProjection p₀
+  have hρ := isRightFibration_simplicialOvercategoryProjection (p₀ ≫ q)
+  have hρ' : IsRightFibration (pullback.snd ρ q) :=
+    (isRightFibration_iff_rightFibrations _).2
+      (rightFibrations.of_isPullback (IsPullback.of_hasPullback ρ q)
+        ((isRightFibration_iff_rightFibrations ρ).1 hρ))
+  let P : simplicialOvercategory p₀ ⟶ pullback ρ q :=
+    pullback.lift (simplicialOvercategoryPostcomp p₀ q) π₀
+      (simplicialOvercategoryPostcomp_projection p₀ q)
+  have hP₂ : P ≫ pullback.snd ρ q = π₀ := pullback.lift_snd _ _ _
+  have hP : SimplicialMap.IsCategoricalEquivalence P := by
+    apply SimplicialMap.IsCategoricalEquivalence.of_categoricalEquivalences
+    refine (SSet.categoricalEquivalences.postcomp_iff _ (pullback.fst ρ q)
+      (isCategoricalEquivalence_pullback_fst_of_isCartesianFibration hρ.isCartesianFibration
+        (.of_categoricalEquivalences _ hq)).categoricalEquivalences).1 ?_
+    rw [pullback.lift_fst]
+    exact categoricalEquivalences_simplicialOvercategoryPostcomp p₀ q hq
+  have hfib : SimplicialMap.IsCategoricalEquivalence (baseChangeMap hP₂ i) :=
+    (List.TFAE.out (cartesianFibrationEquivalence_tfae hπ₀.isCartesianFibration
+      hρ'.isCartesianFibration P hP₂ fun f _ ↦
+        ((isRightFibration_iff_isCartesianFibration_and_isCartesianEdge _).1 hρ').2 _) 1 2 :
+      _ ↔ ∀ s : (Δ[0] : SSet.{v}) ⟶ E.toSSet,
+        SimplicialMap.IsCategoricalEquivalence (baseChangeMap hP₂ s)).1 hP i
+  have sq'' := ((IsPullback.of_hasPullback (pullback.snd ρ q) i).flip.paste_vert
+    (IsPullback.of_hasPullback ρ q).flip).flip
+  have hiq : i ≫ q = SSet.const (q.app (op ⦋0⦌) x₀) := SSet.const_comp x₀ q
+  rw [hiq] at sq''
+  have hKan := kanComplex_simplicialOvercategoryFiber (p₀ ≫ q) (SSet.const (q.app (op ⦋0⦌) x₀))
+  have hKan₀ := kanComplex_simplicialOvercategoryFiber p₀ i
+  have hKan₁ : (pullback (pullback.snd ρ q) i).KanComplex :=
+    have : (Δ[0] : SSet.{v}).KanComplex := kanComplex_standardPoint
+    kanComplex_pullback_of_rightFibrations _ ((isRightFibration_iff_rightFibrations _).1 hρ') i
+  refine isEssentiallySmallSpace_of_isCategoricalEquivalence hfib
+    (essentiallySmallSpace_iso sq''.isoPullback.symm ⟨_, ?_, hKan, 𝟙 _,
+      simplicialGeometricWeakEquivalences.id_mem _⟩)
+  have := small_simplicialOvercategory.{u} (p₀ ≫ q)
+  have : Mono (SSet.const (q.app (op ⦋0⦌) x₀) : (Δ[0] : SSet.{v}) ⟶ D) :=
+    stdSimplex.isTerminalObj₀.mono_from _
+  exact fun d ↦ small_of_injective (f := (pullback.fst ρ (SSet.const (q.app (op ⦋0⦌) x₀))).app d)
+    (injective_of_mono _)
+
+/-- Local `u`-smallness passes to overcategories of `u`-small diagrams. -/
+theorem isLocallySmallQuasicategory_simplicialOvercategory_of_small {K C : SSet.{v}}
+    [C.Quasicategory] (hC : IsLocallySmallQuasicategory.{u, v} C) [FunctorToTypes.Small.{u} K]
+    (p : K ⟶ C) : IsLocallySmallQuasicategory.{u, v} (simplicialOvercategory p) := by
   let Q := simplicialOvercategory p
   let : Q.Quasicategory := quasicategory_simplicialOvercategory p
   let π := simplicialOvercategoryProjection p
-  let z : C _⦋0⦌ := SSet.yonedaEquiv p
-  have hpEq : p = SSet.const z := (SSet.yonedaEquiv_symm_zero z).symm ▸ (Equiv.symm_apply_apply SSet.yonedaEquiv p).symm
   intro x y
   let T : Set (C _⦋0⦌) := {π.app (op ⦋0⦌) x, π.app (op ⦋0⦌) y}
   let : Finite T := (Set.finite_singleton _).insert _
@@ -1466,13 +1597,8 @@ theorem isLocallySmallQuasicategory_simplicialOvercategory {C : SSet.{v}} [C.Qua
       (IsPullback.of_hasPullback π CT.ι).flip).flip
     have eq : a ≫ CT.ι = SSet.const (CT.ι.app (op ⦋0⦌) s) := SSet.const_comp s CT.ι
     rw [eq] at pb
-    have hFibIso : pullback π (SSet.const (X := Δ[0]) (CT.ι.app (op ⦋0⦌) s)) ≅
-        rightMappingSpace (CT.ι.app (op ⦋0⦌) s) z := by
-      change simplicialOvercategoryFiber p (SSet.const (X := Δ[0]) (CT.ι.app (op ⦋0⦌) s)) ≅
-        simplicialOvercategoryFiber (SSet.const z) (SSet.const (X := Δ[0]) (CT.ι.app (op ⦋0⦌) s))
-      exact simplicialOvercategoryFiberCongr hpEq rfl
-    exact essentiallySmallSpace_iso (pb.isoPullback ≪≫ hFibIso).symm
-      (hC (CT.ι.app (op ⦋0⦌) s) z)
+    exact essentiallySmallSpace_iso pb.isoPullback.symm
+      (isEssentiallySmallSpace_simplicialOvercategoryFiber hC p (CT.ι.app (op ⦋0⦌) s))
   have : InnerFibration qE := hqERight.isCartesianFibration.innerFibration
   have : E.Quasicategory := quasicategory_of_innerFibration qE
   have hxMem : π.app (op ⦋0⦌) x ∈ CT.obj (op ⦋0⦌) :=
@@ -1509,6 +1635,16 @@ theorem isLocallySmallQuasicategory_simplicialOvercategory {C : SSet.{v}} [C.Qua
     (essentiallySmall_rightMappingSpace hESmall x' y')
   rw [hx', hy'] at hSmallFst
   exact hSmallFst
+
+private theorem small_standardPoint : FunctorToTypes.Small.{u} (Δ[0] : SSet.{v}) := fun _ ↦
+  small_of_injective SSet.stdSimplex.objEquiv.injective
+
+/-- Local `u`-smallness passes to vertex overcategories `simplicialOvercategory p`. -/
+theorem isLocallySmallQuasicategory_simplicialOvercategory {C : SSet.{v}} [C.Quasicategory]
+    (hC : IsLocallySmallQuasicategory.{u, v} C) (p : (Δ[0] : SSet.{v}) ⟶ C) :
+    IsLocallySmallQuasicategory.{u, v} (simplicialOvercategory p) :=
+  have := small_standardPoint.{u, v}
+  isLocallySmallQuasicategory_simplicialOvercategory_of_small hC p
 
 private theorem exists_isIso_lift_of_isRightFibration {E C : SSet.{v}} [C.Quasicategory]
     {π : E ⟶ C} (hπ : IsRightFibration π) {a : C _⦋0⦌} {x : E _⦋0⦌}
@@ -1626,17 +1762,17 @@ private theorem nonempty_iso_homotopyCategory_of_areHomotopic {A B : SSet.{v}} [
     (isIso_homMk_iff_nonempty_invStruct (Edge.mk e' h1 h0)).2 hInv
   exact ⟨asIso (HomotopyCategory.homMk (Edge.mk e' h1 h0))⟩
 
-/-- **HTT Proposition 5.5.3.10 (accessibility part) for a vertex `p : Δ[0] ⟶ C`.** -/
-theorem isKappaAccessibleQuasicategory_simplicialOvercategory {C : SSet.{v}} [C.Quasicategory]
-    {κ : Cardinal.{u}} (hLoc : IsLocallySmallQuasicategory.{u, v} C)
-    (hAcc : IsKappaAccessibleQuasicategory.{v, u, u} C κ) (p : (Δ[0] : SSet.{v}) ⟶ C) :
+/-- Overcategories of small diagrams in a locally small `κ`-accessible quasicategory are
+`κ`-accessible. This is **HTT Corollary 5.4.6.7** with the same regular cardinal and with
+accessibility in the form (3) of HTT Proposition 5.4.2.2. -/
+theorem isKappaAccessibleQuasicategory_simplicialOvercategory_of_small {K C : SSet.{v}}
+    [C.Quasicategory] {κ : Cardinal.{u}} (hLoc : IsLocallySmallQuasicategory.{u, v} C)
+    (hAcc : IsKappaAccessibleQuasicategory.{v, u, u} C κ) [FunctorToTypes.Small.{u} K]
+    (p : K ⟶ C) :
     IsKappaAccessibleQuasicategory.{v, u, u} (simplicialOvercategory p) κ := by
   let Q := simplicialOvercategory p
   let : Q.Quasicategory := quasicategory_simplicialOvercategory p
   let π := simplicialOvercategoryProjection p
-  let z : C _⦋0⦌ := SSet.yonedaEquiv p
-  have hpEq : p = SSet.const z :=
-    (SSet.yonedaEquiv_symm_zero z).symm ▸ (Equiv.symm_apply_apply SSet.yonedaEquiv p).symm
   obtain ⟨hFilt, B, hBq, hBs, f, hfFF, hfComp, hGen⟩ := hAcc
   let : B.Quasicategory := hBq
   let : FunctorToTypes.Small.{u} B := hBs
@@ -1660,13 +1796,8 @@ theorem isKappaAccessibleQuasicategory_simplicialOvercategory {C : SSet.{v}} [C.
       (IsPullback.of_hasPullback π f).flip).flip
     have eq : a ≫ f = SSet.const (f.app (op ⦋0⦌) b) := SSet.const_comp b f
     rw [eq] at pb
-    have hFibIso : pullback π (SSet.const (X := Δ[0]) (f.app (op ⦋0⦌) b)) ≅
-        rightMappingSpace (f.app (op ⦋0⦌) b) z := by
-      change simplicialOvercategoryFiber p (SSet.const (X := Δ[0]) (f.app (op ⦋0⦌) b)) ≅
-        simplicialOvercategoryFiber (SSet.const z) (SSet.const (X := Δ[0]) (f.app (op ⦋0⦌) b))
-      exact simplicialOvercategoryFiberCongr hpEq rfl
-    exact essentiallySmallSpace_iso (pb.isoPullback ≪≫ hFibIso).symm
-      (hLoc (f.app (op ⦋0⦌) b) z)
+    exact essentiallySmallSpace_iso pb.isoPullback.symm
+      (isEssentiallySmallSpace_simplicialOvercategoryFiber hLoc p (f.app (op ⦋0⦌) b))
   obtain ⟨B', hB's, hB'q, e, he⟩ := hEBSmall
   let : B'.Quasicategory := hB'q
   let : FunctorToTypes.Small.{u} B' := hB's
@@ -1737,6 +1868,14 @@ theorem isKappaAccessibleQuasicategory_simplicialOvercategory {C : SSet.{v}} [C.
     rw [hc'Apex] at iApex
     exact ⟨K, hKs, hK, d', c'', hc''Base, (isColimitDiagram_iff_of_areHomotopic hc''Hom).1 hc'Col,
       ⟨iApex.symm ≪≫ iw⟩⟩
+
+/-- **HTT Proposition 5.5.3.10 (accessibility part) for a vertex `p : Δ[0] ⟶ C`.** -/
+theorem isKappaAccessibleQuasicategory_simplicialOvercategory {C : SSet.{v}} [C.Quasicategory]
+    {κ : Cardinal.{u}} (hLoc : IsLocallySmallQuasicategory.{u, v} C)
+    (hAcc : IsKappaAccessibleQuasicategory.{v, u, u} C κ) (p : (Δ[0] : SSet.{v}) ⟶ C) :
+    IsKappaAccessibleQuasicategory.{v, u, u} (simplicialOvercategory p) κ :=
+  have := small_standardPoint.{u, v}
+  isKappaAccessibleQuasicategory_simplicialOvercategory_of_small hLoc hAcc p
 
 /-- **HTT Proposition 5.5.3.10 for a vertex `p : Δ[0] ⟶ C`.** If `C` is presentable, then
 `simplicialOvercategory p` is presentable. -/
