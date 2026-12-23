@@ -1234,6 +1234,33 @@ example : List Lean.Name :=
     ``HigherToposTheory.markedStraighteningProductPointComparison_cartesianEquivalence,
     ``HigherToposTheory.markedStraighteningProductPointComparison_natural_right]
 
+-- DerivedMonoidalLocalization
+open HigherToposTheory.EnrichedModel in
+example : List Lean.Name := [
+  ``weakEquivalence_map_between_cofibrants,
+  ``MonoidalModelPushoutProduct,
+  ``MonoidalModelPushoutProduct.tensor_isCofibrant,
+  ``MonoidalModelPushoutProduct.cofibrantObjects_isMonoidal,
+  ``MonoidalModelPushoutProduct.weakEquivalence_whiskerLeft,
+  ``MonoidalModelPushoutProduct.weakEquivalence_whiskerRight,
+  ``MonoidalModelPushoutProduct.cofibrantWeakEquivalences_isMonoidal,
+  ``DerivedMonoidalLocalization.Target,
+  ``DerivedMonoidalLocalization.onCofibrants,
+  ``DerivedMonoidalLocalization.functor,
+  ``DerivedMonoidalLocalization.functor_obj,
+  ``DerivedMonoidalLocalization.functor_map,
+  ``DerivedMonoidalLocalization.replacement_isIso,
+  ``DerivedMonoidalLocalization.tensorator,
+  ``DerivedMonoidalLocalization.tensorator_precomp,
+  ``DerivedMonoidalLocalization.tensorator_onCofibrants,
+  ``DerivedMonoidalLocalization.tensorator_isIso,
+  ``DerivedMonoidalLocalization.tensorator_natural,
+  ``DerivedMonoidalLocalization.tensorator_associativity,
+  ``DerivedMonoidalLocalization.tensorator_left_unitality,
+  ``DerivedMonoidalLocalization.tensorator_right_unitality,
+  ``DerivedMonoidalLocalization.ε_eq,
+  ``DerivedMonoidalLocalization.μ_eq,
+  ``DerivedMonoidalLocalization.homotopyBase]
 -- DuggerPresheafPresentation
 example : List Lean.Name :=
   [ ``HigherToposTheory.WeakExponentialLimit.cofReplacement
