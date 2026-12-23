@@ -1929,3 +1929,4 @@ public import HigherToposTheory.Chapter4.SplitHomotopyIdempotents
 public import HigherToposTheory.Chapter7.DyadicGroupoidTower
 public import HigherToposTheory.Chapter7.CompactlyGeneratedBaseChange
 public import HigherToposTheory.Chapter7.AlexandrovCrownMonodromy
+public import HigherToposTheory.Chapter7.BasisSheafRestrictionFailure
