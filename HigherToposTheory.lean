@@ -2168,3 +2168,4 @@ public import HigherToposTheory.Chapter5.FixedSourceFactorization
 public import HigherToposTheory.Chapter5.RelativeUndercategory
 public import HigherToposTheory.Chapter5.RelativeUndercategorySections
 public import HigherToposTheory.Chapter6.CartesianSectionsColimitFormula
+public import HigherToposTheory.Chapter1.EnrichedPresheafEmbedding
