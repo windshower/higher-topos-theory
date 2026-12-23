@@ -2109,3 +2109,4 @@ public import HigherToposTheory.Chapter6.EtaleToposSubcategory
 public import HigherToposTheory.Chapter7.GrothendieckAbelianPresentability
 public import HigherToposTheory.Chapter7.OrdinaryNerveFilteredColimits
 public import HigherToposTheory.Chapter7.GrothendieckAbelianCategories
+public import HigherToposTheory.Chapter7.LeftExactLocalizationFilteredColimits
