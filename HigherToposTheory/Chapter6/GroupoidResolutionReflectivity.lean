@@ -3,7 +3,6 @@ module
 public import HigherToposTheory.Chapter6.EffectiveGroupoidResolution
 public import HigherToposTheory.Chapter5.ArrowsInvertedByObjects
 import all HigherToposTheory.Chapter6.GeneratedGroupoidResolution
-import all HigherToposTheory.Chapter6.GroupoidResolutionAugmentation
 import all HigherToposTheory.Chapter6.GroupoidResolutionMappings
 import LeanFormalizations.Quasicategories.SectionSpaceRestriction
 
@@ -301,8 +300,6 @@ theorem isReflectiveSubcategory_groupoidObjectProperty_of_effective {C : SSet.{u
 
 /-! ### Uniqueness of the generated resolution -/
 
-set_option backward.isDefEq.respectTransparency false in
-open LeanFormalizations.Quasicategories in
 /-- If precomposition with an edge `e : x → y` is invertible on the mapping spaces
 into `w`, then composition with `e` is a bijection
 `[y, w] → [x, w]` in the homotopy category. -/
@@ -310,47 +307,8 @@ theorem bijective_homMk_comp_of_isIso_precomposition {A : SSet.{u}} [A.Quasicate
     {x y : A _⦋0⦌} (e : A.Edge x y) (w : A _⦋0⦌)
     (h : IsIso (precomposition (SSet.yonedaEquiv.symm e.edge) w)) :
     Function.Bijective (fun g : SSet.HomotopyCategory.mk y ⟶ SSet.HomotopyCategory.mk w ↦
-      homMk e ≫ g) := by
-  let f := SSet.yonedaEquiv.symm e.edge
-  let j₀ := GroupoidResolution.edgeMappingInclusion w f 0
-    (e.δ_zero_yonedaEquiv_symm.trans (SSet.yonedaEquiv_symm_zero y))
-  let j₁ := GroupoidResolution.edgeMappingInclusion w f 1
-    (e.δ_one_yonedaEquiv_symm.trans (SSet.yonedaEquiv_symm_zero x))
-  have h₁ := GroupoidResolution.isIso_initialMappingFiberInclusion f w
-  have h₀ : IsIso (toKanHomotopyCategory.map
-      (edgeVertexFiberInclusion (mappingProjection w) f 0)) := by
-    rw [← GroupoidResolution.precomposition_initial_inclusion f w]
-    infer_instance
-  let c₀ := Equiv.ofBijective (mapπ₀ j₀) (bijective_mapπ₀_of_localized_isIso toKanHomotopyCategory j₀
-    (GroupoidResolution.isIso_map_edgeMappingInclusion _ _ _ _ h₀))
-  let c₁ := Equiv.ofBijective (mapπ₀ j₁) (bijective_mapπ₀_of_localized_isIso toKanHomotopyCategory j₁
-    (GroupoidResolution.isIso_map_edgeMappingInclusion _ _ _ _ h₁))
-  let E₀ := GroupoidResolution.rightMappingComponentsEquiv y w
-  let E₁ := GroupoidResolution.rightMappingComponentsEquiv x w
-  let J := ((E₀.symm.trans c₀).trans c₁.symm).trans E₁
-  have hJ (g : SSet.HomotopyCategory.mk y ⟶ SSet.HomotopyCategory.mk w) :
-      J g = homMk e ≫ g := by
-    have hbEx : ∃ b : A.Edge y w, homMk b = g := exists_edge_of_homotopyCategory_hom g
-    obtain ⟨b, rfl⟩ := hbEx
-    have hcEx : ∃ c : A.Edge x w, homMk c = homMk e ≫ homMk b :=
-      exists_edge_of_homotopyCategory_hom (homMk e ≫ homMk b)
-    obtain ⟨c, hc⟩ := hcEx
-    obtain ⟨τ⟩ := ArrowHomotopyComparison.compStruct_of_homMk_comp_eq hc.symm
-    rw [← hc, ← GroupoidResolution.rightMappingComponentsEquiv_edgeToMappingVertex c]
-    change E₁ (c₁.symm (c₀ (E₀.symm (homMk b)))) =
-      E₁ (π₀.mk (SSet.yonedaEquiv (GroupoidResolution.edgeToMappingVertex c)))
-    apply congrArg E₁
-    apply c₁.injective
-    rw [Equiv.apply_symm_apply,
-      ← GroupoidResolution.rightMappingComponentsEquiv_edgeToMappingVertex b]
-    change c₀ (E₀.symm (E₀ (π₀.mk (SSet.yonedaEquiv
-      (GroupoidResolution.edgeToMappingVertex b))))) = _
-    rw [Equiv.symm_apply_apply]
-    exact GroupoidResolution.mapπ₀_edgeMappingInclusion_comp τ
-  have hfun : (fun g : SSet.HomotopyCategory.mk y ⟶ SSet.HomotopyCategory.mk w ↦
-      homMk e ≫ g) = J := funext fun g ↦ (hJ g).symm
-  rw [hfun]
-  exact J.bijective
+      homMk e ≫ g) :=
+  GroupoidResolution.bijective_homMk_comp_of_isIso_precomposition e w h
 
 private theorem endpointDiagram_of_edge {C : SSet.{u}} {U V : AugmentedSimplicialObjectIn C}
     (e : (augmentedSimplicialObjectCategory C).Edge
@@ -376,10 +334,10 @@ theorem exists_iso_of_exhibitsGroupoidResolution {C : SSet.{u}} [C.Quasicategory
       homMk e ≫ φ.hom = homMk e' := by
   have hV : IsGroupoidResolution V := (endpointDiagram_of_edge e).2 ▸ he.target
   have hV' : IsGroupoidResolution V' := (endpointDiagram_of_edge e').2 ▸ he'.target
-  have b₁ := bijective_homMk_comp_of_isIso_precomposition e _ (he.universal V' hV')
-  have b₂ := bijective_homMk_comp_of_isIso_precomposition e' _ (he'.universal V hV)
-  have b₃ := bijective_homMk_comp_of_isIso_precomposition e _ (he.universal V hV)
-  have b₄ := bijective_homMk_comp_of_isIso_precomposition e' _ (he'.universal V' hV')
+  have b₁ := GroupoidResolution.bijective_homMk_comp_of_isIso_precomposition e _ (he.universal V' hV')
+  have b₂ := GroupoidResolution.bijective_homMk_comp_of_isIso_precomposition e' _ (he'.universal V hV)
+  have b₃ := GroupoidResolution.bijective_homMk_comp_of_isIso_precomposition e _ (he.universal V hV)
+  have b₄ := GroupoidResolution.bijective_homMk_comp_of_isIso_precomposition e' _ (he'.universal V' hV')
   obtain ⟨g, hg⟩ := b₁.2 (homMk e')
   obtain ⟨g', hg'⟩ := b₂.2 (homMk e)
   simp only at hg hg'

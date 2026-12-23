@@ -3,6 +3,7 @@ module
 import HigherToposTheory.Chapter6.GroupoidResolutionReflectivity
 import HigherToposTheory.Chapter4.OrdinaryQuillenTheoremA
 import HigherToposTheory.Chapter4.WeaklyContractibleColimits
+import all HigherToposTheory.Chapter5.QuasicategoryAdjunction
 import all HigherToposTheory.Chapter6.GroupoidResolutionMappings
 import all HigherToposTheory.Chapter2.RightFibrationPointwiseEquivalences
 import LeanFormalizations.Quasicategories.EdgeSectionEvaluation
@@ -186,43 +187,10 @@ private theorem δ_eq (i : Fin 2) :
   apply stdSimplex.obj₀Equiv.injective
   fin_cases i <;> rfl
 
-private theorem intervalEdge_eq_id_or_const (g : I ⟶ I) :
-    g = 𝟙 _ ∨ ∃ i : Fin 2, g = SSet.const (stdSimplex.obj₀Equiv.symm i) := by
-  let d := stdSimplex.fullyFaithful.preimage g
-  have hd : stdSimplex.map d = g := stdSimplex.fullyFaithful.map_preimage g
-  have hFin : ∀ j : Fin 2, j = 0 ∨ j = 1 := by decide
-  have h0 := hFin (d.toOrderHom 0)
-  have h1 := hFin (d.toOrderHom 1)
-  have hm : d.toOrderHom 0 ≤ d.toOrderHom 1 := d.toOrderHom.monotone (by decide)
-  have hext (e : ⦋1⦌ ⟶ ⦋1⦌) (he0 : d.toOrderHom 0 = e.toOrderHom 0)
-      (he1 : d.toOrderHom 1 = e.toOrderHom 1) : d = e := by
-    apply SimplexCategory.Hom.ext _ _
-    apply OrderHom.ext
-    funext i
-    fin_cases i
-    · exact he0
-    · exact he1
-  have hconst (i : Fin 2) (h : d = SimplexCategory.const ⦋1⦌ ⦋1⦌ i) :
-      g = SSet.const (stdSimplex.obj₀Equiv.symm i) := by
-    rw [← hd, h]
-    apply SSet.yonedaEquiv.injective
-    rw [SSet.yonedaEquiv_map, ← SSet.comp_const (stdSimplex.σ (0 : Fin 1)),
-      stdSimplex.yonedaEquiv_σ_comp, SSet.yonedaEquiv_const]
-    exact stdSimplex.ext _ _ fun _ ↦ rfl
-  rcases h0 with h0 | h0 <;> rcases h1 with h1 | h1
-  · exact Or.inr ⟨0, hconst 0 (hext _ h0 h1)⟩
-  · left
-    have h : d = 𝟙 ⦋1⦌ := hext _ h0 h1
-    rw [← hd, h]
-    exact stdSimplex.{0}.map_id ⦋1⦌
-  · rw [h0, h1] at hm
-    exact False.elim ((by decide : ¬ ((1 : Fin 2) ≤ 0)) hm)
-  · exact Or.inr ⟨1, hconst 1 (hext _ h0 h1)⟩
-
 /-- An endomorphism of the interval cannot go from `1` back to `0`. -/
 private theorem not_backwards (E : I ⟶ I) (h₁ : stdSimplex.δ (1 : Fin 2) ≫ E = SSet.const one)
     (h₀ : stdSimplex.δ (0 : Fin 2) ≫ E = SSet.const zero) : False := by
-  rcases intervalEdge_eq_id_or_const E with rfl | ⟨i, rfl⟩
+  rcases IntervalCorrespondence.intervalEdge_eq_id_or_const E with rfl | ⟨i, rfl⟩
   · rw [Category.comp_id, δ_eq] at h₁
     have h' := congrArg SSet.yonedaEquiv h₁
     rw [SSet.yonedaEquiv_const, SSet.yonedaEquiv_const] at h'
@@ -281,7 +249,8 @@ private theorem not_isIso_precomposition_step :
   intro hU
   have hs : SSet.yonedaEquiv.symm stepEdge.edge = step := Equiv.symm_apply_apply _ _
   rw [← hs] at hU
-  obtain ⟨g, -⟩ := (bijective_homMk_comp_of_isIso_precomposition stepEdge _ hU).2 (𝟙 _)
+  obtain ⟨g, -⟩ := (GroupoidResolutionReflectivity.bijective_homMk_comp_of_isIso_precomposition
+    stepEdge _ hU).2 (𝟙 _)
   obtain ⟨d, -⟩ := exists_edge_of_homotopyCategory_hom g
   exact no_edge_back d
 
