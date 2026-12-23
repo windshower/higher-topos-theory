@@ -62,31 +62,40 @@ Definition 7.2.2.14.
      preserves finite products, both into `EM_n(𝒳)` and after target evaluation `EM_n(𝒳) ⟶ 𝒳`.
    - `preservesFiniteProducts_eilenbergMacLaneTargetFunctor`: for any categorical equivalence
      `K : N(𝒜) ⟶ EM_n(𝒳)`, the induced homotopy-category functor `𝒜 ⥤ h𝒳` preserves finite products.
-   - Unconditional `n = 0` specialization: `hasFiniteProducts_discreteObjectsCategory`,
-     `isLimitDiagram_truncatedObjects_zero_ι_iff`, and `preservesFiniteProducts_discreteObjectsInclusion`.
+   - Unpointed discrete-object companion (note: the printed `n = 0` case of Remark 7.2.2.13
+     concerns the pointed functor `K(-, 0) : Disc(𝒳)_* → EM_0(𝒳)` from Proposition 7.2.2.12(1),
+     which is not yet mounted): `hasFiniteProducts_discreteObjectsCategory`,
+     `isLimitDiagram_truncatedObjects_zero_ι_iff`, and `preservesFiniteProducts_discreteObjectsInclusion`
+     (for the unpointed inclusion `Disc(𝒳) ⥤ h𝒳`).
 
 3. **HTT Remark 7.2.2.15 (degree-0 set/pointed-set and degree-1 nonabelian cohomology)**:
-   - Unconditional degree-0 cohomology `cohomologyZeroFunctor` (for sheaves of sets in `Disc(𝒳)`),
-     `cohomologyZeroPointedFunctor` (for pointed objects `Under (⊤_ (Disc 𝒳))`), and their finite
-     product preservation.
-   - Degree-1 nonabelian cohomology `cohomologyOneNonabelianFunctor` (for any classifying
-     equivalence `K₁ : N(Grp (Disc 𝒳)) ⟶ EM_1(𝒳)`), returning a pointed set whose basepoint from
-     `1 ⟶ G` agrees with the basepoint of the Eilenberg-MacLane object `K(G, 1)`.
+   - Unconditional degree-0 cohomology `cohomologyZeroFunctor` (for sheaves of sets in `Disc(𝒳)`,
+     proved to preserve finite products via `preservesFiniteProducts_cohomologyZeroFunctor`) and
+     `cohomologyZeroPointedFunctor` (for pointed objects `Under (⊤_ (Disc 𝒳))`).
+   - Degree-1 nonabelian cohomology `cohomologyOneNonabelianFunctor` (for any categorical
+     equivalence `K₁ : N(Grp (Disc 𝒳)) ⟶ EM_1(𝒳)` — recovering the printed `H¹(𝒳; -)` when `K₁`
+     is homotopy inverse to `π₁` from Proposition 7.2.2.12(2) and `t` is final), returning a
+     pointed set whose basepoint from `1 ⟶ G` agrees with the basepoint of `K₁(G)`.
 
 4. **HTT Remark 7.2.2.16 (functoriality, finite products, and induced commutative group structure)**:
-   - `cohomologySetFunctor K t`: the functor `𝒜 ⥤ Type (u + 1)` given on objects by
+   - `cohomologySetFunctor K t`: for any vertex `t : 𝒳 _⦋0⦌` (final for `H^n(𝒳; -)`) and
+     `K : N(𝒜) ⟶ EM_n(𝒳)`, the functor `𝒜 ⥤ Type (u + 1)` given on objects by
      `π₀ (rightMappingSpace t (KObj K A))`, proved naturally isomorphic to
      `homotopyCategoryFunctor (KObj K) ⋙ coyoneda.obj (op (HomotopyCategory.mk t))` and
-     preserving all finite products (`preservesFiniteProducts_cohomologySetFunctor`).
+     preserving all finite products (`preservesFiniteProducts_cohomologySetFunctor`) whenever `K`
+     is a categorical equivalence.
    - `commGroupOfPreservesFiniteProducts`, `commGrpFunctorOfPreservesFiniteProducts`, and
      `commGrpFunctorOfCommGrpFunctor`: any finite-product-preserving functor `F : CommGrp 𝒟 ⥤ Type v`
      endows `F.obj A` with a canonical `CommGroup` structure induced directly by the multiplication
      map `A × A ⟶ A`, natural in `A` (`CommGrp 𝒟 ⥤ CommGrpCat.{v}`).
    - `cohomologyCommGroup`, `cohomologyAddCommGroup`, and `cohomologyCommGrpFunctor`: for any
-     `∞`-topos `𝒳`, any degree `n`, and any classifying equivalence
-     `K : N(CommGrp (Disc 𝒳)) ⟶ EM_n(𝒳)`, `H^n(𝒳; A) = π₀ (rightMappingSpace t (K(A, n)))`
-     carries a canonical `CommGroup` (and `AddCommGroup`) structure natural in `A`, whose
-     multiplication is induced by `μ : A × A ⟶ A`.
+     `∞`-topos `𝒳`, any degree `n : ℕ`, any vertex `t : 𝒳 _⦋0⦌`, and any categorical equivalence
+     `K : N(CommGrp (Disc 𝒳)) ⟶ EM_n(𝒳)`, `π₀ (rightMappingSpace t (K(A)))` carries a canonical
+     `CommGroup` (and `AddCommGroup`) structure natural in `A`, whose multiplication is induced by
+     `μ : A × A ⟶ A`. Note that Proposition 7.2.2.12 supplies such a `K` on `CommGrp (Disc 𝒳)`
+     specifically for `n ≥ 2` (and the result agrees with the printed `H^n(𝒳; A)` only when `K` is
+     homotopy inverse to `π_n` and `t` is final; composing `K` with an autoequivalence of
+     `CommGrp (Disc 𝒳)` changes the functor). For `n = 1`, use `cohomologyOneAbelianFunctor`.
    - Unconditional `n = 0` upgrades: `cohomologyZeroGrpFunctor` and `cohomologyZeroCommGrpFunctor`.
 -/
 
@@ -1138,7 +1147,7 @@ theorem preservesFiniteProducts_eilenbergMacLaneTargetFunctor {X : SSet.{u + 1}}
   exact preservesFiniteProducts_homotopyCategoryFunctor (K ≫ eilenbergMacLaneObjectsTarget X n)
     fun J _ q hq ↦ (isProductDiagram_of_isCategoricalEquivalence_eilenbergMacLane hX n hK hq).2
 
-/-! #### Unconditional `n = 0` specialization (`Disc(X)` has and preserves finite products) -/
+/-! #### Unpointed discrete objects (`Disc(X)` has and preserves finite products) -/
 
 /-- For every `∞`-topos `X`, the ordinary category `Disc(X)` of discrete objects has all finite
 products. -/
@@ -1191,8 +1200,10 @@ category of an `∞`-topos `X`. -/
     discreteObjectsCategory X ⥤ X.HomotopyCategory :=
   mapHomotopyCategory (truncatedObjects 0 X).ι
 
-/-- **Unconditional `n = 0` Remark 7.2.2.13.** For every `∞`-topos `X`, the inclusion
-`Disc(X) ⥤ X.HomotopyCategory` preserves all finite products. -/
+/-- For every `∞`-topos `X`, the unpointed inclusion `Disc(X) ⥤ X.HomotopyCategory` preserves all
+finite products. (This is an unpointed companion in degree `0`; the printed `n = 0` case of HTT
+Remark 7.2.2.13 concerns the pointed functor `K(-, 0) : Disc(X)_* → EM_0(X)` supplied by
+Proposition 7.2.2.12(1).) -/
 theorem preservesFiniteProducts_discreteObjectsInclusion {X : SSet.{u + 1}}
     (hX : IsInfinityTopos.{u, u + 1} X) :
     letI : X.Quasicategory := hX.connectivityAmbient.quasicategory
@@ -1510,9 +1521,9 @@ section Remark_7_2_2_15
 
 variable {X : SSet.{u + 1}}
 
-/-- **HTT Remark 7.2.2.15 (degree 0, sheaves of sets).** For any quasicategory `X` with a final
-vertex `t`, the degree-0 cohomology functor `Disc(X) ⥤ Type (u + 1)` defined on a discrete object
-`E` by `H⁰(X; E) = π₀ (rightMappingSpace t E)`. -/
+/-- **HTT Remark 7.2.2.15 (degree 0, sheaves of sets).** For any quasicategory `X` and vertex
+`t : X _⦋0⦌` (taken to be a final vertex of `X` to recover `H⁰(X; -)`), the functor
+`Disc(X) ⥤ Type (u + 1)` defined on a discrete object `E` by `π₀ (rightMappingSpace t E)`. -/
 @[expose] def cohomologyZeroFunctor [X.Quasicategory] (t : X _⦋0⦌) :
     discreteObjectsCategory X ⥤ Type (u + 1) :=
   piZeroMappingFunctor t
@@ -1533,9 +1544,10 @@ theorem preservesFiniteProducts_cohomologyZeroFunctor (hX : IsInfinityTopos.{u, 
     preservesFiniteProducts_discreteObjectsInclusion hX
   exact preservesFiniteProducts_piZeroMappingFunctor t _ _ _
 
-/-- **HTT Remark 7.2.2.15 (degree 0, sheaves of pointed sets).** For any `∞`-topos `X` with final
-vertex `t`, `H⁰(X; E)` on a pointed object `E : Under (⊤_ (Disc X))` carries a canonical
-distinguished basepoint, defining a functor `Under (⊤_ (Disc X)) ⥤ Pointed.{u + 1}`. -/
+/-- **HTT Remark 7.2.2.15 (degree 0, sheaves of pointed sets).** For any `∞`-topos `X` and vertex
+`t : X _⦋0⦌` (taken final to recover `H⁰(X; -)`), `π₀ (rightMappingSpace t E)` on a pointed object
+`E : Under (⊤_ (Disc X))` carries a canonical distinguished basepoint, defining a functor
+`Under (⊤_ (Disc X)) ⥤ Pointed.{u + 1}`. -/
 @[expose] def cohomologyZeroPointedFunctor (hX : IsInfinityTopos.{u, u + 1} X) (t : X _⦋0⦌)
     [HasFiniteProducts (discreteObjectsCategory X)] :
     Under (⊤_ (discreteObjectsCategory X)) ⥤ Pointed.{u + 1} :=
@@ -1602,8 +1614,10 @@ abbrev classifyingTargetObj {𝒜 : Type (u + 1)} [SmallCategory 𝒜] {n : ℕ}
     (K : nerve 𝒜 ⟶ (eilenbergMacLaneObjects X n : SSet.{u + 1})) (A : 𝒜) : X _⦋0⦌ :=
   (K ≫ eilenbergMacLaneObjectsTarget X n).app (op ⦋0⦌) (nerveVertex A)
 
-/-- **Cohomology set functor `H^n(X; -)` for any coefficient category `𝒜` and classifying map
-`K : N(𝒜) ⟶ EM_n(X)`.** On objects, `H^n(X; A) = π₀ (rightMappingSpace t (K(A, n)))`. -/
+/-- **Cohomology set functor for any coefficient category `𝒜`, vertex `t : X _⦋0⦌`, and simplicial
+map `K : N(𝒜) ⟶ EM_n(X)`.** On objects, it evaluates `π₀ (rightMappingSpace t (KObj K A))`. This
+recovers the printed `H^n(X; A)` when `t` is a final vertex of `X` and `K` is a homotopy inverse to
+`π_n` from Proposition 7.2.2.12 (composing `K` with an autoequivalence of `𝒜` changes the functor). -/
 @[expose] def cohomologySetFunctor [X.Quasicategory] {𝒜 : Type (u + 1)} [SmallCategory 𝒜] {n : ℕ}
     (K : nerve 𝒜 ⟶ (eilenbergMacLaneObjects X n : SSet.{u + 1})) (t : X _⦋0⦌) :
     𝒜 ⥤ Type (u + 1) :=
@@ -1627,10 +1641,12 @@ theorem preservesFiniteProducts_cohomologySetFunctor (hX : IsInfinityTopos.{u, u
     preservesFiniteProducts_eilenbergMacLaneTargetFunctor hX n hK
   exact preservesFiniteProducts_piZeroMappingFunctor t _ _ _
 
-/-- **HTT Remark 7.2.2.15 (degree-1 nonabelian cohomology).** Given a degree-1 classifying
-equivalence `K₁ : N(Grp (Disc X)) ⟶ EM_1(X)` and a final vertex `t : X _⦋0⦌`, the cohomology
-set `H¹(X; G) = π₀ (rightMappingSpace t (K₁(G)))` carries a canonical distinguished basepoint,
-defining a functor `Grp (Disc X) ⥤ Pointed.{u + 1}`. -/
+/-- **HTT Remark 7.2.2.15 (degree-1 nonabelian cohomology).** Given any categorical equivalence
+`K₁ : N(Grp (Disc X)) ⟶ EM_1(X)` and any vertex `t : X _⦋0⦌`, the set
+`π₀ (rightMappingSpace t (classifyingTargetObj K₁ G))` carries a canonical distinguished basepoint,
+defining a functor `Grp (Disc X) ⥤ Pointed.{u + 1}`. This recovers the printed nonabelian
+`H¹(X; G)` when `t` is final and `K₁` is homotopy inverse to `π₁` from Proposition 7.2.2.12(2)
+(composing `K₁` with an autoequivalence of `Grp (Disc X)` changes the functor). -/
 @[expose] def cohomologyOneNonabelianFunctor (hX : IsInfinityTopos.{u, u + 1} X)
     [CartesianMonoidalCategory (discreteObjectsCategory X)]
     [BraidedCategory (discreteObjectsCategory X)]
@@ -1783,10 +1799,14 @@ section Remark_7_2_2_16
 variable {X : SSet.{u + 1}}
 
 /-- **HTT Remark 7.2.2.16 (cohomology group functor).** Given an `∞`-topos `X`, a degree `n : ℕ`,
-a final vertex `t : X _⦋0⦌`, and any classifying equivalence
-`K : N(CommGrp (Disc X)) ⟶ EM_n(X)`, the cohomology functor `A ↦ π₀ (rightMappingSpace t (K(A, n)))`
-canonically lifts to a functor `CommGrp (Disc X) ⥤ CommGrpCat.{u + 1}` whose commutative group
-structure is induced by the multiplication map `A × A ⟶ A`. -/
+any vertex `t : X _⦋0⦌`, and any categorical equivalence `K : N(CommGrp (Disc X)) ⟶ EM_n(X)`, the
+functor `A ↦ π₀ (rightMappingSpace t (classifyingTargetObj K A))` canonically lifts to a functor
+`CommGrp (Disc X) ⥤ CommGrpCat.{u + 1}` whose commutative group structure is induced by the
+multiplication map `A × A ⟶ A`. Note that Proposition 7.2.2.12 supplies such a `K` on
+`CommGrp (Disc X)` specifically for `n ≥ 2` (for `n = 1` use `cohomologyOneAbelianFunctor`, and for
+`n = 0` use `cohomologyZeroCommGrpFunctor`), and the result agrees with the printed `H^n(X; A)`
+only when `t` is final and `K` is homotopy inverse to `π_n` (composing `K` with an autoequivalence
+of `CommGrp (Disc X)` changes the functor). -/
 @[expose] def cohomologyCommGrpFunctor (hX : IsInfinityTopos.{u, u + 1} X) (n : ℕ)
     [CartesianMonoidalCategory (discreteObjectsCategory X)]
     [BraidedCategory (discreteObjectsCategory X)]
