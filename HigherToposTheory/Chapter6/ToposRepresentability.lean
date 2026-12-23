@@ -337,7 +337,7 @@ theorem exists_representingObject_printedPresheaves (A : SSet.{u})
       (isLimitDiagram_restrict_iff_of_op_cofinal
         (isCofinal_of_isIso (SSet.opFunctor.map eK.hom)) q).1 hq
     let q₀ : simplicialLeftCone K₀ ⟶ P.op :=
-      fullyFaithfulSSetULift.preimage ((uliftLeftConeIso K₀).hom ≫ q')
+      fullyFaithfulSSetULift.preimage ((spacesUliftLeftConeIso K₀).hom ≫ q')
     have hq₀ : liftLeftCone q₀ = q' := by
       rw [liftLeftCone, fullyFaithfulSSetULift.map_preimage, Iso.inv_hom_id_assoc]
     have hq₀Lim : IsLimitDiagram q₀ := (isLimitDiagram_liftLeftCone_iff q₀).1 (hq₀.symm ▸ hq')
