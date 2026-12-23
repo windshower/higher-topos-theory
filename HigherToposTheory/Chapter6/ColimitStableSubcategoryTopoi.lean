@@ -25,7 +25,8 @@ import HigherToposTheory.Chapter7.ReflectiveTopos
 
 Let `X` be an ∞-topos.
 
-* `IsInfinityTopos.of_isFullyFaithful`: let `Y` be a presentable ∞-category with finite limits, and
+* `IsInfinityTopos.exists_leftExact_presheafLocalization_of_isFullyFaithful`,
+  `IsInfinityTopos.of_isFullyFaithful`: let `Y` be a presentable ∞-category with finite limits, and
   let `U : Y ⟶ X` be fully faithful, left exact, and preserve small colimits. Then `Y` is an
   ∞-topos.
 * `IsInfinityTopos.fullSubcategory_of_isPresentableQuasicategory`: a presentable full subcategory of
@@ -123,13 +124,22 @@ private theorem admitsFiniteColimits_op_of_isFullyFaithful {B Y : SSet.{v}} [B.Q
       (isLeftExact_of_isCategoricalEquivalence (.of_categoricalEquivalences _ hE))
       (h.isLeftExact_ι hY)
 
-/-- **Presentable ∞-categories embedded in an ∞-topos.** Let `X` be an ∞-topos, let `Y` be a
-presentable ∞-category with finite limits, and let `U : Y ⟶ X` be a fully faithful functor which
-preserves small colimits and finite limits. Then `Y` is an ∞-topos. -/
-theorem IsInfinityTopos.of_isFullyFaithful {X Y : SSet.{u + 1}} (hX : IsInfinityTopos.{u, u + 1} X)
+/-- Let `X` be an ∞-topos, let `Y` be a presentable ∞-category with finite limits, and let
+`U : Y ⟶ X` be a fully faithful functor which preserves small colimits and finite limits. Then `Y`
+is an accessible left exact localization `R` of the presheaves on a small ∞-category `A` with finite
+limits, and the functor `A ⟶ Y` which `R` extends is left exact. -/
+theorem IsInfinityTopos.exists_leftExact_presheafLocalization_of_isFullyFaithful
+    {X Y : SSet.{u + 1}} (hX : IsInfinityTopos.{u, u + 1} X)
     (hY : IsPresentableQuasicategory.{u, u + 1} Y) (hYl : AdmitsFiniteColimits Y.op) {U : Y ⟶ X}
     (hU : SimplicialMap.IsFullyFaithful U) (hUc : PreservesSmallColimits.{u} U)
-    (hUl : IsLeftExact U) : IsInfinityTopos.{u, u + 1} Y := by
+    (hUl : IsLeftExact U) :
+    ∃ (A : SSet.{u}) (_ : A.Quasicategory) (R : PresheafAmbient.presheaves.{u, u + 1} A ⟶ Y)
+      (G : Y ⟶ PresheafAmbient.presheaves.{u, u + 1} A) (τ : Cardinal.{u}),
+      AdmitsFiniteColimits A.op ∧ IsQuasicategoryLeftAdjoint R G ∧
+        SimplicialMap.IsFullyFaithful G ∧ IsLeftExact R ∧
+        IsLeftExact (PresheafAmbient.yoneda.{u, u + 1} A ≫ R) ∧ τ.IsRegular ∧
+        ∀ {K : SSet.{u + 1}} [FunctorToTypes.Small.{u} K], IsKappaFiltered K τ →
+          ∀ c : simplicialRightCone K ⟶ Y, IsColimitDiagram c → IsColimitDiagram (c ≫ G) := by
   have := hX.quasicategory_ambient
   obtain ⟨⟨hloc, κ, hκ⟩, hYc⟩ := hY
   have := hκ.1.quasicategory
@@ -218,6 +228,24 @@ theorem IsInfinityTopos.of_isFullyFaithful {X Y : SSet.{u + 1}} (hX : IsInfinity
       IsKappaLeftExact.comp (isLeftExact_of_isCategoricalEquivalence (.of_isIso j.inv)) hRU
     rw [j.inv_hom_id_assoc] at h
     exact (isLeftExact_iff_preservesFiniteLimitDiagrams hP _).1 h K c hc
+  have : (PresheafAmbient.ambientLift.{u, u + 1}.obj LA).op.Quasicategory := quasicategory_op
+  have hAl : IsLeftExact (PresheafAmbient.yoneda.{u, u + 1} A ≫ R) :=
+    isLeftExact_of_areHomotopic_of_finiteLimits (admitsFiniteColimits_of_categoricalEquivalences
+        (SimplicialMap.IsCategoricalEquivalence.of_isIso
+          (opFunctor.mapIso e.symm).hom).categoricalEquivalences hB) hRg.symm
+      (IsKappaLeftExact.comp (isLeftExact_of_isCategoricalEquivalence (.of_isIso e.hom)) hgl)
+  exact ⟨A, inferInstance, R, G, τ, hA, adj, hG, hRl, hAl, hτ, hGτ⟩
+
+/-- **Presentable ∞-categories embedded in an ∞-topos.** Let `X` be an ∞-topos, let `Y` be a
+presentable ∞-category with finite limits, and let `U : Y ⟶ X` be a fully faithful functor which
+preserves small colimits and finite limits. Then `Y` is an ∞-topos. -/
+theorem IsInfinityTopos.of_isFullyFaithful {X Y : SSet.{u + 1}} (hX : IsInfinityTopos.{u, u + 1} X)
+    (hY : IsPresentableQuasicategory.{u, u + 1} Y) (hYl : AdmitsFiniteColimits Y.op) {U : Y ⟶ X}
+    (hU : SimplicialMap.IsFullyFaithful U) (hUc : PreservesSmallColimits.{u} U)
+    (hUl : IsLeftExact U) : IsInfinityTopos.{u, u + 1} Y := by
+  have := hY.1.2.choose_spec.1.quasicategory
+  obtain ⟨A, _, R, G, τ, -, adj, hG, hRl, -, hτ, hGτ⟩ :=
+    hX.exists_leftExact_presheafLocalization_of_isFullyFaithful hY hYl hU hUc hUl
   exact isInfinityTopos_of_presheafEquivalence (F := 𝟙 _)
     (SimplicialMap.IsCategoricalEquivalence.of_isIso (𝟙 _)).categoricalEquivalences adj hG hRl hτ
     hGτ

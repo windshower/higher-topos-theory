@@ -10,4 +10,5 @@ open HigherToposTheory
 
 example : List Lean.Name :=
   [``IsInfinityTopos.of_isFullyFaithful,
+    ``IsInfinityTopos.exists_leftExact_presheafLocalization_of_isFullyFaithful,
     ``IsInfinityTopos.fullSubcategory_of_isPresentableQuasicategory]
