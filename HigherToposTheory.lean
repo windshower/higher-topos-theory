@@ -2024,3 +2024,4 @@ public import HigherToposTheory.Chapter6.MonomorphismClassLocalization
 public import HigherToposTheory.Chapter6.TopologicalCotopologicalFactorization
 public import HigherToposTheory.Chapter5.AccessibleLocalizations
 public import HigherToposTheory.Chapter6.LiteralAccessibility
+public import HigherToposTheory.Chapter7.CellLikeFiberVsToposComparison
