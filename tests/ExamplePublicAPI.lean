@@ -1075,6 +1075,15 @@ example : List Lean.Name := [
   ``IsCartesianFibration.isLocalizationMorphism_of_strictFiber,
   ``IsCartesianFibration.isReflectiveSubcategory_of_strictFiber]
 
+-- CompactDiagramUndercategories
+example : List Lean.Name := [
+  ``LeanFormalizations.Quasicategories.IsKappaSmall,
+  ``IsKappaCompactObject,
+  ``IsKappaCompactLeftFibration,
+  ``isKappaCompactObject_iff_isKappaCompactLeftFibration,
+  ``isKappaCompactLeftFibration_simplicialUndercategoryProjection,
+  ``isKappaCompactLeftFibration_fatUndercategoryProjection]
+
 -- AdjointCompactObjects
 example : List Lean.Name := [
   ``HasSmallKappaFilteredColimits,

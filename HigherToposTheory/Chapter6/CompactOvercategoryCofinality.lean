@@ -9,6 +9,7 @@ import HigherToposTheory.Chapter1.SimplicialJoinMonomorphisms
 import HigherToposTheory.Chapter4.FullSubcategoryFactorization
 import HigherToposTheory.Chapter5.CompactArrowObjects
 import HigherToposTheory.Chapter5.CompactDiagramUndercategories
+import HigherToposTheory.Chapter5.CompactLeftFibrationStages
 import HigherToposTheory.Chapter5.DiagramCorepresentingCones
 import HigherToposTheory.Chapter5.KappaCofinalImpliesCofinal
 import LeanFormalizations.Quasicategories.JoinExtensions
@@ -47,8 +48,10 @@ The source replaces `C` by an undercategory `C_{p/}` through HTT Proposition 5.4
 reduces the claim to weak cofinality. Here the undercategory enters directly. A `τ`-small diagram
 `t` in `C^τ_{/x}` with a cone in `D^τ_{/f(x)}` on its image consists of a diagram `p : T ⟶ C`, a
 cone `y : T ⋆ Δ⁰ ⟶ D` on `p ≫ f`, and an object over `x` of the left fibration
-`C_{p/} ×_{D_{(p ≫ f)/}} D_{y/} ⟶ C`. This left fibration is `τ`-compact, so the object receives
-an edge from an object over a `τ`-compact stage of a filtered diagram with colimit `x`.
+`C_{p/} ×_{D_{(p ≫ f)/}} D_{y/} ⟶ C`. This left fibration is `τ`-compact by HTT Corollary 5.3.4.14
+(`isKappaCompactLeftFibration_simplicialUndercategoryProjection`), so the object receives an edge
+from an object over a `τ`-compact stage of a filtered diagram with colimit `x`
+(`IsKappaCompactLeftFibration.exists_edge_from_stage`).
 Reassociating joins turns the edge into the required extension of `t` and the edge of
 `D^τ_{/f(x)}` under the image of `t`.
 -/
@@ -323,9 +326,9 @@ private theorem isKappaCompactLeftFibration_relativeCocones [Mono i] {κ : Cardi
     rw [hb₁, hq₁]
     exact big.flip
   refine .of_isPullback hpb (leftFibrations.of_isPullback right hrl) ?_ ?_ ?_
-  · exact (isKappaCompactLeftFibration_undercategory_of_compact hD hT' y hy).baseChange hf
-  · exact isKappaCompactLeftFibration_undercategory_of_compact hf.domain hT p hp
-  · exact (isKappaCompactLeftFibration_undercategory_of_compact hD hT _ hpf).baseChange hf
+  · exact (isKappaCompactLeftFibration_simplicialUndercategoryProjection hD hT' y hy).baseChange hf
+  · exact isKappaCompactLeftFibration_simplicialUndercategoryProjection hf.domain hT p hp
+  · exact (isKappaCompactLeftFibration_simplicialUndercategoryProjection hD hT _ hpf).baseChange hf
 
 /-- A relative cocone over the colimit `x` of a small `κ`-filtered diagram admits an edge from a
 relative cocone over a vertex of the diagram. The edge is recorded by maps out of

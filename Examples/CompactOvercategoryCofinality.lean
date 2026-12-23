@@ -1,7 +1,7 @@
 module
 
 import HigherToposTheory.Chapter4.QuillenTheoremA
-import HigherToposTheory.Chapter5.CompactDiagramUndercategories
+import HigherToposTheory.Chapter5.CompactLeftFibrationStages
 import all HigherToposTheory.Chapter5.CompactOpenSpaces
 import HigherToposTheory.Chapter5.OrdinaryNerveAdjunction
 import HigherToposTheory.Chapter5.UndercategoryFilteredColimits
