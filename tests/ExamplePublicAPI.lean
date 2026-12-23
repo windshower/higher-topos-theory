@@ -1643,8 +1643,8 @@ example : List Lean.Name :=
   , ``HasCartesianArrowPushouts
   , ``arrowSquareHorizontal
   , ``arrowSquareVertical
-  , ``presheaves_admitsSmallColimits
-  , ``presheaves_hasSmallUniversalColimits
+  , ``admitsSmallColimits_presheaves
+  , ``PresheafAmbient.hasSmallUniversalColimits
   , ``presheaves_hasCartesianArrowPushouts
   ]
 
@@ -1822,6 +1822,43 @@ example : List Lean.Name :=
     ``exists_fiberwiseHomotopy_section_not_leftAnodyne,
     ``exists_fiberwiseHomotopy_section_not_rightAnodyne]
 
+-- TopologicalStronglySaturated
+example : List Lean.Name :=
+  [``HigherToposTheory.SubobjectVertex,
+    ``HigherToposTheory.Subobject,
+    ``HigherToposTheory.SubobjectVertex.arrow,
+    ``HigherToposTheory.SubobjectVertex.arrow_mem_monomorphismArrows,
+    ``HigherToposTheory.SubobjectVertex.ofArrow,
+    ``HigherToposTheory.IsTopologicalStronglySaturated,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.stronglySaturatedClosure_inter_monomorphisms,
+    ``HigherToposTheory.IsTopologicalLocalization,
+    ``HigherToposTheory.isStableUnderSmallColimits_monomorphism_in_saturated,
+    ``HigherToposTheory.small_subobject_of_generatesUnderSmallColimits,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_small_subobjects,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_locallySmall,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_localization_printedPresheaves,
+    ``HigherToposTheory.exists_small_generators_of_accessible,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_accessible,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_presentable,
+    ``HigherToposTheory.IsInfinityTopos.exists_small_monomorphism_generators,
+    ``HigherToposTheory.IsInfinityTopos.isSmallGeneratedStronglySaturated,
+    ``HigherToposTheory.IsInfinityTopos.exists_small_monomorphism_generators_of_topologicalLocalization]
+
+-- TopologicalLocalizations (HTT 6.2.1.6)
+example : List Lean.Name :=
+  [``HigherToposTheory.IsKappaAccessibleQuasicategory.exists_small_generators,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_isKappaAccessible,
+    ``HigherToposTheory.isLeftExact_of_isTopologicalLocalization,
+    ``HigherToposTheory.isAccessible_of_isTopologicalLocalization,
+    ``HigherToposTheory.isAccessible_and_isLeftExact_of_isTopologicalLocalization,
+    ``HigherToposTheory.isAccessibleOfSize_and_isLeftExact_of_isTopologicalLocalization,
+    ``HigherToposTheory.isLocal_invertedArrows_iff_isIso_unit,
+    ``HigherToposTheory.isLocal_invertedArrows_iff_mem_essImage,
+    ``HigherToposTheory.isSmallKappaContinuous_of_isSmallGeneratedStronglySaturated,
+    ``HigherToposTheory.exists_isKappaCompactObject_of_isKappaAccessibleQuasicategory,
+    ``HigherToposTheory.exists_forall_isKappaCompactObject_of_small]
+
 -- ReedyModelStructure and ReedyCoendQuillenBifunctor
 example : List Lean.Name :=
   [``HigherToposTheory.ReedyCategory.HasTrivialEndomorphisms,
@@ -1927,28 +1964,23 @@ example : List Lean.Name := [
   ``HigherToposTheory.kanComplex_and_isWeaklyContractible_initialFiber_of_isRightFibration,
   ``HigherToposTheory.exists_isKappaFiltered_isCartesianFibration_initialFiber_not_kanComplex]
 
--- TopologicalStronglySaturated
+-- Topological localizations and sheaves on a site (HTT §6.2.2)
 example : List Lean.Name :=
-  [``HigherToposTheory.SubobjectVertex,
-    ``HigherToposTheory.Subobject,
-    ``HigherToposTheory.SubobjectVertex.arrow,
-    ``HigherToposTheory.SubobjectVertex.arrow_mem_monomorphismArrows,
-    ``HigherToposTheory.SubobjectVertex.ofArrow,
-    ``HigherToposTheory.IsTopologicalStronglySaturated,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.stronglySaturatedClosure_inter_monomorphisms,
-    ``HigherToposTheory.IsTopologicalLocalization,
-    ``HigherToposTheory.isStableUnderSmallColimits_monomorphism_in_saturated,
-    ``HigherToposTheory.small_subobject_of_generatesUnderSmallColimits,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_small_subobjects,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_locallySmall,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_localization_printedPresheaves,
-    ``HigherToposTheory.exists_small_generators_of_accessible,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_accessible,
-    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_presentable,
-    ``HigherToposTheory.IsInfinityTopos.exists_small_monomorphism_generators,
-    ``HigherToposTheory.IsInfinityTopos.isSmallGeneratedStronglySaturated,
-    ``HigherToposTheory.IsInfinityTopos.exists_small_monomorphism_generators_of_topologicalLocalization]
+  [``IsTopologicalReflectiveSubcategory,
+    ``representableSubobjectClassesEquivSieve,
+    ``monoOfSieve,
+    ``coveringMonos,
+    ``IsSiteSheaf,
+    ``siteSheaves,
+    ``siteSheaves_eq_sheavesOnSite,
+    ``topologyOfClass,
+    ``stronglySaturatedClosure_coveringMonos_topologyOfClass,
+    ``mem_isLocalEquivalence_coveringMonos_monoOfSieve_iff,
+    ``mem_invertedArrows_iff_mem_sieves,
+    ``eq_of_isSiteSheaf_iff,
+    ``isLocalEquivalence_coveringMonos_iff_mem_stronglySaturatedClosure,
+    ``isLocalEquivalence_iff_mem_stronglySaturatedClosure_presheaves,
+    ``isLeftExact_plus]
 
 -- LocalicTopoi
 example : List Lean.Name :=
@@ -6404,3 +6436,90 @@ example : List Lean.Name :=
     ``limitValueSectionsIso,
     ``limitValueSectionsIso_hom,
     ``limitCartesianSectionsIso]
+-- GiraudTheorem (HTT Proposition 6.1.5.3, Theorem 6.1.0.6) and
+-- InfinityToposGiraudAxioms (HTT 5.5.2.4 pullbacks, 6.1.3.9 (1) ⇔ (4) for presentable
+-- quasicategories, presentability of ∞-topoi, 6.1.3.9 (4) and 6.1.0.6 (1) ⇒ (3) for ∞-topoi)
+example : List Lean.Name :=
+  [``HigherToposTheory.exists_finiteLimitPresheafLocalization_of_giraudAxioms,
+    ``HigherToposTheory.isInfinityTopos_of_giraudAxioms,
+    ``HigherToposTheory.giraudAxioms_of_hasColimitDescent,
+    ``HigherToposTheory.isInfinityTopos_of_hasColimitDescent,
+    ``HigherToposTheory.isInfinityTopos_tfae,
+    ``HigherToposTheory.isInfinityTopos_iff_giraudAxioms,
+    ``HigherToposTheory.isInfinityTopos_tfae_isIndAccessible,
+    ``HigherToposTheory.IsPresentableQuasicategory.isInfinityTopos_iff_universal_and_cartesianArrowPushouts,
+    ``HigherToposTheory.presentableHasPullbacks,
+    ``HigherToposTheory.IsPresentableQuasicategory.universal_and_cartesianArrowPushouts_iff_hasColimitDescent,
+    ``HigherToposTheory.IsInfinityTopos.isPresentableQuasicategory_anyUniverse,
+    ``HigherToposTheory.IsInfinityTopos.hasColimitDescent,
+    ``HigherToposTheory.IsInfinityTopos.isCartesianFibration_arrowTarget,
+    ``HigherToposTheory.IsInfinityTopos.hasDisjointCoproducts,
+    ``HigherToposTheory.IsInfinityTopos.isEffectiveGroupoid,
+    ``HigherToposTheory.SmallColimitDescent.universal_and_cartesianArrowPushouts_iff_hasColimitDescent]
+
+-- Accessibility through a compact generator and through an Ind-presentation
+example : List Lean.Name :=
+  [``isKappaAccessibleQuasicategory_iff_inAmbient,
+    ``isAccessibleQuasicategory_iff_isIndAccessibleQuasicategory, ``isAccessibleQuasicategory_ihom]
+
+-- Small limits in presheaves and in their reflective localizations
+example : List Lean.Name :=
+  [``PresheafAmbient.exists_limitDiagram, ``PresheafAmbient.AdmitsSmallColimits.ulift,
+    ``HasPresheafLocalization, ``HasPresheafLocalization.exists_limitDiagram,
+    ``HasPresheafLocalization.exists_limitDiagram_empty, ``HasPresheafLocalization.exists_final,
+    ``isFinal_apex_of_empty_limit]
+
+-- Small limits in presentable quasicategories (HTT 5.5.1.1, 5.5.2.4)
+example : List Lean.Name :=
+  [``isPresentableQuasicategory_tfae, ``IsPresentableQuasicategory.exists_limitDiagram,
+    ``IsPresentableQuasicategory.exists_final, ``isQuasicategoryLeftAdjoint_of_areHomotopic_id]
+
+-- EffectiveGroupoidsInSpaces
+example : List Lean.Name :=
+  [``HigherToposTheory.htt61320,
+    ``HigherToposTheory.IsGeometricRealization.isCechNerve_spaces,
+    ``HigherToposTheory.IsGeometricRealization.isLimitDiagram_augmentationPullbackSquare_spaces,
+    ``HigherToposTheory.AugmentedSimplicialObjectIn.isCartesianEdge_decalage_augmentation_iff,
+    ``HigherToposTheory.AugmentedSimplicialObjectIn.decalageTransformation_restrict,
+    ``HigherToposTheory.RelativeNerve.isKanHomotopyCartesian_relativeNerveArrowFiber,
+    ``HigherToposTheory.RelativeNerve.isKanHomotopyCartesian_relativeNerveArrowFiber_of_kan,
+    ``HigherToposTheory.RelativeNerve.isKanHomotopyCartesian_relativeNerveCocone,
+    ``HigherToposTheory.liftedNerveEdgeHom,
+    ``HigherToposTheory.liftedNerveRightConeIso,
+    ``HigherToposTheory.isCartesianEdge_liftedNerveCocone_spaces]
+-- GiraudFromDescent
+example : List Lean.Name :=
+  [``HigherToposTheory.htt61319,
+    ``HigherToposTheory.PresentableHasPullbacks,
+    ``HigherToposTheory.HasColimitDescent,
+    ``HigherToposTheory.HasColimitDescent.hasSmallUniversalColimits,
+    ``HigherToposTheory.HasColimitDescent.hasDisjointCoproducts,
+    ``HigherToposTheory.HasColimitDescent.isEffectiveGroupoid,
+    ``HigherToposTheory.IsGeometricRealization.isCechNerve_of_hasColimitDescent,
+    ``HigherToposTheory.GiraudDisjointness.isPushoutSquare_snd_comp,
+    ``HigherToposTheory.GiraudDisjointness.isPullbackSquare_snd_comp,
+    ``HigherToposTheory.DisjointCoproductPullback.upperLeftCorner]
+-- HTT Proposition 5.5.3.11: presentable undercategories
+example : List Lean.Name :=
+  [``HigherToposTheory.admitsSmallColimits_simplicialUndercategory,
+    ``HigherToposTheory.IsPresentableQuasicategory.simplicialUndercategory,
+    ``HigherToposTheory.isIndAccessible_and_admitsSmallColimits_simplicialUndercategory,
+    ``HigherToposTheory.IsPresentableQuasicategory.fatUndercategory,
+    ``HigherToposTheory.isPresentableQuasicategory_printedPresheaves,
+    ``HigherToposTheory.isPresentableQuasicategory_spaces,
+    ``HigherToposTheory.isPresentableQuasicategory_iff_isIndAccessible,
+    ``HigherToposTheory.printedYonedaEmbedding_isFullyFaithful]
+-- κ-cofinal images and accessible Joyal homotopy pullbacks (HTT 5.4.6.3, 5.4.6.5, 5.4.6.6)
+example : List Lean.Name :=
+  [``exists_equivalent_images_of_isKappaCofinal,
+    ``IsJoyalHomotopyCartesian.filtered_and_kappaCofinal,
+    ``IsJoyalHomotopyCartesian.accessibility, ``IsAccessibleFunctorInAmbient]
+
+-- Saturated arrow categories and localizations at small sets (HTT 5.5.5.9, 5.5.4.15)
+example : List Lean.Name :=
+  [``LocalEquivalences.smallGeneration_iff_isPresentable_saturatedArrows,
+    ``LocalEquivalences.isSmallGeneratedSaturated_iff_exists_family,
+    ``LocalEquivalences.isSmallGeneratedSaturated_iff_isPresentableQuasicategory_saturatedArrows,
+    ``LocalEquivalences.exists_accessibleSmallSetLocalization,
+    ``LocalEquivalences.exists_smallSetLocalization, ``LocalEquivalences.localSubcategory,
+    ``LocalEquivalences.HasLocalReplacements]

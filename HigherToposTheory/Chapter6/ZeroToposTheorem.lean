@@ -4,6 +4,7 @@ public import HigherToposTheory.Chapter6.GeometricMorphismComposition
 public import HigherToposTheory.Chapter6.GrothendieckTopologies
 public import HigherToposTheory.Chapter6.SlicePresentability
 public import HigherToposTheory.Chapter6.SmallUniversalColimits
+public import HigherToposTheory.Chapter6.TopologicalLocalizations.RepresentableSubobjects
 public import HigherToposTheory.Chapter6.ZeroTopoiLocales
 public import HigherToposTheory.Chapter6.ZeroToposClassification
 public import HigherToposTheory.Chapter5.StronglySaturatedLocalEquivalences
@@ -1373,33 +1374,6 @@ theorem isLiteralZeroTopos_of_exists_infinityTopos {X : SSet.{u + 1}} [X.Quasica
       (categoricalEquivalences.comp_mem _ _ heY (categoricalEquivalences.of_isIso _))⟩
 
 /-! ### Section 4: Grothendieck sheaves and subterminal sheaves (HTT Definition 6.2.2.6) -/
-
-/-- The universe-lifting functor on homotopy categories induced by
-`SSet.uliftFunctor.{u + 1, u}`. -/
-def uliftHomotopyFunctor (C : SSet.{u}) :
-    C.HomotopyCategory ⥤ ((SSet.uliftFunctor.{u + 1, u}).obj C).HomotopyCategory :=
-  SSet.Truncated.HomotopyCategory.lift
-    (V := (SSet.truncation 2).obj C)
-    (fun x ↦ HomotopyCategory.mk (ULift.up (x : C _⦋0⦌) : ((SSet.uliftFunctor.{u + 1, u}).obj C) _⦋0⦌))
-    (fun {x y} e ↦ HomotopyCategory.homMk
-      (SSet.Edge.mk (X := (SSet.uliftFunctor.{u + 1, u}).obj C)
-        (x₀ := ULift.up (x : C _⦋0⦌)) (x₁ := ULift.up (y : C _⦋0⦌))
-        (ULift.up (e.edge : C _⦋1⦌)) (congrArg ULift.up e.src_eq) (congrArg ULift.up e.tgt_eq)))
-    (fun x ↦ by
-      let ux : ((SSet.uliftFunctor.{u + 1, u}).obj C) _⦋0⦌ := ULift.up (x : C _⦋0⦌)
-      have hId : SSet.Edge.mk (X := (SSet.uliftFunctor.{u + 1, u}).obj C)
-          (x₀ := ux) (x₁ := ux)
-          (ULift.up ((SSet.Truncated.Edge.id x).edge : C _⦋1⦌))
-          (congrArg ULift.up (SSet.Truncated.Edge.id x).src_eq)
-          (congrArg ULift.up (SSet.Truncated.Edge.id x).tgt_eq) =
-          SSet.Edge.id (X := (SSet.uliftFunctor.{u + 1, u}).obj C) ux := by
-        apply SSet.Edge.ext
-        rfl
-      rw [hId]
-      exact HomotopyCategory.homMk_id ux)
-    (fun cs ↦ HomotopyCategory.homMk_comp_homMk
-      (SSet.Edge.CompStruct.mk (ULift.up (cs.simplex : C _⦋2⦌))
-        (congrArg ULift.up cs.d₂) (congrArg ULift.up cs.d₀) (congrArg ULift.up cs.d₁)))
 
 /-- The functor `hC ⥤ h(P(C))` induced on homotopy categories by the printed Yoneda embedding
 `printedYonedaEmbedding C`. -/
