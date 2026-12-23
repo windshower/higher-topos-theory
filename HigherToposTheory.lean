@@ -1713,3 +1713,4 @@ public import HigherToposTheory.Chapter5.PrecompositionTransport
 public import HigherToposTheory.Chapter6.HypercompleteMorphisms
 public import HigherToposTheory.Chapter6.HypercompleteMorphismDescent
 public import HigherToposTheory.Chapter7.InfinityToposHypercompleteMorphisms
+public import HigherToposTheory.Chapter5.PresheafRestrictionKanExtension
