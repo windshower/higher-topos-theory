@@ -2764,3 +2764,22 @@ example : List Lean.Name :=
     ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_obj_cofibrant,
     ``HigherToposTheory.CoherentSimplexHomSpaces.exists_cosimplicialModelCategory_cofibrantReplacement,
     ``HigherToposTheory.CoherentSimplexHomSpaces.cosimplicialThickening_reedyCofibrantReplacement]
+-- FilteredInitialFiber
+example : List Lean.Name := [
+  ``HigherToposTheory.isLeftAnodyne_const_of_isHInitial,
+  ``HigherToposTheory.isLeftCofinal_const_iff_isHInitial,
+  ``HigherToposTheory.isCofinal_op_const_iff_isHInitial,
+  ``HigherToposTheory.isLeftCofinal_initialFiber_of_isPullback,
+  ``HigherToposTheory.isCofinal_op_initialFiber_of_isPullback,
+  ``HigherToposTheory.simplicialGeometricWeakEquivalences_initialFiber_of_isPullback,
+  ``HigherToposTheory.isLeftCofinal_initialFiberInclusion_of_isCartesianFibration,
+  ``HigherToposTheory.isCofinal_op_initialFiberInclusion_of_isCartesianFibration,
+  ``HigherToposTheory.simplicialGeometricWeakEquivalences_initialFiberInclusion_of_isCartesianFibration,
+  ``HigherToposTheory.isWeaklyContractible_initialFiber_iff_of_isPullback,
+  ``HigherToposTheory.isWeaklyContractible_initialFiber_iff_of_isCartesianFibration,
+  ``HigherToposTheory.isKappaFiltered_initialFiber_of_isCartesianFibration,
+  ``HigherToposTheory.isWeaklyContractible_initialFiber_of_isCartesianFibration,
+  ``HigherToposTheory.isWeaklyContractible_initialFiber_of_isCartesianFibration_of_isFiltered,
+  ``HigherToposTheory.trivialKanFibrations_initialFiber_of_isCartesianFibration_of_kanComplex,
+  ``HigherToposTheory.kanComplex_and_isWeaklyContractible_initialFiber_of_isRightFibration,
+  ``HigherToposTheory.exists_isKappaFiltered_isCartesianFibration_initialFiber_not_kanComplex]
