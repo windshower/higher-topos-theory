@@ -402,6 +402,7 @@ public import HigherToposTheory.Chapter1.EquivalenceChains
 public import HigherToposTheory.Chapter1.AbelianCrossedModules
 public import HigherToposTheory.Chapter1.AbelianCrossedModuleNerve
 public import HigherToposTheory.Chapter1.SignTwistedCrossedModule
+public import HigherToposTheory.Chapter1.CoherentDiagramComparison
 public import HigherToposTheory.Chapter1.NerveWarning
 public import HigherToposTheory.Chapter2.OrdinaryCategoricalRealization
 public import HigherToposTheory.Chapter2.CoherentUnstraighteningFiber
