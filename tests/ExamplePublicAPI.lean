@@ -1477,3 +1477,55 @@ example : List Lean.Name :=
     ``isRightAnodyne_of_section_fixedHomotopy,
     ``exists_fiberwiseHomotopy_section_not_leftAnodyne,
     ``exists_fiberwiseHomotopy_section_not_rightAnodyne]
+
+-- ReedyCoendExamples (HTT Examples A.2.9.28 & A.2.9.29)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.ReedyCoendExamples.NatReedy
+  , ``HigherToposTheory.ReedyCoendExamples.simplexNatReedy
+  , ``HigherToposTheory.ReedyCoendExamples.NatReedy.op
+  , ``HigherToposTheory.ReedyCoendExamples.simplexOpNatReedy
+  , ``HigherToposTheory.ReedyCoendExamples.reedyCofibrations
+  , ``HigherToposTheory.ReedyCoendExamples.reedyFibrations
+  , ``HigherToposTheory.ReedyCoendExamples.reedyTrivialCofibration_iff
+  , ``HigherToposTheory.ReedyCoendExamples.reedyTrivialFibration_iff
+  , ``HigherToposTheory.ReedyCoendExamples.reedyModelCategory
+  , ``HigherToposTheory.ReedyCoendExamples.reedyModelCategory_classes
+  , ``HigherToposTheory.ReedyCoendExamples.coendBifunctor
+  , ``HigherToposTheory.ReedyCoendExamples.coendRightAdjoint
+  , ``HigherToposTheory.ReedyCoendExamples.coendFlipRightAdjoint
+  , ``HigherToposTheory.ReedyCoendExamples.coendParametrizedAdjunction
+  , ``HigherToposTheory.ReedyCoendExamples.coendFlipParametrizedAdjunction
+  , ``HigherToposTheory.ReedyCoendExamples.isLeftQuillenBifunctor_coendBifunctor
+  , ``HigherToposTheory.ReedyCoendExamples.isLeftQuillenProductBifunctor_coendBifunctor
+  , ``HigherToposTheory.ReedyCoendExamples.cosimplicialCoendBifunctor
+  , ``HigherToposTheory.ReedyCoendExamples.cosimplicialSingular
+  , ``HigherToposTheory.ReedyCoendExamples.cosimplicialCoendAdjunction
+  , ``HigherToposTheory.ReedyCoendExamples.bisimplicialReedyModelCategory_eq_injective
+  , ``HigherToposTheory.ReedyCoendExamples.isLeftQuillenBifunctor_cosimplicialCoend
+  , ``HigherToposTheory.ReedyCoendExamples.isLeftQuillenProductBifunctor_cosimplicialCoend
+  , ``HigherToposTheory.ReedyCoendExamples.isLeftQuillenBifunctor_cosimplicialCoend_of_isSimplicialModelCategory
+  , ``HigherToposTheory.ReedyCoendExamples.isQuillenAdjunction_cosimplicialCoend
+  , ``HigherToposTheory.ReedyCoendExamples.simplicialCoendBifunctor
+  , ``HigherToposTheory.ReedyCoendExamples.simplicialCotensorDiagram
+  , ``HigherToposTheory.ReedyCoendExamples.simplicialCoendAdjunction
+  , ``HigherToposTheory.ReedyCoendExamples.geometricRealization
+  , ``HigherToposTheory.ReedyCoendExamples.geometricRealizationAdjunction
+  , ``HigherToposTheory.ReedyCoendExamples.isLeftQuillenBifunctor_simplicialCoend
+  , ``HigherToposTheory.ReedyCoendExamples.isLeftQuillenProductBifunctor_simplicialCoend
+  , ``HigherToposTheory.ReedyCoendExamples.isCofibrant_stdSimplex_reedy
+  , ``HigherToposTheory.ReedyCoendExamples.weakEquivalence_simplexTerminalAugmentation_reedy
+  , ``HigherToposTheory.ReedyCoendExamples.tensorTerminalIso
+  , ``HigherToposTheory.ReedyCoendExamples.simplicialCoendTerminalIso
+  , ``HigherToposTheory.ReedyCoendExamples.isQuillenAdjunction_colim_projective
+  , ``HigherToposTheory.ReedyCoendExamples.isQuillenAdjunction_coendTerminal_projective
+  , ``HigherToposTheory.ReedyCoendExamples.reedyColimCounterexampleSource
+  , ``HigherToposTheory.ReedyCoendExamples.reedyColimCounterexampleTarget
+  , ``HigherToposTheory.ReedyCoendExamples.reedyColimCounterexampleMap
+  , ``HigherToposTheory.ReedyCoendExamples.reedyColimCounterexampleMap_reedyCofibration
+  , ``HigherToposTheory.ReedyCoendExamples.not_cofibration_colim_reedyColimCounterexampleMap
+  , ``HigherToposTheory.ReedyCoendExamples.not_isQuillenAdjunction_colim_reedy
+  , ``HigherToposTheory.ReedyCoendExamples.not_isQuillenAdjunction_coendTerminal_reedy
+  , ``HigherToposTheory.ReedyCoendExamples.isQuillenAdjunction_geometricRealization_reedy
+  , ``HigherToposTheory.ReedyCoendExamples.isQuillenAdjunction_geometricRealization_reedy_of_isSimplicialModelCategory
+  , ``HigherToposTheory.ReedyCoendExamples.geometricRealizationSelfIso
+  ]
