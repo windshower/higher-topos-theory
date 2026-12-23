@@ -1439,6 +1439,7 @@ public import HigherToposTheory.Chapter6.SmallUniversalColimits
 public import HigherToposTheory.Chapter6.SpacesDescent
 public import HigherToposTheory.Chapter6.DisjointCoproductPullback
 public import HigherToposTheory.Chapter6.TruncatedCoproductMorphisms
+public import HigherToposTheory.Chapter6.TruncatedMorphismDescent
 public import HigherToposTheory.Chapter6.UniversalColimitsLocalization
 public import HigherToposTheory.Chapter6.RelativelyCompactFilteredApex
 public import HigherToposTheory.Chapter6.RelativelyCompactMonomorphisms
