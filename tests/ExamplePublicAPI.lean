@@ -5915,3 +5915,8 @@ example : List Lean.Name :=
     ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_geometricMorphism,
     ``HigherToposTheory.LocalMorphismClasses.IsLocalMorphismClass.preimage_of_reflectsPullbacks,
     ``HigherToposTheory.LocalMorphismClasses.isLocalMorphismClass_univ_spaces]
+-- LocalicTopoi
+example : List Lean.Name :=
+  [``HasLocalicEnvelope, ``IsNTopos.hasLocalicEnvelope_self, ``isNTopos_truncatedPresheaves,
+    ``truncationRestriction, ``truncationRestriction_vertex, ``geometricVertex,
+    ``isGeometricPushforward_of_categoricalEquivalences]
