@@ -2091,3 +2091,4 @@ public import HigherToposTheory.Chapter5.CatInfinityEdgeFunctors
 public import HigherToposTheory.Chapter5.PresentableFibrationClassifiers
 public import HigherToposTheory.Chapter5.CocartesianClassifyingFunctors
 public import HigherToposTheory.Chapter5.RelativeNerveClassifyingFunctors
+public import HigherToposTheory.Chapter7.ProSpaceShapeCounitFailure
