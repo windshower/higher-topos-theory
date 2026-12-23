@@ -1795,6 +1795,8 @@ public import HigherToposTheory.Chapter3.SharpSliceSimplicialModel
 public import HigherToposTheory.Chapter3.MarkedStraighteningEquivalenceCriterion
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
 public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
+public import HigherToposTheory.Chapter5.ClassifiedRightExactness
+public import HigherToposTheory.Chapter5.LocalizationAtMorphisms
 public import HigherToposTheory.Chapter5.IndKanExtension
 public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter5.IndIdempotentCompletionEquivalence
@@ -1846,6 +1848,8 @@ public import HigherToposTheory.Chapter6.TopologicalStronglySaturated
 public import HigherToposTheory.Chapter6.EffectiveGroupoidsInSpaces
 public import HigherToposTheory.Chapter6.RelativeNerveCartesianRealization
 public import HigherToposTheory.Chapter6.SpacesCartesianRealization
+public import HigherToposTheory.Chapter6.TopologicalStronglySaturated
+public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter6.SliceProducts
 public import HigherToposTheory.Chapter6.SphereHomotopyGroups
 public import HigherToposTheory.Chapter6.SphereHomotopyGroupsDiagonal
@@ -1940,6 +1944,10 @@ public import HigherToposTheory.Chapter7.PolyhedralCoveringDimension
 public import HigherToposTheory.Chapter7.SignLocalSystemBands
 public import HigherToposTheory.Chapter5.AccessibleFunctorsDefinition
 public import HigherToposTheory.Chapter6.GrothendieckSiteSheaves
+public import HigherToposTheory.Chapter5.PrecompositionTransport
+public import HigherToposTheory.Chapter6.HypercompleteMorphisms
+public import HigherToposTheory.Chapter6.HypercompleteMorphismDescent
+public import HigherToposTheory.Chapter7.InfinityToposHypercompleteMorphisms
 public import HigherToposTheory.Chapter5.PresheafPresentability
 public import HigherToposTheory.Chapter5.CompactFilteredLifts
 public import HigherToposTheory.Chapter5.KappaFilteredColimitObjects
@@ -1950,3 +1958,5 @@ public import HigherToposTheory.Chapter7.FilteredColimitPullbacks
 public import HigherToposTheory.Chapter7.KappaFilteredColimitPullbacks
 public import HigherToposTheory.Chapter7.GeometricMorphismImagePresentable
 public import HigherToposTheory.Chapter7.PointedGroupEMDefinition
+public import HigherToposTheory.Chapter7.InfinityToposArrowTruncation
+public import HigherToposTheory.Chapter7.HypercompletionExistence

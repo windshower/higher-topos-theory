@@ -33,8 +33,9 @@ hypercomplete objects. The source shows in Proposition 6.5.2.8 that the class of
 morphisms is strongly saturated and of small generation, and concludes that `X^` is an accessible
 left exact localization of `X`. **That conclusion is a hypothesis here**: the theorems below are
 about a given functor `L : X ⟶ X^` with
-`hL : IsAccessibleLeftExactLocalization (hypercompleteObjects X) L`. Small generation is not proved,
-so the results of the source are proved here under this hypothesis only.
+`hL : IsAccessibleLeftExactLocalization (hypercompleteObjects X) L`. The module
+`HigherToposTheory.Chapter7.HypercompletionExistence` proves Proposition 6.5.2.8. So such a functor
+exists for every ∞-topos, and it states the results of the source without the hypothesis.
 
 * `IsAccessibleLeftExactLocalization.isInfinityTopos`: an accessible left exact localization of an
   ∞-topos is an ∞-topos.

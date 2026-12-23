@@ -33,9 +33,10 @@ printed p. 673). A morphism of an ∞-topos is *hypercomplete* if it is right or
 * `ConnectivityAmbient.isFactorizationSystem_infinityConnective_hypercomplete_iff`: the
   `∞`-connective and the hypercomplete morphisms form a factorization system if and only if every
   object of every slice has a localization to the hypercomplete objects with an `∞`-connective unit.
-  We do not prove that these localizations exist. The source gets the factorization system from HTT
-  Proposition 5.5.5.7, because the class of `∞`-connective morphisms of an ∞-topos is saturated and
-  of small generation (HTT Proposition 6.5.2.8).
+  We do not prove here that these localizations exist. The source gets the factorization system from
+  HTT Proposition 5.5.5.7, because the class of `∞`-connective morphisms of an ∞-topos is saturated
+  and of small generation (HTT Proposition 6.5.2.8). For an ∞-topos the localizations are
+  constructed in `HigherToposTheory.Chapter7.HypercompletionExistence`.
 -/
 
 public section

@@ -29,7 +29,8 @@ Let `X` be an ∞-topos. We specialize the results on hypercomplete morphisms to
   for every `n`. For `n = ∞` this is the first assertion of HTT Remark 6.5.2.21.
 * `IsInfinityTopos.isFactorizationSystem_infinityConnective_hypercomplete_iff`: the factorization
   system of HTT Remark 6.5.2.21 exists if and only if the objects of the slices have localizations
-  to the hypercomplete objects with `∞`-connective units. We do not prove that it exists.
+  to the hypercomplete objects with `∞`-connective units. The module
+  `HigherToposTheory.Chapter7.HypercompletionExistence` shows that this holds in every ∞-topos.
 -/
 
 public section
@@ -140,8 +141,9 @@ hypercomplete objects of the slice whose unit is `∞`-connective. So this is a 
 not prove that the factorization system exists. HTT gets the factorization system from
 [HTT Proposition 5.5.5.7](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=504), because the
 class of `∞`-connective morphisms is saturated and of small generation
-([HTT Proposition 6.5.2.8](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=686)). Neither the
-small generation nor Proposition 5.5.5.7 is proved here. -/
+([HTT Proposition 6.5.2.8](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=686)). The existence
+is `IsInfinityTopos.isFactorizationSystem_infinityConnective_hypercomplete` in
+`HigherToposTheory.Chapter7.HypercompletionExistence`. -/
 theorem IsInfinityTopos.isFactorizationSystem_infinityConnective_hypercomplete_iff
     (hX : IsInfinityTopos.{u, u + 1} X) :
     IsFactorizationSystem (connectiveEdges X ⊤) (hypercompleteEdges X) ↔
