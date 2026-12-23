@@ -2,6 +2,7 @@ module
 
 public import HigherToposTheory.Chapter6.GiraudDisjointnessFromDescent
 public import HigherToposTheory.Chapter6.SlicePresentability
+public import HigherToposTheory.Chapter6.TruncatedMorphismReflection
 
 /-!
 # HTT Proposition 6.1.3.19: Giraud's axioms from colimit descent
@@ -25,13 +26,6 @@ open LeanFormalizations.Quasicategories (arrowEndpoint)
 universe u v
 
 namespace HigherToposTheory
-
-/-- The pullback part of HTT Corollary 5.5.2.4: every presentable quasicategory
-(at smallness universe `u`) admits pullbacks, i.e. its target evaluation on
-arrows is a Cartesian fibration. -/
-@[expose] def PresentableHasPullbacks.{u', v'} : Prop :=
-  ∀ (C : SSet.{v'}) [C.Quasicategory], IsPresentableQuasicategory.{u', v'} C →
-    IsCartesianFibration (arrowEndpoint C 1)
 
 /-- **HTT Proposition 6.1.3.19.** Given HTT Corollary 5.5.2.4 (pullbacks in
 presentable quasicategories), a presentable quasicategory satisfying colimit
