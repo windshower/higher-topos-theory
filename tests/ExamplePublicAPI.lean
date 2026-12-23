@@ -1502,6 +1502,10 @@ example : List Lean.Name :=
     ``HigherToposTheory.IsKappaCompactObject.of_monomorphism,
     ``HigherToposTheory.exists_regularCardinal_accessible_stable_subobjects_finiteLimits,
     ``HigherToposTheory.exists_regularCardinal_accessible_stable_subobjects_finiteLimits_of_hasUniversalColimits]
+-- Compact objects of a larger rank and small limits (HTT Lemma 5.4.7.5, Proposition 5.4.7.4)
+example : List Lean.Name := [
+  ``HigherToposTheory.isKappaCompactObject_indObjects_iff_rightMappingSpace,
+  ``HigherToposTheory.IsKappaCompactObject.of_isLimitDiagram_of_isKappaAccessibleQuasicategory]
 -- BifibrationFiberwiseEquivalence (HTT Proposition 2.4.7.6)
 example : List Lean.Name :=
   [``HigherToposTheory.IsBifibration.kanComplex_vertexFiber,

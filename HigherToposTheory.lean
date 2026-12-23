@@ -1820,6 +1820,7 @@ public import HigherToposTheory.Chapter6.CompactObjectsEssentiallySmall
 public import HigherToposTheory.Chapter6.CompactFatUndercategoryObjects
 public import HigherToposTheory.Chapter6.UndercategoryAccessibility
 public import HigherToposTheory.Chapter6.CompactOvercategoryCofinality
+public import HigherToposTheory.Chapter5.CompactRankLimitClosure
 public import HigherToposTheory.Chapter6.PresheafMappingContractibility
 public import HigherToposTheory.Chapter6.InitialSheaves
 public import HigherToposTheory.Chapter7.SpacesConnectivity
