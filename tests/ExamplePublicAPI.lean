@@ -3173,3 +3173,26 @@ example : List Lean.Name :=
     ``HigherToposTheory.CoherentDiagramComparison.strictFunctor_collapseRay_not_homotopic_id,
     ``HigherToposTheory.CoherentDiagramComparison.exists_equivalence_strictDiagram_no_strictLift,
     ``HigherToposTheory.CoherentDiagramComparison.exists_coherentDiagram_not_equivalent_to_strict]
+-- PolyhedralCoveringDimension
+example : List Lean.Name :=
+  [``hasCoveringDimLE_of_isCompact_fin_real,
+    ``hasCoveringDimLE_Icc_fin_real,
+    ``hasCoveringDimLE_of_pairwise_disjoint_open_cover,
+    ``hasCoveringDimLE_fin_real,
+    ``coveringDim_fin_real_le,
+    ``hasCoveringDimLE_of_isClosed_fin_real,
+    ``stdSimplexFace,
+    ``stdSimplexComplex,
+    ``stdSimplexComplex_eq_biUnion,
+    ``isClosed_stdSimplexFace,
+    ``isClosed_stdSimplexComplex,
+    ``isCompact_univ_stdSimplex_fin,
+    ``isCompact_stdSimplexFace,
+    ``isCompact_stdSimplexComplex,
+    ``compactSpace_stdSimplexComplex,
+    ``t2Space_stdSimplexComplex,
+    ``hasCoveringDimLE_stdSimplexFace,
+    ``hasCoveringDimLE_stdSimplexComplex,
+    ``coveringDim_stdSimplexComplex_le,
+    ``hasCoveringDimLE_of_homeomorph_stdSimplexComplex,
+    ``hasCoveringDimLE_of_isCofilteredLimit_polyhedral]
