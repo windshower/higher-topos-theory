@@ -1497,6 +1497,13 @@ example : List Lean.Name :=
     ``HigherToposTheory.RelativeNerve.isCartesianEquivalence_markedRelativeNerveToCoherentUnstraightening,
     ``HigherToposTheory.RelativeNerve.isCartesianEquivalence_markedRelativeNerveToCoherentUnstraightening_of_isFibrant,
     ``HigherToposTheory.RelativeNerve.isCategoricalEquivalence_markedRelativeNerveToCoherentUnstraightening]
+-- SmallColimitDescentCoproducts
+example : List Lean.Name :=
+  [``IsInfinityTopos.isLimitDiagram_coproductLeg,
+    ``SmallColimitDescent.isCartesianTransformation_discrete,
+    ``CartesianEdgeColimits.mixedEdge_source,
+    ``CartesianEdgeColimits.mixedEdge_target]
+
 -- InfinityToposDescentMoving
 example : List Lean.Name :=
   [ ``IsInfinityTopos.universalColimits_and_cartesianArrowPushouts
