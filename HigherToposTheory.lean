@@ -1889,3 +1889,4 @@ public import HigherToposTheory.Chapter1.CWComplexHomotopyCategory
 public import HigherToposTheory.Chapter1.CoherentSimplexHomSpaces
 public import HigherToposTheory.Chapter1.TopologicalIntervalResolution
 public import HigherToposTheory.Chapter6.NToposGeometricMorphisms
+public import HigherToposTheory.Chapter3.OppositeDiagramNotation
