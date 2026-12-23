@@ -1848,17 +1848,6 @@ public import HigherToposTheory.Chapter6.LocalMorphismClasses
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
 public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
 public import HigherToposTheory.Chapter5.LocalizationAtMorphismsAdjoint
-public import HigherToposTheory.Chapter6.ProductLimits
-public import HigherToposTheory.Chapter6.ProductInfinityTopos
-public import HigherToposTheory.Chapter6.ProductConnectivity
-public import HigherToposTheory.Chapter7.ProductHomotopyDimension
-public import HigherToposTheory.Chapter6.ProductDiagramLegs
-public import HigherToposTheory.Chapter6.ConnectiveObjects
-public import HigherToposTheory.Chapter6.ComponentsOfDiagrams
-public import HigherToposTheory.Chapter6.ConnectedObjects
-public import HigherToposTheory.Chapter7.EilenbergMacLaneObjects
-public import HigherToposTheory.Chapter5.ClassifiedRightExactness
-public import HigherToposTheory.Chapter5.LocalizationAtMorphisms
 public import HigherToposTheory.Chapter5.IndKanExtension
 public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter5.IndIdempotentCompletionEquivalence
@@ -1964,7 +1953,6 @@ public import HigherToposTheory.Chapter5.PresheafRestrictionKanExtension
 public import HigherToposTheory.Chapter6.EfficientGroupoidRelations
 public import HigherToposTheory.Chapter6.OrdinaryEfficientGroupoids
 public import HigherToposTheory.Chapter5.LocalObjectsAndEquivalences
-public import HigherToposTheory.Chapter6.ElementaryToposCartesianClosed
 public import HigherToposTheory.Chapter5.PresentableSubcategories
 public import HigherToposTheory.Chapter7.SheafLimitEquivalence
 public import HigherToposTheory.Chapter5.AccessibleFunctorCategories
