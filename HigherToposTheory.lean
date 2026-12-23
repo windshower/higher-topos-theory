@@ -1275,6 +1275,7 @@ public import HigherToposTheory.Chapter6.GroupoidResolutionMappings
 public import HigherToposTheory.Chapter6.GroupoidResolutionAugmentation
 public import HigherToposTheory.Chapter6.GeneratedGroupoidResolution
 public import HigherToposTheory.Chapter6.EffectiveGroupoidResolution
+public import HigherToposTheory.Chapter6.GroupoidResolutionReflectivity
 public import HigherToposTheory.Chapter6.CechTruncation
 public import HigherToposTheory.Chapter6.ColimitTransformations
 public import HigherToposTheory.Chapter6.MonomorphismCriteria

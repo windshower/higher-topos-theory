@@ -1477,3 +1477,21 @@ example : List Lean.Name :=
     ``isRightAnodyne_of_section_fixedHomotopy,
     ``exists_fiberwiseHomotopy_section_not_leftAnodyne,
     ``exists_fiberwiseHomotopy_section_not_rightAnodyne]
+
+-- GroupoidResolutionReflectivity
+example : List Lean.Name :=
+  [ ``HigherToposTheory.GroupoidResolutionReflectivity.isIso_precomposition_iff_isIso_nativePrecomposition,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.simplicialObjectVertexEquiv_functionSpaceVertexEquiv,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.groupoidObjectProperty_mk_iff,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.isLocalizationMorphism_groupoidObjectProperty_iff,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.GeneratesGroupoidResolutions,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.HasGroupoidLocalizations,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.isReflectiveSubcategory_groupoidObjectProperty_iff,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.generatesGroupoidResolutions_iff_hasGroupoidLocalizations,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.generatesGroupoidResolutions_iff_isReflectiveSubcategory,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.exists_exhibitsGroupoidResolution_of_isReflectiveSubcategory,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.isReflectiveSubcategory_groupoidObjectProperty_of_effective,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.bijective_homMk_comp_of_isIso_precomposition,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.exists_iso_of_exhibitsGroupoidResolution,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.areHomotopic_target_of_exhibitsGroupoidResolution,
+    ``HigherToposTheory.GroupoidResolutionReflectivity.exists_exhibitsGroupoidResolution_with_lemmas ]
