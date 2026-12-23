@@ -2162,6 +2162,10 @@ public import HigherToposTheory.Chapter6.CartesianSectionsColimitFormula
 public import HigherToposTheory.Chapter1.EnrichedPresheafEmbedding
 public import HigherToposTheory.Chapter5.AccessibleCompactEmbedding
 public import HigherToposTheory.Chapter6.CategoryValuedSheaves
+public import HigherToposTheory.Chapter7.ProperGeometricMorphisms
+public import HigherToposTheory.Chapter6.LargeUniverseToposSheaves
+public import HigherToposTheory.Chapter6.CategoryValuedSheaves
+public import HigherToposTheory.Chapter6.SmallSheavesOnTopos
 public import HigherToposTheory.Chapter6.SpacesUniverseEmbedding
 public import HigherToposTheory.Chapter6.LeftFibrationUniqueness
 public import HigherToposTheory.Chapter6.ToposRepresentability
@@ -2171,3 +2175,4 @@ public import HigherToposTheory.Chapter5.PresentableFibrations
 public import HigherToposTheory.Chapter5.PresheafPresentabilityUniversal
 public import HigherToposTheory.Chapter6.InfinityToposIsSemitopos
 public import HigherToposTheory.Chapter6.LiteralPresentability
+public import HigherToposTheory.Chapter6.UniversalToposSheafMorphisms
