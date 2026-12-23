@@ -12,12 +12,13 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 /-!
 # Evaluation on identity-band maps from `BA` to an `A`-banded groupoid
 
-This file proves the complete degree-one `Spaces` case of
+This file proves the ordinary groupoid functor theorem (`SingleObj A ⥤ G`) forming the groupoid
+model of the degree-one `Spaces` case of
 [HTT Lemma 7.2.2.24](https://www.math.ias.edu/~lurie/papers/HTT.pdf#page=750)
-(April 9, 2017, printed p. 732) for an arbitrary (not necessarily skeletal) groupoid `G` equipped
-with a coherent `A`-band, where `A` is an abelian group. Selecting a connected nonempty `G` gives
-any `A`-banded 1-gerbe in `Spaces`, modeled by its fundamental groupoid, without choosing global
-representatives of connected components.
+(April 9, 2017, printed p. 732) for an abelian group `A` and an arbitrary (not necessarily
+skeletal) groupoid `G` equipped with a coherent `A`-band. The identification of `1`-gerbes with
+connected groupoids, of `K(A, 1)` with `nerve (SingleObj A)`, and of the mapping spaces and the
+summand in the Lemma with the nerves used here is not formalized.
 
 The general `∞`-topos, arbitrary-degree statement of HTT Lemma 7.2.2.24 is not formalized here and
 remains `planned` in `docs/ledger.csv`.
@@ -33,7 +34,7 @@ Every functor `F : SingleObj A ⥤ G` induces an endomorphism `degree b F : A �
 `a ↦ (b.atObj (F.obj ★))⁻¹ (F.map a)`. Naturality along any natural transformation `η : F ⟶ H`,
 combined with `b.transport` and cancellation of the invertible component `η.app ★`, forces
 `degree b F = degree b H`. Thus there are no natural transformations between functors of different
-degrees, and the entire mapping groupoid decomposes as an equivalence
+degrees, and the entire functor groupoid decomposes as an equivalence
 `allDegreesEquiv b : (SingleObj A ⥤ G) ≌ Discrete (A →* A) × G`
 intertwining evaluation at `SingleObj.star A` with projection onto `G`.
 
@@ -284,7 +285,7 @@ def encodeFF : (encode b).FullyFaithful where
     cases x
     rfl
 
-/-- The full mapping groupoid `SingleObj A ⥤ G` is equivalent to `Discrete (A →* A) × G`,
+/-- The full functor groupoid `SingleObj A ⥤ G` is equivalent to `Discrete (A →* A) × G`,
 with functor `encode b` and explicit inverse `decode b`. -/
 def allDegreesEquiv : (SingleObj A ⥤ G) ≌ Discrete (A →* A) × G :=
   CategoryTheory.Equivalence.mk (encode b) (decode b)

@@ -90,11 +90,11 @@ def invHom : A →* A where
   map_one' := inv_one
   map_mul' a b := mul_inv a b
 
-/-- Concrete finite witness with `A = Multiplicative (ZMod 3)`: distinct arrows lift to distinct
-natural transformations, and there is no natural transformation between the identity-band section
-at `false` and the non-identity inversion-band section at `true`. -/
+/-- The cyclic group `ZMod 3` written multiplicatively, used for concrete finite witnesses below. -/
 abbrev Z3 := Multiplicative (ZMod 3)
 
+/-- Concrete finite witness with `A = Multiplicative (ZMod 3)`: distinct arrows lift to distinct
+natural transformations. -/
 example :
     (liftId (band Z3)).map (arrow Z3 (Multiplicative.ofAdd 1)) ≠
       (liftId (band Z3)).map (arrow Z3 (Multiplicative.ofAdd 2)) := by
@@ -103,6 +103,9 @@ example :
   change (Multiplicative.ofAdd (1 : ZMod 3)) = Multiplicative.ofAdd (2 : ZMod 3) at h
   exact absurd h (by decide)
 
+/-- Concrete finite witness with `A = Multiplicative (ZMod 3)`: there is no natural transformation
+between the identity-band section at `false` and the non-identity inversion-band section at
+`true`. -/
 example :
     ¬ Nonempty (sectionAt (band Z3) (MonoidHom.id Z3) false ⟶
       sectionAt (band Z3) (invHom Z3) true) := by
