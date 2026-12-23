@@ -32,6 +32,22 @@ This module formalizes:
   naturally isomorphic to `colim X•`, which is left Quillen for the projective model structure
   but not for the Reedy model structure (witnessed explicitly on `A = Set_Δ`); and geometric
   realization `|X•| = ∫_{Δᵒᵖ} (X•, Δ•)` is a left Quillen functor for the Reedy model structure.
+
+## Overlap and consolidation note
+
+Sections 1–3 (`NatReedy`, `reedyModelCategory`, `coendBifunctor`, and
+`isLeftQuillenBifunctor_coendBifunctor`) provide a self-contained implementation on `main` for
+small Reedy categories with objects in bijection with `ℕ` (one object per degree) and trivial
+distinguished endomorphisms. This overlaps with open PRs
+`higher-category-formalization/higher-topos-theory#1382` (general Reedy categories with
+`HasTrivialEndomorphisms`, proving Proposition A.2.9.26) and
+`higher-category-formalization/higher-topos-theory#1697` (Reedy model structure on `Δᵒᵖ`-diagrams).
+Keeping Sections 1–3 scoped in `HigherToposTheory.ReedyCoendExamples` avoids stacking on open PRs
+and requires only `HasLimitsOfSize.{0, 0}` / `HasColimitsOfSize.{0, 0}` (whereas `#1382`'s
+`isLeftQuillenBifunctor_coendBifunctor` currently asks for larger colimits, though its
+`pushoutProductModelAxiom_coendBifunctor` needs only small colimit preservation). Once `#1382` is
+merged to `main`, Sections 1–3 should be retired in a consolidation pass by rebasing Sections 4–5
+directly onto `#1382`'s general Reedy model structure and coend bifunctor.
 -/
 
 @[expose] public section
@@ -186,7 +202,7 @@ theorem matchingSquare [HasLimitsOfSize.{0, 0} A] {F G : J ⥤ A} (f : F ⟶ G) 
     ← Category.assoc, R.matchingMap_π]
   exact (f.naturality a.obj.hom).symm
 
-/-- The relative matching map `F(j) ⟶ G(j) ×_{M_j(G)} M_j(F)` of HTT Definition A.2.9.19. -/
+/-- The relative matching map `F(j) ⟶ G(j) ×_{M_j(G)} M_j(F)` of HTT Proposition A.2.9.19. -/
 def relativeMatchingMap [HasLimitsOfSize.{0, 0} A] {F G : J ⥤ A} (f : F ⟶ G) (j : J) :
     F.obj j ⟶ pullback (R.matchingMap G j) (matchingLimitMap R f j) :=
   pullback.lift (f.app j) (R.matchingMap F j) (matchingSquare R f j)
@@ -1554,8 +1570,10 @@ theorem exists_reedyFactorization (N : NatReedy J R)
         (stageFacChain_glueRelativeMatchingArrowIso C n))).2
         (mkStageFacStep N L M n (seq n)).hM
 
-/-- **The Reedy model structure** on `J ⥤ A` for any `ℕ`-graded Reedy category `N : NatReedy J R`
-(in particular `Δ` and `Δᵒᵖ`) and any model category `A` with countable limits and colimits. -/
+/-- **The Reedy model structure** on `J ⥤ A` for any small Reedy category `N : NatReedy J R`
+whose objects are in bijection with `ℕ` (one object per degree, with trivial distinguished
+endomorphisms; in particular `Δ` and `Δᵒᵖ`) and any model category `A` with small limits and
+colimits (`HasLimitsOfSize.{0, 0} A` and `HasColimitsOfSize.{0, 0} A`). -/
 @[instance_reducible]
 def reedyModelCategory (N : NatReedy J R) [ModelCategory A] [HasLimitsOfSize.{0, 0} A]
     [HasColimitsOfSize.{0, 0} A] :
@@ -2755,7 +2773,7 @@ end CoendBifunctor
 
 /-! ## Section 4: HTT Example A.2.9.28
 
-Let `A` be a simplicial model category (with small/countable limits and colimits). The coend
+Let `A` be a simplicial model category (with small limits and colimits). The coend
 `∫_Δ : Fun(Δ, A) × Fun(Δᵒᵖ, Set_Δ) → A` is a left Quillen bifunctor with respect to the Reedy
 model structures. In particular, fixing a Reedy cofibrant cosimplicial object `X• ∈ Fun(Δ, A)`
 determines a left Quillen functor from bisimplicial sets (with the Reedy = injective model
