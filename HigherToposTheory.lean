@@ -2161,3 +2161,10 @@ public import HigherToposTheory.Chapter2.SubcategoryMappingSpaces
 public import HigherToposTheory.Chapter3.CatInfinityMappingSpaces
 public import HigherToposTheory.Chapter7.RTopMappingSpaces
 public import HigherToposTheory.Chapter7.PresentableLeftExactFilteredColimits
+public import HigherToposTheory.Chapter5.AdjunctionUnitInitial
+public import HigherToposTheory.Chapter5.FixedSourceColimits
+public import HigherToposTheory.Chapter5.FixedSourceComma
+public import HigherToposTheory.Chapter5.FixedSourceFactorization
+public import HigherToposTheory.Chapter5.RelativeUndercategory
+public import HigherToposTheory.Chapter5.RelativeUndercategorySections
+public import HigherToposTheory.Chapter6.CartesianSectionsColimitFormula
