@@ -1074,6 +1074,15 @@ example : List Lean.Name := [
 example : List Lean.Name := [
   ``IsCartesianFibration.isLocalizationMorphism_of_strictFiber,
   ``IsCartesianFibration.isReflectiveSubcategory_of_strictFiber]
+-- TruncatedMorphismReflection
+example : List Lean.Name := [
+  ``truncatedMorphismProperty,
+  ``constArrowVertex,
+  ``arrowEndpoint_constArrowVertex,
+  ``isTruncatedMorphism_neg_two_constArrowVertex,
+  ``isTruncatedMorphism_iff_isTruncatedObject_strictFiberVertex,
+  ``isReflectiveSubcategory_truncatedMorphismProperty,
+  ``isReflectiveSubcategory_truncatedMorphismProperty_neg_two]
 
 -- CompactDiagramUndercategories
 example : List Lean.Name := [

@@ -1506,6 +1506,7 @@ public import HigherToposTheory.Chapter5.SiftedSimplicialSets
 public import HigherToposTheory.Chapter5.SiftedSimplexCategory
 public import HigherToposTheory.Chapter4.NerveProductComparison
 public import HigherToposTheory.Chapter6.FiberwiseLocalization
+public import HigherToposTheory.Chapter6.TruncatedMorphismReflection
 public import HigherToposTheory.Chapter5.QuasicategoryAdjunctionTransport
 public import HigherToposTheory.Chapter5.OrdinaryNerveAdjunction
 public import HigherToposTheory.Chapter5.AbelianGroupLocalization
