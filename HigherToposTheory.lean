@@ -1949,3 +1949,4 @@ public import HigherToposTheory.Chapter6.PresentableFullSubcategories
 public import HigherToposTheory.Chapter7.FilteredColimitPullbacks
 public import HigherToposTheory.Chapter7.KappaFilteredColimitPullbacks
 public import HigherToposTheory.Chapter7.GeometricMorphismImagePresentable
+public import HigherToposTheory.Chapter7.PointedGroupEMDefinition
