@@ -1991,3 +1991,4 @@ public import HigherToposTheory.Chapter6.SpacesVsSetSheaves
 public import HigherToposTheory.Chapter7.WielandProfiniteSite
 public import HigherToposTheory.Chapter1.SimplicialReedyModelStructure
 public import HigherToposTheory.Chapter1.SimplicialHomotopyColimitRealization
+public import HigherToposTheory.Chapter3.BicartesianDualClassification
