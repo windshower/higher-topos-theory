@@ -5843,6 +5843,7 @@ example : List Lean.Name :=
     ``HigherToposTheory.ZeroToposDisjointCoproducts.isNTopos_zero_stdSimplexOne,
     ``HigherToposTheory.ZeroToposDisjointCoproducts.not_hasDisjointCoproducts_stdSimplexOne,
     ``HigherToposTheory.ZeroToposDisjointCoproducts.not_categoricalEquivalences_toPoint_stdSimplexOne]
+
 -- LargeUniverseToposSheaves (HTT Remarks 6.3.5.17 & 6.3.5.18)
 open HigherToposTheory.LargeUniverseToposSheaves in
 example : List Lean.Name :=
@@ -6227,3 +6228,66 @@ example : List Lean.Name :=
     ``AdjunctionUnitTransformation.IsUnit.right_triangle,
     ``AdjunctionUnitTransformation.IsUnit.eq_counit,
     ``AdjunctionUnitTransformation.IsUnit.left_triangle]
+
+-- CategoryValuedSheaves, SpacesUniverseEmbedding, LeftFibrationUniqueness, ToposRepresentability,
+-- FiberwiseEquivalences, RTopMembership (HTT Notation 6.3.5.16 complements, Prop 5.5.2.2 for
+-- ∞-topoi, Definition 6.3.1.5(1),(3) for `rTop`)
+example : List Lean.Name := [
+  ``HigherToposTheory.universalToposSheafMorphisms_preservesSmallLimits_iff,
+  ``HigherToposTheory.isLeftExact_limitPreservingFunctors_evaluation,
+  ``HigherToposTheory.isLeftExact_limitPreservingFunctors_ι,
+  ``HigherToposTheory.isFinal_limitPreservingFunctors_iff,
+  ``HigherToposTheory.preservesSmallLimits_const_of_isFinal,
+  ``HigherToposTheory.exists_isFinal_limitPreservingFunctors,
+  ``HigherToposTheory.smallSpaceSheaves,
+  ``HigherToposTheory.largeSheaves_eq_limitPreservingFunctors,
+  ``HigherToposTheory.isFinal_largeSheaves_iff,
+  ``HigherToposTheory.exists_isFinal_largeSheaves,
+  ``HigherToposTheory.preservesSmallLimits_spacesValueUniverseLift,
+  ``HigherToposTheory.exists_smallSpaceSheafFactorization_of_essentiallySmall,
+  ``HigherToposTheory.areHomotopic_printedOppositeYonedaRepresentedDiagram,
+  ``HigherToposTheory.printedCovariantYonedaRestriction_pointUnder_zigzag,
+  ``HigherToposTheory.preservesSmallLimits_printedCovariantYonedaRestriction,
+  ``HigherToposTheory.exists_representingObject_printedPresheaves,
+  ``HigherToposTheory.exists_representingObject_of_localization,
+  ``HigherToposTheory.exists_representingObject_of_isInfinityTopos,
+  ``HigherToposTheory.exists_representingObject_largeSpaceSheaf_of_essentiallySmall,
+  ``HigherToposTheory.isIso_homMk_pullback_comparison_of_leftExact,
+  ``HigherToposTheory.isIso_homMk_of_fiber_equivalences_spaces,
+  ``HigherToposTheory.isIso_homMk_limitPreservingFunctors_iff,
+  ``HigherToposTheory.ProperGeometricMorphisms.mem_rTop_vertex_iff,
+  ``HigherToposTheory.ProperGeometricMorphisms.isGeometricMorphismEdge_iff,
+  ``HigherToposTheory.ProperGeometricMorphisms.mem_rTop_edge_iff,
+  ``HigherToposTheory.ProperGeometricMorphisms.mem_rTop_edgeEquiv_symm_iff]
+
+-- UniversalToposSheafMorphisms (HTT 6.3.5.19, 6.3.5.22, 6.3.5.23)
+example : List Lean.Name :=
+  [``HigherToposTheory.UniversalToposSheafMorphisms.IsEquivalenceEdge,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isEquivalenceEdge_const,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.IsEquivalenceEdge.comp_functor,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isPullbackSquare_postcomp_of_isLeftExact,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isPullbackSquare_of_isIso_horizontal,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isPullbackSquare_of_isIso_vertical,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isPullbackSquare_cube_top_of_faces,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.PreservesSmallLimits,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.limitPreservingFunctors,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.restrictToTopos,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.IsToposPresheafSheaf,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.sheavesOnLTop,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.sheafRestriction,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isLeftExact_sheafRestriction,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isPullbackSquare_limitPreservingFunctors_iff,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isPullbackSquare_sheavesOnLTop_iff,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.UniversalMorphismSystem,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.UniversalMorphismSystem.ofSheavesOnLTop,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.UniversalMorphismSystem.ofInfinityTopoi,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.UniversalMorphismSystem.inducedSquare,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.IsUniversalMorphism,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_of_isEquivalence,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_const,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_left_iff_outer_of_right,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_comp,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_of_comp_right,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_of_pullback,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_of_pullback_vertical,
+    ``HigherToposTheory.UniversalToposSheafMorphisms.isPullbackStableArrowClass_universalMorphisms]
