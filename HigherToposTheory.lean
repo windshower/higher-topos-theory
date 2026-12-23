@@ -2038,6 +2038,4 @@ public import HigherToposTheory.Chapter6.LocalicAlgebraicComparison
 public import HigherToposTheory.Chapter5.IndCanonicalRepresentative
 public import HigherToposTheory.Chapter7.FilteredDiagonalBaseChange
 public import HigherToposTheory.Chapter6.RepresentableToposSheaves
-public import HigherToposTheory.Chapter7.InfinityToposArrowTruncation
-public import HigherToposTheory.Chapter7.HypercompletionExistence
 public import HigherToposTheory.Chapter7.ConnectiveMorphismsAccessible
