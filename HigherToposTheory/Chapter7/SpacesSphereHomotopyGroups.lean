@@ -34,11 +34,14 @@ and `b : id_X ⟶ t` is its base point. We pull back along the point `x : * ⟶ 
   category, such that `E` is `equivPointedSphereMapSpace` followed by the map induced by `κ`.
 - `nonempty_unique_spacesπ₀_functor_id`: the pullback of `id_X` is a point, so that `b` does
   determine one base point of `x^* t`.
+- `IsSphereHomotopyGroup.exists_truncationEdge`: the `0`-truncation `Fun(∂Δ[n + 1], X) ⟶ t` in the
+  slice over `X`, compatible with `b`.
 
 Only the existence of `ρ` and `κ` is stated, so these clauses do not determine `E`. The group
 structure on `t` for `n ≥ 1`, which HTT obtains from the pinch map of the sphere, is not treated
-here. A comparison of the group structures needs a stronger statement: the truncation edge in the
-slice over `X`, compatible with `b`, and the comparison of the fibres relative to `x`.
+here. A comparison of the group structures needs a stronger statement. The module
+`HigherToposTheory.Chapter7.SpacesSphereHomotopyGroupsDetermined` gives a bijection which is
+determined by the truncation edge.
 
 ## Method
 
@@ -366,34 +369,27 @@ private theorem conePointClass_eq_const_of_edge_eq {K : SSet.{u}} {S : SSet.{u +
   rw [mapπ₀_mk]
   exact h.conePointClass_apexEdge i ha hy p
 
-/-- **The fibre of `πₙ(X)` and pointed spheres.** Let `(t, b)` be the homotopy group `πₙ(X)` of a
-space `X`, and let `P` be a pullback functor along the point `x` of `X`. The object `x^* t` is
-discrete. In the homotopy category, there are some map `ρ` over `X` from the space of maps
-`∂Δ[n + 1] ⟶ X` to `t`, and some map `κ` from the space of pointed spheres to `x^* t` which lifts
-`ρ` and is bijective on path components. The base point of `x^* t` is the image of a pointed sphere
-which is homotopic to a constant map. These clauses do not determine `ρ` and `κ`. -/
-theorem IsSphereHomotopyGroup.exists_pointedSphereMapSpace_comparison {n : ℕ}
+/-- **The truncation edge.** Let `(t, b)` be the homotopy group `πₙ(X)` of a space `X`. There is a
+`0`-truncation `σ : X ^ Sⁿ ⟶ t` in the slice over `X`, where `X ^ Sⁿ` is the function complex
+`Fun(∂Δ[n + 1], X)` with its evaluation at the last vertex. The base point `b` is the composite of
+`σ` with a section `B` of the evaluation, in the homotopy category of the slice, and `B` sends every
+point of `X` to a sphere which is homotopic to a constant map. -/
+theorem IsSphereHomotopyGroup.exists_truncationEdge {n : ℕ}
     {k : (∂Δ[n + 1] : SSet.{u + 1}) _⦋0⦌}
     {t : (simplicialOvercategory
       (SSet.const (spaces.ofKan X) : (Δ[0] : SSet.{u + 1}) ⟶ spaces.{u})) _⦋0⦌}
-    {b : Edge (overcategoryVertex (Edge.id (spaces.ofKan X))) t} (hb : IsSphereHomotopyGroup n k b)
-    (P : SlicePullback (SSet.const (spaces.ofKan onePointSpace.{u})) (SSet.const (spaces.ofKan X))
-      (SSet.yonedaEquiv.symm (spacesEdgeOfHom (pointHom x)).edge)) :
-    IsTruncatedObject 0 (P.functor.app (op ⦋0⦌) t) ∧
-    ∃ (ρ : HomotopyCategory.mk (spaces.ofKan (sphereMapSpace X n)) ⟶
-          HomotopyCategory.mk (sliceTotalSpace t))
-      (κ : HomotopyCategory.mk (spaces.ofKan (pointedSphereMapSpace X n x)) ⟶
-          HomotopyCategory.mk (sliceTotalSpace (P.functor.app (op ⦋0⦌) t))),
-      ρ ≫ homMk (overVertexEdgeStruct _ t) = homMk (spacesEdgeOfHom (sphereMapEvaluation X n)) ∧
-      κ ≫ homMk (P.edge t) = homMk (spacesEdgeOfHom (pointedSphereMapInclusion X n x)) ≫ ρ ∧
-      Function.Bijective (spacesπ₀.map κ) ∧
-      ∀ c : spacesπ₀.obj (HomotopyCategory.mk
-          (sliceTotalSpace (P.functor.app (op ⦋0⦌)
-            (overcategoryVertex (Edge.id (spaces.ofKan X)))))),
-        ∃ (d : SSet.π₀ (pointedSphereMapSpace X n x).obj) (y : X.obj _⦋0⦌),
-          spacesπ₀.map κ d = spacesπ₀.map
-            (homMk ((b.map P.functor).map (simplicialOvercategoryProjection _))) c ∧
-          mapπ₀ (pointedSphereMapInclusion X n x).hom d = simplicialMapClass (SSet.const y) := by
+    {b : Edge (overcategoryVertex (Edge.id (spaces.ofKan X))) t}
+    (hb : IsSphereHomotopyGroup n k b) :
+    ∃ (σ : Edge (overcategoryVertex (spacesEdgeOfHom (sphereMapEvaluation X n))) t)
+      (B : Edge (overcategoryVertex (Edge.id (spaces.ofKan X)))
+        (overcategoryVertex (spacesEdgeOfHom (sphereMapEvaluation X n)))),
+      IsLocalizationMorphism (truncatedObjectProperty 0 _) (SSet.yonedaEquiv.symm σ.edge) ∧
+      homMk B ≫ homMk σ = homMk b ∧
+      ∀ y : X.obj _⦋0⦌, mapπ₀ (spacesHom ((B.map (simplicialOvercategoryProjection _)).ofEq
+        (simplicialOvercategoryProjection_overcategoryVertex (Edge.id (spaces.ofKan X)))
+        (simplicialOvercategoryProjection_overcategoryVertex
+          (spacesEdgeOfHom (sphereMapEvaluation X n))))).hom (π₀.mk y) =
+            simplicialMapClass (SSet.const y) := by
   let := X.property
   let : (simplicialOvercategory
       (SSet.const (spaces.ofKan X) : (Δ[0] : SSet.{u + 1}) ⟶ spaces.{u})).Quasicategory :=
@@ -457,6 +453,71 @@ theorem IsSphereHomotopyGroup.exists_pointedSphereMapSpace_comparison {n : ℕ}
     convert h₂ using 1
     funext s
     simp [hσ]
+  have hv := simplicialOvercategoryProjection_overcategoryVertex
+    (spacesEdgeOfHom (sphereMapEvaluation X n))
+  have hid := simplicialOvercategoryProjection_overcategoryVertex (Edge.id (spaces.ofKan X))
+  let β : Edge (spaces.ofKan X) (spaces.ofKan (sphereMapSpace X n)) :=
+    (B.map (simplicialOvercategoryProjection _)).ofEq hid hv
+  refine ⟨σ, B, hσl, hBσ, fun y ↦ ?_⟩
+  change mapπ₀ (spacesHom β).hom (π₀.mk y) = _
+  have hinj : Function.Injective fun w ↦ conePointClass (a := spaces.ofKan A)
+      (y := spaces.ofKan X) j q hA hY (mapπ₀ φ w) := by
+    have hid' (w) : conePointClass (a := spaces.ofKan A)
+        (y := spaces.ofKan X) j q hA hY (mapπ₀ φ w) = w := by
+      obtain ⟨g, rfl⟩ := simplicialMapClass_surjective _ _ w
+      exact hcls g
+    exact fun w w' hw ↦ (hid' w).symm.trans (hw.trans (hid' w'))
+  apply hinj
+  refine Eq.trans ?_ (hcls (SSet.const y)).symm
+  have h₃ : homMk β ≫ homMk (spacesEdgeOfHom φ') =
+      homMk ((B₁.map (simplicialOvercategoryProjection _)).ofEq hid
+        (simplicialOvercategoryProjection_overcategoryVertex ev)) :=
+    ofEq_comp_eq hid hv (simplicialOvercategoryProjection_overcategoryVertex ev)
+      (((mapHomotopyCategory (simplicialOvercategoryProjection _)).map_comp _ _).symm.trans
+        (congrArg (mapHomotopyCategory (simplicialOvercategoryProjection _)).map hBe)) he₀
+  have h₄ : mapπ₀ φ (mapπ₀ (spacesHom β).hom (π₀.mk y)) = mapπ₀ (spacesHom
+      ((B₁.map (simplicialOvercategoryProjection _)).ofEq hid
+        (simplicialOvercategoryProjection_overcategoryVertex ev))).hom (π₀.mk y) := by
+    refine Eq.trans ?_ ((spacesπ₀_map_map h₃ (π₀.mk y)).trans (spacesπ₀_map_homMk _ _))
+    exact ((spacesπ₀_map_homMk (spacesEdgeOfHom φ') _).trans
+      (congrArg (mapπ₀ φ) (spacesπ₀_map_homMk β _))).symm
+  refine (congrArg (conePointClass (a := spaces.ofKan A) (y := spaces.ofKan X) j q hA hY)
+    h₄).trans (conePointClass_eq_const_of_edge_eq j h hA hY _ ?_ y)
+  exact h.map_projection_constantPoint_edge _
+
+/-- **The fibre of `πₙ(X)` and pointed spheres.** Let `(t, b)` be the homotopy group `πₙ(X)` of a
+space `X`, and let `P` be a pullback functor along the point `x` of `X`. The object `x^* t` is
+discrete. In the homotopy category, there are some map `ρ` over `X` from the space of maps
+`∂Δ[n + 1] ⟶ X` to `t`, and some map `κ` from the space of pointed spheres to `x^* t` which lifts
+`ρ` and is bijective on path components. The base point of `x^* t` is the image of a pointed sphere
+which is homotopic to a constant map. These clauses do not determine `ρ` and `κ`. -/
+theorem IsSphereHomotopyGroup.exists_pointedSphereMapSpace_comparison {n : ℕ}
+    {k : (∂Δ[n + 1] : SSet.{u + 1}) _⦋0⦌}
+    {t : (simplicialOvercategory
+      (SSet.const (spaces.ofKan X) : (Δ[0] : SSet.{u + 1}) ⟶ spaces.{u})) _⦋0⦌}
+    {b : Edge (overcategoryVertex (Edge.id (spaces.ofKan X))) t} (hb : IsSphereHomotopyGroup n k b)
+    (P : SlicePullback (SSet.const (spaces.ofKan onePointSpace.{u})) (SSet.const (spaces.ofKan X))
+      (SSet.yonedaEquiv.symm (spacesEdgeOfHom (pointHom x)).edge)) :
+    IsTruncatedObject 0 (P.functor.app (op ⦋0⦌) t) ∧
+    ∃ (ρ : HomotopyCategory.mk (spaces.ofKan (sphereMapSpace X n)) ⟶
+          HomotopyCategory.mk (sliceTotalSpace t))
+      (κ : HomotopyCategory.mk (spaces.ofKan (pointedSphereMapSpace X n x)) ⟶
+          HomotopyCategory.mk (sliceTotalSpace (P.functor.app (op ⦋0⦌) t))),
+      ρ ≫ homMk (overVertexEdgeStruct _ t) = homMk (spacesEdgeOfHom (sphereMapEvaluation X n)) ∧
+      κ ≫ homMk (P.edge t) = homMk (spacesEdgeOfHom (pointedSphereMapInclusion X n x)) ≫ ρ ∧
+      Function.Bijective (spacesπ₀.map κ) ∧
+      ∀ c : spacesπ₀.obj (HomotopyCategory.mk
+          (sliceTotalSpace (P.functor.app (op ⦋0⦌)
+            (overcategoryVertex (Edge.id (spaces.ofKan X)))))),
+        ∃ (d : SSet.π₀ (pointedSphereMapSpace X n x).obj) (y : X.obj _⦋0⦌),
+          spacesπ₀.map κ d = spacesπ₀.map
+            (homMk ((b.map P.functor).map (simplicialOvercategoryProjection _))) c ∧
+          mapπ₀ (pointedSphereMapInclusion X n x).hom d = simplicialMapClass (SSet.const y) := by
+  let := X.property
+  let : (simplicialOvercategory
+      (SSet.const (spaces.ofKan X) : (Δ[0] : SSet.{u + 1}) ⟶ spaces.{u})).Quasicategory :=
+    quasicategory_simplicialOvercategory _
+  obtain ⟨σ, B, hσl, hBσ, hB⟩ := hb.exists_truncationEdge
   obtain ⟨ht, -, hbij⟩ := bijective_spacesπ₀_functor_map P σ hσl
   have hfib : HomotopicalAlgebra.Fibration (sphereMapEvaluation X n).hom :=
     fibration_evalAtVertex (boundaryLastVertex n)
@@ -498,31 +559,7 @@ theorem IsSphereHomotopyGroup.exists_pointedSphereMapSpace_comparison {n : ℕ}
         refine (spacesπ₀_map_map
           (ofEq_naturality hid hv (P.homMk_edge_naturality B)).symm c).trans ?_
         exact (spacesπ₀_map_map rfl c).symm.trans (congrArg _ hy.symm)
-      have hinj : Function.Injective fun w ↦ conePointClass (a := spaces.ofKan A)
-          (y := spaces.ofKan X) j q hA hY (mapπ₀ φ w) := by
-        have hid' (w) : conePointClass (a := spaces.ofKan A)
-            (y := spaces.ofKan X) j q hA hY (mapπ₀ φ w) = w := by
-          obtain ⟨g, rfl⟩ := simplicialMapClass_surjective _ _ w
-          exact hcls g
-        exact fun w w' hw ↦ (hid' w).symm.trans (hw.trans (hid' w'))
-      rw [h₁]
-      apply hinj
-      refine Eq.trans ?_ (hcls (SSet.const y)).symm
-      have h₃ : homMk β ≫ homMk (spacesEdgeOfHom φ') =
-          homMk ((B₁.map (simplicialOvercategoryProjection _)).ofEq hid
-            (simplicialOvercategoryProjection_overcategoryVertex ev)) :=
-        ofEq_comp_eq hid hv (simplicialOvercategoryProjection_overcategoryVertex ev)
-          (((mapHomotopyCategory (simplicialOvercategoryProjection _)).map_comp _ _).symm.trans
-            (congrArg (mapHomotopyCategory (simplicialOvercategoryProjection _)).map hBe)) he₀
-      have h₄ : mapπ₀ φ (mapπ₀ (spacesHom β).hom (π₀.mk y)) = mapπ₀ (spacesHom
-          ((B₁.map (simplicialOvercategoryProjection _)).ofEq hid
-            (simplicialOvercategoryProjection_overcategoryVertex ev))).hom (π₀.mk y) := by
-        refine Eq.trans ?_ ((spacesπ₀_map_map h₃ (π₀.mk y)).trans (spacesπ₀_map_homMk _ _))
-        exact ((spacesπ₀_map_homMk (spacesEdgeOfHom φ') _).trans
-          (congrArg (mapπ₀ φ) (spacesπ₀_map_homMk β _))).symm
-      refine (congrArg (conePointClass (a := spaces.ofKan A) (y := spaces.ofKan X) j q hA hY)
-        h₄).trans (conePointClass_eq_const_of_edge_eq j h hA hY _ ?_ y)
-      exact h.map_projection_constantPoint_edge _
+      exact h₁.trans (hB y)
 
 /-- The pullback of the identity of `X` to a point is a point: it has one path component. -/
 theorem nonempty_unique_spacesπ₀_functor_id

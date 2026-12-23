@@ -1540,7 +1540,9 @@ public import HigherToposTheory.Chapter5.JoyalHomotopyPullbacks
 public import HigherToposTheory.Chapter7.KSheafLocality
 public import HigherToposTheory.Chapter7.OpenInfSheaves
 public import HigherToposTheory.Chapter7.SpacesPointClasses
+public import HigherToposTheory.Chapter7.ArrowsOverEdge
 public import HigherToposTheory.Chapter7.SpacesSphereHomotopyGroups
+public import HigherToposTheory.Chapter7.SpacesSphereHomotopyGroupsDetermined
 public import HigherToposTheory.Chapter7.SheafSliceLimits
 public import HigherToposTheory.Chapter7.SheafPullbackSections
 public import HigherToposTheory.Chapter7.FibreLocalFillers
