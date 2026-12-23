@@ -1913,3 +1913,9 @@ public import HigherToposTheory.Chapter6.LocalizedOuterCones
 public import HigherToposTheory.Chapter6.YonedaPointClasses
 public import HigherToposTheory.Chapter6.LocallySurjectiveSheafMaps
 public import HigherToposTheory.Chapter6.CanonicalTopologyEffectiveEpimorphisms
+public import HigherToposTheory.Chapter1.AttachmentHomotopyInvariance
+public import HigherToposTheory.Chapter1.FinitePosetAttachment
+public import HigherToposTheory.Chapter1.PosetRealizationGeometry
+public import HigherToposTheory.Chapter1.FiniteSimplicialApproximation
+public import HigherToposTheory.Chapter1.FiniteCellAssembly
+public import HigherToposTheory.Chapter1.FiniteCWSimplicialModels
