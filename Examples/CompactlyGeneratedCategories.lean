@@ -213,7 +213,7 @@ theorem prRKappa_isEdgeDetermined_omega :
 /-- **HTT Definition 5.5.3.1.** `upperMap`, which is not the identity, is a morphism of `Pr^R`:
 it is accessible and preserves small limits. -/
 theorem mem_prR_upperEdge :
-    SSet.yonedaEquiv upperEdge.val ∈ (prR.{0, 1}).obj (op ⦋1⦌) :=
+    SSet.yonedaEquiv upperEdge.val ∈ (prRSubcategory.{0, 1}).obj (op ⦋1⦌) :=
   prRKappa_le_prR _ _ mem_prRKappa_upperEdge
 
 /-- `upperMap` is a morphism of the subcategory of `κ`-filtered colimits and `κ`-continuous

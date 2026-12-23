@@ -11,11 +11,11 @@ p. 503). Proposition 5.5.7.6 says that `Pr^R_κ` admits small limits and that th
 
 ## Definition 5.5.3.1
 
-`prR` and `prL` are the subcategories of `catInfinity.{max u v}` on the presentable
-quasicategories whose morphisms are the accessible limit-preserving functors, respectively the
-colimit-preserving functors. Accessibility of a functor (HTT Definition 5.4.2.5) is
-`κ`-continuity for some `u`-small regular cardinal `κ`, written out in place. `prLOp` in
-`Chapter6.UniversalColimitsClassification` is the opposite form of `prL`.
+`prRSubcategory` and `prLSubcategory` are the subcategories of `catInfinity.{max u v}` on the
+presentable quasicategories whose morphisms are the accessible limit-preserving functors,
+respectively the colimit-preserving functors. Accessibility of a functor (HTT Definition 5.4.2.5)
+is `κ`-continuity for some `u`-small regular cardinal `κ`, written out in place. `prLOp` in
+`Chapter6.UniversalColimitsClassification` is the opposite form of `prLSubcategory`.
 
 ## The cited inputs
 
@@ -70,26 +70,26 @@ set_option linter.checkUnivs false in
 objects are the presentable quasicategories and whose morphisms are the accessible functors
 (`κ`-continuous for some `u`-small regular `κ`, HTT Definition 5.4.2.5) preserving `u`-small
 limits. At `v = u + 1` it is `Pr^R ⊆ \widehat{Cat}_∞` (`largePrR`). -/
-@[expose] def prR : (catInfinity.{max u v}).Subcomplex :=
+@[expose] def prRSubcategory : (catInfinity.{max u v}).Subcomplex :=
   catInfinitySubcategory.{max u v}
     (fun C ↦ IsPresentableQuasicategory.{u, max u v} C.1)
     (fun _ _ G ↦ (∃ κ : Cardinal.{u}, IsSmallKappaContinuous.{max u v, u, u} G κ) ∧
       PreservesSmallLimitDiagrams.{u} G)
 
 /-- **HTT Definition 5.5.3.1** `Pr^R ⊆ \widehat{Cat}_∞`. -/
-abbrev largePrR : (largeCatInfinity.{u}).Subcomplex := prR.{u, u + 1}
+abbrev largePrR : (largeCatInfinity.{u}).Subcomplex := prRSubcategory.{u, u + 1}
 
 set_option linter.checkUnivs false in
 /-- **HTT Definition 5.5.3.1 (`Pr^L`).** The subcategory of `catInfinity.{max u v}` whose
 objects are the presentable quasicategories and whose morphisms are the functors preserving
 `u`-small colimits. -/
-@[expose] def prL : (catInfinity.{max u v}).Subcomplex :=
+@[expose] def prLSubcategory : (catInfinity.{max u v}).Subcomplex :=
   catInfinitySubcategory.{max u v}
     (fun C ↦ IsPresentableQuasicategory.{u, max u v} C.1)
     (fun _ _ F ↦ PresheafAmbient.PreservesSmallColimits.{u} F)
 
 /-- **HTT Definition 5.5.3.1** `Pr^L ⊆ \widehat{Cat}_∞`. -/
-abbrev largePrL : (largeCatInfinity.{u}).Subcomplex := prL.{u, u + 1}
+abbrev largePrL : (largeCatInfinity.{u}).Subcomplex := prLSubcategory.{u, u + 1}
 
 /-- The subcategory of `catInfinity.{max u v}` of quasicategories admitting `u`-small
 `κ`-filtered colimits and `κ`-continuous functors (HTT Remark 5.4.7.13, first case, for the
@@ -111,7 +111,7 @@ theorem catInfinitySubcategory_mono {P P' : SmallQuasicategory.{u} → Prop}
     catInfinitySubcategory P R ≤ catInfinitySubcategory P' R' :=
   fun _ _ hσ ↦ ⟨fun i ↦ hP _ (hσ.1 i), fun θ C D f hf ↦ hR _ _ _ (hσ.2 θ C D f hf)⟩
 
-theorem prRKappa_le_prR (κ : Cardinal.{u}) : prRKappa.{u, v} κ ≤ prR.{u, v} :=
+theorem prRKappa_le_prR (κ : Cardinal.{u}) : prRKappa.{u, v} κ ≤ prRSubcategory.{u, v} :=
   catInfinitySubcategory_mono (fun _ h ↦ h.1) (fun _ _ _ h ↦ ⟨⟨κ, h.1⟩, h.2⟩)
 
 theorem prRKappa_le_catKappaFiltered (κ : Cardinal.{u}) :
@@ -122,12 +122,12 @@ theorem prRKappa_le_catKappaFiltered (κ : Cardinal.{u}) :
 subcategory of `κ`-filtered colimits and `κ`-continuous functors, and its vertices are
 `κ`-accessible. -/
 theorem range_le_prRKappa {T : SSet.{max u v + 1}} {κ : Cardinal.{u}}
-    (χ : T ⟶ catInfinity.{max u v}) (hR : Subcomplex.range χ ≤ prR.{u, v})
+    (χ : T ⟶ catInfinity.{max u v}) (hR : Subcomplex.range χ ≤ prRSubcategory.{u, v})
     (hK : Subcomplex.range χ ≤ catKappaFiltered.{u, v} κ)
     (hacc : ∀ x : T _⦋0⦌, IsKappaAccessibleQuasicategory.{max u v, u, u}
       (catInfinity.vertexEquiv (χ.app _ x)).1 κ) :
     Subcomplex.range χ ≤ prRKappa.{u, v} κ := by
-  rw [prR, range_le_catInfinitySubcategory_iff] at hR
+  rw [prRSubcategory, range_le_catInfinitySubcategory_iff] at hR
   rw [catKappaFiltered, range_le_catInfinitySubcategory_iff] at hK
   rw [prRKappa, range_le_catInfinitySubcategory_iff]
   exact ⟨fun x ↦ ⟨hR.1 x, hacc x⟩, fun e C D f hf ↦ ⟨hK.2 e C D f hf, (hR.2 e C D f hf).2⟩⟩
