@@ -1857,6 +1857,7 @@ public import HigherToposTheory.Chapter3.MarkedStraighteningEquivalenceCriterion
 public import HigherToposTheory.Chapter6.LocalModelStructure.SheafToposPoints
 public import HigherToposTheory.Chapter6.LocalModelStructure.Stalks
 public import HigherToposTheory.Chapter6.LocalMorphismClasses
+public import HigherToposTheory.Chapter6.LocalClassesEffectiveEpimorphisms
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
 public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
 public import HigherToposTheory.Chapter5.LocalizationAtMorphismsAdjoint

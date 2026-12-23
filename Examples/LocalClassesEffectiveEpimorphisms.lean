@@ -1,6 +1,6 @@
 module
 
-import HigherToposTheory.Chapter6.LocalMorphismClasses
+import HigherToposTheory.Chapter6.LocalClassesEffectiveEpimorphisms
 import HigherToposTheory.Chapter6.MonomorphismCriteria
 import all HigherToposTheory.Chapter6.SmallColimitDescent
 import HigherToposTheory.Chapter5.StronglySaturatedEquivalences
