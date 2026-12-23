@@ -6260,3 +6260,13 @@ example : List Lean.Name :=
     ``HigherToposTheory.GiraudDisjointness.isPushoutSquare_snd_comp,
     ``HigherToposTheory.GiraudDisjointness.isPullbackSquare_snd_comp,
     ``HigherToposTheory.DisjointCoproductPullback.upperLeftCorner]
+-- HTT Proposition 5.5.3.11: presentable undercategories
+example : List Lean.Name :=
+  [``HigherToposTheory.admitsSmallColimits_simplicialUndercategory,
+    ``HigherToposTheory.IsPresentableQuasicategory.simplicialUndercategory,
+    ``HigherToposTheory.isIndAccessible_and_admitsSmallColimits_simplicialUndercategory,
+    ``HigherToposTheory.IsPresentableQuasicategory.fatUndercategory,
+    ``HigherToposTheory.isPresentableQuasicategory_printedPresheaves,
+    ``HigherToposTheory.isPresentableQuasicategory_spaces,
+    ``HigherToposTheory.isPresentableQuasicategory_iff_isIndAccessible,
+    ``HigherToposTheory.printedYonedaEmbedding_isFullyFaithful]
