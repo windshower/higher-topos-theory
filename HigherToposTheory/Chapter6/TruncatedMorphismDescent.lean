@@ -1330,7 +1330,7 @@ private theorem hasTruncatedDescentOfShape_stdSimplex {X : SSet.{u}} [X.Quasicat
     exact DisjointCoproductPullback.isEquivalenceEdge_of_singleton_colimit _ hcV
   have hRadLast : IsCartesianEdge (arrowEndpoint X 1)
       (rightConeRadialEdge (Δ[m] : SSet.{u}) lastVert ≫ α) := by
-    apply (DisjointCoproductPullback.cartesian_iff_vertical_equivalence hp _
+    apply (isCartesianEdge_arrowTarget_iff_isEquivalenceEdge _
       (by rw [Category.assoc]; exact hLastEq 1 h₁)).2
     rw [Category.assoc]; exact hLastEq 0 h₀
   have hRad (x : (Δ[m] : SSet.{u}) _⦋0⦌) :
