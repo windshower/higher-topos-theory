@@ -34,7 +34,8 @@ printed p. 642): there is a regular cardinal `κ` such that every monomorphism o
 
 The last sentence of the remark says that these conditions characterize the topoi among the
 presentable categories. It follows from the last item and the equivalence (3) ⇔ (5) of Theorem
-6.4.1.5 for `n = 1`. That equivalence is not formalized, so the sentence is not proved here.
+6.4.1.5 for `n = 1`, which is not formalized. For ordinary categories the sentence is proved in
+`HigherToposTheory.Chapter6.OrdinaryToposClassifier`, directly from Giraud's axioms.
 
 ## Proof
 

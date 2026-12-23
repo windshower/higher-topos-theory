@@ -1735,6 +1735,7 @@ public import HigherToposTheory.Chapter2.StraighteningQuillenEquivalence
 public import HigherToposTheory.Chapter6.LeftExactPresheafLocalizations
 public import HigherToposTheory.Chapter6.GiraudAxioms
 public import HigherToposTheory.Chapter6.OrdinaryToposCharacterization
+public import HigherToposTheory.Chapter6.OrdinaryToposClassifier
 public import HigherToposTheory.Chapter6.ToposFibrations
 public import HigherToposTheory.Chapter6.FilteredToposEvaluation
 public import HigherToposTheory.Chapter7.CohomologicalDimension
@@ -1859,6 +1860,7 @@ public import HigherToposTheory.Chapter6.DiscretePresheaves
 public import HigherToposTheory.Chapter6.OneTopoi
 public import HigherToposTheory.Chapter6.OneTopoiGeometricMorphisms
 public import HigherToposTheory.Chapter6.NegOneTopos
+public import HigherToposTheory.Chapter6.OneToposClassifier
 public import HigherToposTheory.Chapter5.FilteredRepresentableColimitRetracts
 public import HigherToposTheory.Chapter7.PresheavesHypercomplete
 public import HigherToposTheory.Chapter6.DescentToDiscreteObjects
