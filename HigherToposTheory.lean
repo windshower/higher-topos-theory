@@ -838,6 +838,7 @@ public import HigherToposTheory.Chapter5.AdjointEquivalenceCriterion
 public import HigherToposTheory.Chapter5.DerivedQuillenEquivalences
 public import HigherToposTheory.Chapter4.ModelStructureChange
 public import HigherToposTheory.Chapter5.SimplicialQuillenEquivalenceChains
+public import HigherToposTheory.Chapter4.DiagramModelStructureComparison
 public import HigherToposTheory.Chapter5.FilteredInitialFiber
 public import HigherToposTheory.Chapter5.FilteredSimplicialSets
 public import HigherToposTheory.Chapter5.FilteredColimitQuasicategoryReplacement
