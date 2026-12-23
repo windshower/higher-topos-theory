@@ -1173,11 +1173,11 @@ ref,kind,subsection,pdf_page,printed_page,status,lean_declarations,notes
 6.3.5.16,Notation,6.3.5,644,626,planned,,
 6.3.5.17,Remark,6.3.5,644,626,planned,,
 6.3.5.18,Remark,6.3.5,645,627,planned,,
-6.3.5.19,Notation,6.3.5,646,628,planned,,
+6.3.5.19,Notation,6.3.5,646,628,planned,HigherToposTheory.UniversalToposSheafMorphisms.IsToposPresheafSheaf | HigherToposTheory.UniversalToposSheafMorphisms.sheavesOnLTop | HigherToposTheory.UniversalToposSheafMorphisms.restrictToTopos | HigherToposTheory.UniversalToposSheafMorphisms.sheafRestriction,"Hub #3892. Defined for an abstract ambient quasicategory LTop with étale slice functors etaleSlice i : (X i).op ⟶ LTop and target quasicategory Shat; includes pointwise finite-limit computation and left exactness of sheafRestriction when Shat admits finite limits. Kept planned because the ∞-category LTop and its étale slice equivalence X^op ≃ LTop^{ét}_{X/} are not yet mounted on main."
 6.3.5.20,Example,6.3.5,646,628,planned,,
 6.3.5.21,Lemma,6.3.5,646,628,planned,,
-6.3.5.22,Definition,6.3.5,648,630,planned,,
-6.3.5.23,Remark,6.3.5,648,630,planned,,
+6.3.5.22,Definition,6.3.5,648,630,planned,HigherToposTheory.UniversalToposSheafMorphisms.UniversalMorphismSystem | HigherToposTheory.UniversalToposSheafMorphisms.UniversalMorphismSystem.inducedSquare | HigherToposTheory.UniversalToposSheafMorphisms.IsUniversalMorphism,"Hub #3892. Defined for any UniversalMorphismSystem of restriction functors and left-exact pullback functors with natural comparison transformations, specializing to sheavesOnLTop via UniversalMorphismSystem.ofSheavesOnLTop and UniversalMorphismSystem.ofInfinityTopoi. Kept planned because LTop and the universe-enlarged geometric morphism f̂^* of Remark 6.3.5.18 are not yet mounted on main."
+6.3.5.23,Remark,6.3.5,648,630,planned,HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_of_isEquivalence | HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_comp | HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_left_iff_outer_of_right | HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_of_pullback | HigherToposTheory.UniversalToposSheafMorphisms.isUniversalMorphism_of_pullback_vertical | HigherToposTheory.UniversalToposSheafMorphisms.isPullbackStableArrowClass_universalMorphisms,"Hub #3892. All three closure properties (every equivalence is universal, closure under composition plus left cancellation via horizontal pullback pasting, and stability under pullbacks via 3-cube pullback pasting and left exactness) are proved unconditionally for any UniversalMorphismSystem. Kept planned until LTop and Remark 6.3.5.18 are mounted on main."
 6.3.5.24,Remark,6.3.5,648,630,planned,,
 6.3.5.25,Lemma,6.3.5,648,630,planned,,
 6.3.5.26,Remark,6.3.5,648,630,planned,,
