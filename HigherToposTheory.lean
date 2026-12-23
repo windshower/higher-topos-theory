@@ -1923,3 +1923,4 @@ public import HigherToposTheory.Chapter1.FiniteCWSimplicialModels
 public import HigherToposTheory.Chapter6.SheafifiedChartMatching
 public import HigherToposTheory.Chapter6.SheafifiedChartExtensions
 public import HigherToposTheory.Chapter7.BarycentricEpsilonMaps
+public import HigherToposTheory.Chapter4.StablyFreeFromFreeComplex
