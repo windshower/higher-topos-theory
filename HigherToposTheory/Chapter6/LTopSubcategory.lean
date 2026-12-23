@@ -2,6 +2,7 @@ module
 
 public import HigherToposTheory.Chapter3.CatInfinity
 public import HigherToposTheory.Chapter3.CatInfinityTriangles
+public import HigherToposTheory.Chapter5.PresentableSubcategories
 public import HigherToposTheory.Chapter6.GeometricMorphismComposition
 public import HigherToposTheory.Chapter6.SmallLimitReduction
 import all HigherToposTheory.Chapter2.HomotopySubcategories
@@ -33,31 +34,6 @@ namespace HigherToposTheory
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-
-/-- The identity functor preserves `u`-small colimits. -/
-theorem preservesSmallColimits_id (C : SSet.{v}) :
-    PresheafAmbient.PreservesSmallColimits.{u} (𝟙 C) := by
-  intro K _ q hq
-  rw [Category.comp_id]
-  exact hq
-
-/-- A composite of `u`-small-colimit-preserving functors preserves `u`-small colimits. -/
-theorem preservesSmallColimits_comp {B C D : SSet.{v}} {f : B ⟶ C} {g : C ⟶ D}
-    (hf : PresheafAmbient.PreservesSmallColimits.{u} f)
-    (hg : PresheafAmbient.PreservesSmallColimits.{u} g) :
-    PresheafAmbient.PreservesSmallColimits.{u} (f ≫ g) := by
-  intro K _ q hq
-  rw [← Category.assoc]
-  exact hg (q ≫ f) (hf q hq)
-
-/-- Homotopic functors preserve `u`-small colimits together. -/
-theorem preservesSmallColimits_iff_of_areHomotopic {C D : SSet.{v}} [D.Quasicategory]
-    {f g : C ⟶ D} (h : AreHomotopic f g) :
-    PresheafAmbient.PreservesSmallColimits.{u} f ↔
-      PresheafAmbient.PreservesSmallColimits.{u} g :=
-  forall₃_congr fun _ _ q ↦
-    ⟨fun hq hCol ↦ (isColimitDiagram_comp_iff_of_areHomotopic h q).1 (hq hCol),
-     fun hq hCol ↦ (isColimitDiagram_comp_iff_of_areHomotopic h q).2 (hq hCol)⟩
 
 /-- The morphism condition of HTT Definition 6.3.1.5(2): a functor between ∞-topoi in
 `SSet.{u + 1}` preserves `u`-small colimits and finite limits. -/
