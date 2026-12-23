@@ -38,7 +38,7 @@ example :
     SSet.categoricalEquivalences spacesLargeSheavesRestriction.{0} ∧
     IsInfinityTopos.{1, 2} (largeSheaves.{0} spaces.{0} : SSet.{2}) ∧
     SimplicialMap.IsFullyFaithful (smallToLargeSheaves.{0} spaces.{0}) ∧
-    PreservesSmallLimits.{0} (smallToLargeSheaves.{0} spaces.{0}) ∧
+    LargeUniverseToposSheaves.PreservesSmallLimits.{0} (smallToLargeSheaves.{0} spaces.{0}) ∧
     PresheafAmbient.PreservesSmallColimits.{0} (smallToLargeSheaves.{0} spaces.{0}) ∧
     largeDirectImage.{0} (idGeometricMorphism isInfinityTopos_spaces.{0}) =
       𝟙 (largeSheaves.{0} spaces.{0} : SSet.{2}) :=
@@ -132,11 +132,11 @@ example :
     let emptyObj : spaces.{1} _⦋0⦌ := spaces.ofKan emptyKan
     let F_empty : (SSet.uliftFunctor.{2, 1}).obj (spaces.{0}).op ⟶ spaces.{1} :=
       SSet.const emptyObj
-    ¬ PreservesSmallLimits.{0} F_empty ∧
+    ¬ LargeUniverseToposSheaves.PreservesSmallLimits.{0} F_empty ∧
     SSet.functionSpaceVertexEquiv ((SSet.uliftFunctor.{2, 1}).obj (spaces.{0}).op)
       spaces.{1} F_empty ∉ (largeSheaves.{0} spaces.{0}).obj (op ⦋0⦌) := by
   intro emptyKan emptyObj F_empty
-  have hNotPres : ¬ PreservesSmallLimits.{0} F_empty := by
+  have hNotPres : ¬ LargeUniverseToposSheaves.PreservesSmallLimits.{0} F_empty := by
     intro hPres
     obtain ⟨y, hy⟩ := exists_isFinal_spaces_op.{0}
     have hyU : IsFinal ((SSet.uliftFunctor.{2, 1}).obj (spaces.{0}).op) (ULift.up y) :=
