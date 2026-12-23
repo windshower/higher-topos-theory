@@ -4546,3 +4546,27 @@ example : List Lean.Name :=
     ``HigherToposTheory.SheafCohomologyInjectiveComparison.twoPosetHZeroIso,
     ``HigherToposTheory.SheafCohomologyInjectiveComparison.twoPoset_vanishesOnInjectives,
     ``HigherToposTheory.SheafCohomologyInjectiveComparison.twoPosetSheafCohomologyIsoRightDerived]
+-- AccessibleFunctorSmallData (HTT Remark 5.4.2.13)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.AccessibleFunctorSmallData.kappaCompactProperty,
+    ``HigherToposTheory.AccessibleFunctorSmallData.IsAccessibleFunctor,
+    ``HigherToposTheory.AccessibleFunctorSmallData.isSmallKappaContinuous_of_le,
+    ``HigherToposTheory.AccessibleFunctorSmallData.hasSharpCardinalBound_of_le_left,
+    ``HigherToposTheory.AccessibleFunctorSmallData.isSmallKappaContinuous_id,
+    ``HigherToposTheory.AccessibleFunctorSmallData.isSmallKappaContinuous_comp,
+    ``HigherToposTheory.AccessibleFunctorSmallData.isSmallKappaContinuous_comp_max,
+    ``HigherToposTheory.AccessibleFunctorSmallData.isAccessibleFunctor_id,
+    ``HigherToposTheory.AccessibleFunctorSmallData.isAccessibleFunctor_comp,
+    ``HigherToposTheory.AccessibleFunctorSmallData.restrictToKappaCompact,
+    ``HigherToposTheory.AccessibleFunctorSmallData.restrictToKappaCompact_ι,
+    ``HigherToposTheory.AccessibleFunctorSmallData.exists_common_accessibility_and_continuity,
+    ``HigherToposTheory.AccessibleFunctorSmallData.exists_compact_image_bound,
+    ``HigherToposTheory.AccessibleFunctorSmallData.maps_kappaCompact_of_hasSharpCardinalBound,
+    ``HigherToposTheory.AccessibleFunctorSmallData.exists_sharpThreshold_smallData_of_accessibleFunctor,
+    ``HigherToposTheory.AccessibleFunctorSmallData.exists_smallDataCardinal_of_accessibleFunctor,
+    ``HigherToposTheory.AccessibleFunctorSmallData.isPointwiseLeftKan_of_isSmallKappaContinuous,
+    ``HigherToposTheory.AccessibleFunctorSmallData.identityLeftExtension_isLeftKan_of_isSmallKappaContinuous,
+    ``HigherToposTheory.AccessibleFunctorSmallData.areHomotopic_of_areHomotopic_restrict_kappaCompact,
+    ``HigherToposTheory.AccessibleFunctorSmallData.areHomotopic_of_restrict_kappaCompact_eq,
+    ``HigherToposTheory.AccessibleFunctorSmallData.areHomotopic_of_indObjects_restrict,
+    ``HigherToposTheory.AccessibleFunctorSmallData.accessibleFunctor_smallData_and_determination ]

@@ -1833,6 +1833,7 @@ public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
 public import HigherToposTheory.Chapter5.IndKanExtension
 public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter5.IndIdempotentCompletionEquivalence
+public import HigherToposTheory.Chapter5.AccessibleFunctorSmallData
 public import HigherToposTheory.Chapter5.RelativeCoskeletonFactorization
 public import HigherToposTheory.Chapter5.FibrewisePathObject
 public import HigherToposTheory.Chapter6.OrthogonalityPrecomposition
