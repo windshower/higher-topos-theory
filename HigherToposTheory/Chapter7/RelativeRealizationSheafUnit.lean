@@ -56,6 +56,12 @@ namespace RelativeSingularNotHypercomplete
 
 noncomputable section
 
+/-- Short name for `simplicialPresheafMappingHomEquiv`. -/
+private abbrev mappingProbeEquiv {B : Type u} [Preorder B] (P F : Bᵒᵖ ⥤ SSet.{u})
+    (K : SSet.{u}) :
+    (K ⟶ simplicialPresheafMappingSpace P F) ≃ (presheafTensor P K ⟶ F) :=
+  simplicialPresheafMappingHomEquiv P F K
+
 /-! ### Section 1: Relative homotopy lifting criterion for weak equivalences of Kan complexes -/
 
 section HomotopyLiftingCriterion
