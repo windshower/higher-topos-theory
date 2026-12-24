@@ -8,7 +8,6 @@ example : List Lean.Name := [
   ``HigherToposTheory.truncationLeftAdjointPrecomposition,
   ``HigherToposTheory.truncationLeftAdjointPrecomposition_ι,
   ``HigherToposTheory.truncationLeftAdjointPrecomposition_isFullyFaithful,
-  ``HigherToposTheory.IsQuasicategoryLeftAdjoint.isTruncatedObject_rightAdjoint,
   ``HigherToposTheory.truncationLeftAdjointPrecomposition_isCategoricalEquivalence,
   ``HigherToposTheory.truncationLeftAdjointPrecomposition_isCategoricalEquivalence_of_isNCategory,
   ``HigherToposTheory.IsInfinityTopos.exists_truncationLeftAdjointPrecomposition_isCategoricalEquivalence]

@@ -5,15 +5,13 @@ public import HigherToposTheory.Chapter5.LocalizationLeftAdjoints
 public import HigherToposTheory.Chapter5.TruncatedObjects
 public import HigherToposTheory.Chapter6.GeometricMorphismComposition
 import HigherToposTheory.Chapter1.SimplicialGeometricEquivalenceCriterion
-import HigherToposTheory.Chapter4.FatUndercategoryFibres
 import all HigherToposTheory.Chapter5.LocalizationLeftAdjoints
 import all HigherToposTheory.Chapter5.LocalizationUnitCriterion
 import all HigherToposTheory.Chapter5.LocalizationUniversalProperty
 import HigherToposTheory.Chapter5.TruncatedMorphisms
 import HigherToposTheory.Chapter6.LeftExactLocalizations.Forward
-import HigherToposTheory.Chapter6.SliceMappingSpaces
+import HigherToposTheory.Chapter6.ZeroToposTheorem
 import HigherToposTheory.Chapter7.InfinityToposTruncationConnectivity
-import LeanFormalizations.Quasicategories.KanCategoricalEquivalences
 
 /-!
 # Universal property of truncation on left-adjoint functor categories
@@ -26,8 +24,6 @@ is equivalent to a `(k + 1)`-category (Proposition 2.3.4.18). Then precompositio
 equivalence `FunLeft (τ≤k C) D ⟶ FunLeft C D` between the ∞-categories of functors which have a
 right adjoint.
 
-* `IsQuasicategoryLeftAdjoint.isTruncatedObject_rightAdjoint`: a right adjoint preserves
-  `k`-truncated objects. No finite limits are needed.
 * `truncationLeftAdjointPrecomposition_isCategoricalEquivalence` and
   `truncationLeftAdjointPrecomposition_isCategoricalEquivalence_of_isNCategory`: the corollary for
   a given left adjoint `L`.
@@ -41,7 +37,9 @@ not for every presentable ∞-category, so this case of the corollary is missing
 The proof identifies `truncatedObjects k C` with the `S`-local objects for the class `S` of the
 edges inverted by `L` and applies HTT Proposition 5.5.4.20
 (`LocalizationLeftAdjoints.precomposition_isFullyFaithful` and
-`LocalizationLeftAdjoints.mem_essImage_precomposition_iff`).
+`LocalizationLeftAdjoints.mem_essImage_precomposition_iff`). A right adjoint preserves `k`-truncated
+objects (`isTruncatedObject_rightAdjoint_of_isQuasicategoryLeftAdjoint`), which needs no finite
+limits.
 -/
 
 public section
@@ -58,27 +56,6 @@ namespace HigherToposTheory
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-
-/-- **Right adjoints preserve truncated objects.** If `f : C ⟶ D` is left adjoint to `g : D ⟶ C`
-and `y` is a `k`-truncated object of `D`, then `g(y)` is `k`-truncated, since `Map(x, g(y))` is
-equivalent to `Map(f(x), y)`. -/
-theorem IsQuasicategoryLeftAdjoint.isTruncatedObject_rightAdjoint
-    {C D : SSet.{u}} [C.Quasicategory] [D.Quasicategory] {f : C ⟶ D} {g : D ⟶ C}
-    (h : IsQuasicategoryLeftAdjoint f g) {k : ℤ} {y : D _⦋0⦌} (hy : IsTruncatedObject k y) :
-    IsTruncatedObject k (g.app (Opposite.op ⦋0⦌) y) := fun x ↦ by
-  have hc {E : SSet.{u}} [E.Quasicategory] (a b : E _⦋0⦌) :
-      IsHomotopyTruncated k (rightMappingSpace a b) ↔
-        IsHomotopyTruncated k (cylinderMappingFiber a b) := by
-    have : (rightMappingSpace a b).KanComplex := rightMappingSpace_kanComplex a b
-    have := cylinderMappingFiber_kanComplex a b
-    exact isHomotopyTruncated_iff_of_simplicialHomotopyEquivalence
-      (hasSimplicialHomotopyInverse_rightMappingSpaceCylinderInclusion a b) k
-  obtain ⟨d, hd⟩ := h.exists_mappingSpace_equivalence x y
-  have := cylinderMappingFiber_kanComplex (f.app (Opposite.op ⦋0⦌) x) y
-  have := cylinderMappingFiber_kanComplex x (g.app (Opposite.op ⦋0⦌) y)
-  exact (hc _ _).2 ((isHomotopyTruncated_iff_of_simplicialHomotopyEquivalence
-    ((categoricalEquivalences_iff_hasSimplicialHomotopyInverse_of_kan d).1 hd) k).1
-      ((hc _ _).1 (hy _)))
 
 /-- Precomposition with a `k`-truncation reflection `L : C ⟶ τ≤k C` restricted to
 the full subcategories of left-adjoint functors `FunLeft (τ≤k C) D ⟶ FunLeft C D`. -/
@@ -244,7 +221,8 @@ theorem truncationLeftAdjointPrecomposition_isCategoricalEquivalence
   refine (isIso_map_edge_iff_preHom_rightAdjoint hg _).2 fun y ↦ ?_
   have hgy : g.app (op ⦋0⦌) y ∈ (localObjects (invertedEdges L)).obj (op ⦋0⦌) := by
     rw [localObjects_invertedEdges_eq_truncatedObjects hL]
-    exact (mem_fullSubcategory_obj_zero _ _).2 (hg.isTruncatedObject_rightAdjoint (hD y))
+    exact (mem_fullSubcategory_obj_zero _ _).2
+      (isTruncatedObject_rightAdjoint_of_isQuasicategoryLeftAdjoint hg k (hD y))
   exact (mem_fullSubcategory_obj_zero _ _).1 hgy j
 
 /-- **HTT Corollary 5.5.6.22**, for a given truncation functor. Let `n ≥ -2`, let
