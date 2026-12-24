@@ -60,7 +60,12 @@ machine with little memory, limit Lean's worker pool, for example
 
 Run the Python checks only when their inputs change. Run the source ledger check
 below when `docs/ledger.csv` changes, and `python3 -m unittest
-tests.test_source_index` when `tools/` changes.
+tests.test_source_index tests.test_ledger_drift` when `tools/` changes.
+
+Run `python3 tools/check_ledger_drift.py` when `docs/ledger.csv` or a headline
+docstring such as `/-- **HTT Lemma 1.2.3.4.**` changes. It fails when a headlined
+item is not `proved` in the ledger: update the row, or record the reason in
+`tools/ledger_drift_allowlist.csv`.
 
 On a fresh checkout, `lake exe cache get` can populate Mathlib's compiled cache
 before building. To reproduce the source ledger check, use Python 3 and
