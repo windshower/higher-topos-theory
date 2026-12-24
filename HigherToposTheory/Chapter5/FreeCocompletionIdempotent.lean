@@ -1,5 +1,6 @@
 module
 
+public import HigherToposTheory.Chapter5.FiniteCoproductCocompletion
 public import HigherToposTheory.Chapter5.FreeCocompletionUniqueness
 public import HigherToposTheory.Chapter5.IdempotentCompletion
 
@@ -23,8 +24,9 @@ import HigherToposTheory.Chapter5.SmallIdempotentCompletion
   `R = colimitDiagramsIndexedBy 𝒦 C` of all `𝒦`-indexed colimit diagrams in `C`. It states the
   defining universal property (conditions (1)–(2) of Proposition 5.3.6.2, determining `P` up to
   equivalence via Remark 5.3.6.3) for a given map `j : C ⟶ P` without assuming general existence
-  (Proposition 5.3.6.2, still `planned`), without requiring condition (3) (full faithfulness of
-  `j`), and without imposing `𝒦 ≤ 𝒦'`, `C.Quasicategory`, or `AdmitsColimitsIndexedBy 𝒦 C`;
+  (Proposition 5.3.6.2, proved as `exists_isFreeCocompletion`, not used here), without requiring
+  condition (3) (full faithfulness of `j`), and without imposing `𝒦 ≤ 𝒦'`,
+  `C.Quasicategory`, or `AdmitsColimitsIndexedBy 𝒦 C`;
   targets `D` range over quasicategories in `SSet.{v}`, so shapes in `𝒦'` should be small relative
   to `v`.
 - **Example 5.3.6.6**: for `𝒦 = ⊥` and `𝒦' = smallShapes`, the Yoneda embedding exhibits
@@ -53,17 +55,13 @@ noncomputable section
 
 /-! ### HTT Definition 5.3.6.5: relative free cocompletions -/
 
-/-- The collection of all colimit diagrams in `C` whose indexing shape lies in `𝒦`. -/
-@[expose] def colimitDiagramsIndexedBy (𝒦 : ObjectProperty SSet.{v}) (C : SSet.{v}) :
-    DiagramCollection C :=
-  { d | 𝒦 d.1 ∧ IsColimitDiagram d.2 }
-
 /-- **HTT Definition 5.3.6.5** (corrected per source erratum Hub `#3536`: colimits rather than the
 printed misprint "limits"). States the defining universal property (conditions (1)–(2) of
 Proposition 5.3.6.2, determining `P` up to equivalence via Remark 5.3.6.3) for a given map
 `j : C ⟶ P` to freely adjoin `𝒦'`-indexed colimits while preserving all existing `𝒦`-indexed
-colimits in `C`. General existence is Proposition 5.3.6.2 (still `planned`), condition (3) (full
-faithfulness of `j`) is omitted from the predicate, and the printed hypotheses `𝒦 ≤ 𝒦'`,
+colimits in `C`. General existence is Proposition 5.3.6.2 (proved as
+`exists_isFreeCocompletion`, not used here), condition (3) (full faithfulness of `j`)
+is omitted from the predicate, and the printed hypotheses `𝒦 ≤ 𝒦'`,
 `C.Quasicategory`, and `AdmitsColimitsIndexedBy 𝒦 C` are not required. Test targets `D` range over
 quasicategories in `SSet.{v}`, so shapes in `𝒦'` should be small relative to `v`. -/
 @[expose] def IsRelativeFreeCocompletion (𝒦 𝒦' : ObjectProperty SSet.{v}) {C P : SSet.{v}}
