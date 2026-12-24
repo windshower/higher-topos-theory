@@ -2208,3 +2208,4 @@ public import HigherToposTheory.Chapter5.CombinatorialModelPresentability
 public import HigherToposTheory.Chapter7.DiscreteGroupContinuousCohomology
 public import HigherToposTheory.Chapter7.CyclicPeriodicRefinement
 public import HigherToposTheory.Chapter7.BarCohomologyInflation
+public import HigherToposTheory.Chapter1.EnrichedModelChunks
