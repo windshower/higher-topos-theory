@@ -13,12 +13,6 @@ namespace HigherToposTheory.Tests
 
 def baseChangeRealizationExports : List Lean.Name :=
   [ ``HigherToposTheory.BaseChangeRealization.simplicialGeometricWeakEquivalences_of_cylinder_lifting,
-    ``HigherToposTheory.BaseChangeRealization.openFσBasis,
-    ``HigherToposTheory.BaseChangeRealization.isTopologicalBasis_openFσBasis,
-    ``HigherToposTheory.BaseChangeRealization.inter_mem_openFσBasis,
-    ``HigherToposTheory.BaseChangeRealization.bot_mem_openFσBasis,
-    ``HigherToposTheory.BaseChangeRealization.top_mem_openFσBasis,
-    ``HigherToposTheory.BaseChangeRealization.paracompactSpace_openFσBasis,
     ``HigherToposTheory.BaseChangeRealization.orderedSimplexVertices,
     ``HigherToposTheory.BaseChangeRealization.cellularPresheafOfSupport,
     ``HigherToposTheory.BaseChangeRealization.cellularPresheafOfSupport_ι,
@@ -32,12 +26,14 @@ def baseChangeRealizationExports : List Lean.Name :=
     ``HigherToposTheory.BaseChangeRealization.base_mem_support_of_pos_weights,
     ``HigherToposTheory.BaseChangeRealization.exists_locallyFinite_straightHomotopy,
     ``HigherToposTheory.BaseChangeRealization.exists_continuous_of_locallyFiniteSupport,
-    ``HigherToposTheory.BaseChangeRealization.kanComplex_sliceMappingSpace,
     ``HigherToposTheory.BaseChangeRealization.simplexTimeMap,
     ``HigherToposTheory.BaseChangeRealization.cylOfHomotopy,
     ``HigherToposTheory.BaseChangeRealization.LocallyFiniteSupportCondition,
     ``HigherToposTheory.BaseChangeRealization.locallyFiniteSliceMappingSpace,
     ``HigherToposTheory.BaseChangeRealization.mem_locallyFiniteSliceMappingSpace_iff,
+    ``HigherToposTheory.BaseChangeRealization.cellularPresheafOfSupport_orderedSupportData,
+    ``HigherToposTheory.BaseChangeRealization.relWeights_orderedSupportData,
+    ``HigherToposTheory.BaseChangeRealization.locallyFiniteSliceMappingSpace_orderedSupportData,
     ``HigherToposTheory.BaseChangeRealization.not_kanComplex_locallyFiniteSliceMappingSpace,
     ``HigherToposTheory.BaseChangeRealization.piecewiseTime,
     ``HigherToposTheory.BaseChangeRealization.piecewiseTime_zero,
@@ -63,16 +59,11 @@ def baseChangeRealizationExports : List Lean.Name :=
     ``HigherToposTheory.BaseChangeRealization.baseChangeComparison_ι_lanUnit,
     ``HigherToposTheory.BaseChangeRealization.lanCellularIso,
     ``HigherToposTheory.BaseChangeRealization.isWeakEquivalence_baseChangeComparison_cellular,
-    ``HigherToposTheory.BaseChangeRealization.isFibrant_spacesOverBase,
     ``HigherToposTheory.BaseChangeRealization.weakEquivalence_pullbackOver_map_of_cofibrant,
     ``HigherToposTheory.BaseChangeRealization.isWeakEquivalence_baseChangeComparison_iff_of_weakEquivalence,
     ``HigherToposTheory.BaseChangeRealization.isWeakEquivalence_baseChangeComparison ]
 
 -- Verify modern-`module` `@[expose]` definitional unfolding:
-
-example (X : TopCat.{0}) :
-    openFσBasis X = Set.ofPred fun U : Opens X ↦ (U : Set X) ∈ paracompactOpenBasis X :=
-  rfl
 
 example {X Y : TopCat.{0}} (p : X ⟶ Y) (Z : Over Y) :
     pullbackOverSpace p Z = { q : Z.left × X // Z.hom q.1 = p q.2 } :=

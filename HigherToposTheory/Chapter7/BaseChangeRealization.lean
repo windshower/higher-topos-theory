@@ -2,12 +2,14 @@ module
 
 public import HigherToposTheory.Chapter1.GeometricKanComparison
 public import HigherToposTheory.Chapter1.ProjectiveDiagramModel
-public import HigherToposTheory.Chapter7.ParacompactOpenBasis
+public import HigherToposTheory.Chapter7.ClosedSubspaceSectionExtension
+public import HigherToposTheory.Chapter7.RelativeSingularBasisSheaf
 public import HigherToposTheory.Chapter7.RelativeSingularSectionsSheaf
 public import HigherToposTheory.Chapter7.SimplicialPresheafCellularModel
 public import HigherToposTheory.Chapter7.SpacesOverBaseModel
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
+import HigherToposTheory.Chapter1.DiagramQuillenRestriction
 import HigherToposTheory.Chapter1.GeometricKanLifting
 import all HigherToposTheory.Chapter1.QuillenEquivalenceCriterion
 import HigherToposTheory.Chapter1.RealizedKanComparison
@@ -18,6 +20,7 @@ import HigherToposTheory.Chapter1.SingularWeakEquivalences
 import all HigherToposTheory.Chapter7.CoveringNerveSheafCriterion
 import all HigherToposTheory.Chapter7.RealizedCoveringNerve
 import all HigherToposTheory.Chapter7.RelativeSingularSectionsSheaf
+import HigherToposTheory.Chapter7.RelativeSingularToposEquivalence
 import all HigherToposTheory.Chapter7.SpacesOverBaseModel
 import LeanFormalizations.Quasicategories.CylinderMappingFiberKan
 import LeanFormalizations.Quasicategories.EdgeTransportKanCriterion
@@ -54,10 +57,11 @@ printed pp. 704–707; see Hub erratum `#3548` and work unit `#3547`).
    straight-line homotopies of Remark 7.1.5.3, the inclusion `M¹ ↪ Map_{Top/Y}(X, |F|_Y)` is a
    weak homotopy equivalence of Kan complexes.
 5. **HTT Proposition 7.1.5.1**:
-   `isWeakEquivalence_baseChangeComparison` proves unconditionally that for any continuous map
+   `isWeakEquivalence_baseChangeComparison` proves that for any continuous map
    `p : X ⟶ Y` between paracompact Hausdorff spaces and any projectively cofibrant simplicial
-   presheaf `F : (openFσBasis Y)ᵒᵖ ⥤ SSet`, the lax-commutativity comparison morphism
-   `η_F : |q^* F|_X ⟶ |F|_Y ×_Y X` is a weak equivalence in `spacesOverBaseModelCategory X (openFσBasis X)`.
+   presheaf `F : (paracompactOpens Y)ᵒᵖ ⥤ SSet`, the lax-commutativity comparison morphism
+   `η_F : |q^* F|_X ⟶ |F|_Y ×_Y X` is a weak equivalence in
+   `spacesOverBaseModelCategory X (paracompactOpens X)`.
 -/
 
 public section
@@ -291,41 +295,6 @@ end KanCylinderLifting
 section CellularGeometry
 
 open scoped unitInterval
-
-/-- The collection `ℬ` of open `F_σ` subsets of a topological space `X` viewed as a subset of
-`Opens X` (HTT Proposition 7.1.1.1 and §7.1.5). -/
-@[expose] def openFσBasis (X : TopCat.{u}) : Set (Opens X) :=
-  Set.ofPred fun U : Opens X ↦ (U : Set X) ∈ paracompactOpenBasis X
-
-theorem isTopologicalBasis_openFσBasis (X : TopCat.{u}) [T2Space X] [ParacompactSpace X] :
-    IsTopologicalBasis (Set.range fun W : openFσBasis X ↦ (W.1 : Set X)) := by
-  have hEq : (Set.range fun W : openFσBasis X ↦ (W.1 : Set X)) = paracompactOpenBasis X := by
-    ext U
-    constructor
-    · rintro ⟨W, rfl⟩; exact W.2
-    · intro hU; exact ⟨⟨⟨U, hU.1⟩, hU⟩, rfl⟩
-  rw [hEq]
-  exact isTopologicalBasis_paracompactOpenBasis
-
-theorem inter_mem_openFσBasis (X : TopCat.{u}) (S : Finset (openFσBasis X)) :
-    RealizedCoveringNerve.intersection (id : openFσBasis X → openFσBasis X) S ∈ openFσBasis X := by
-  have hEq : ((RealizedCoveringNerve.intersection (id : openFσBasis X → openFσBasis X) S : Opens X) :
-      Set X) = ⋂ W ∈ S, (W.1 : Set X) := by
-    ext x; simp [RealizedCoveringNerve.mem_intersection]
-  change ((RealizedCoveringNerve.intersection (id : openFσBasis X → openFσBasis X) S : Opens X) :
-      Set X) ∈ paracompactOpenBasis X
-  rw [hEq]
-  exact biInter_finset_mem_paracompactOpenBasis S (fun W ↦ (W.1 : Set X)) (fun W _ ↦ W.2)
-
-theorem bot_mem_openFσBasis (X : TopCat.{u}) : (⊥ : Opens X) ∈ openFσBasis X :=
-  empty_mem_paracompactOpenBasis
-
-theorem top_mem_openFσBasis (X : TopCat.{u}) : (⊤ : Opens X) ∈ openFσBasis X :=
-  univ_mem_paracompactOpenBasis
-
-theorem paracompactSpace_openFσBasis (X : TopCat.{u}) [T2Space X] [ParacompactSpace X]
-    (W : openFσBasis X) : ParacompactSpace W.1 :=
-  paracompactSpace_of_mem_paracompactOpenBasis W.2
 
 /-- The vertex set of a simplex of `orderedSimplex V`. -/
 @[expose] def orderedSimplexVertices {V : Type u} [LinearOrder V] {m : SimplexCategory}
@@ -1362,58 +1331,6 @@ section LocallyFiniteMappingAndErratum
 
 open scoped unitInterval
 
-private def sliceMappingEvaluate {Y : TopCat.{u}} (p q : Over Y) (a : p.left) :
-    sliceMappingSpace p q ⟶ TopCat.toSSet.obj q.left where
-  app n := ↾fun f ↦ (q.left.toSSetObjEquiv n).symm
-    (f.val.comp ((ContinuousMap.const _ a).prodMk (ContinuousMap.id _)))
-  naturality m n k := by
-    apply ConcreteCategory.hom_ext; intro f
-    apply (q.left.toSSetObjEquiv n).injective
-    change (q.left.toSSetObjEquiv n) ((q.left.toSSetObjEquiv n).symm _) =
-      (q.left.toSSetObjEquiv n) ((TopCat.toSSet.obj q.left).map k
-        ((q.left.toSSetObjEquiv m).symm _))
-    rw [Equiv.apply_symm_apply]
-    rfl
-
-private theorem singularSimplexEquiv_sliceEvaluate {Y : TopCat.{u}} (p q : Over Y) (a : p.left)
-    {n : ℕ} (f : (Δ[n] : SSet.{u}) ⟶ sliceMappingSpace p q) (t : StdSimplex ℝ (Fin (n + 1))) :
-    singularSimplexEquiv q.left n (f ≫ sliceMappingEvaluate p q a) t =
-      (SSet.yonedaEquiv f).val (a, t) := by
-  unfold singularSimplexEquiv
-  dsimp only [Equiv.trans_apply]
-  rw [SSet.yonedaEquiv_comp]
-  change ((q.left.toSSetObjEquiv (op ⦋n⦌)) ((q.left.toSSetObjEquiv (op ⦋n⦌)).symm _)) t = _
-  rw [Equiv.apply_symm_apply]
-  rfl
-
-/-- Every topological slice mapping space `sliceMappingSpace p q` is a Kan complex. -/
-theorem kanComplex_sliceMappingSpace {Y : TopCat.{u}} (p q : Over Y) :
-    (sliceMappingSpace p q).KanComplex := by
-  apply SSet.KanComplex.iff.2
-  intro n i f hf
-  let g (a : p.left) (j : Fin (n + 2)) (hj : j ≠ i) := f j hj ≫ sliceMappingEvaluate p q a
-  have hg (a : p.left) : SSet.horn.IsCompatible (g a) := by
-    obtain ⟨h, hh⟩ := hf.exists_desc
-    simpa only [g, ← Category.assoc, hh] using
-      SSet.horn.IsCompatible.of_hom (h ≫ sliceMappingEvaluate p q a)
-  obtain ⟨G, hG, hvalues⟩ := exists_parametrized_singular_hornFiller q.left g hg (by
-    intro j hj
-    exact (SSet.yonedaEquiv (f j hj)).val.continuous.congr
-      (fun z ↦ (singularSimplexEquiv_sliceEvaluate p q z.1 (f j hj) z.2).symm))
-  let s : (sliceMappingSpace p q) _⦋n + 1⦌ := ⟨G, fun z ↦ by
-    obtain ⟨j, hj, t, ht⟩ := hvalues z.1 z.2
-    change q.hom (G (z.1, z.2)) = _
-    rw [ht, singularSimplexEquiv_sliceEvaluate]
-    exact (SSet.yonedaEquiv (f j hj)).property (z.1, t)⟩
-  refine ⟨SSet.yonedaEquiv.symm s, fun j hj ↦ SSet.yonedaEquiv.injective ?_⟩
-  apply Subtype.ext
-  ext z
-  change (SSet.yonedaEquiv (SSet.stdSimplex.map (SimplexCategory.δ j) ≫
-    (SSet.yonedaEquiv.symm s : (Δ[n + 1] : SSet.{u}) ⟶ sliceMappingSpace p q))).val z = _
-  rw [← SSet.yonedaEquiv_naturality, Equiv.apply_symm_apply]
-  change G (z.1, z.2.map j.succAbove) = _
-  rw [hG, singularSimplexEquiv_sliceEvaluate]
-
 /-- Continuous projection from `StdSimplex ℝ (Fin (m.len + 1))` to `unitInterval` induced by a
 `1`-simplex coordinate `β : Δ[1] _⦋m⦌` (the weight of vertex `1`). -/
 @[expose] def simplexTimeMap {m : SimplexCategory} (β : (Δ[1] : SSet.{u}).obj (op m)) :
@@ -1568,6 +1485,37 @@ HTT Lemma 7.1.5.2 by `LocallyFiniteSupportCondition`. -/
       LocallyFiniteSupportCondition U hAnti p τ :=
   Iff.rfl
 
+/-- For support data as in HTT Corollary 7.1.5.5, the presheaf used here is
+`OrderedSupportData.presheaf`. -/
+theorem cellularPresheafOfSupport_orderedSupportData {Y : TopCat.{u}} {B : Set (Opens Y)}
+    {V : Type u} [LinearOrder V] (D : OrderedSupportData B V) :
+    cellularPresheafOfSupport D.supportOpen (fun h ↦ D.supportOpen_antitone h) = D.presheaf :=
+  rfl
+
+/-- The barycentric weights used here are those of `OrderedSupportData`. -/
+theorem relWeights_orderedSupportData {Y : TopCat.{u}} {B : Set (Opens Y)}
+    {V : Type u} [LinearOrder V] (D : OrderedSupportData B V) (z : D.Space) :
+    relWeights (cellularPresheafOfSupport_ι D.supportOpen fun h ↦ D.supportOpen_antitone h) z =
+      D.weights z := by
+  obtain ⟨⟨⟨W, n, a⟩, x, s⟩, rfl⟩ := Quot.exists_rep z
+  exact (relWeights_ι _ W n a x s).trans (D.weights_ι W n a (x, s)).symm
+
+/-- The two descriptions of `Map^0_{Top/Y}(p, |F|_Y)` agree: `locallyFiniteSliceMappingSpace`
+and `locallyFiniteMapSubcomplex`. -/
+theorem locallyFiniteSliceMappingSpace_orderedSupportData {Y : TopCat.{u}} {B : Set (Opens Y)}
+    {V : Type u} [LinearOrder V] (D : OrderedSupportData B V) (p : Over Y) :
+    locallyFiniteSliceMappingSpace D.supportOpen (fun h ↦ D.supportOpen_antitone h) p =
+      locallyFiniteMapSubcomplex D p := by
+  ext n τ
+  change (∃ O : V → Set _, _) ↔ ∃ O : V → Set _, _
+  refine exists_congr fun O ↦ and_congr_right fun _ ↦ and_congr_right fun _ ↦
+    and_congr_left fun _ ↦ forall_congr' fun v ↦ ?_
+  have h : (fun z ↦ (relWeights (cellularPresheafOfSupport_ι D.supportOpen fun h ↦
+      D.supportOpen_antitone h) (τ.1 z)).weights v) = fun z ↦ (D.weights (τ.1 z)).weights v :=
+    funext fun z ↦ congrArg (fun w : StdSimplex ℝ V ↦ w.weights v)
+      (relWeights_orderedSupportData D (τ.1 z))
+  exact iff_of_eq (congrArg (fun f ↦ tsupport f ⊆ O v) h)
+
 /-- **Formal disproof of the Kan-complex assertion in HTT Lemma 7.1.5.2 (`Hub #3548`)**:
 Even over `Y = *` with `p = 𝟙 *`, `V = Fin 3`, and `U(∅) = *` (taking `U(V₀) = ∅` if
 `{0, 2} ⊆ V₀` and `U(V₀) = *` otherwise, so `F(*) ≅ Λ[2, 1]`), the simplicial subset
@@ -1579,9 +1527,9 @@ theorem not_kanComplex_locallyFiniteSliceMappingSpace :
     ∃ (Y : TopCat.{u}) (_ : T2Space Y) (_ : ParacompactSpace Y)
       (p : Over Y) (_ : T2Space p.left) (_ : ParacompactSpace p.left)
       (V : Type u) (_ : LinearOrder V)
-      (U : Finset V → openFσBasis Y)
+      (U : Finset V → paracompactOpens Y)
       (hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀),
-      U ∅ = ⟨⊤, top_mem_openFσBasis Y⟩ ∧
+      U ∅ = ⟨⊤, univ_mem_paracompactOpenBasis⟩ ∧
       ¬ (locallyFiniteSliceMappingSpace U hAnti p : SSet.{u}).KanComplex := by
   let Y : TopCat.{u} := TopCat.of PUnit.{u + 1}
   let p : Over Y := Over.mk (𝟙 Y)
@@ -1590,9 +1538,9 @@ theorem not_kanComplex_locallyFiniteSliceMappingSpace :
   let v0 : V := ULift.up (0 : Fin 3)
   let v1 : V := ULift.up (1 : Fin 3)
   let v2 : V := ULift.up (2 : Fin 3)
-  let topB : openFσBasis Y := ⟨⊤, top_mem_openFσBasis Y⟩
-  let botB : openFσBasis Y := ⟨⊥, bot_mem_openFσBasis Y⟩
-  let U : Finset V → openFσBasis Y := fun V₀ ↦ if v0 ∈ V₀ ∧ v2 ∈ V₀ then botB else topB
+  let topB : paracompactOpens Y := ⟨⊤, univ_mem_paracompactOpenBasis⟩
+  let botB : paracompactOpens Y := ⟨⊥, empty_mem_paracompactOpenBasis⟩
+  let U : Finset V → paracompactOpens Y := fun V₀ ↦ if v0 ∈ V₀ ∧ v2 ∈ V₀ then botB else topB
   have hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀ := by
     intro V₀ V₁ hsub
     dsimp only [U]
@@ -1953,7 +1901,7 @@ theorem simplicialGeometricWeakEquivalences_of_straightLineClosed
   let ι := cellularPresheafOfSupport_ι U hAnti
   have : Mono ι := mono_cellularPresheafOfSupport_ι U hAnti
   have : (sliceMappingSpace p (RelativeRealization.obj F)).KanComplex :=
-    kanComplex_sliceMappingSpace p (RelativeRealization.obj F)
+    sliceMappingSpace_kanComplex p (RelativeRealization.obj F)
   apply simplicialGeometricWeakEquivalences_of_cylinder_lifting M1.ι
   intro n f g hfg
   let g₀ : SliceMappingSimplex p (RelativeRealization.obj F) ⦋n⦌ := SSet.yonedaEquiv g
@@ -2127,9 +2075,9 @@ end LocallyFiniteMappingAndErratum
 section BaseChangeProposition7151
 
 /-- Preimage of an open `F_σ` subset along a continuous map `p : X ⟶ Y` is an open `F_σ` subset
-of `X`, giving an order-preserving map `openFσBasis Y →o openFσBasis X`. -/
+of `X`, giving an order-preserving map `paracompactOpens Y →o paracompactOpens X`. -/
 @[expose] def openFσPreimage {X Y : TopCat.{u}} (p : X ⟶ Y) :
-    openFσBasis Y →o openFσBasis X where
+    paracompactOpens Y →o paracompactOpens X where
   toFun U :=
     ⟨Opens.comap p.hom U.1, by
       obtain ⟨_, K, hKclosed, hKU⟩ := U.2
@@ -2140,39 +2088,41 @@ of `X`, giving an order-preserving map `openFσBasis Y →o openFσBasis X`. -/
   monotone' _ _ h x hx := h hx
 
 private theorem openFσPreimage_top {X Y : TopCat.{u}} (p : X ⟶ Y) :
-    (openFσPreimage p ⟨⊤, top_mem_openFσBasis Y⟩).1 = ⊤ := by
+    (openFσPreimage p ⟨⊤, univ_mem_paracompactOpenBasis⟩).1 = ⊤ := by
   ext x; change p.hom x ∈ (⊤ : Opens Y) ↔ x ∈ (⊤ : Opens X); simp
 
 private theorem openFσPreimage_bot {X Y : TopCat.{u}} (p : X ⟶ Y) :
-    (openFσPreimage p ⟨⊥, bot_mem_openFσBasis Y⟩).1 = ⊥ := by
+    (openFσPreimage p ⟨⊥, empty_mem_paracompactOpenBasis⟩).1 = ⊥ := by
   ext x; change p.hom x ∈ (⊥ : Opens Y) ↔ x ∈ (⊥ : Opens X); simp
 
-private theorem openFσBasis_inf_mem {Z : TopCat.{u}} (W₁ W₂ : openFσBasis Z) :
-    W₁.1 ⊓ W₂.1 ∈ openFσBasis Z := by
+private theorem paracompactOpens_inf_mem {Z : TopCat.{u}} (W₁ W₂ : paracompactOpens Z) :
+    W₁.1 ⊓ W₂.1 ∈ paracompactOpens Z := by
   classical
-  have h := inter_mem_openFσBasis Z ({W₁, W₂} : Finset (openFσBasis Z))
-  have hEq : RealizedCoveringNerve.intersection (id : openFσBasis Z → openFσBasis Z)
-      ({W₁, W₂} : Finset (openFσBasis Z)) = W₁.1 ⊓ W₂.1 := by
+  have h := intersection_mem_paracompactOpens Z ({W₁, W₂} : Finset (paracompactOpens Z))
+  have hEq : RealizedCoveringNerve.intersection (id : paracompactOpens Z → paracompactOpens Z)
+      ({W₁, W₂} : Finset (paracompactOpens Z)) = W₁.1 ⊓ W₂.1 := by
     ext x
     simp [RealizedCoveringNerve.mem_intersection]
   rwa [hEq] at h
 
-/-- Opposite-category functor `q : (openFσBasis Y)ᵒᵖ ⥤ (openFσBasis X)ᵒᵖ` induced by
+/-- Opposite-category functor `q : (paracompactOpens Y)ᵒᵖ ⥤ (paracompactOpens X)ᵒᵖ` induced by
 `openFσPreimage p`. -/
 @[expose] def openFσPreimageOp {X Y : TopCat.{u}} (p : X ⟶ Y) :
-    (openFσBasis Y)ᵒᵖ ⥤ (openFσBasis X)ᵒᵖ :=
+    (paracompactOpens Y)ᵒᵖ ⥤ (paracompactOpens X)ᵒᵖ :=
   (openFσPreimage p).monotone.functor.op
 
-/-- Pushforward of simplicial presheaves `q_* : ((openFσBasis X)ᵒᵖ ⥤ SSet) ⥤ ((openFσBasis Y)ᵒᵖ ⥤ SSet)`
+/-- Pushforward of simplicial presheaves
+`q_* : ((paracompactOpens X)ᵒᵖ ⥤ SSet) ⥤ ((paracompactOpens Y)ᵒᵖ ⥤ SSet)`
 given by precomposition with `openFσPreimageOp p`. -/
 @[expose] def pushforwardPresheaf {X Y : TopCat.{u}} (p : X ⟶ Y) :
-    ((openFσBasis X)ᵒᵖ ⥤ SSet.{u}) ⥤ ((openFσBasis Y)ᵒᵖ ⥤ SSet.{u}) :=
+    ((paracompactOpens X)ᵒᵖ ⥤ SSet.{u}) ⥤ ((paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}) :=
   (Functor.whiskeringLeft _ _ _).obj (openFσPreimageOp p)
 
-/-- Pullback of simplicial presheaves `q^* : ((openFσBasis Y)ᵒᵖ ⥤ SSet) ⥤ ((openFσBasis X)ᵒᵖ ⥤ SSet)`
+/-- Pullback of simplicial presheaves
+`q^* : ((paracompactOpens Y)ᵒᵖ ⥤ SSet) ⥤ ((paracompactOpens X)ᵒᵖ ⥤ SSet)`
 defined as the left Kan extension along `openFσPreimageOp p`. -/
 @[expose] def pullbackPresheaf {X Y : TopCat.{u}} (p : X ⟶ Y) :
-    ((openFσBasis Y)ᵒᵖ ⥤ SSet.{u}) ⥤ ((openFσBasis X)ᵒᵖ ⥤ SSet.{u}) :=
+    ((paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}) ⥤ ((paracompactOpens X)ᵒᵖ ⥤ SSet.{u}) :=
   (openFσPreimageOp p).lan
 
 /-- The adjunction `q^* ⊣ q_*` between pullback and pushforward of simplicial presheaves on the
@@ -2184,27 +2134,17 @@ def pullbackPresheafAdjunction {X Y : TopCat.{u}} (p : X ⟶ Y) :
 /-- `q^* ⊣ q_*` is a Quillen adjunction for the projective Kan–Quillen model structures on
 simplicial presheaves. -/
 theorem pullbackPresheaf_isQuillenAdjunction {X Y : TopCat.{u}} (p : X ⟶ Y) :
-    letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ
-    letI := projectiveKanQuillenModelCategory (openFσBasis X)ᵒᵖ
+    letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ
+    letI := projectiveKanQuillenModelCategory (paracompactOpens X)ᵒᵖ
     IsQuillenAdjunction (pullbackPresheafAdjunction p) := by
-  let _ := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ
-  let _ := projectiveKanQuillenModelCategory (openFσBasis X)ᵒᵖ
-  refine ⟨fun {F G} i hi ↦ ?_, fun {F G} i hi ↦ ?_⟩
-  · rw [← trivialFibrations_llp]
-    intro A B q hq
-    rw [(pullbackPresheafAdjunction p).hasLiftingProperty_iff]
-    rw [← trivialFibrations_llp] at hi
-    apply hi
-    rw [trivialFibrations, projectiveKanQuillenModelCategory_fibrations_eq_hornRlp,
-      projectiveKanQuillenModelCategory_geometricWeakEquivalences] at hq ⊢
-    exact ⟨fun U ↦ hq.1 ((openFσPreimageOp p).obj U), fun U ↦ hq.2 ((openFσPreimageOp p).obj U)⟩
-  · rw [← fibrations_llp]
-    intro A B q hq
-    rw [(pullbackPresheafAdjunction p).hasLiftingProperty_iff]
-    rw [← fibrations_llp] at hi
-    apply hi
-    rw [projectiveKanQuillenModelCategory_fibrations_eq_hornRlp] at hq ⊢
-    exact fun U ↦ hq ((openFσPreimageOp p).obj U)
+  let _ := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ
+  let _ := projectiveKanQuillenModelCategory (paracompactOpens X)ᵒᵖ
+  let _ := kanQuillenModelCategory.{u}
+  exact isQuillenAdjunction_lan_projective (openFσPreimageOp p)
+    (projectiveKanQuillenModelCategory_fibrations _)
+    (projectiveKanQuillenModelCategory_fibrations _)
+    (projectiveKanQuillenModelCategory_weakEquivalences _)
+    (projectiveKanQuillenModelCategory_weakEquivalences _)
 
 /-- Underlying fiber-product space `{ q : Z.left × X // Z.hom q.1 = p q.2 }`. -/
 abbrev pullbackOverSpace {X Y : TopCat.{u}} (p : X ⟶ Y) (Z : Over Y) : Type u :=
@@ -2290,20 +2230,20 @@ def relativeSingularPullbackOverIso {X Y : TopCat.{u}} (p : X ⟶ Y) (W : Opens 
     apply Subtype.ext; ext z; rfl
 
 /-- Canonical pullback transformation on relative singular presheaves:
-`Sing_Y(Z)|_{openFσBasis Y} ⟶ q_* (Sing_X(Z ×_Y X)|_{openFσBasis X})`. -/
+`Sing_Y(Z)|_{paracompactOpens Y} ⟶ q_* (Sing_X(Z ×_Y X)|_{paracompactOpens X})`. -/
 @[expose] def singPullbackNatTrans {X Y : TopCat.{u}} (p : X ⟶ Y) (Z : Over Y) :
     letI := spacesOverBaseEnrichedOrdinaryCategory Y
     letI := spacesOverBaseEnrichedOrdinaryCategory X
-    letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-    letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
-    (enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor Y (openFσBasis Y))).obj Z ⟶
+    letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+    letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
+    (enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor Y (paracompactOpens Y))).obj Z ⟶
       (pushforwardPresheaf p).obj
-        ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X (openFσBasis X))).obj
+        ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X (paracompactOpens X))).obj
           ((pullbackOver p).obj Z)) :=
   letI := spacesOverBaseEnrichedOrdinaryCategory Y
   letI := spacesOverBaseEnrichedOrdinaryCategory X
-  letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-  letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+  letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+  letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
   { app U :=
       { app d := ↾fun s ↦
           ⟨⟨fun z ↦ (⟨(s.1 (⟨p z.1.1, z.1.2⟩, z.2), z.1.1), s.2 (⟨p z.1.1, z.1.2⟩, z.2)⟩ :
@@ -2325,135 +2265,135 @@ private theorem singPullbackNatTrans_naturality {X Y : TopCat.{u}} (p : X ⟶ Y)
     {Z W : Over Y} (f : Z ⟶ W) :
     letI := spacesOverBaseEnrichedOrdinaryCategory Y
     letI := spacesOverBaseEnrichedOrdinaryCategory X
-    letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-    letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
-    (enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor Y (openFσBasis Y))).map f ≫
+    letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+    letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
+    (enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor Y (paracompactOpens Y))).map f ≫
         singPullbackNatTrans p W =
       singPullbackNatTrans p Z ≫
         (pushforwardPresheaf p).map
-          ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X (openFσBasis X))).map
+          ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X (paracompactOpens X))).map
             ((pullbackOver p).map f)) := by
   let _ := spacesOverBaseEnrichedOrdinaryCategory Y
   let _ := spacesOverBaseEnrichedOrdinaryCategory X
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
   apply NatTrans.ext; funext U; apply NatTrans.ext; funext d
   apply ConcreteCategory.hom_ext; intro s; apply Subtype.ext; ext z
   exact pullbackOver_ext p W rfl rfl
 
 /-- **HTT Proposition 7.1.5.1 comparison morphism**:
-For any continuous map `p : X ⟶ Y` and simplicial presheaf `F : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}`,
+For any continuous map `p : X ⟶ Y` and simplicial presheaf `F : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}`,
 the canonical lax-commutativity comparison morphism
 `η_F : |q^* F|_X ⟶ |F|_Y ×_Y X` in `Over X`, adjoint to
 `F ⟶ Sing_Y(|F|_Y) ⟶ q_* (Sing_X(|F|_Y ×_Y X))`. -/
 def baseChangeComparison {X Y : TopCat.{u}} (p : X ⟶ Y)
-    (F : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}) :
-    (relativeRealizationFunctor X (openFσBasis X)).obj ((pullbackPresheaf p).obj F) ⟶
-      (pullbackOver p).obj ((relativeRealizationFunctor Y (openFσBasis Y)).obj F) :=
+    (F : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}) :
+    (relativeRealizationFunctor X (paracompactOpens X)).obj ((pullbackPresheaf p).obj F) ⟶
+      (pullbackOver p).obj ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F) :=
   letI := spacesOverBaseEnrichedOrdinaryCategory Y
   letI := spacesOverBaseEnrichedOrdinaryCategory X
-  letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-  letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+  letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+  letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
   let compAdj := (pullbackPresheafAdjunction p).comp
-    (relativeRealizationAdjunction X (openFσBasis X))
+    (relativeRealizationAdjunction X (paracompactOpens X))
   (compAdj.homEquiv F ((pullbackOver p).obj
-      ((relativeRealizationFunctor Y (openFσBasis Y)).obj F))).symm
-    ((relativeRealizationAdjunction Y (openFσBasis Y)).unit.app F ≫
-      singPullbackNatTrans p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F))
+      ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F))).symm
+    ((relativeRealizationAdjunction Y (paracompactOpens Y)).unit.app F ≫
+      singPullbackNatTrans p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F))
 
 /-- Adjoint characterization of `baseChangeComparison p F`: under the composite adjunction
 `(pullbackPresheaf p ⋙ relativeRealizationFunctor X _) ⊣ (Sing_X ⋙ pushforwardPresheaf p)`,
 `baseChangeComparison p F` corresponds to `unit_Y.app F ≫ singPullbackNatTrans p |F|_Y`. -/
 theorem baseChangeComparison_homEquiv {X Y : TopCat.{u}} (p : X ⟶ Y)
-    (F : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}) :
+    (F : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}) :
     letI := spacesOverBaseEnrichedOrdinaryCategory Y
     letI := spacesOverBaseEnrichedOrdinaryCategory X
-    letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-    letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+    letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+    letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
     (((pullbackPresheafAdjunction p).comp
-      (relativeRealizationAdjunction X (openFσBasis X))).homEquiv F
-      ((pullbackOver p).obj ((relativeRealizationFunctor Y (openFσBasis Y)).obj F)))
+      (relativeRealizationAdjunction X (paracompactOpens X))).homEquiv F
+      ((pullbackOver p).obj ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F)))
       (baseChangeComparison p F) =
-      (relativeRealizationAdjunction Y (openFσBasis Y)).unit.app F ≫
-        singPullbackNatTrans p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F) := by
+      (relativeRealizationAdjunction Y (paracompactOpens Y)).unit.app F ≫
+        singPullbackNatTrans p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F) := by
   let _ := spacesOverBaseEnrichedOrdinaryCategory Y
   let _ := spacesOverBaseEnrichedOrdinaryCategory X
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
   unfold baseChangeComparison
   exact Equiv.apply_symm_apply _ _
 
 /-- Naturality of `baseChangeComparison p` in the simplicial presheaf `F`. -/
 theorem baseChangeComparison_naturality {X Y : TopCat.{u}} (p : X ⟶ Y)
-    {F G : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}} (α : F ⟶ G) :
-    (relativeRealizationFunctor X (openFσBasis X)).map ((pullbackPresheaf p).map α) ≫
+    {F G : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}} (α : F ⟶ G) :
+    (relativeRealizationFunctor X (paracompactOpens X)).map ((pullbackPresheaf p).map α) ≫
         baseChangeComparison p G =
       baseChangeComparison p F ≫
-        (pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map α) := by
+        (pullbackOver p).map ((relativeRealizationFunctor Y (paracompactOpens Y)).map α) := by
   let _ := spacesOverBaseEnrichedOrdinaryCategory Y
   let _ := spacesOverBaseEnrichedOrdinaryCategory X
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
   let compAdj := (pullbackPresheafAdjunction p).comp
-    (relativeRealizationAdjunction X (openFσBasis X))
+    (relativeRealizationAdjunction X (paracompactOpens X))
   apply (compAdj.homEquiv F _).injective
   change compAdj.homEquiv F _
-      ((pullbackPresheaf p ⋙ relativeRealizationFunctor X (openFσBasis X)).map α ≫
+      ((pullbackPresheaf p ⋙ relativeRealizationFunctor X (paracompactOpens X)).map α ≫
         baseChangeComparison p G) =
     compAdj.homEquiv F _
       (baseChangeComparison p F ≫
-        (pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map α))
+        (pullbackOver p).map ((relativeRealizationFunctor Y (paracompactOpens Y)).map α))
   rw [compAdj.homEquiv_naturality_left, compAdj.homEquiv_naturality_right]
   dsimp only [compAdj, baseChangeComparison]
   rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply, ← Category.assoc]
-  have hNat := (relativeRealizationAdjunction Y (openFσBasis Y)).unit.naturality α
+  have hNat := (relativeRealizationAdjunction Y (paracompactOpens Y)).unit.naturality α
   dsimp only [Functor.id_map, Functor.comp_map] at hNat
   rw [hNat, Category.assoc, Category.assoc]
-  exact congrArg ((relativeRealizationAdjunction Y (openFσBasis Y)).unit.app F ≫ ·)
+  exact congrArg ((relativeRealizationAdjunction Y (paracompactOpens Y)).unit.app F ≫ ·)
     (singPullbackNatTrans_naturality p
-      ((relativeRealizationFunctor Y (openFσBasis Y)).map α))
+      ((relativeRealizationFunctor Y (paracompactOpens Y)).map α))
 
 /-- Explicit evaluation of `baseChangeComparison p F` on a cell coming from `F` along `lanUnit`:
 the `|F|_Y`-coordinate of `η_F` sends `(x, t)` in the cell `lanUnit(σ)` over `p⁻¹(U)` to
 `(p x, t)` in the cell `σ` over `U`. -/
 theorem baseChangeComparison_ι_lanUnit {X Y : TopCat.{u}} (p : X ⟶ Y)
-    (F : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}) (U : openFσBasis Y) (m : SimplexCategory)
+    (F : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}) (U : paracompactOpens Y) (m : SimplexCategory)
     (σ : (F.obj (op U)).obj (op m)) (x : (openFσPreimage p U).1)
     (t : StdSimplex ℝ (Fin (m.len + 1))) :
-    pullbackOverFst p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F)
+    pullbackOverFst p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F)
       ((baseChangeComparison p F).left
         (RelativeRealization.ι ((pullbackPresheaf p).obj F) (openFσPreimage p U) m
           ((((openFσPreimageOp p).lanUnit.app F).app (op U)).app (op m) σ) (x, t))) =
       RelativeRealization.ι F U m σ (⟨p x.1, x.2⟩, t) := by
   let _ := spacesOverBaseEnrichedOrdinaryCategory Y
   let _ := spacesOverBaseEnrichedOrdinaryCategory X
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
   let compAdj := (pullbackPresheafAdjunction p).comp
-    (relativeRealizationAdjunction X (openFσBasis X))
+    (relativeRealizationAdjunction X (paracompactOpens X))
   have hAdj : compAdj.homEquiv F _ (baseChangeComparison p F) =
-      (relativeRealizationAdjunction Y (openFσBasis Y)).unit.app F ≫
-        singPullbackNatTrans p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F) := by
+      (relativeRealizationAdjunction Y (paracompactOpens Y)).unit.app F ≫
+        singPullbackNatTrans p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F) := by
     unfold baseChangeComparison
     exact Equiv.apply_symm_apply _ _
   have hApp := congrArg (fun (η : F ⟶ (pushforwardPresheaf p).obj
-      ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X (openFσBasis X))).obj
-        ((pullbackOver p).obj ((relativeRealizationFunctor Y (openFσBasis Y)).obj F)))) ↦
-    pullbackOverFst p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F)
+      ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X (paracompactOpens X))).obj
+        ((pullbackOver p).obj ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F)))) ↦
+    pullbackOverFst p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F)
       (((η.app (op U)).app (op m) σ).1 (x, t))) hAdj
-  have hLhs : pullbackOverFst p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F)
+  have hLhs : pullbackOverFst p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F)
       ((((compAdj.homEquiv F _ (baseChangeComparison p F)).app (op U)).app (op m) σ).1 (x, t)) =
-      pullbackOverFst p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F)
+      pullbackOverFst p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F)
         ((baseChangeComparison p F).left
           (RelativeRealization.ι ((pullbackPresheaf p).obj F) (openFσPreimage p U) m
             ((((openFσPreimageOp p).lanUnit.app F).app (op U)).app (op m) σ) (x, t))) := by
-    apply congrArg (pullbackOverFst p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F))
+    apply congrArg (pullbackOverFst p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F))
     exact RelativeRealization.homEquiv_apply ((pullbackPresheaf p).obj F) _
       (baseChangeComparison p F) (openFσPreimage p U) m
       ((((openFσPreimageOp p).lanUnit.app F).app (op U)).app (op m) σ) (x, t)
-  have hRhs : pullbackOverFst p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F)
-      (((((relativeRealizationAdjunction Y (openFσBasis Y)).unit.app F ≫
-        singPullbackNatTrans p ((relativeRealizationFunctor Y (openFσBasis Y)).obj F)).app
+  have hRhs : pullbackOverFst p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F)
+      (((((relativeRealizationAdjunction Y (paracompactOpens Y)).unit.app F ≫
+        singPullbackNatTrans p ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F)).app
           (op U)).app (op m) σ).1 (x, t)) =
       RelativeRealization.ι F U m σ (⟨p x.1, x.2⟩, t) := by
     exact RelativeRealization.homEquiv_apply F (RelativeRealization.obj F)
@@ -2461,17 +2401,17 @@ theorem baseChangeComparison_ι_lanUnit {X Y : TopCat.{u}} (p : X ⟶ Y)
   exact hLhs.symm.trans (hApp.trans hRhs)
 
 /-- **Left Kan extension of a cellular ordered-simplex presheaf**:
-If `F = cellularPresheafOfSupport U hAnti` on `openFσBasis Y`, then
+If `F = cellularPresheafOfSupport U hAnti` on `paracompactOpens Y`, then
 `pullbackPresheaf p |>.obj F` is canonically isomorphic to
-`cellularPresheafOfSupport (fun V₀ ↦ openFσPreimage p (U V₀)) _` on `openFσBasis X`. -/
+`cellularPresheafOfSupport (fun V₀ ↦ openFσPreimage p (U V₀)) _` on `paracompactOpens X`. -/
 def lanCellularIso {X Y : TopCat.{u}} (p : X ⟶ Y)
     {V : Type u} [LinearOrder V]
-    (U : Finset V → openFσBasis Y) (hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀) :
+    (U : Finset V → paracompactOpens Y) (hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀) :
     (pullbackPresheaf p).obj (cellularPresheafOfSupport U hAnti) ≅
       cellularPresheafOfSupport (fun V₀ ↦ openFσPreimage p (U V₀))
         (fun hsub ↦ (openFσPreimage p).monotone (hAnti hsub)) := by
   let F := cellularPresheafOfSupport U hAnti
-  let U_X : Finset V → openFσBasis X := fun V₀ ↦ openFσPreimage p (U V₀)
+  let U_X : Finset V → paracompactOpens X := fun V₀ ↦ openFσPreimage p (U V₀)
   have hAntiX : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U_X V₁ ≤ U_X V₀ :=
     fun hsub ↦ (openFσPreimage p).monotone (hAnti hsub)
   let F_X := cellularPresheafOfSupport U_X hAntiX
@@ -2484,7 +2424,7 @@ def lanCellularIso {X Y : TopCat.{u}} (p : X ⟶ Y)
       naturality {U₁ U₂} h := by
         apply NatTrans.ext; funext d; apply ConcreteCategory.hom_ext; intro σ; rfl }
   -- Show `Hom(F_X, G) ≃ Hom(F, q_* G)` naturally in `G`.
-  let eHom (G : (openFσBasis X)ᵒᵖ ⥤ SSet.{u}) :
+  let eHom (G : (paracompactOpens X)ᵒᵖ ⥤ SSet.{u}) :
       (F_X ⟶ G) ≃ (F ⟶ (pushforwardPresheaf p).obj G) :=
     { toFun := fun α ↦ u ≫ (pushforwardPresheaf p).map α
       invFun := fun β ↦
@@ -2556,10 +2496,10 @@ def lanCellularIso {X Y : TopCat.{u}} (p : X ⟶ Y)
         have hNatβ := ConcreteCategory.congr_hom
           (NatTrans.congr_app (β.naturality (homOfLE σ.2).op) d) σ_top
         exact hNatβ.symm }
-  let e (G : (openFσBasis X)ᵒᵖ ⥤ SSet.{u}) :
+  let e (G : (paracompactOpens X)ᵒᵖ ⥤ SSet.{u}) :
       ((pullbackPresheaf p).obj F ⟶ G) ≃ (F_X ⟶ G) :=
     ((pullbackPresheafAdjunction p).homEquiv F G).trans (eHom G).symm
-  have hnat : ∀ {G₁ G₂ : (openFσBasis X)ᵒᵖ ⥤ SSet.{u}}
+  have hnat : ∀ {G₁ G₂ : (paracompactOpens X)ᵒᵖ ⥤ SSet.{u}}
       (f : (pullbackPresheaf p).obj F ⟶ G₁) (g : G₁ ⟶ G₂),
       e G₂ (f ≫ g) = e G₁ f ≫ g := by
     intro G₁ G₂ f g
@@ -2582,14 +2522,14 @@ def lanCellularIso {X Y : TopCat.{u}} (p : X ⟶ Y)
 
 private theorem lanCellularIso_inv_app_lanUnit {X Y : TopCat.{u}} (p : X ⟶ Y)
     {V : Type u} [LinearOrder V]
-    (U : Finset V → openFσBasis Y) (hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀)
-    (U' : openFσBasis Y) (d : SimplexCategoryᵒᵖ)
+    (U : Finset V → paracompactOpens Y) (hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀)
+    (U' : paracompactOpens Y) (d : SimplexCategoryᵒᵖ)
     (σ : ((cellularPresheafOfSupport U hAnti).obj (op U')).obj d) :
     ((lanCellularIso p U hAnti).hom.app (op (openFσPreimage p U'))).app d
       ((((openFσPreimageOp p).lanUnit.app (cellularPresheafOfSupport U hAnti)).app (op U')).app d σ) =
       ⟨σ.1, (openFσPreimage p).monotone σ.2⟩ := by
   let F := cellularPresheafOfSupport U hAnti
-  let U_X : Finset V → openFσBasis X := fun V₀ ↦ openFσPreimage p (U V₀)
+  let U_X : Finset V → paracompactOpens X := fun V₀ ↦ openFσPreimage p (U V₀)
   have hAntiX : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U_X V₁ ≤ U_X V₀ :=
     fun hsub ↦ (openFσPreimage p).monotone (hAnti hsub)
   let F_X := cellularPresheafOfSupport U_X hAntiX
@@ -2610,8 +2550,8 @@ private theorem lanCellularIso_inv_app_lanUnit {X Y : TopCat.{u}} (p : X ⟶ Y)
 
 private theorem lanCellularIso_inv_on_top {X Y : TopCat.{u}} (p : X ⟶ Y)
     {V : Type u} [LinearOrder V]
-    (U : Finset V → openFσBasis Y) (hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀)
-    (W : openFσBasis X) (d : SimplexCategoryᵒᵖ)
+    (U : Finset V → paracompactOpens Y) (hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀)
+    (W : paracompactOpens X) (d : SimplexCategoryᵒᵖ)
     (σ : ((cellularPresheafOfSupport (fun V₀ ↦ openFσPreimage p (U V₀))
       (fun hsub ↦ (openFσPreimage p).monotone (hAnti hsub))).obj (op W)).obj d) :
     ((lanCellularIso p U hAnti).inv.app (op W)).app d σ =
@@ -2620,7 +2560,7 @@ private theorem lanCellularIso_inv_on_top {X Y : TopCat.{u}} (p : X ⟶ Y)
         ((((openFσPreimageOp p).lanUnit.app (cellularPresheafOfSupport U hAnti)).app
           (op (U (orderedSimplexVertices σ.1)))).app d ⟨σ.1, le_refl _⟩) := by
   let F := cellularPresheafOfSupport U hAnti
-  let U_X : Finset V → openFσBasis X := fun V₀ ↦ openFσPreimage p (U V₀)
+  let U_X : Finset V → paracompactOpens X := fun V₀ ↦ openFσPreimage p (U V₀)
   have hAntiX : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U_X V₁ ≤ U_X V₀ :=
     fun hsub ↦ (openFσPreimage p).monotone (hAnti hsub)
   let F_X := cellularPresheafOfSupport U_X hAntiX
@@ -2691,18 +2631,18 @@ private theorem kanComplex_of_iso {A B : SSet.{u}} (e : A ≅ B) [A.KanComplex] 
 For paracompact Hausdorff `X, Y`, continuous `p : X ⟶ Y`, and a cellular ordered-simplex presheaf
 `F = cellularPresheafOfSupport U hAnti` with `(U ∅).1 = ⊤`, the base-change comparison morphism
 `baseChangeComparison p F : |q^* F|_X ⟶ |F|_Y ×_Y X` is a weak equivalence in
-`spacesOverBaseModelCategory X (openFσBasis X)`. -/
+`spacesOverBaseModelCategory X (paracompactOpens X)`. -/
 theorem isWeakEquivalence_baseChangeComparison_cellular
     {X Y : TopCat.{u}} [T2Space X] [ParacompactSpace X] [T2Space Y] [ParacompactSpace Y]
     (p : X ⟶ Y)
     {V : Type u} [LinearOrder V]
-    (U : Finset V → openFσBasis Y) (hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀)
+    (U : Finset V → paracompactOpens Y) (hAnti : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀)
     (hTop : (U ∅).1 = ⊤) :
-    letI := spacesOverBaseModelCategory X (openFσBasis X)
+    letI := spacesOverBaseModelCategory X (paracompactOpens X)
     WeakEquivalence (baseChangeComparison p (cellularPresheafOfSupport U hAnti)) := by
-  let _ := spacesOverBaseModelCategory X (openFσBasis X)
+  let _ := spacesOverBaseModelCategory X (paracompactOpens X)
   let F := cellularPresheafOfSupport U hAnti
-  let U_X : Finset V → openFσBasis X := fun V₀ ↦ openFσPreimage p (U V₀)
+  let U_X : Finset V → paracompactOpens X := fun V₀ ↦ openFσPreimage p (U V₀)
   have hAntiX : ∀ {V₀ V₁ : Finset V}, V₀ ⊆ V₁ → U_X V₁ ≤ U_X V₀ :=
     fun hsub ↦ (openFσPreimage p).monotone (hAnti hsub)
   let F_X := cellularPresheafOfSupport U_X hAntiX
@@ -2710,16 +2650,16 @@ theorem isWeakEquivalence_baseChangeComparison_cellular
   let ι_X := cellularPresheafOfSupport_ι U_X hAntiX
   have : Mono ι_Y := mono_cellularPresheafOfSupport_ι U hAnti
   have : Mono ι_X := mono_cellularPresheafOfSupport_ι U_X hAntiX
-  have hInterY : ∀ W₁ W₂ : openFσBasis Y, W₁.1 ⊓ W₂.1 ∈ openFσBasis Y :=
-    fun W₁ W₂ ↦ openFσBasis_inf_mem W₁ W₂
-  have hInterX : ∀ W₁ W₂ : openFσBasis X, W₁.1 ⊓ W₂.1 ∈ openFσBasis X :=
-    fun W₁ W₂ ↦ openFσBasis_inf_mem W₁ W₂
+  have hInterY : ∀ W₁ W₂ : paracompactOpens Y, W₁.1 ⊓ W₂.1 ∈ paracompactOpens Y :=
+    fun W₁ W₂ ↦ paracompactOpens_inf_mem W₁ W₂
+  have hInterX : ∀ W₁ W₂ : paracompactOpens X, W₁.1 ⊓ W₂.1 ∈ paracompactOpens X :=
+    fun W₁ W₂ ↦ paracompactOpens_inf_mem W₁ W₂
   -- Pass across the isomorphism `lanCellularIso p U hAnti : q^* F ≅ F_X`.
-  let e : (relativeRealizationFunctor X (openFσBasis X)).obj ((pullbackPresheaf p).obj F) ≅
-      (relativeRealizationFunctor X (openFσBasis X)).obj F_X :=
-    (relativeRealizationFunctor X (openFσBasis X)).mapIso (lanCellularIso p U hAnti)
-  let ψ : (relativeRealizationFunctor X (openFσBasis X)).obj F_X ⟶
-      (pullbackOver p).obj ((relativeRealizationFunctor Y (openFσBasis Y)).obj F) :=
+  let e : (relativeRealizationFunctor X (paracompactOpens X)).obj ((pullbackPresheaf p).obj F) ≅
+      (relativeRealizationFunctor X (paracompactOpens X)).obj F_X :=
+    (relativeRealizationFunctor X (paracompactOpens X)).mapIso (lanCellularIso p U hAnti)
+  let ψ : (relativeRealizationFunctor X (paracompactOpens X)).obj F_X ⟶
+      (pullbackOver p).obj ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F) :=
     e.inv ≫ baseChangeComparison p F
   suffices hψ : WeakEquivalence ψ by
     have hfac : baseChangeComparison p F = e.hom ≫ ψ := by
@@ -2728,7 +2668,7 @@ theorem isWeakEquivalence_baseChangeComparison_cellular
     exact (weakEquivalences (Over X)).comp_mem e.hom ψ
       ((weakEquivalence_iff e.hom).1 inferInstance) ((weakEquivalence_iff ψ).1 hψ)
   -- Compute `ψ` explicitly on every cell of `|F_X|_X`.
-  have hψCell : ∀ (W : openFσBasis X) (m : SimplexCategory) (σ : (F_X.obj (op W)).obj (op m))
+  have hψCell : ∀ (W : paracompactOpens X) (m : SimplexCategory) (σ : (F_X.obj (op W)).obj (op m))
       (x : W.1) (t : StdSimplex ℝ (Fin (m.len + 1))),
       pullbackOverFst p (RelativeRealization.obj F)
           (ψ.left (RelativeRealization.ι F_X W m σ (x, t))) =
@@ -2783,16 +2723,16 @@ theorem isWeakEquivalence_baseChangeComparison_cellular
           RelativeRealization.base F_X z₂ := ConcreteCategory.congr_hom (Over.w ψ) z₂
       exact hb₁.symm.trans (h2.trans hb₂)
     · rw [← hψWeights z₁, ← hψWeights z₂, hEq]
-  -- Verify weak equivalence over every `W : openFσBasis X`.
+  -- Verify weak equivalence over every `W : paracompactOpens X`.
   rw [weakEquivalence_iff, spacesOverBaseModelCategory_weakEquivalences]
   intro W
   let p_W : Over Y := Over.mk (Opens.inclusion' W.1 ≫ p)
   have : T2Space p_W.left := inferInstanceAs (T2Space W.1)
-  have : ParacompactSpace p_W.left := paracompactSpace_openFσBasis X W
+  have : ParacompactSpace p_W.left := paracompactSpace_of_mem_paracompactOpenBasis W.2
   let isoW := relativeSingularPullbackOverIso p W.1
-    ((relativeRealizationFunctor Y (openFσBasis Y)).obj F)
-  let φ : relativeSingularSet ((relativeRealizationFunctor X (openFσBasis X)).obj F_X) W.1 ⟶
-      sliceMappingSpace p_W ((relativeRealizationFunctor Y (openFσBasis Y)).obj F) :=
+    ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F)
+  let φ : relativeSingularSet ((relativeRealizationFunctor X (paracompactOpens X)).obj F_X) W.1 ⟶
+      sliceMappingSpace p_W ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F) :=
     relativeSingularPostcomp ψ W.1 ≫ isoW.hom
   suffices hφ : simplicialGeometricWeakEquivalences φ by
     rw [simplicialGeometricWeakEquivalences_iff_isIso_toKanHomotopyCategory_map] at hφ ⊢
@@ -2822,8 +2762,9 @@ theorem isWeakEquivalence_baseChangeComparison_cellular
   have hφFac : φ = eM1.hom ≫ M1.ι := by
     apply NatTrans.ext; funext d; apply ConcreteCategory.hom_ext; intro s; rfl
   -- `M1` is a Kan complex because `relativeSingularSet |F_X|_X W` is a Kan complex.
-  have : (relativeSingularSet ((relativeRealizationFunctor X (openFσBasis X)).obj F_X) W.1).KanComplex :=
-    kanComplex_sliceMappingSpace (Over.mk (Opens.inclusion' W.1)) (RelativeRealization.obj F_X)
+  have : (relativeSingularSet
+      ((relativeRealizationFunctor X (paracompactOpens X)).obj F_X) W.1).KanComplex :=
+    sliceMappingSpace_kanComplex (Over.mk (Opens.inclusion' W.1)) (RelativeRealization.obj F_X)
   have hKanM1 : (M1 : SSet.{u}).KanComplex := kanComplex_of_iso eM1
   -- Apply HTT Remark 7.1.5.3 (`simplicialGeometricWeakEquivalences_of_straightLineClosed`) to `M1`.
   have hM1WE : simplicialGeometricWeakEquivalences M1.ι := by
@@ -2899,42 +2840,6 @@ theorem isWeakEquivalence_baseChangeComparison_cellular
   infer_instance
 
 /-! #### Homotopy invariance on projectively cofibrant presheaves -/
-
-/-- Every relative singular set of the terminal object `Over.mk (𝟙 Y)` is terminal in `SSet`. -/
-private def isTerminal_relativeSingularSet_mkId (Y : TopCat.{u}) (U : Opens Y) :
-    IsTerminal (relativeSingularSet (Over.mk (𝟙 Y)) U) :=
-  IsTerminal.ofUniqueHom
-    (fun K ↦
-      { app d := ↾fun _ ↦
-          ⟨(Opens.inclusion' U).hom.comp ContinuousMap.fst, fun _ ↦ rfl⟩
-        naturality {d e} k := by
-          apply ConcreteCategory.hom_ext; intro _; apply Subtype.ext; ext z; rfl })
-    (fun K m ↦ by
-      apply NatTrans.ext; funext d; apply ConcreteCategory.hom_ext; intro a
-      apply Subtype.ext; ext z
-      exact (m.app d a).2 z)
-
-/-- Every object of `Over Y` is fibrant in `spacesOverBaseModelCategory Y B`. -/
-theorem isFibrant_spacesOverBase {Y : TopCat.{u}} (B : Set (Opens Y)) (A : Over Y) :
-    letI := spacesOverBaseModelCategory Y B
-    IsFibrant A := by
-  let _ := spacesOverBaseModelCategory Y B
-  let t : A ⟶ Over.mk (𝟙 Y) := Over.homMk A.hom (Category.comp_id A.hom)
-  rw [isFibrant_iff_of_isTerminal t Over.mkIdTerminal, fibration_iff,
-    spacesOverBaseModelCategory_fibrations]
-  intro U
-  have hKan : (relativeSingularSet A U.1).KanComplex :=
-    kanComplex_sliceMappingSpace (Over.mk (Opens.inclusion' U.1)) A
-  have hFib : Fibration (terminal.from (relativeSingularSet A U.1)) :=
-    (isFibrant_iff (relativeSingularSet A U.1)).1 hKan
-  have hRlp : SSet.modelCategoryQuillen.J.rlp (terminal.from (relativeSingularSet A U.1)) :=
-    (SSet.modelCategoryQuillen.fibration_iff _).1 hFib
-  let eTerm : relativeSingularSet (Over.mk (𝟙 Y)) U.1 ≅ ⊤_ SSet.{u} :=
-    (isTerminal_relativeSingularSet_mkId Y U.1).uniqueUpToIso terminalIsTerminal
-  let eArr : Arrow.mk (relativeSingularPostcomp t U.1) ≅
-      Arrow.mk (terminal.from (relativeSingularSet A U.1)) :=
-    Arrow.isoMk (Iso.refl _) eTerm (terminalIsTerminal.hom_ext _ _)
-  exact (SSet.modelCategoryQuillen.J.rlp.arrow_mk_iso_iff eArr).2 hRlp
 
 /-- Explicit isomorphism `OverTensor.obj A Δ[0] ≅ A` in `Over Y`. -/
 private def overTensorPointIso {Y : TopCat.{u}} (A : Over Y) :
@@ -3415,8 +3320,8 @@ theorem weakEquivalence_pullbackOver_map_of_cofibrant
       Nonempty (letI := spacesOverBaseModelCategory Y B_Y;
         (overTensorCylinder B_Y C).LeftHomotopy (g ≫ f) (𝟙 C)) := by
     let _ := spacesOverBaseModelCategory Y B_Y
-    have : IsFibrant A := isFibrant_spacesOverBase B_Y A
-    have : IsFibrant C := isFibrant_spacesOverBase B_Y C
+    have : IsFibrant A := isFibrant_spacesOverBaseModelCategory Y B_Y A
+    have : IsFibrant C := isFibrant_spacesOverBaseModelCategory Y B_Y C
     have : (overTensorCylinder B_Y A).IsGood := isGood_overTensorCylinder B_Y A
     have : (overTensorCylinder B_Y C).IsGood := isGood_overTensorCylinder B_Y C
     obtain ⟨g, h₁, h₂⟩ := RightHomotopyClass.whitehead f
@@ -3452,29 +3357,30 @@ theorem weakEquivalence_pullbackOver_map_of_cofibrant
     rwa [hComp, ← hId]
 
 /-- Homotopy invariance of `baseChangeComparison p`: if `α : F ⟶ G` is a weak equivalence between
-projectively cofibrant simplicial presheaves on `openFσBasis Y`, then `baseChangeComparison p F`
+projectively cofibrant simplicial presheaves on `paracompactOpens Y`, then
+`baseChangeComparison p F`
 is a weak equivalence in `Over X` iff `baseChangeComparison p G` is. -/
 theorem isWeakEquivalence_baseChangeComparison_iff_of_weakEquivalence
     {X Y : TopCat.{u}} (p : X ⟶ Y)
-    {F G : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}}
-    [letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; IsCofibrant F]
-    [letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; IsCofibrant G]
+    {F G : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}}
+    [letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; IsCofibrant F]
+    [letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; IsCofibrant G]
     (α : F ⟶ G)
-    [letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; WeakEquivalence α] :
-    letI := spacesOverBaseModelCategory X (openFσBasis X)
+    [letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; WeakEquivalence α] :
+    letI := spacesOverBaseModelCategory X (paracompactOpens X)
     WeakEquivalence (baseChangeComparison p F) ↔ WeakEquivalence (baseChangeComparison p G) := by
   -- Left leg `|q^* α|_X` is a weak equivalence in `Over X`.
   have hLeft :
-      letI := spacesOverBaseModelCategory X (openFσBasis X)
+      letI := spacesOverBaseModelCategory X (paracompactOpens X)
       WeakEquivalence
-        ((relativeRealizationFunctor X (openFσBasis X)).map ((pullbackPresheaf p).map α)) := by
-    let _ := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ
-    let _ := projectiveKanQuillenModelCategory (openFσBasis X)ᵒᵖ
+        ((relativeRealizationFunctor X (paracompactOpens X)).map ((pullbackPresheaf p).map α)) := by
+    let _ := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ
+    let _ := projectiveKanQuillenModelCategory (paracompactOpens X)ᵒᵖ
     let _ := spacesOverBaseEnrichedOrdinaryCategory X
-    let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
-    let _ := spacesOverBaseModelCategory X (openFσBasis X)
+    let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
+    let _ := spacesOverBaseModelCategory X (paracompactOpens X)
     have hQ1 := pullbackPresheaf_isQuillenAdjunction p
-    have hQ2 := relativeRealization_isQuillenAdjunction X (openFσBasis X)
+    have hQ2 := relativeRealization_isQuillenAdjunction X (paracompactOpens X)
     have : IsCofibrant ((pullbackPresheaf p).obj F) := hQ1.isCofibrant_obj F
     have : IsCofibrant ((pullbackPresheaf p).obj G) := hQ1.isCofibrant_obj G
     have : WeakEquivalence ((pullbackPresheaf p).map α) :=
@@ -3482,43 +3388,43 @@ theorem isWeakEquivalence_baseChangeComparison_iff_of_weakEquivalence
     exact hQ2.map_weakEquivalence_of_cofibrant ((pullbackPresheaf p).map α)
   -- Right leg `(|α|_Y) ×_Y X` is a weak equivalence in `Over X`.
   have hRight :
-      letI := spacesOverBaseModelCategory X (openFσBasis X)
+      letI := spacesOverBaseModelCategory X (paracompactOpens X)
       WeakEquivalence
-        ((pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map α)) := by
+        ((pullbackOver p).map ((relativeRealizationFunctor Y (paracompactOpens Y)).map α)) := by
     have hY :
-        letI := spacesOverBaseModelCategory Y (openFσBasis Y)
-        IsCofibrant ((relativeRealizationFunctor Y (openFσBasis Y)).obj F) ∧
-        IsCofibrant ((relativeRealizationFunctor Y (openFσBasis Y)).obj G) ∧
-        WeakEquivalence ((relativeRealizationFunctor Y (openFσBasis Y)).map α) := by
-      let _ := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ
+        letI := spacesOverBaseModelCategory Y (paracompactOpens Y)
+        IsCofibrant ((relativeRealizationFunctor Y (paracompactOpens Y)).obj F) ∧
+        IsCofibrant ((relativeRealizationFunctor Y (paracompactOpens Y)).obj G) ∧
+        WeakEquivalence ((relativeRealizationFunctor Y (paracompactOpens Y)).map α) := by
+      let _ := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ
       let _ := spacesOverBaseEnrichedOrdinaryCategory Y
-      let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-      let _ := spacesOverBaseModelCategory Y (openFσBasis Y)
-      have hQY := relativeRealization_isQuillenAdjunction Y (openFσBasis Y)
+      let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+      let _ := spacesOverBaseModelCategory Y (paracompactOpens Y)
+      have hQY := relativeRealization_isQuillenAdjunction Y (paracompactOpens Y)
       exact ⟨hQY.isCofibrant_obj F, hQY.isCofibrant_obj G,
         hQY.map_weakEquivalence_of_cofibrant α⟩
     have := hY.1; have := hY.2.1; have := hY.2.2
-    exact weakEquivalence_pullbackOver_map_of_cofibrant p (openFσBasis X) (openFσBasis Y)
-      ((relativeRealizationFunctor Y (openFσBasis Y)).map α)
-  -- Conclude by naturality and 2-out-of-3 in `spacesOverBaseModelCategory X (openFσBasis X)`.
-  let _ := spacesOverBaseModelCategory X (openFσBasis X)
+    exact weakEquivalence_pullbackOver_map_of_cofibrant p (paracompactOpens X) (paracompactOpens Y)
+      ((relativeRealizationFunctor Y (paracompactOpens Y)).map α)
+  -- Conclude by naturality and 2-out-of-3 in `spacesOverBaseModelCategory X (paracompactOpens X)`.
+  let _ := spacesOverBaseModelCategory X (paracompactOpens X)
   have hNat := baseChangeComparison_naturality p α
   constructor
   · intro hF
     have hComp : WeakEquivalence
-        ((relativeRealizationFunctor X (openFσBasis X)).map ((pullbackPresheaf p).map α) ≫
+        ((relativeRealizationFunctor X (paracompactOpens X)).map ((pullbackPresheaf p).map α) ≫
           baseChangeComparison p G) := by
       rw [hNat]; infer_instance
     exact weakEquivalence_of_precomp
-      ((relativeRealizationFunctor X (openFσBasis X)).map ((pullbackPresheaf p).map α))
+      ((relativeRealizationFunctor X (paracompactOpens X)).map ((pullbackPresheaf p).map α))
       (baseChangeComparison p G)
   · intro hG
     have hComp : WeakEquivalence
         (baseChangeComparison p F ≫
-          (pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map α)) := by
+          (pullbackOver p).map ((relativeRealizationFunctor Y (paracompactOpens Y)).map α)) := by
       rw [← hNat]; infer_instance
     exact weakEquivalence_of_postcomp (baseChangeComparison p F)
-      ((pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map α))
+      ((pullbackOver p).map ((relativeRealizationFunctor Y (paracompactOpens Y)).map α))
 
 /-! #### Cone attachment at `⊥` and reduction to HTT Lemma 7.1.4.1 -/
 
@@ -3543,13 +3449,14 @@ private def isTerminal_relativeSingularSet_bot {Z : TopCat.{u}} (A : Over Z) :
 /-- The relative geometric realization of `(evaluationLeftAdjoint SSet (op ⊥)).obj K` is initial
 in `Over Y` (since `Sing_Y(-, ⊥)` is terminal). -/
 private def isInitial_realization_evalBot {Y : TopCat.{u}} (K : SSet.{u}) :
-    IsInitial ((relativeRealizationFunctor Y (openFσBasis Y)).obj
-      ((evaluationLeftAdjoint SSet.{u} (op (⟨⊥, bot_mem_openFσBasis Y⟩ : openFσBasis Y))).obj K)) := by
+    IsInitial ((relativeRealizationFunctor Y (paracompactOpens Y)).obj
+      ((evaluationLeftAdjoint SSet.{u}
+        (op (⟨⊥, empty_mem_paracompactOpenBasis⟩ : paracompactOpens Y))).obj K)) := by
   let _ := spacesOverBaseEnrichedOrdinaryCategory Y
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis Y)
-  let botY : openFσBasis Y := ⟨⊥, bot_mem_openFσBasis Y⟩
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens Y)
+  let botY : paracompactOpens Y := ⟨⊥, empty_mem_paracompactOpenBasis⟩
   let adj := (evaluationAdjunctionRight SSet.{u} (op botY)).comp
-    (relativeRealizationAdjunction Y (openFσBasis Y))
+    (relativeRealizationAdjunction Y (paracompactOpens Y))
   refine IsInitial.ofUniqueHom
     (fun Z ↦ (adj.homEquiv K Z).symm
       ((isTerminal_relativeSingularSet_bot Z).from K : K ⟶ _))
@@ -3564,14 +3471,15 @@ private def isInitial_realization_evalBot {Y : TopCat.{u}} (K : SSet.{u}) :
 /-- The pullback-realization `|q^* ((evaluationLeftAdjoint SSet (op ⊥)).obj K)|_X` is initial in
 `Over X` (since `p⁻¹(⊥) = ⊥` and `Sing_X(-, ⊥)` is terminal). -/
 private def isInitial_pullbackRealization_evalBot {X Y : TopCat.{u}} (p : X ⟶ Y) (K : SSet.{u}) :
-    IsInitial ((relativeRealizationFunctor X (openFσBasis X)).obj
+    IsInitial ((relativeRealizationFunctor X (paracompactOpens X)).obj
       ((pullbackPresheaf p).obj
-        ((evaluationLeftAdjoint SSet.{u} (op (⟨⊥, bot_mem_openFσBasis Y⟩ : openFσBasis Y))).obj K))) := by
+        ((evaluationLeftAdjoint SSet.{u}
+        (op (⟨⊥, empty_mem_paracompactOpenBasis⟩ : paracompactOpens Y))).obj K))) := by
   let _ := spacesOverBaseEnrichedOrdinaryCategory X
-  let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
-  let botY : openFσBasis Y := ⟨⊥, bot_mem_openFσBasis Y⟩
+  let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
+  let botY : paracompactOpens Y := ⟨⊥, empty_mem_paracompactOpenBasis⟩
   let adj := (evaluationAdjunctionRight SSet.{u} (op botY)).comp
-    ((pullbackPresheafAdjunction p).comp (relativeRealizationAdjunction X (openFσBasis X)))
+    ((pullbackPresheafAdjunction p).comp (relativeRealizationAdjunction X (paracompactOpens X)))
   have hTerm (Z : Over X) : IsTerminal (relativeSingularSet Z (openFσPreimage p botY).1) := by
     rw [openFσPreimage_bot p]
     exact isTerminal_relativeSingularSet_bot Z
@@ -3588,8 +3496,8 @@ private def isInitial_pullbackRealization_evalBot {X Y : TopCat.{u}} (p : X ⟶ 
 adjunction unit. -/
 private theorem isIso_evaluationAdjunctionRight_unit_app_bot {Y : TopCat.{u}} (K : SSet.{u}) :
     IsIso ((evaluationAdjunctionRight SSet.{u}
-      (op (⟨⊥, bot_mem_openFσBasis Y⟩ : openFσBasis Y))).unit.app K) := by
-  let botY : openFσBasis Y := ⟨⊥, bot_mem_openFσBasis Y⟩
+      (op (⟨⊥, empty_mem_paracompactOpenBasis⟩ : paracompactOpens Y))).unit.app K) := by
+  let botY : paracompactOpens Y := ⟨⊥, empty_mem_paracompactOpenBasis⟩
   let u := (evaluationAdjunctionRight SSet.{u} (op botY)).unit.app K
   let inv : (((evaluationLeftAdjoint SSet.{u} (op botY)).obj K).obj (op botY)) ⟶ K :=
     Sigma.desc fun _ ↦ 𝟙 K
@@ -3612,18 +3520,21 @@ private theorem isIso_inr_of_isPushout_of_isIso_top {C : Type*} [Category C]
   · rw [h.inl_desc_assoc, Category.assoc, ← h.w, IsIso.inv_hom_id_assoc, Category.comp_id]
   · simp
 
-/-- Given any projectively cofibrant `F : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}`, there exists a projective
+/-- Given any projectively cofibrant `F : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}`, there exists a
+projective
 cofibration `j : F ⟶ F_cone` such that `F_cone` is projectively cofibrant, `F_cone.obj (op ⊥)` is
 weakly contractible, and both `|j|_Y` and `|q^* j|_X` are isomorphisms. -/
 private theorem exists_botContractible_replacement {X Y : TopCat.{u}} (p : X ⟶ Y)
-    (F : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u})
-    [letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; IsCofibrant F] :
-    ∃ (F_cone : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}) (j : F ⟶ F_cone),
-      (letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; IsCofibrant F_cone) ∧
-      IsWeaklyContractible (F_cone.obj (op (⟨⊥, bot_mem_openFσBasis Y⟩ : openFσBasis Y))) ∧
-      IsIso ((relativeRealizationFunctor Y (openFσBasis Y)).map j) ∧
-      IsIso ((relativeRealizationFunctor X (openFσBasis X)).map ((pullbackPresheaf p).map j)) := by
-  let botY : openFσBasis Y := ⟨⊥, bot_mem_openFσBasis Y⟩
+    (F : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u})
+    [letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; IsCofibrant F] :
+    ∃ (F_cone : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}) (j : F ⟶ F_cone),
+      (letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; IsCofibrant F_cone) ∧
+      IsWeaklyContractible
+        (F_cone.obj (op (⟨⊥, empty_mem_paracompactOpenBasis⟩ : paracompactOpens Y))) ∧
+      IsIso ((relativeRealizationFunctor Y (paracompactOpens Y)).map j) ∧
+      IsIso ((relativeRealizationFunctor X (paracompactOpens X)).map
+        ((pullbackPresheaf p).map j)) := by
+  let botY : paracompactOpens Y := ⟨⊥, empty_mem_paracompactOpenBasis⟩
   -- Factor `F(⊥) ⟶ Δ[0]` in `kanQuillenModelCategory` as a cofibration followed by a trivial fibration.
   have hFac : ∃ (C : SSet.{u}) (i : F.obj (op botY) ⟶ C),
       (letI := kanQuillenModelCategory.{u}; Cofibration i) ∧ IsWeaklyContractible C := by
@@ -3644,14 +3555,14 @@ private theorem exists_botContractible_replacement {X Y : TopCat.{u}} (p : X ⟶
   obtain ⟨C, i, hiCof, hWCC⟩ := hFac
   let evL := evaluationLeftAdjoint SSet.{u} (op botY)
   let evAdj := evaluationAdjunctionRight SSet.{u} (op botY)
-  let F_cone : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u} := pushout (evL.map i) (evAdj.counit.app F)
+  let F_cone : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u} := pushout (evL.map i) (evAdj.counit.app F)
   let j : F ⟶ F_cone := pushout.inr (evL.map i) (evAdj.counit.app F)
   -- 1. `F_cone` is projectively cofibrant because `evL.map i` (and hence its pushout `j`) is a
   -- projective cofibration.
   have hCofCone :
-      letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ
+      letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ
       IsCofibrant F_cone := by
-    let _ := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ
+    let _ := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ
     have hEvCof : Cofibration (evL.map i) := by
       rw [cofibration_iff, ← trivialFibrations_llp]
       intro A B q hq
@@ -3670,7 +3581,7 @@ private theorem exists_botContractible_replacement {X Y : TopCat.{u}} (p : X ⟶
     exact isCofibrant_of_cofibration j
   -- 2. `F_cone.obj (op botY) ≅ C`, hence is weakly contractible.
   have hWCBot : IsWeaklyContractible (F_cone.obj (op botY)) := by
-    let ev := (evaluation (openFσBasis Y)ᵒᵖ SSet.{u}).obj (op botY)
+    let ev := (evaluation (paracompactOpens Y)ᵒᵖ SSet.{u}).obj (op botY)
     have hPush : IsPushout (ev.map (evL.map i)) (ev.map (evAdj.counit.app F))
         (ev.map (pushout.inl _ _)) (ev.map j) :=
       (IsPushout.of_hasPushout (evL.map i) (evAdj.counit.app F)).map ev
@@ -3694,9 +3605,9 @@ private theorem exists_botContractible_replacement {X Y : TopCat.{u}} (p : X ⟶
       infer_instance
     exact (isWeaklyContractible_iff_of_simplicialGeometricWeakEquivalences hWEC).1 hWCC
   -- 3. `|j|_Y` is an isomorphism (pushout of a morphism between two initial objects in `Over Y`).
-  have hIsoY : IsIso ((relativeRealizationFunctor Y (openFσBasis Y)).map j) := by
-    let L := relativeRealizationFunctor Y (openFσBasis Y)
-    have : PreservesColimits L := relativeRealization_preservesColimits Y (openFσBasis Y)
+  have hIsoY : IsIso ((relativeRealizationFunctor Y (paracompactOpens Y)).map j) := by
+    let L := relativeRealizationFunctor Y (paracompactOpens Y)
+    have : PreservesColimits L := relativeRealization_preservesColimits Y (paracompactOpens Y)
     have hPush := (IsPushout.of_hasPushout (evL.map i) (evAdj.counit.app F)).map L
     have hTopIso : IsIso (L.map (evL.map i)) :=
       isIso_of_isInitial (isInitial_realization_evalBot (F.obj (op botY)))
@@ -3704,13 +3615,14 @@ private theorem exists_botContractible_replacement {X Y : TopCat.{u}} (p : X ⟶
     exact isIso_inr_of_isPushout_of_isIso_top hPush
   -- 4. `|q^* j|_X` is an isomorphism (pushout of a morphism between two initial objects in `Over X`).
   have hIsoX :
-      IsIso ((relativeRealizationFunctor X (openFσBasis X)).map ((pullbackPresheaf p).map j)) := by
-    let L := pullbackPresheaf p ⋙ relativeRealizationFunctor X (openFσBasis X)
+      IsIso ((relativeRealizationFunctor X (paracompactOpens X)).map
+        ((pullbackPresheaf p).map j)) := by
+    let L := pullbackPresheaf p ⋙ relativeRealizationFunctor X (paracompactOpens X)
     let _ := spacesOverBaseEnrichedOrdinaryCategory X
-    let _ := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+    let _ := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
     have : L.IsLeftAdjoint :=
       ((pullbackPresheafAdjunction p).comp
-        (relativeRealizationAdjunction X (openFσBasis X))).isLeftAdjoint
+        (relativeRealizationAdjunction X (paracompactOpens X))).isLeftAdjoint
     have hPush := (IsPushout.of_hasPushout (evL.map i) (evAdj.counit.app F)).map L
     have hTopIso : IsIso (L.map (evL.map i)) :=
       isIso_of_isInitial (isInitial_pullbackRealization_evalBot p (F.obj (op botY)))
@@ -3718,18 +3630,19 @@ private theorem exists_botContractible_replacement {X Y : TopCat.{u}} (p : X ⟶
     exact isIso_inr_of_isPushout_of_isIso_top hPush
   exact ⟨F_cone, j, hCofCone, hWCBot, hIsoY, hIsoX⟩
 
-/-- Any `CellularOrderedSimplexModel F` on `openFσBasis Y` with support assignment `U` is
+/-- Any `CellularOrderedSimplexModel F` on `paracompactOpens Y` with support assignment `U` is
 canonically isomorphic to `cellularPresheafOfSupport U hAnti`. -/
 private def cellularModelIsoOfSupport {Y : TopCat.{u}}
-    {F : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}} (M : CellularOrderedSimplexModel F)
-    (U : Finset M.V → openFσBasis Y)
-    (hU : ∀ V₀ : Finset M.V, ∀ U' : openFσBasis Y,
+    {F : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}} (M : CellularOrderedSimplexModel F)
+    (U : Finset M.V → paracompactOpens Y)
+    (hU : ∀ V₀ : Finset M.V, ∀ U' : paracompactOpens Y,
       U' ≤ U V₀ ↔ orderedSubSimplex V₀ ≤ Subcomplex.range (M.ι.app (op U')))
     (hAnti : ∀ {V₀ V₁ : Finset M.V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀) :
     M.F' ≅ cellularPresheafOfSupport U hAnti := by
   -- For any `U'` and `x : (orderedSimplex M.V).obj d`, `x ∈ range (M.ι.app (op U'))` iff
   -- `U' ≤ U (orderedSimplexVertices x)`.
-  have hMem : ∀ (U' : openFσBasis Y) (d : SimplexCategory) (x : (orderedSimplex M.V).obj (op d)),
+  have hMem : ∀ (U' : paracompactOpens Y) (d : SimplexCategory)
+      (x : (orderedSimplex M.V).obj (op d)),
       x ∈ (Subcomplex.range (M.ι.app (op U'))).obj (op d) ↔ U' ≤ U (orderedSimplexVertices x) := by
     intro U' d x
     constructor
@@ -3785,7 +3698,7 @@ private def cellularModelIsoOfSupport {Y : TopCat.{u}}
         dsimp only [orderedSimplexVertices]
         exact Finset.mem_image.2 ⟨j, Finset.mem_univ _, rfl⟩)
   -- Build the isomorphism `M.F' ≅ cellularPresheafOfSupport U hAnti` using `Mono M.ι`.
-  have hInj : ∀ (U' : openFσBasis Y) (d : SimplexCategoryᵒᵖ),
+  have hInj : ∀ (U' : paracompactOpens Y) (d : SimplexCategoryᵒᵖ),
       Function.Injective ((M.ι.app (op U')).app d) := fun U' d ↦ by
     have : Mono (M.ι.app (op U')) := (NatTrans.mono_iff_mono_app M.ι).1 inferInstance (op U')
     exact (mono_iff_injective ((M.ι.app (op U')).app d)).1 inferInstance
@@ -3845,41 +3758,43 @@ private def cellularModelIsoOfSupport {Y : TopCat.{u}}
 
 /-- **HTT Proposition 7.1.5.1** (April 9, 2017, PDF pp. 722–725, printed pp. 704–707):
 Let `p : X ⟶ Y` be a continuous map between paracompact Hausdorff topological spaces, and let
-`F : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}` be a projectively cofibrant simplicial presheaf on the basis
+`F : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}` be a projectively cofibrant simplicial presheaf on the basis
 of open `F_σ` subsets of `Y`. Then the lax-commutativity comparison morphism
 `baseChangeComparison p F : |q^* F|_X ⟶ |F|_Y ×_Y X` is a weak equivalence in
-`spacesOverBaseModelCategory X (openFσBasis X)`. -/
+`spacesOverBaseModelCategory X (paracompactOpens X)`. -/
 theorem isWeakEquivalence_baseChangeComparison
     {X Y : TopCat.{u}} [T2Space X] [ParacompactSpace X] [T2Space Y] [ParacompactSpace Y]
-    (p : X ⟶ Y) (F : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u})
-    [letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; IsCofibrant F] :
-    letI := spacesOverBaseModelCategory X (openFσBasis X)
+    (p : X ⟶ Y) (F : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u})
+    [letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; IsCofibrant F] :
+    letI := spacesOverBaseModelCategory X (paracompactOpens X)
     WeakEquivalence (baseChangeComparison p F) := by
   -- Step 1: Attach a contractible cone at `⊥` without changing `|F|_Y` or `|q^* F|_X`.
   obtain ⟨F_cone, j, hCofCone, hWCBot, hIsoY, hIsoX⟩ := exists_botContractible_replacement p F
   suffices hCone :
-      letI := spacesOverBaseModelCategory X (openFσBasis X)
+      letI := spacesOverBaseModelCategory X (paracompactOpens X)
       WeakEquivalence (baseChangeComparison p F_cone) by
-    let _ := spacesOverBaseModelCategory X (openFσBasis X)
+    let _ := spacesOverBaseModelCategory X (paracompactOpens X)
     have hNat := baseChangeComparison_naturality p j
-    have : IsIso ((pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map j)) :=
+    have : IsIso ((pullbackOver p).map
+        ((relativeRealizationFunctor Y (paracompactOpens Y)).map j)) :=
       inferInstance
     have hComp : WeakEquivalence
         (baseChangeComparison p F ≫
-          (pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map j)) := by
+          (pullbackOver p).map ((relativeRealizationFunctor Y (paracompactOpens Y)).map j)) := by
       rw [← hNat]; infer_instance
     exact weakEquivalence_of_postcomp (baseChangeComparison p F)
-      ((pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map j))
-  -- Step 2: Equip `openFσBasis Y` with local `OrderBot`/`OrderTop` and apply HTT Lemma 7.1.4.1.
-  let : OrderBot (openFσBasis Y) :=
-    { bot := ⟨⊥, bot_mem_openFσBasis Y⟩
+      ((pullbackOver p).map ((relativeRealizationFunctor Y (paracompactOpens Y)).map j))
+  -- Step 2: Equip `paracompactOpens Y` with local `OrderBot`/`OrderTop` and apply
+  -- HTT Lemma 7.1.4.1.
+  let : OrderBot (paracompactOpens Y) :=
+    { bot := ⟨⊥, empty_mem_paracompactOpenBasis⟩
       bot_le := fun _ _ h ↦ False.elim h }
-  let : OrderTop (openFσBasis Y) :=
-    { top := ⟨⊤, top_mem_openFσBasis Y⟩
+  let : OrderTop (paracompactOpens Y) :=
+    { top := ⟨⊤, univ_mem_paracompactOpenBasis⟩
       le_top := fun _ _ _ ↦ trivial }
   obtain ⟨M, hUEx⟩ := exists_cellularOrderedSimplexModel_of_orderTop F_cone hWCBot
-  let U : Finset M.V → openFσBasis Y := fun V₀ ↦ (hUEx V₀).choose
-  have hU : ∀ V₀ : Finset M.V, ∀ U' : openFσBasis Y,
+  let U : Finset M.V → paracompactOpens Y := fun V₀ ↦ (hUEx V₀).choose
+  have hU : ∀ V₀ : Finset M.V, ∀ U' : paracompactOpens Y,
       U' ≤ U V₀ ↔ orderedSubSimplex V₀ ≤ Subcomplex.range (M.ι.app (op U')) :=
     fun V₀ ↦ (hUEx V₀).choose_spec
   have hAnti : ∀ {V₀ V₁ : Finset M.V}, V₀ ⊆ V₁ → U V₁ ≤ U V₀ := by
@@ -3887,7 +3802,7 @@ theorem isWeakEquivalence_baseChangeComparison
     rw [hU V₀ (U V₁)]
     exact (orderedSubSimplex_mono hsub).trans ((hU V₁ (U V₁)).1 (le_refl _))
   have hTop : (U ∅).1 = ⊤ := by
-    have hle : (⊤ : openFσBasis Y) ≤ U ∅ := by
+    have hle : (⊤ : paracompactOpens Y) ≤ U ∅ := by
       rw [hU ∅ ⊤]
       simp [orderedSubSimplex_empty]
     exact le_antisymm le_top hle
@@ -3895,26 +3810,27 @@ theorem isWeakEquivalence_baseChangeComparison
   let eCell : M.F' ≅ cellularPresheafOfSupport U hAnti :=
     cellularModelIsoOfSupport M U hU hAnti
   have hCellWE :
-      letI := spacesOverBaseModelCategory X (openFσBasis X)
+      letI := spacesOverBaseModelCategory X (paracompactOpens X)
       WeakEquivalence (baseChangeComparison p (cellularPresheafOfSupport U hAnti)) :=
     isWeakEquivalence_baseChangeComparison_cellular p U hAnti hTop
   have hMF'WE :
-      letI := spacesOverBaseModelCategory X (openFσBasis X)
+      letI := spacesOverBaseModelCategory X (paracompactOpens X)
       WeakEquivalence (baseChangeComparison p M.F') := by
-    let _ := spacesOverBaseModelCategory X (openFσBasis X)
+    let _ := spacesOverBaseModelCategory X (paracompactOpens X)
     have hNat := baseChangeComparison_naturality p eCell.hom
     have hComp : WeakEquivalence
         (baseChangeComparison p M.F' ≫
-          (pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map eCell.hom)) := by
+          (pullbackOver p).map
+            ((relativeRealizationFunctor Y (paracompactOpens Y)).map eCell.hom)) := by
       rw [← hNat]; infer_instance
     exact weakEquivalence_of_postcomp (baseChangeComparison p M.F')
-      ((pullbackOver p).map ((relativeRealizationFunctor Y (openFσBasis Y)).map eCell.hom))
+      ((pullbackOver p).map ((relativeRealizationFunctor Y (paracompactOpens Y)).map eCell.hom))
   -- Step 4: Transfer across the zig-zag `M.F' ← Q → F_cone` via a cofibrant replacement of `M.F''`.
   have hZigZag :
-      ∃ (Q : (openFσBasis Y)ᵒᵖ ⥤ SSet.{u}) (α₁ : Q ⟶ M.F') (α₂ : Q ⟶ F_cone),
-        (letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ;
+      ∃ (Q : (paracompactOpens Y)ᵒᵖ ⥤ SSet.{u}) (α₁ : Q ⟶ M.F') (α₂ : Q ⟶ F_cone),
+        (letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ;
           IsCofibrant Q ∧ WeakEquivalence α₁ ∧ WeakEquivalence α₂) := by
-    let _ := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ
+    let _ := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ
     let Q := CofibrantObject.HoCat.resolutionObj M.F''
     let pQ : Q ⟶ M.F'' := CofibrantObject.HoCat.pResolutionObj M.F''
     have hWE1 : WeakEquivalence M.toF' := by
@@ -3925,15 +3841,17 @@ theorem isWeakEquivalence_baseChangeComparison
       exact M.weakEquiv_toF
     exact ⟨Q, pQ ≫ M.toF', pQ ≫ M.toF, inferInstance, inferInstance, inferInstance⟩
   obtain ⟨Q, α₁, α₂, hQ⟩ := hZigZag
-  have : letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; IsCofibrant Q := hQ.1
-  have : letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; WeakEquivalence α₁ := hQ.2.1
-  have : letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; WeakEquivalence α₂ := hQ.2.2
-  have : letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; IsCofibrant M.F' :=
+  have : letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; IsCofibrant Q := hQ.1
+  have : letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; WeakEquivalence α₁ :=
+    hQ.2.1
+  have : letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; WeakEquivalence α₂ :=
+    hQ.2.2
+  have : letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; IsCofibrant M.F' :=
     M.isCofibrant
-  have : letI := projectiveKanQuillenModelCategory (openFσBasis Y)ᵒᵖ; IsCofibrant F_cone :=
+  have : letI := projectiveKanQuillenModelCategory (paracompactOpens Y)ᵒᵖ; IsCofibrant F_cone :=
     hCofCone
   have hQWE :
-      letI := spacesOverBaseModelCategory X (openFσBasis X)
+      letI := spacesOverBaseModelCategory X (paracompactOpens X)
       WeakEquivalence (baseChangeComparison p Q) :=
     (isWeakEquivalence_baseChangeComparison_iff_of_weakEquivalence p α₁).2 hMF'WE
   exact (isWeakEquivalence_baseChangeComparison_iff_of_weakEquivalence p α₂).1 hQWE
