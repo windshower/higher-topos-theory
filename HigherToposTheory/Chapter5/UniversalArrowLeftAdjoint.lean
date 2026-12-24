@@ -151,6 +151,19 @@ private theorem isIso_universalMappingMap_iff_geometric {C D : SSet.{u}}
       rw [heq]; infer_instance
     exact (isIso_comp_right_iff _ iR).1 this
 
+/-- The universal-arrow condition for `u` depends only on the class of `u` in the homotopy
+category. -/
+theorem isIso_universalMappingMap_iff_of_homMk_eq {C D : SSet.{u}}
+    [C.Quasicategory] [D.Quasicategory] (g : D ⟶ C) (x : C _⦋0⦌) (y z : D _⦋0⦌)
+    {u v : Edge x (g.app (op ⦋0⦌) y)} (h : HomotopyCategory.homMk u = HomotopyCategory.homMk v) :
+    letI : C.op.Quasicategory := quasicategory_op
+    IsIso (toKanHomotopyCategory.map (UniversalMappingMap g x y z u)) ↔
+      IsIso (toKanHomotopyCategory.map (UniversalMappingMap g x y z v)) := by
+  have he : homotopyEnrichmentEdge u = homotopyEnrichmentEdge v := by
+    change eEdge u = eEdge v
+    rw [eEdge_eq u, eEdge_eq v, h]
+  rw [isIso_universalMappingMap_iff_geometric, isIso_universalMappingMap_iff_geometric, he]
+
 private theorem isIso_eHomWhiskerLeft_of_isIso {V : Type*} [Category V] [MonoidalCategory V]
     {E : Type*} [Category E] [EnrichedOrdinaryCategory V E] (X : E) {Y Y' : E} (f : Y ⟶ Y')
     [IsIso f] : IsIso (eHomWhiskerLeft V X f) :=
@@ -474,16 +487,17 @@ private def forgetEnrichmentHomEquiv (W : Type*) [Category W] [MonoidalCategory 
   left_inv f := ForgetEnrichment.homOf_homTo W f
   right_inv f := ForgetEnrichment.homTo_homOf W f
 
-/-- **Uniqueness of the value of a left adjoint at a universal arrow.** For ANY left adjoint `L`
-to `g : D ⟶ C` and any universal arrow `(y, u : x ⟶ g(y))`, `L(x)` is isomorphic to `y` in the
-homotopy category of `D`. -/
-theorem homotopyIso_leftAdjoint_of_universalArrow {C D : SSet.{u}}
+/-- **Uniqueness of the value of a left adjoint at a universal arrow.** Let `L` be left adjoint
+to `g : D ⟶ C` on homotopy categories and `(y, u : x ⟶ g(y))` a universal arrow. The morphism
+`L(x) ⟶ y` which corresponds to `u` under the adjunction is an isomorphism. -/
+theorem exists_iso_homEquiv_eq_of_universalArrow {C D : SSet.{u}}
     [C.Quasicategory] [D.Quasicategory] {L : C ⟶ D} {g : D ⟶ C}
-    (hL : IsQuasicategoryLeftAdjoint L g) {x : C _⦋0⦌} {y : D _⦋0⦌}
+    (adj : SSet.mapHomotopyCategory L ⊣ SSet.mapHomotopyCategory g) {x : C _⦋0⦌} {y : D _⦋0⦌}
     (u : Edge x (g.app (op ⦋0⦌) y)) (hu : IsUniversalArrow g x y u) :
-    Nonempty (HomotopyCategory.mk (L.app (op ⦋0⦌) x) ≅ HomotopyCategory.mk y) := by
+    ∃ e : HomotopyCategory.mk (L.app (op ⦋0⦌) x) ≅ HomotopyCategory.mk y,
+      adj.homEquiv (HomotopyCategory.mk x) (HomotopyCategory.mk y) e.hom =
+        HomotopyCategory.homMk u := by
   let H := SimplicialGeometricHomotopyCategory.{u}
-  obtain ⟨adj⟩ := hL.nonempty_adjunction
   -- For every `z`, `α ↦ homMk u ≫ (mapHomotopyCategory g).map α` is bijective.
   have hBij (z : D.HomotopyCategory) :
       Function.Bijective (fun α : HomotopyCategory.mk y ⟶ z ↦
@@ -564,7 +578,7 @@ theorem homotopyIso_leftAdjoint_of_universalArrow {C D : SSet.{u}}
     (adj.homEquiv (HomotopyCategory.mk x) (HomotopyCategory.mk y)).symm (HomotopyCategory.homMk u)
   let k : HomotopyCategory.mk y ⟶ HomotopyCategory.mk (L.app (Opposite.op ⦋0⦌) x) :=
     (φ (HomotopyCategory.mk (L.app (Opposite.op ⦋0⦌) x))).symm (adj.unit.app (HomotopyCategory.mk x))
-  refine ⟨⟨h, k, ?_, ?_⟩⟩
+  refine ⟨⟨h, k, ?_, ?_⟩, Equiv.apply_symm_apply _ _⟩
   · apply (adj.homEquiv (HomotopyCategory.mk x) (HomotopyCategory.mk (L.app (Opposite.op ⦋0⦌) x))).injective
     rw [adj.homEquiv_naturality_right, Equiv.apply_symm_apply]
     change φ (HomotopyCategory.mk (L.app (Opposite.op ⦋0⦌) x)) k =
@@ -582,6 +596,17 @@ theorem homotopyIso_leftAdjoint_of_universalArrow {C D : SSet.{u}}
       (φ (HomotopyCategory.mk (L.app (Opposite.op ⦋0⦌) x))).apply_symm_apply _
     rw [hk, ← adj.homEquiv_unit, Equiv.apply_symm_apply, CategoryTheory.Functor.map_id]
     exact (Category.comp_id _).symm
+
+/-- **Uniqueness of the value of a left adjoint at a universal arrow.** For ANY left adjoint `L`
+to `g : D ⟶ C` and any universal arrow `(y, u : x ⟶ g(y))`, `L(x)` is isomorphic to `y` in the
+homotopy category of `D`. -/
+theorem homotopyIso_leftAdjoint_of_universalArrow {C D : SSet.{u}}
+    [C.Quasicategory] [D.Quasicategory] {L : C ⟶ D} {g : D ⟶ C}
+    (hL : IsQuasicategoryLeftAdjoint L g) {x : C _⦋0⦌} {y : D _⦋0⦌}
+    (u : Edge x (g.app (op ⦋0⦌) y)) (hu : IsUniversalArrow g x y u) :
+    Nonempty (HomotopyCategory.mk (L.app (op ⦋0⦌) x) ≅ HomotopyCategory.mk y) := by
+  obtain ⟨adj⟩ := hL.nonempty_adjunction
+  exact ⟨(exists_iso_homEquiv_eq_of_universalArrow adj u hu).choose⟩
 
 end PointwiseLeftAdjoint
 

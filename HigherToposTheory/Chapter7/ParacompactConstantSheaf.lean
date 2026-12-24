@@ -472,29 +472,70 @@ private theorem sheafSections_relativeSingularSheaf_top (X : Type u) [Topologica
   simpa only [map_top] using
     sheafSections_relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K) hTop
 
-/-- **HTT Theorem 7.1.0.1 (global-sections form).** For a paracompact Hausdorff space `X` and a
-Kan complex `K`, homotopy classes of continuous maps `X ⟶ |K|` are in canonical bijection with
-`π₀(Γ(c(K)))`, where `c = constantSheafFunctor (ULift.{u + 1} X) ⊣ Γ`. -/
-def paracompact_homotopyClasses_equiv_pi0_globalSections (X : Type u) [TopologicalSpace X]
-    [T2Space X] [ParacompactSpace X] (K : SSet.{u}) [K.KanComplex] :
-    ContinuousMapHomotopyClasses X |K| ≃
-      π₀ (sheafSections
-        ((constantSheafFunctor (ULift.{u + 1} X)).app (Opposite.op ⦋0⦌)
-            (spaces.ofKan (KanCat.of K))) ⊤) := by
-  have hIso := homotopyIso_leftAdjoint_sheafGlobalSections_of_kan X
-    (constantSheafFunctor_isLeftAdjoint (ULift.{u + 1} X)) (KanCat.of K)
+/-- The bijection `[X, |K|] ≃ π₀ Γ(F)` induced by an equivalence `e` in `Shv(X; 𝒮)` from `F` to the
+sheaf of sections of `X × |K| ⟶ X`. -/
+def homotopyClassesEquivOfIso (X : Type u) [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    (K : SSet.{u}) {F : (sheavesOfSpace (ULift.{u + 1} X) spaces.{u} : SSet.{u + 1}) _⦋0⦌}
+    (e : HomotopyCategory.mk F ≅
+      HomotopyCategory.mk (relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K))) :
+    ContinuousMapHomotopyClasses X |K| ≃ π₀ (sheafSections F ⊤) := by
   let Γ := sheafGlobalSections (ULift.{u + 1} X) spaces.{u}
-  let isoSp := (SSet.mapHomotopyCategory Γ).mapIso hIso.some
+  let isoSp := (SSet.mapHomotopyCategory Γ).mapIso e
   have hobj : ∀ F, spacesπ₀.obj ((SSet.mapHomotopyCategory Γ).obj (HomotopyCategory.mk F)) =
       π₀ (sheafSections F ⊤) := by
     intro F
     rw [SSet.mapHomotopyCategory_obj_mk, spacesπ₀_obj, sheafGlobalSections_app_vertex]
   let eqPi0 : π₀ (sheafSections (relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K)) ⊤) ≃
-      π₀ (sheafSections ((constantSheafFunctor (ULift.{u + 1} X)).app (Opposite.op ⦋0⦌)
-          (spaces.ofKan (KanCat.of K))) ⊤) :=
+      π₀ (sheafSections F ⊤) :=
     (Equiv.cast (hobj _).symm).trans ((spacesπ₀.mapIso isoSp.symm).toEquiv.trans (Equiv.cast (hobj _)))
   exact (homotopyClassesEquivPi0RelativeSingular X K).trans
     ((Equiv.cast (congrArg π₀ (sheafSections_relativeSingularSheaf_top X K).symm)).trans eqPi0)
+
+/-- A chosen adjunction `c ⊣ Γ` on homotopy categories, for `c = constantSheafFunctor`. -/
+def constantSheafHomotopyAdjunction (X : Type u) [TopologicalSpace X] :
+    SSet.mapHomotopyCategory (constantSheafFunctor (ULift.{u + 1} X)) ⊣
+      SSet.mapHomotopyCategory (sheafGlobalSections (ULift.{u + 1} X) spaces.{u}) :=
+  (IsQuasicategoryLeftAdjoint.nonempty_adjunction
+    (constantSheafFunctor_isLeftAdjoint (ULift.{u + 1} X))).some
+
+/-- The equivalence from `c(K)` to the sheaf of sections of `X × |K| ⟶ X`, where
+`c = constantSheafFunctor (ULift.{u + 1} X)`, which corresponds to `constantSections X K ⊤` under
+`constantSheafHomotopyAdjunction X`; see `constantSheafSectionsIso_spec`. -/
+def constantSheafSectionsIso (X : Type u) [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    (K : SSet.{u}) [K.KanComplex] :
+    HomotopyCategory.mk ((constantSheafFunctor (ULift.{u + 1} X)).app (Opposite.op ⦋0⦌)
+        (spaces.ofKan (KanCat.of K))) ≅
+      HomotopyCategory.mk (relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K)) :=
+  (exists_iso_leftAdjoint_sheafGlobalSections_of_kan X
+    (constantSheafHomotopyAdjunction X)
+    (KanCat.of K)).choose
+
+/-- `constantSheafSectionsIso X K` corresponds to `constantSections X K ⊤` under the adjunction. -/
+theorem constantSheafSectionsIso_spec (X : Type u) [TopologicalSpace X] [T2Space X]
+    [ParacompactSpace X] (K : SSet.{u}) [K.KanComplex] :
+    ∃ v : Edge (spaces.ofKan (KanCat.of K))
+        ((sheafGlobalSections (ULift.{u + 1} X) spaces.{u}).app (Opposite.op ⦋0⦌)
+          (relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K))),
+      v.edge = (constantSectionsEdge (TopCat.of X) (KanCat.of K)).edge ∧
+        (constantSheafHomotopyAdjunction X).homEquiv
+          (HomotopyCategory.mk (spaces.ofKan (KanCat.of K)))
+          (HomotopyCategory.mk (relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K)))
+          (constantSheafSectionsIso X K).hom = HomotopyCategory.homMk v :=
+  (exists_iso_leftAdjoint_sheafGlobalSections_of_kan X
+    (constantSheafHomotopyAdjunction X)
+    (KanCat.of K)).choose_spec
+
+/-- **HTT Theorem 7.1.0.1 (global-sections form).** For a paracompact Hausdorff space `X` and a
+Kan complex `K`, homotopy classes of continuous maps `X ⟶ |K|` are in canonical bijection with
+`π₀(Γ(c(K)))`, where `c = constantSheafFunctor (ULift.{u + 1} X) ⊣ Γ`. The bijection is induced by
+`constantSheafSectionsIso X K`. -/
+@[expose] def paracompact_homotopyClasses_equiv_pi0_globalSections (X : Type u) [TopologicalSpace X]
+    [T2Space X] [ParacompactSpace X] (K : SSet.{u}) [K.KanComplex] :
+    ContinuousMapHomotopyClasses X |K| ≃
+      π₀ (sheafSections
+        ((constantSheafFunctor (ULift.{u + 1} X)).app (Opposite.op ⦋0⦌)
+            (spaces.ofKan (KanCat.of K))) ⊤) :=
+  homotopyClassesEquivOfIso X K (constantSheafSectionsIso X K)
 
 /-- **HTT Theorem 7.1.0.1 (geometric-morphism form).** For a paracompact Hausdorff space `X`,
 projection `p : ULift X ⟶ ULift *`, and Kan complex `K`, homotopy classes of continuous maps

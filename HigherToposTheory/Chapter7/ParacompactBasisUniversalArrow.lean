@@ -212,6 +212,32 @@ private theorem isIso_universalMappingMap_of_source_eq {C D : SSet.{u}} [C.Quasi
   obtain rfl := Edge.ext hu
   exact hiso
 
+/-- If two composable edges of `spaces` are given by maps `f` and `g` of Kan complexes, every edge
+which has the underlying simplex of a composite is homotopic to the edge of `f ≫ g`. -/
+private theorem exists_edge_eq_spacesEdgeOfHom_comp {P Q R : KanCat.{u}} (f : P ⟶ Q) (g : Q ⟶ R)
+    {x x' y z : spaces.{u} _⦋0⦌} {a : Edge x y} {b : Edge y z} {c : Edge x z}
+    (h : Edge.CompStruct a b c) (ha : a.edge = (spacesEdgeOfHom f).edge)
+    (hb : b.edge = (spacesEdgeOfHom g).edge) (u : Edge x' z) (hu : u.edge = c.edge) :
+    ∃ v : Edge x' z, v.edge = (spacesEdgeOfHom (f ≫ g)).edge ∧
+      HomotopyCategory.homMk u = HomotopyCategory.homMk v := by
+  obtain rfl : x' = x := by rw [← u.src_eq, hu, c.src_eq]
+  obtain rfl : u = c := Edge.ext hu
+  obtain rfl : x' = spaces.ofKan P := by rw [← a.src_eq, ha, (spacesEdgeOfHom f).src_eq]
+  obtain rfl : y = spaces.ofKan Q := by rw [← a.tgt_eq, ha, (spacesEdgeOfHom f).tgt_eq]
+  obtain rfl : z = spaces.ofKan R := by rw [← b.tgt_eq, hb, (spacesEdgeOfHom g).tgt_eq]
+  obtain rfl := Edge.ext ha
+  obtain rfl := Edge.ext hb
+  exact ⟨spacesEdgeOfHom (f ≫ g), rfl,
+    (HomotopyCategory.homMk_comp_homMk h).symm.trans (homMk_spacesEdgeOfHom_comp f g).symm⟩
+
+/-- The edge of `spaces` given by the map `constantSections X K ⊤` from `K` to the space of global
+sections of `X × |K| ⟶ X`. -/
+@[expose] def constantSectionsEdge (X : TopCat.{u}) (K : KanCat.{u}) :
+    Edge (spaces.ofKan K) (spaces.ofKan ⟨relativeSingularSet (trivialRealizationOver X K.obj) ⊤,
+      relativeSingularSet_kanComplex _ ⊤⟩) :=
+  spacesEdgeOfHom (X := K) (Y := ⟨relativeSingularSet (trivialRealizationOver X K.obj) ⊤,
+    relativeSingularSet_kanComplex _ ⊤⟩) (ObjectProperty.homMk (constantSections X K.obj ⊤))
+
 /-- For a paracompact Hausdorff space `X` and a Kan complex `K`, there exists a morphism
 `u_K : K ⟶ Sing_X(⊤, X × |K|)` in `spaces.{u}` which satisfies the universal-arrow condition
 against `evalAtVertex (posetOpTopVertex (paracompactOpens X)) spaces.{u}` for EVERY strict Kan
@@ -226,6 +252,7 @@ theorem exists_basis_universalArrow_of_kan {X : TopCat.{u}}
       ((uliftNerveOpPosetIso B).hom ≫ strictKanDiagramNerve RK (relativeSingularBasisPresheaf_kan pK))
     let evTop := evalAtVertex (posetOpTopVertex B) spaces.{u}
     ∃ u : Edge (spaces.ofKan K) (evTop.app (op ⦋0⦌) vRK),
+      u.edge = (constantSectionsEdge X K).edge ∧
       ∀ (G : Bᵒᵖ ⥤ SSet.{u}) (hG : ∀ c, (G.obj c).KanComplex),
         IsBasisSheaf (liftedParacompactOpens X)
           (strictPresheafDiagram (liftedParacompactOpensIso X) G hG) →
@@ -314,7 +341,23 @@ theorem exists_basis_universalArrow_of_kan {X : TopCat.{u}}
     rw [hvFK_eq]; exact hev_const
   let uEdge : Edge (spaces.ofKan K) (evTop.app (op ⦋0⦌) vRK) :=
     Edge.mk ((e3.map evTop).edge) ((e3.map evTop).src_eq.trans hev_FK) (e3.map evTop).tgt_eq
-  refine ⟨uEdge, fun G hG hGBasis ↦ ?_⟩
+  have hcomp : (u0 ≫ i) ≫ r = constantSectionsHom X K.obj := by
+    rw [Category.assoc, show i ≫ r = q ≫ w from fac.fac, ← Category.assoc, hu0q]
+    exact unit_comp_constantRealizationToProduct X K.obj
+  obtain ⟨v, hv, huv⟩ := exists_edge_eq_spacesEdgeOfHom_comp _ _ (hComp123.map evTop)
+    (strictPresheafArrowEdge_evalAtVertex_edge hFK_kan hQ'_kan (u0 ≫ i) (posetOpTopVertex B))
+    (strictPresheafArrowEdge_evalAtVertex_edge hQ'_kan (relativeSingularBasisPresheaf_kan pK) r
+      (posetOpTopVertex B)) uEdge rfl
+  have hTop (c : Bᵒᵖ) (hc : c = Opposite.op ⊤) :
+      (spacesEdgeOfHom (X := (strictKanDiagram FK hFK_kan).obj c)
+        (Y := (strictKanDiagram RK (relativeSingularBasisPresheaf_kan pK)).obj c)
+        (ObjectProperty.homMk ((constantSectionsHom X K.obj).app c))).edge =
+        (constantSectionsEdge X K).edge := by
+    subst hc; rfl
+  refine ⟨v, hv.trans (Eq.trans ?_ (hTop (nerveEquiv ((uliftNerveOpPosetIso B).hom.app
+    (Opposite.op ⦋0⦌) (posetOpTopVertex B)).down) rfl)), fun G hG hGBasis ↦ ?_⟩
+  · rw [← hcomp]
+    rfl
   let vG := functionSpaceVertexEquiv S spaces.{u}
     ((uliftNerveOpPosetIso B).hom ≫ strictKanDiagramNerve G hG)
   -- Show `G` is a strict simplicial sheaf on `B`.
@@ -385,7 +428,8 @@ theorem exists_basis_universalArrow_of_kan {X : TopCat.{u}}
       inferInstance
     rw [← hNat] at h'
     exact h'
-  exact isIso_universalMappingMap_of_source_eq evTop hev_FK vRK vG (e3.map evTop) uEdge rfl hProd
+  exact (isIso_universalMappingMap_iff_of_homMk_eq evTop (spaces.ofKan K) vRK vG huv).1
+    (isIso_universalMappingMap_of_source_eq evTop hev_FK vRK vG (e3.map evTop) uEdge rfl hProd)
 
 end BasisUniversalArrow
 

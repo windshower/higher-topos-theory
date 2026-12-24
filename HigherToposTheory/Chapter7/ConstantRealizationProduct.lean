@@ -115,26 +115,48 @@ theorem isCofibrant_constantBasisPresheaf (X : TopCat.{u}) (K : SSet.{u}) :
 abbrev trivialRealizationOver (X : TopCat.{u}) (K : SSet.{u}) : Over X :=
   Over.mk (TopCat.ofHom (X := TopCat.of (X × |K|)) (Y := X) ContinuousMap.fst)
 
+/-- The map from `K` to the sections of `X × |K| ⟶ X` over `U`. A simplex `σ` goes to the family
+`(x, t) ↦ (x, |σ|(t))`, which does not depend on `x`. -/
+@[expose] def constantSections (X : TopCat.{u}) (K : SSet.{u}) (U : Opens X) :
+    K ⟶ relativeSingularSet (trivialRealizationOver X K) U where
+  app n := TypeCat.ofHom fun a ↦
+    ⟨⟨fun q ↦ (q.1.1, realizationPoint a q.2),
+      (continuous_subtype_val.comp continuous_fst).prodMk
+        ((continuous_realizationPoint a).comp continuous_snd)⟩, fun _ ↦ rfl⟩
+  naturality {m₁ m₂} θ := by
+    rcases m₁ with ⟨d₁⟩; rcases m₂ with ⟨d₂⟩
+    apply ConcreteCategory.hom_ext; intro a; apply Subtype.ext; ext ⟨u, lam⟩
+    refine Prod.ext rfl ?_
+    change realizationPoint (K.map θ a) lam = realizationPoint a (lam.map θ.unop.toOrderHom)
+    rw [← Quiver.Hom.op_unop θ, realizationPoint_map]; rfl
+
+/-- The maps `constantSections X K U` as a morphism of presheaves on the basis. -/
+@[expose] def constantSectionsHom (X : TopCat.{u}) (K : SSet.{u}) :
+    constantBasisPresheaf X K ⟶
+      relativeSingularBasisPresheaf (paracompactOpens X) (trivialRealizationOver X K) where
+  app U := constantSections X K U.unop.1
+  naturality := fun _ _ _ ↦ by
+    apply NatTrans.ext; funext n; apply ConcreteCategory.hom_ext; intro a
+    apply Subtype.ext; ext q; rfl
+
 /-- The canonical comparison `|constantBasisPresheaf X K|_X ⟶ X × |K|` in `Over X`
 (HTT §7.1.5, printed p. 703). -/
 def constantRealizationToProduct (X : TopCat.{u}) (K : SSet.{u}) :
     RelativeRealization.obj (constantBasisPresheaf X K) ⟶ trivialRealizationOver X K :=
   (RelativeRealization.homEquiv (constantBasisPresheaf X K) (trivialRealizationOver X K)).symm
-    { app := fun U ↦
-        { app := fun n ↦ TypeCat.ofHom fun a ↦
-            ⟨⟨fun q ↦ (q.1.1, realizationPoint a q.2),
-              (continuous_subtype_val.comp continuous_fst).prodMk
-                ((continuous_realizationPoint a).comp continuous_snd)⟩,
-             fun _ ↦ rfl⟩
-          naturality := fun {m₁ m₂} θ ↦ by
-            rcases m₁ with ⟨d₁⟩; rcases m₂ with ⟨d₂⟩
-            apply ConcreteCategory.hom_ext; intro a; apply Subtype.ext; ext ⟨u, lam⟩
-            refine Prod.ext rfl ?_
-            change realizationPoint (K.map θ a) lam = realizationPoint a (lam.map θ.unop.toOrderHom)
-            rw [← Quiver.Hom.op_unop θ, realizationPoint_map]; rfl }
-      naturality := fun _ _ _ ↦ by
-        apply NatTrans.ext; funext n; apply ConcreteCategory.hom_ext; intro a
-        apply Subtype.ext; ext q; rfl }
+    (constantSectionsHom X K)
+
+/-- The unit followed by the comparison `|K_X|_X ⟶ X × |K|` is `constantSectionsHom X K`. -/
+theorem unit_comp_constantRealizationToProduct (X : TopCat.{u}) (K : SSet.{u}) :
+    RelativeRealization.homEquiv (constantBasisPresheaf X K)
+        (RelativeRealization.obj (constantBasisPresheaf X K)) (𝟙 _) ≫
+      Functor.whiskerLeft (RelativeRealization.inclusion (paracompactOpens X)).op
+        ((relativeSingularPresheafFunctor X).map (constantRealizationToProduct X K)) =
+      constantSectionsHom X K := by
+  have h := (relativeRealizationAdjunction X (paracompactOpens X)).homEquiv_naturality_right
+    (𝟙 (RelativeRealization.obj (constantBasisPresheaf X K))) (constantRealizationToProduct X K)
+  exact h.symm.trans ((congrArg (RelativeRealization.homEquiv _ _) (Category.id_comp _)).trans
+    (Equiv.apply_symm_apply _ _))
 
 /-- **Base change for constant presheaves (HTT §7.1.5, printed pp. 703 & 707)**:
 For any paracompact Hausdorff space `X` and any simplicial set `K`, the comparison map

@@ -245,6 +245,7 @@ private theorem exists_sheafGlobalSections_universalArrow {X : TopCat.{u}}
     let Γ := sheafGlobalSections (ULift.{u + 1} X) spaces.{u}
     let pK := trivialRealizationOver X K.obj
     ∃ u : Edge (spaces.ofKan K) (Γ.app (op ⦋0⦌) (relativeSingularSheaf pK)),
+      u.edge = (constantSectionsEdge X K).edge ∧
       IsUniversalArrow Γ (spaces.ofKan K) (relativeSingularSheaf pK) u := by
   intro Γ pK
   let B := paracompactOpens X
@@ -384,12 +385,12 @@ private theorem exists_sheafGlobalSections_universalArrow {X : TopCat.{u}}
     · refine @Functor.map_isIso _ _ _ _ _ _ _ _ ?_
       exact isIso_rightMappingSpaceMap_of_iso _ _ _
   -- Obtain the basis-level universal arrow `u0 : K ⟶ evTop vRK`.
-  obtain ⟨u0, hu0⟩ := exists_basis_universalArrow_of_kan (X := X) K
+  obtain ⟨u0, hu0e, hu0⟩ := exists_basis_universalArrow_of_kan (X := X) K
   have hEvRK : evTop.app (Opposite.op ⦋0⦌) vRK = Γ.app (Opposite.op ⦋0⦌) (relativeSingularSheaf pK) := by
     rw [← hResRK, ← hResEv]; rfl
   let u : Edge (spaces.ofKan K) (Γ.app (Opposite.op ⦋0⦌) (relativeSingularSheaf pK)) :=
     Edge.mk u0.edge u0.src_eq (u0.tgt_eq.trans hEvRK)
-  refine ⟨u, fun G ↦ ?_⟩
+  refine ⟨u, hu0e, fun G ↦ ?_⟩
   -- Rectify `basisInclusion B' ≫ sheafDiagram G` to a strict Kan basis sheaf `G_strict`.
   let G_B : nerve B'ᵒᵖ ⟶ spaces.{u} := basisInclusion B' ≫ sheafDiagram G
   have hGB_basis : IsBasisSheaf B' G_B := isBasisSheaf_of_isSheaf_paracompact (isSheaf_sheafDiagram G)
@@ -467,6 +468,27 @@ private theorem exists_sheafGlobalSections_universalArrow {X : TopCat.{u}}
   exact hGen Γ hResEv (relativeSingularSheaf pK) u u' rfl (hResFF G)
     (htr hResRK.symm u0 u' rfl hEvIso)
 
+/-- For a left adjoint `L` of the global sections functor `Γ` on a paracompact Hausdorff space `X`
+and a Kan complex `K`, there is an equivalence from `L(K)` to the sheaf of sections of
+`X × |K| ⟶ X` which corresponds under the adjunction to the map `constantSections X K ⊤`. -/
+theorem exists_iso_leftAdjoint_sheafGlobalSections_of_kan (X : Type u) [TopologicalSpace X]
+    [T2Space X] [ParacompactSpace X]
+    {L : spaces.{u} ⟶ (sheavesOfSpace (ULift.{u + 1} X) spaces.{u} : SSet.{u + 1})}
+    (adj : SSet.mapHomotopyCategory L ⊣
+      SSet.mapHomotopyCategory (sheafGlobalSections (ULift.{u + 1} X) spaces.{u}))
+    (K : KanCat.{u}) :
+    ∃ (e : HomotopyCategory.mk (L.app (op ⦋0⦌) (spaces.ofKan K)) ≅
+        HomotopyCategory.mk (relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K.obj)))
+      (v : Edge (spaces.ofKan K) ((sheafGlobalSections (ULift.{u + 1} X) spaces.{u}).app (op ⦋0⦌)
+        (relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K.obj)))),
+      v.edge = (constantSectionsEdge (TopCat.of X) K).edge ∧
+        adj.homEquiv (HomotopyCategory.mk (spaces.ofKan K)) (HomotopyCategory.mk
+          (relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K.obj))) e.hom =
+          HomotopyCategory.homMk v := by
+  obtain ⟨u, hue, hu⟩ := exists_sheafGlobalSections_universalArrow (X := TopCat.of X) K
+  obtain ⟨e, he⟩ := exists_iso_homEquiv_eq_of_universalArrow adj u hu
+  exact ⟨e, u, hue, he⟩
+
 /-- For ANY left adjoint `L ⊣ Γ` on a paracompact Hausdorff space `X` and any Kan complex `K`,
 `L(K)` is equivalent in `Shv(X; 𝒮)` to the sheaf `relativeSingularSheaf (trivialRealizationOver X K)`
 of continuous sections of `X × |K| ⟶ X`. -/
@@ -477,7 +499,7 @@ theorem homotopyIso_leftAdjoint_sheafGlobalSections_of_kan (X : Type u) [Topolog
     (K : KanCat.{u}) :
     Nonempty (HomotopyCategory.mk (L.app (op ⦋0⦌) (spaces.ofKan K)) ≅
       HomotopyCategory.mk (relativeSingularSheaf (trivialRealizationOver (TopCat.of X) K.obj))) := by
-  obtain ⟨u, hu⟩ := exists_sheafGlobalSections_universalArrow (X := TopCat.of X) K
+  obtain ⟨u, -, hu⟩ := exists_sheafGlobalSections_universalArrow (X := TopCat.of X) K
   exact homotopyIso_leftAdjoint_of_universalArrow hL u hu
 
 end ConstantSheafLeftAdjoint
