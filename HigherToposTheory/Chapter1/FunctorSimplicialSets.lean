@@ -58,4 +58,16 @@ theorem functorSimplicialSet_quasicategory (K C : SSet.{u}) [C.Quasicategory] :
   change ((ihom K).obj C).Quasicategory
   infer_instance
 
+/-- The diagonal `d : C ⟶ Fun(K, C)` of HTT Proposition 5.3.1.22 and Lemma 5.5.6.17. It is
+the transpose of the projection `K × C ⟶ C` and sends an object of `C` to the constant
+diagram at it. -/
+def functorDiagonal (K C : SSet.{u}) : C ⟶ (ihom K).obj C :=
+  curry (CartesianMonoidalCategory.snd K C)
+
+/-- The diagonal transposes to the projection `K × C ⟶ C`. -/
+@[simp]
+theorem uncurry_functorDiagonal (K C : SSet.{u}) :
+    uncurry (functorDiagonal K C) = CartesianMonoidalCategory.snd K C :=
+  uncurry_curry _
+
 end HigherToposTheory
