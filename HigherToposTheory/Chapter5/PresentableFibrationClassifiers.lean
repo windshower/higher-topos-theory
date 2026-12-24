@@ -271,14 +271,6 @@ private theorem edgeSource_degenerate {n : SimplexCategory} (i : ⦋0⦌ ⟶ n)
   rw [← Category.assoc, ← stdSimplex.map_comp, ← Category.assoc,
     Subsingleton.elim (SimplexCategory.δ 1 ≫ SimplexCategory.σ 0) (𝟙 ⦋0⦌), Category.id_comp]
 
-private theorem isCocartesianFibration_of_isPullback {X' X S' S : SSet.{v}}
-    {r : X' ⟶ X} {p' : X' ⟶ S'} {p : X ⟶ S} {f : S' ⟶ S}
-    (pb : IsPullback r p' p f) (hp : IsCocartesianFibration p) :
-    IsCocartesianFibration p' :=
-  (isCocartesianFibration_iff_shared p').2
-    (LeanFormalizations.Quasicategories.cocartesianFibrations_of_isPullback pb
-      ((isCocartesianFibration_iff_shared p).1 hp))
-
 /-- A functor factors through `Pr^L` if and only if the values on all edges lie in `Pr^L`. -/
 private theorem factorsThrough_prLAt_iff_edge {T : SSet.{max u v + 1}}
     (χ : T ⟶ catInfinity.{max u v}) :
