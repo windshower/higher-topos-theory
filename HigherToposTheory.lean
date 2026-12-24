@@ -2201,3 +2201,6 @@ public import HigherToposTheory.Chapter6.MonomorphismColimitFactorization
 public import HigherToposTheory.Chapter6.OvercategoryLifts
 public import HigherToposTheory.Chapter6.UniversalFiberTransport
 public import HigherToposTheory.Chapter5.AccKappaSubcategory
+public import HigherToposTheory.Chapter7.HilbertCubeNonHypercomplete
+public import HigherToposTheory.Chapter7.RelativeRealizationSheafUnit
+public import HigherToposTheory.Chapter7.RelativeSingularNotHypercomplete
