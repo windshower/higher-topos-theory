@@ -2207,3 +2207,4 @@ public import HigherToposTheory.Chapter7.RelativeSingularNotHypercomplete
 public import HigherToposTheory.Chapter5.CombinatorialModelPresentability
 public import HigherToposTheory.Chapter7.DiscreteGroupContinuousCohomology
 public import HigherToposTheory.Chapter7.CyclicPeriodicRefinement
+public import HigherToposTheory.Chapter7.BarCohomologyInflation
