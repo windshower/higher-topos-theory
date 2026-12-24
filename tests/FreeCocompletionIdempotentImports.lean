@@ -25,7 +25,6 @@ example (K : SSet.{v}) : idemShape.{v} K = (K = Idem.{v}) := rfl
 example : List Lean.Name := [
   ``HigherToposTheory.colimitDiagramsIndexedBy,
   ``HigherToposTheory.IsRelativeFreeCocompletion,
-  ``HigherToposTheory.carriesToColimits_colimitDiagramsIndexedBy_iff,
   ``HigherToposTheory.functorsCarryingToColimits_colimitDiagramsIndexedBy,
   ``HigherToposTheory.IsRelativeFreeCocompletion.preservesColimits,
   ``HigherToposTheory.colimitDiagramsIndexedBy_bot,

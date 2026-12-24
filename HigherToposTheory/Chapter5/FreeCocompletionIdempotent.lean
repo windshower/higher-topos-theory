@@ -25,8 +25,8 @@ import HigherToposTheory.Chapter5.SmallIdempotentCompletion
   defining universal property (conditions (1)–(2) of Proposition 5.3.6.2, determining `P` up to
   equivalence via Remark 5.3.6.3) for a given map `j : C ⟶ P` without assuming general existence
   (Proposition 5.3.6.2, proved as `exists_isFreeCocompletion`, not used here), without requiring
-  condition (3) (full faithfulness of `j`), and without imposing `𝒦 ≤ 𝒦'`,
-  `C.Quasicategory`, or `AdmitsColimitsIndexedBy 𝒦 C`;
+  condition (3) (full faithfulness of `j`), and without imposing `𝒦 ≤ 𝒦'`, `C.Quasicategory`, or
+  `AdmitsColimitsIndexedBy 𝒦 C`;
   targets `D` range over quasicategories in `SSet.{v}`, so shapes in `𝒦'` should be small relative
   to `v`.
 - **Example 5.3.6.6**: for `𝒦 = ⊥` and `𝒦' = smallShapes`, the Yoneda embedding exhibits
@@ -59,37 +59,20 @@ noncomputable section
 printed misprint "limits"). States the defining universal property (conditions (1)–(2) of
 Proposition 5.3.6.2, determining `P` up to equivalence via Remark 5.3.6.3) for a given map
 `j : C ⟶ P` to freely adjoin `𝒦'`-indexed colimits while preserving all existing `𝒦`-indexed
-colimits in `C`. General existence is Proposition 5.3.6.2 (proved as
-`exists_isFreeCocompletion`, not used here), condition (3) (full faithfulness of `j`)
-is omitted from the predicate, and the printed hypotheses `𝒦 ≤ 𝒦'`,
-`C.Quasicategory`, and `AdmitsColimitsIndexedBy 𝒦 C` are not required. Test targets `D` range over
-quasicategories in `SSet.{v}`, so shapes in `𝒦'` should be small relative to `v`. -/
+colimits in `C`. General existence is Proposition 5.3.6.2, proved as `exists_isFreeCocompletion`,
+not used here. Condition (3) (full faithfulness of `j`) is omitted from the predicate, and the
+printed hypotheses `𝒦 ≤ 𝒦'`, `C.Quasicategory`, and `AdmitsColimitsIndexedBy 𝒦 C` are not
+required. Test targets `D` range over quasicategories in `SSet.{v}`, so shapes in `𝒦'` should be
+small relative to `v`. -/
 @[expose] def IsRelativeFreeCocompletion (𝒦 𝒦' : ObjectProperty SSet.{v}) {C P : SSet.{v}}
     (j : C ⟶ P) : Prop :=
   IsFreeCocompletion 𝒦' (colimitDiagramsIndexedBy 𝒦 C) j
-
-/-- Carrying all `𝒦`-indexed colimit diagrams in `C` to colimit diagrams is equivalent to
-preserving `𝒦`-indexed colimits. -/
-theorem carriesToColimits_colimitDiagramsIndexedBy_iff {𝒦 : ObjectProperty SSet.{v}}
-    {C D : SSet.{v}} (f : C ⟶ D) :
-    CarriesToColimits (colimitDiagramsIndexedBy 𝒦 C) f ↔ PreservesColimitsIndexedBy 𝒦 f :=
-  ⟨fun h K hK q hq ↦ h (K := K) (p := q) ⟨hK, hq⟩, fun h _ _ ⟨hK, hq⟩ ↦ h hK _ hq⟩
-
-/-- The full subcategory of functors carrying all `𝒦`-indexed colimit diagrams in `C` to colimit
-diagrams coincides with `functorsPreservingColimits 𝒦 C D`. -/
-theorem functorsCarryingToColimits_colimitDiagramsIndexedBy (𝒦 : ObjectProperty SSet.{v})
-    (C D : SSet.{v}) [D.Quasicategory] :
-    functorsCarryingToColimits (colimitDiagramsIndexedBy 𝒦 C) D =
-      functorsPreservingColimits 𝒦 C D := by
-  ext d x
-  simp only [functorsCarryingToColimits, functorsPreservingColimits, mem_fullSubcategory_obj,
-    carriesToColimits_colimitDiagramsIndexedBy_iff]
 
 /-- Any map satisfying `IsRelativeFreeCocompletion 𝒦 𝒦' j` preserves all `𝒦`-indexed colimits. -/
 theorem IsRelativeFreeCocompletion.preservesColimits {𝒦 𝒦' : ObjectProperty SSet.{v}}
     {C P : SSet.{v}} {j : C ⟶ P} (h : IsRelativeFreeCocompletion 𝒦 𝒦' j) :
     PreservesColimitsIndexedBy 𝒦 j :=
-  (carriesToColimits_colimitDiagramsIndexedBy_iff j).1 h.carriesToColimits
+  carriesToColimits_colimitDiagramsIndexedBy.1 h.carriesToColimits
 
 /-- For the empty class of shapes `⊥`, there are no `⊥`-indexed colimit diagrams. -/
 @[simp]
