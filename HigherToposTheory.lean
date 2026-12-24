@@ -1583,6 +1583,7 @@ public import HigherToposTheory.Chapter7.KSheafLocality
 public import HigherToposTheory.Chapter7.PointSheaves
 public import HigherToposTheory.Chapter7.RelativeSingularSheafification
 public import HigherToposTheory.Chapter7.RelativeSingularSheafificationMapping
+public import HigherToposTheory.Chapter7.BaseChangeRealization
 public import HigherToposTheory.Chapter7.OpenInfSheaves
 public import HigherToposTheory.Chapter7.SpacesPointClasses
 public import HigherToposTheory.Chapter7.ArrowsOverEdge
