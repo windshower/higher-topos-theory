@@ -1917,8 +1917,8 @@ public import HigherToposTheory.Chapter3.SharpSliceSimplicialModel
 public import HigherToposTheory.Chapter3.MarkedStraighteningEquivalenceCriterion
 public import HigherToposTheory.Chapter6.LocalModelStructure.SheafToposPoints
 public import HigherToposTheory.Chapter6.LocalModelStructure.Stalks
-public import HigherToposTheory.Chapter6.LocalMorphismClasses
 public import HigherToposTheory.Chapter6.LocalClassesEffectiveEpimorphisms
+public import HigherToposTheory.Chapter6.LocalMorphismClasses
 public import HigherToposTheory.Chapter5.CompactYonedaInInd
 public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
 public import HigherToposTheory.Chapter5.LocalizationAtMorphismsAdjoint
@@ -2233,3 +2233,12 @@ public import HigherToposTheory.Chapter5.IndObjectCharacterizations
 public import HigherToposTheory.Chapter6.LiteralPresentableSubcategories
 public import HigherToposTheory.Chapter7.HypercompletionInverseImages
 public import HigherToposTheory.Chapter7.HypercompleteCompactObjects
+public import HigherToposTheory.Chapter6.ProductFunctor
+public import HigherToposTheory.Chapter6.ProductDirectImages
+public import HigherToposTheory.Chapter6.StrictCoproducts
+public import HigherToposTheory.Chapter6.RTopCoherentNerve
+public import HigherToposTheory.Chapter6.RTopCoproducts
+public import HigherToposTheory.Chapter6.EtaleProductProjections
+public import HigherToposTheory.Chapter6.CoproductsInOppositeCatInfinity
+public import HigherToposTheory.Chapter6.EtaleOverCoproducts
+public import HigherToposTheory.Chapter6.EtaleCoproducts
