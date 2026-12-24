@@ -4000,3 +4000,13 @@ open HigherToposTheory.FreeDiskReplacement in
 example : List Lean.Name :=
   [``nonempty_stab_of_isStablyFree, ``freeComplex, ``inclusion_projection, ``diskHomotopy,
     ``homotopyEquiv, ``exists_bounded_free_replacement]
+-- UndercategoryHomotopyPullbacks
+example : List Lean.Name := [``isJoyalHomotopyCartesian_simplicialUndercategory]
+-- ColimitsHomotopyPullbacks
+example : List Lean.Name := [``IsJoyalHomotopyCartesian.colimitDiagrams]
+-- CompactObjectsHomotopyPullbacks
+example : List Lean.Name := [
+  ``IsJoyalHomotopyCartesian.smallKappaFilteredColimits_and_compactObjects,
+  ``IsJoyalHomotopyCartesian.hasSmallKappaFilteredColimits_and_isKappaCompactObject,
+  ``isSmallKappaCompact_iff_isKappaCompact,
+  ``isSmallKappaCompact_iff_isKappaCompactObject]
