@@ -12,7 +12,7 @@ import HigherToposTheory.Chapter4.FiniteColimits
    and `j i = printedYonedaEmbedding (A i)` (with `j 0` proved not to be a categorical equivalence),
    the restriction along `Limits.Pi.map j` is a categorical equivalence on every cocomplete target,
    and `u₂ : ∏ᶜ P ⟶ printedPresheaves (∏ᶜ A)` constructed from this equivalence realizes the
-   iterated free cocompletion `P^{smallShapes}_{R'₀ ⋄ R'₁}(∏ᶜ P)`, yielding via
+   iterated free cocompletion `P^{smallShapes}_{R'₀ ⊠ R'₁}(∏ᶜ P)`, yielding via
    `IsFreeCocompletion.finProduct_transitivity` and
    `IsFreeCocompletion.isCategoricalEquivalence_finProduct_comparison` that every
    `smallShapes`-colimit-preserving comparison (in particular `𝟙 _`) is a categorical equivalence.
@@ -47,7 +47,7 @@ private abbrev pairYoneda : ∀ i : Fin 2, pairLifted i ⟶ pairPresheaves i :=
   fun i ↦ printedYonedaEmbedding (pairSmall i)
 
 private abbrev pairColimR' : ∀ i : Fin 2, DiagramCollection (pairPresheaves i) :=
-  fun i ↦ colimitDiagramCollection smallShapes.{0, 1} (pairPresheaves i)
+  fun i ↦ colimitDiagramsIndexedBy smallShapes.{0, 1} (pairPresheaves i)
 
 /-- The canonical isomorphism `(∏ᶜ (ulift ∘ pairSmall)) ≅ ulift (∏ᶜ pairSmall)`. -/
 private def pairLiftedProdIso :
@@ -101,10 +101,10 @@ theorem printedYoneda_point_not_categoricalEquivalence :
 For `C = (ulift Δ[0], ulift Δ[1])`, `P = (P(Δ[0]), P(Δ[1]))`, `j i = printedYonedaEmbedding`,
 and `W = P(Δ[0] × Δ[1])`:
 1. Precomposition with `Limits.Pi.map j` induces a categorical equivalence
-   `Fun_{R'₀ ⋄ R'₁}(P(Δ[0]) × P(Δ[1]), D) ⟶ Fun_{∅ ⋄ ∅}(ulift Δ[0] × ulift Δ[1], D)`
+   `Fun_{R'₀ ⊠ R'₁}(P(Δ[0]) × P(Δ[1]), D) ⟶ Fun_{∅ ⊠ ∅}(ulift Δ[0] × ulift Δ[1], D)`
    for every cocomplete target `D`.
 2. There exists a functor `u₂ : P(Δ[0]) × P(Δ[1]) ⟶ P(Δ[0] × Δ[1])` exhibiting
-   `P(Δ[0] × Δ[1])` as `P^{smallShapes}_{R'₀ ⋄ R'₁}(P(Δ[0]) × P(Δ[1]))` whose restriction
+   `P(Δ[0] × Δ[1])` as `P^{smallShapes}_{R'₀ ⊠ R'₁}(P(Δ[0]) × P(Δ[1]))` whose restriction
    along `Limits.Pi.map j` is homotopic to the Yoneda embedding of `Δ[0] × Δ[1]`.
 3. Applying `IsFreeCocompletion.finProduct_transitivity` and
    `IsFreeCocompletion.isCategoricalEquivalence_finProduct_comparison` proves that
@@ -232,7 +232,7 @@ theorem finProduct_transitivity_zero :
   have hWqc : W.Quasicategory :=
     (quasicategory_iff_of_isTerminal (𝟙 W) hWterm).2
       ⟨MorphismProperty.of_isIso innerFibrations (𝟙 W)⟩
-  have hcol : (fun i : Fin 0 ↦ colimitDiagramCollection (⊥ : ObjectProperty SSet.{1})
+  have hcol : (fun i : Fin 0 ↦ colimitDiagramsIndexedBy (⊥ : ObjectProperty SSet.{1})
       (Fin.elim0 i)) = (fun i : Fin 0 ↦ i.elim0) := by funext i; exact i.elim0
   have hu : IsFreeCocompletion (⊥ : ObjectProperty SSet.{1})
       (finProductDiagramCollection (Fin.elim0 : Fin 0 → SSet.{1}) (fun i ↦ i.elim0)) (𝟙 W) := by
@@ -281,7 +281,7 @@ theorem restriction_not_equivalence_without_shape_inclusion :
     let P : Fin 1 → SSet.{1} := fun _ ↦ printedPresheaves (Δ[0] : SSet.{0})
     let R : ∀ i : Fin 1, DiagramCollection (C i) := fun _ ↦ ∅
     let R' : ∀ i : Fin 1, DiagramCollection (P i) :=
-      fun i ↦ colimitDiagramCollection smallShapes.{0, 1} (P i)
+      fun i ↦ colimitDiagramsIndexedBy smallShapes.{0, 1} (P i)
     D.Quasicategory ∧ AdmitsColimitsIndexedBy (⊥ : ObjectProperty SSet.{1}) D ∧
       ¬ (smallShapes.{0, 1} ≤ (⊥ : ObjectProperty SSet.{1})) ∧
       Nonempty ((functorsCarryingToColimits (finProductDiagramCollection C R) D : SSet.{1}) _⦋0⦌) ∧

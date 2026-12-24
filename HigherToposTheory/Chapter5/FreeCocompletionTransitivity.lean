@@ -1,5 +1,6 @@
 module
 
+public import HigherToposTheory.Chapter5.FiniteCoproductCocompletion
 public import HigherToposTheory.Chapter5.FreeCocompletionUniqueness
 
 import all HigherToposTheory.Chapter3.MarkedCartesianMappingSimplexEquivalence
@@ -32,8 +33,8 @@ Main results:
   `functorsCarryingToColimits (finProductDiagramCollection P R') D ⟶`
   `functorsCarryingToColimits (finProductDiagramCollection C R) D`.
 - `IsFreeCocompletion.finProduct_transitivity`: any `𝒦'`-free cocompletion
-  `u : ∏ᶜ P ⟶ W` modulo `R'_1 ⋄ ... ⋄ R'_n` makes `Limits.Pi.map j ≫ u` a
-  `𝒦'`-free cocompletion of `∏ᶜ C` modulo `R_1 ⋄ ... ⋄ R_n`.
+  `u : ∏ᶜ P ⟶ W` modulo `R'_1 ⊠ ... ⊠ R'_n` makes `Limits.Pi.map j ≫ u` a
+  `𝒦'`-free cocompletion of `∏ᶜ C` modulo `R_1 ⊠ ... ⊠ R_n`.
 - `IsFreeCocompletion.exists_finProduct_comparison`,
   `IsFreeCocompletion.categoricalEquivalences_finProduct_comparison`, and
   `IsFreeCocompletion.isCategoricalEquivalence_finProduct_comparison`:
@@ -53,31 +54,9 @@ universe v
 
 noncomputable section
 
-/-! ### Diagram collections on colimits and products -/
+/-! ### Diagram collections on products -/
 
-/-- The collection of all colimit diagrams in `C` whose indexing shapes belong to `𝒦`. -/
-@[expose] def colimitDiagramCollection (𝒦 : ObjectProperty SSet.{v}) (C : SSet.{v}) :
-    DiagramCollection C :=
-  { d | 𝒦 d.1 ∧ IsColimitDiagram d.2 }
-
-/-- Carrying every `𝒦`-indexed colimit diagram to a colimit diagram is equivalent to
-preserving `𝒦`-indexed colimits. -/
-theorem carriesToColimits_colimitDiagramCollection_iff {𝒦 : ObjectProperty SSet.{v}}
-    {C D : SSet.{v}} (f : C ⟶ D) :
-    CarriesToColimits (colimitDiagramCollection 𝒦 C) f ↔ PreservesColimitsIndexedBy 𝒦 f :=
-  ⟨fun h _ hK p hp ↦ h p ⟨hK, hp⟩, fun h _ p ⟨hK, hp⟩ ↦ h hK p hp⟩
-
-/-- The full subcategory of functors carrying `colimitDiagramCollection 𝒦 C` to colimit
-diagrams equals `functorsPreservingColimits 𝒦 C D`. -/
-theorem functorsCarryingToColimits_colimitDiagramCollection (𝒦 : ObjectProperty SSet.{v})
-    (C D : SSet.{v}) :
-    functorsCarryingToColimits (colimitDiagramCollection 𝒦 C) D =
-      functorsPreservingColimits 𝒦 C D := by
-  ext d x
-  simp only [functorsCarryingToColimits, functorsPreservingColimits, mem_fullSubcategory_obj]
-  exact forall_congr' fun _ ↦ carriesToColimits_colimitDiagramCollection_iff _
-
-/-- The binary diamond `R_A ⋄ R_B` on `A ⊗ B`, consisting of cones in `R_A` with constant
+/-- The binary box product `R_A ⊠ R_B` on `A ⊗ B`, consisting of cones in `R_A` with constant
 second coordinate and cones in `R_B` with constant first coordinate. -/
 @[expose] def diagramCollectionProd {A B : SSet.{v}}
     (R_A : DiagramCollection A) (R_B : DiagramCollection B) : DiagramCollection (A ⊗ B) :=
@@ -86,7 +65,7 @@ second coordinate and cones in `R_B` with constant first coordinate. -/
         (∃ (a : A _⦋0⦌) (q : simplicialRightCone d.1 ⟶ B),
           ⟨d.1, q⟩ ∈ R_B ∧ d.2 = lift (SSet.const a) q) }
 
-/-- The `n`-fold diamond `R₁ ⋄ ... ⋄ Rₙ` on `∏ᶜ C`, consisting of all cones in `R i`
+/-- The `n`-fold box product `R₁ ⊠ ... ⊠ Rₙ` on `∏ᶜ C`, consisting of all cones in `R i`
 embedded along a slice with constant vertices in all coordinates `j ≠ i`. -/
 @[expose] def finProductDiagramCollection {n : ℕ} (C : Fin n → SSet.{v})
     (R : ∀ i, DiagramCollection (C i)) : DiagramCollection (∏ᶜ C) :=
@@ -763,7 +742,7 @@ private theorem functorsCarryingToColimitsProdInv_bijective {𝒦 : ObjectProper
     exact congrArg (fun k : (L : SSet.{v}) ⟶ (ihom (A ⊗ B)).obj D ↦ k.app (op d) x) hid
 
 /-- Currying restricts to an isomorphism of simplicial sets
-`Fun_{R_A ⋄ R_B}(A ⊗ B, D) ≅ Fun_{R_A}(A, Fun_{R_B}(B, D))` whenever `D` has `𝒦`-indexed
+`Fun_{R_A ⊠ R_B}(A ⊗ B, D) ≅ Fun_{R_A}(A, Fun_{R_B}(B, D))` whenever `D` has `𝒦`-indexed
 colimits and all shapes of `R_A` lie in `𝒦`. -/
 private def functorsCarryingToColimitsProdIso {𝒦 : ObjectProperty SSet.{v}}
     {A B D : SSet.{v}} [D.Quasicategory]
@@ -863,15 +842,15 @@ private theorem categoricalEquivalences_binaryProd_restriction
       rB ≫ (functorsCarryingToColimits R_B D).ι =
         (functorsCarryingToColimits R_B' D).ι ≫ (pre j_B).app D ∧
       categoricalEquivalences rB) :
-    ∃ r : (functorsCarryingToColimits (diagramCollectionProd (colimitDiagramCollection 𝒦 P_A) R_B') D : SSet.{v}) ⟶
+    ∃ r : (functorsCarryingToColimits (diagramCollectionProd (colimitDiagramsIndexedBy 𝒦 P_A) R_B') D : SSet.{v}) ⟶
         functorsCarryingToColimits (diagramCollectionProd R_A R_B) D,
       r ≫ (functorsCarryingToColimits (diagramCollectionProd R_A R_B) D).ι =
-        (functorsCarryingToColimits (diagramCollectionProd (colimitDiagramCollection 𝒦 P_A) R_B') D).ι ≫
+        (functorsCarryingToColimits (diagramCollectionProd (colimitDiagramsIndexedBy 𝒦 P_A) R_B') D).ι ≫
           (pre (j_A ⊗ₘ j_B)).app D ∧
       categoricalEquivalences r := by
   let : P_A.Quasicategory := hjA.quasicategory
   have hRA' : ∀ x ∈ R_A, 𝒦' x.1 := fun x hx ↦ h𝒦 _ (hRA x hx)
-  have hColA' : ∀ x ∈ colimitDiagramCollection 𝒦 P_A, 𝒦' x.1 := fun x hx ↦ h𝒦 _ hx.1
+  have hColA' : ∀ x ∈ colimitDiagramsIndexedBy 𝒦 P_A, 𝒦' x.1 := fun x hx ↦ h𝒦 _ hx.1
   let D_B := functorsCarryingToColimits R_B D
   let D_B' := functorsCarryingToColimits R_B' D
   let : (D_B : SSet.{v}).Quasicategory := fullSubcategory_quasicategory _
@@ -880,19 +859,19 @@ private theorem categoricalEquivalences_binaryProd_restriction
   let eTgt := functorsCarryingToColimitsProdIso hRA' R_B hD
   obtain ⟨rB, hrB, hrBw⟩ := hB
   obtain ⟨rPost, hrPost, hrPostw⟩ :=
-    categoricalEquivalences_postcomp_functorsCarryingToColimits (colimitDiagramCollection 𝒦 P_A) hrBw
+    categoricalEquivalences_postcomp_functorsCarryingToColimits (colimitDiagramsIndexedBy 𝒦 P_A) hrBw
   have hDB_admits : AdmitsColimitsIndexedBy 𝒦 (D_B : SSet.{v}) :=
     fun K hK d ↦ admitsColimitsIndexedBy_functorsCarryingToColimits R_B hD (h𝒦 K hK) d
   obtain ⟨rPre, hrPre, hrPrew⟩ := hjA.equivalence (D_B : SSet.{v}) hDB_admits
-  have hEqCol := functorsCarryingToColimits_colimitDiagramCollection 𝒦 P_A (D_B : SSet.{v})
-  let eCol : (functorsCarryingToColimits (colimitDiagramCollection 𝒦 P_A) (D_B : SSet.{v}) : SSet.{v}) ≅
+  have hEqCol := functorsCarryingToColimits_colimitDiagramsIndexedBy 𝒦 P_A (D_B : SSet.{v})
+  let eCol : (functorsCarryingToColimits (colimitDiagramsIndexedBy 𝒦 P_A) (D_B : SSet.{v}) : SSet.{v}) ≅
       (functorsPreservingColimits 𝒦 P_A (D_B : SSet.{v}) : SSet.{v}) :=
     { hom := Subcomplex.homOfLE hEqCol.le
       inv := Subcomplex.homOfLE hEqCol.ge
       hom_inv_id := rfl
       inv_hom_id := rfl }
   have heCol_ι : eCol.hom ≫ (functorsPreservingColimits 𝒦 P_A (D_B : SSet.{v})).ι =
-      (functorsCarryingToColimits (colimitDiagramCollection 𝒦 P_A) (D_B : SSet.{v})).ι :=
+      (functorsCarryingToColimits (colimitDiagramsIndexedBy 𝒦 P_A) (D_B : SSet.{v})).ι :=
     Subcomplex.homOfLE_ι hEqCol.le
   let : IsIso eCol.hom := eCol.isIso_hom
   let r := eSrc.hom ≫ rPost ≫ eCol.hom ≫ rPre ≫ eTgt.inv
@@ -1130,7 +1109,7 @@ a finite sequence `C : Fin n → SSet.{v}`, collections `R i` with shapes in `�
 free cocompletions `j i : C i ⟶ P i` of `C i` modulo `R i`, and any quasicategory
 `D` having `𝒦'`-indexed colimits, precomposition with `Limits.Pi.map j : ∏ᶜ C ⟶ ∏ᶜ P`
 restricts to a categorical equivalence
-`Fun_{R'_1 ⋄ ... ⋄ R'_n}(∏ᶜ P, D) ⟶ Fun_{R_1 ⋄ ... ⋄ R_n}(∏ᶜ C, D)`. -/
+`Fun_{R'_1 ⊠ ... ⊠ R'_n}(∏ᶜ P, D) ⟶ Fun_{R_1 ⊠ ... ⊠ R_n}(∏ᶜ C, D)`. -/
 theorem categoricalEquivalences_finProduct_restriction
     {𝒦 𝒦' : ObjectProperty SSet.{v}} (h𝒦 : 𝒦 ≤ 𝒦')
     {n : ℕ} {C P : Fin n → SSet.{v}}
@@ -1138,11 +1117,11 @@ theorem categoricalEquivalences_finProduct_restriction
     {j : ∀ i, C i ⟶ P i} (hj : ∀ i, IsFreeCocompletion 𝒦 (R i) (j i))
     {D : SSet.{v}} [D.Quasicategory] (hD : AdmitsColimitsIndexedBy 𝒦' D) :
     ∃ r : (functorsCarryingToColimits
-        (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) D : SSet.{v}) ⟶
+        (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) D : SSet.{v}) ⟶
       functorsCarryingToColimits (finProductDiagramCollection C R) D,
       r ≫ (functorsCarryingToColimits (finProductDiagramCollection C R) D).ι =
         (functorsCarryingToColimits
-          (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) D).ι ≫
+          (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) D).ι ≫
           (pre (Limits.Pi.map j)).app D ∧
       categoricalEquivalences r := by
   induction n with
@@ -1154,7 +1133,7 @@ theorem categoricalEquivalences_finProduct_restriction
       · apply Limits.Pi.hom_ext; intro i; exact Fin.elim0 i
     let ePi : (∏ᶜ C) ≅ (∏ᶜ P) := asIso (Limits.Pi.map j)
     let L := functorsCarryingToColimits
-      (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) D
+      (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) D
     let M := functorsCarryingToColimits (finProductDiagramCollection C R) D
     have hLtop : L = ⊤ := by
       apply le_antisymm le_top
@@ -1192,7 +1171,7 @@ theorem categoricalEquivalences_finProduct_restriction
       (j := fun i : Fin m ↦ j i.succ) (fun i ↦ hj i.succ)
     obtain ⟨rBin, hrBin, hrBinW⟩ := categoricalEquivalences_binaryProd_restriction h𝒦
       (hRA := hR 0) (hjA := hj 0) hD hTail
-    let eP := functorsCarryingToColimitsFinConsIso P (fun i ↦ colimitDiagramCollection 𝒦 (P i)) D
+    let eP := functorsCarryingToColimitsFinConsIso P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i)) D
     let eC := functorsCarryingToColimitsFinConsIso C R D
     let r := eP.inv ≫ rBin ≫ eC.hom
     have hrw : categoricalEquivalences r :=
@@ -1206,11 +1185,11 @@ theorem categoricalEquivalences_finProduct_restriction
       dsimp only [eC, functorsCarryingToColimitsFinConsIso]
       exact Subcomplex.lift_ι _ _
     have heP_ι : eP.inv ≫ (functorsCarryingToColimits (diagramCollectionProd
-          (colimitDiagramCollection 𝒦 (P 0))
+          (colimitDiagramsIndexedBy 𝒦 (P 0))
           (finProductDiagramCollection (fun i : Fin m ↦ P i.succ)
-            (fun i ↦ colimitDiagramCollection 𝒦 (P i.succ)))) D).ι =
+            (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i.succ)))) D).ι =
         (functorsCarryingToColimits
-          (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) D).ι ≫
+          (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) D).ι ≫
           (pre (finProdConsIso P).inv).app D := by
       dsimp only [eP, functorsCarryingToColimitsFinConsIso]
       exact Subcomplex.lift_ι _ _
@@ -1227,9 +1206,9 @@ namespace IsFreeCocompletion
 
 /-- **HTT Proposition 5.3.6.11 (transitivity of universal property).**
 Let `𝒦 ≤ 𝒦'`, let `j i : C i ⟶ P i` exhibit `P i` as `P^{𝒦}_{R i}(C i)` for `i : Fin n`
-where every diagram in `R i` has shape in `𝒦`, and let `R' i = colimitDiagramCollection 𝒦 (P i)`.
-If `u : ∏ᶜ P ⟶ W` exhibits `W` as `P^{𝒦'}_{R'_1 ⋄ ... ⋄ R'_n}(∏ᶜ P)`, then
-`Limits.Pi.map j ≫ u : ∏ᶜ C ⟶ W` exhibits `W` as `P^{𝒦'}_{R_1 ⋄ ... ⋄ R_n}(∏ᶜ C)`. -/
+where every diagram in `R i` has shape in `𝒦`, and let `R' i = colimitDiagramsIndexedBy 𝒦 (P i)`.
+If `u : ∏ᶜ P ⟶ W` exhibits `W` as `P^{𝒦'}_{R'_1 ⊠ ... ⊠ R'_n}(∏ᶜ P)`, then
+`Limits.Pi.map j ≫ u : ∏ᶜ C ⟶ W` exhibits `W` as `P^{𝒦'}_{R_1 ⊠ ... ⊠ R_n}(∏ᶜ C)`. -/
 theorem finProduct_transitivity
     {𝒦 𝒦' : ObjectProperty SSet.{v}} (h𝒦 : 𝒦 ≤ 𝒦')
     {n : ℕ} {C P : Fin n → SSet.{v}}
@@ -1237,7 +1216,7 @@ theorem finProduct_transitivity
     {j : ∀ i, C i ⟶ P i} (hj : ∀ i, IsFreeCocompletion 𝒦 (R i) (j i))
     {W : SSet.{v}} {u : (∏ᶜ P) ⟶ W}
     (hu : IsFreeCocompletion 𝒦'
-      (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) u) :
+      (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) u) :
     IsFreeCocompletion 𝒦' (finProductDiagramCollection C R) (Limits.Pi.map j ≫ u) := by
   refine ⟨hu.quasicategory, hu.admits, fun D _ hD ↦ ?_⟩
   obtain ⟨r₁, hr₁, hr₁w⟩ := hu.equivalence D hD
@@ -1246,8 +1225,8 @@ theorem finProduct_transitivity
   rw [Category.assoc, hr₂, ← Category.assoc, hr₁, Category.assoc, ← NatTrans.comp_app, ← pre_map]
 
 /-- **HTT Proposition 5.3.6.11 (existence of the canonical equivalence).**
-Between any realization `u₁ : ∏ᶜ C ⟶ W₁` of `P^{𝒦'}_{R_1 ⋄ ... ⋄ R_n}(∏ᶜ C)` and
-any realization `u₂ : ∏ᶜ P ⟶ W₂` of `P^{𝒦'}_{R'_1 ⋄ ... ⋄ R'_n}(∏ᶜ P)`, there exists
+Between any realization `u₁ : ∏ᶜ C ⟶ W₁` of `P^{𝒦'}_{R_1 ⊠ ... ⊠ R_n}(∏ᶜ C)` and
+any realization `u₂ : ∏ᶜ P ⟶ W₂` of `P^{𝒦'}_{R'_1 ⊠ ... ⊠ R'_n}(∏ᶜ P)`, there exists
 a `𝒦'`-colimit-preserving categorical equivalence `e : W₁ ⟶ W₂` satisfying
 `AreHomotopic (u₁ ≫ e) (Limits.Pi.map j ≫ u₂)`. -/
 theorem exists_finProduct_comparison
@@ -1258,7 +1237,7 @@ theorem exists_finProduct_comparison
     {W₁ W₂ : SSet.{v}} {u₁ : (∏ᶜ C) ⟶ W₁} {u₂ : (∏ᶜ P) ⟶ W₂}
     (hu₁ : IsFreeCocompletion 𝒦' (finProductDiagramCollection C R) u₁)
     (hu₂ : IsFreeCocompletion 𝒦'
-      (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) u₂) :
+      (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) u₂) :
     ∃ e : W₁ ⟶ W₂, PreservesColimitsIndexedBy 𝒦' e ∧
       categoricalEquivalences e ∧ AreHomotopic (u₁ ≫ e) (Limits.Pi.map j ≫ u₂) :=
   hu₁.exists_comparison (finProduct_transitivity h𝒦 hR hj hu₂)
@@ -1274,7 +1253,7 @@ theorem categoricalEquivalences_finProduct_comparison
     {W₁ W₂ : SSet.{v}} {u₁ : (∏ᶜ C) ⟶ W₁} {u₂ : (∏ᶜ P) ⟶ W₂}
     (hu₁ : IsFreeCocompletion 𝒦' (finProductDiagramCollection C R) u₁)
     (hu₂ : IsFreeCocompletion 𝒦'
-      (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) u₂)
+      (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) u₂)
     {e : W₁ ⟶ W₂} (he : PreservesColimitsIndexedBy 𝒦' e)
     (hcomm : AreHomotopic (u₁ ≫ e) (Limits.Pi.map j ≫ u₂)) :
     categoricalEquivalences e :=
@@ -1289,7 +1268,7 @@ theorem isCategoricalEquivalence_finProduct_comparison
     {W₁ W₂ : SSet.{v}} {u₁ : (∏ᶜ C) ⟶ W₁} {u₂ : (∏ᶜ P) ⟶ W₂}
     (hu₁ : IsFreeCocompletion 𝒦' (finProductDiagramCollection C R) u₁)
     (hu₂ : IsFreeCocompletion 𝒦'
-      (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) u₂)
+      (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) u₂)
     {e : W₁ ⟶ W₂} (he : PreservesColimitsIndexedBy 𝒦' e)
     (hcomm : AreHomotopic (u₁ ≫ e) (Limits.Pi.map j ≫ u₂)) :
     SimplicialMap.IsCategoricalEquivalence e :=
@@ -1306,7 +1285,7 @@ theorem finProduct_comparison_unique
     {W₁ W₂ : SSet.{v}} {u₁ : (∏ᶜ C) ⟶ W₁} {u₂ : (∏ᶜ P) ⟶ W₂}
     (hu₁ : IsFreeCocompletion 𝒦' (finProductDiagramCollection C R) u₁)
     (hu₂ : IsFreeCocompletion 𝒦'
-      (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) u₂)
+      (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) u₂)
     {e e' : W₁ ⟶ W₂} (he : PreservesColimitsIndexedBy 𝒦' e)
     (he' : PreservesColimitsIndexedBy 𝒦' e')
     (hcomm : AreHomotopic (u₁ ≫ e) (Limits.Pi.map j ≫ u₂))
@@ -1325,7 +1304,7 @@ theorem finProduct_comparisonSpace_contractibleKan
     {W₁ W₂ : SSet.{v}} {u₁ : (∏ᶜ C) ⟶ W₁} {u₂ : (∏ᶜ P) ⟶ W₂}
     (hu₁ : IsFreeCocompletion 𝒦' (finProductDiagramCollection C R) u₁)
     (hu₂ : IsFreeCocompletion 𝒦'
-      (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) u₂) :
+      (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) u₂) :
     (extensionSpace 𝒦' u₁ (Limits.Pi.map j ≫ u₂)).KanComplex ∧
       trivialKanFibrations (terminal.from (extensionSpace 𝒦' u₁ (Limits.Pi.map j ≫ u₂))) :=
   hu₁.comparisonSpace_contractibleKan (finProduct_transitivity h𝒦 hR hj hu₂)

@@ -20,7 +20,7 @@ example {𝒦 𝒦' : ObjectProperty SSet.{v}} (h𝒦 : 𝒦 ≤ 𝒦')
     {W₁ W₂ : SSet.{v}} {u₁ : (∏ᶜ C) ⟶ W₁} {u₂ : (∏ᶜ P) ⟶ W₂}
     (hu₁ : IsFreeCocompletion 𝒦' (finProductDiagramCollection C R) u₁)
     (hu₂ : IsFreeCocompletion 𝒦'
-      (finProductDiagramCollection P (fun i ↦ colimitDiagramCollection 𝒦 (P i))) u₂) :
+      (finProductDiagramCollection P (fun i ↦ colimitDiagramsIndexedBy 𝒦 (P i))) u₂) :
     ∃ e : W₁ ⟶ W₂, PreservesColimitsIndexedBy 𝒦' e ∧
       SimplicialMap.IsCategoricalEquivalence e ∧
       AreHomotopic (u₁ ≫ e) (Limits.Pi.map j ≫ u₂) := by
@@ -31,9 +31,7 @@ example {𝒦 𝒦' : ObjectProperty SSet.{v}} (h𝒦 : 𝒦 ≤ 𝒦')
     hcomm⟩
 
 example : List Lean.Name := [
-  ``HigherToposTheory.colimitDiagramCollection,
-  ``HigherToposTheory.carriesToColimits_colimitDiagramCollection_iff,
-  ``HigherToposTheory.functorsCarryingToColimits_colimitDiagramCollection,
+  ``HigherToposTheory.functorsCarryingToColimits_colimitDiagramsIndexedBy,
   ``HigherToposTheory.diagramCollectionProd,
   ``HigherToposTheory.finProductDiagramCollection,
   ``HigherToposTheory.admitsColimitsIndexedBy_functorsCarryingToColimits,
