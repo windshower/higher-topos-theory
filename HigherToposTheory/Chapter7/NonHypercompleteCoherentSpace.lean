@@ -25,7 +25,8 @@ that a coherent topos has enough points does not hold for ∞-topoi in the same 
 HTT Counterexample 6.5.4.5 itself makes three assertions on the hypercompletion of `Shv(X)`: its
 global sections functor does not commute with filtered colimits, its final object is not compact,
 and it has no compact objects except for its initial object. The first two are proved in
-`Chapter7/HypercompleteGlobalSections.lean`. The third one is not treated.
+`Chapter7/HypercompleteGlobalSections.lean`. The third one is proved in
+`Chapter7/HypercompleteCompactObjects.lean`.
 
 ## Proof
 
