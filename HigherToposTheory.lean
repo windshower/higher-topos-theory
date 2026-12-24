@@ -2231,3 +2231,5 @@ public import HigherToposTheory.Chapter7.BarCohomologyInflation
 public import HigherToposTheory.Chapter1.EnrichedModelChunks
 public import HigherToposTheory.Chapter5.IndObjectCharacterizations
 public import HigherToposTheory.Chapter6.LiteralPresentableSubcategories
+public import HigherToposTheory.Chapter7.HypercompletionInverseImages
+public import HigherToposTheory.Chapter7.HypercompleteCompactObjects
