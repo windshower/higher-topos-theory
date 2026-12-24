@@ -74,7 +74,7 @@ private theorem liftIdemFunctor_comp :
   exact heq_of_eq rfl
 
 /-- Universe lift preserves and reflects idempotent completeness. -/
-theorem isIdempotentComplete_ulift_iff {C : SSet.{u}} :
+theorem isIdempotentComplete_ulift_iff' {C : SSet.{u}} :
     IsIdempotentComplete ((SSet.uliftFunctor.{u + 1, u}).obj C) ↔ IsIdempotentComplete C := by
   refine ⟨fun hU I ↦ ?_, idempotentComplete_ulift⟩
   let ff := fullyFaithfulSSetULift.{u, u + 1}
@@ -516,7 +516,7 @@ theorem exists_small_idempotentCompletion (C : SSet.{u}) [C.Quasicategory] :
     exact SimplicialMap.IsFullyFaithful.comp hj.isFullyFaithful
       ((SimplicialMap.isGeometricEquivalence_iff r).1 hrCat).1
   have hDIdem : IsIdempotentComplete D :=
-    isIdempotentComplete_ulift_iff.1 (hj.isIdempotentComplete.of_categoricalEquivalence hrCat)
+    isIdempotentComplete_ulift_iff'.1 (hj.isIdempotentComplete.of_categoricalEquivalence hrCat)
   have hDense : ∀ y : D _⦋0⦌, ∃ x : C _⦋0⦌, Nonempty
       (Retract (HomotopyCategory.mk y) (HomotopyCategory.mk (f.app (op ⦋0⦌) x))) := by
     intro y

@@ -5998,7 +5998,7 @@ example : List Lean.Name :=
   [``idempotentCompleteProperty,
     ``idempotentCompleteProperty_mk,
     ``catInfinityIdempotentComplete,
-    ``isIdempotentComplete_ulift_iff,
+    ``isIdempotentComplete_ulift_iff',
     ``IsIdempotentComplete.of_categoricalEquivalence,
     ``isIdempotentComplete_iff_of_categoricalEquivalence,
     ``exists_small_idempotentCompletion,
