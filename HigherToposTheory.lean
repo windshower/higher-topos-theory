@@ -1400,6 +1400,7 @@ public import HigherToposTheory.Chapter5.PresheafAmbient
 public import HigherToposTheory.Chapter5.CoherentHomotopyFibers
 public import HigherToposTheory.Chapter5.FreeCocompletionIdempotent
 public import HigherToposTheory.Chapter5.FreeCocompletionProperty
+public import HigherToposTheory.Chapter5.FreeCocompletionTransitivity
 public import HigherToposTheory.Chapter5.FreeCocompletionUniqueness
 public import HigherToposTheory.Chapter5.YonedaColimitGeneration
 public import HigherToposTheory.Chapter5.YonedaValueUniverse
