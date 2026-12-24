@@ -1628,6 +1628,25 @@ example : List Lean.Name :=
     ``IsCartesianColimitStableArrowClass,
     ``DescendsAlongEffectiveEpimorphisms]
 
+-- InfinityToposDescentMoving
+example : List Lean.Name :=
+  [ ``IsInfinityTopos.universalColimits_and_cartesianArrowPushouts
+  , ``IsInfinityTopos.hasSmallUniversalColimits_anyUniverse
+  , ``IsInfinityTopos.hasCartesianArrowPushouts
+  , ``IsInfinityTopos.isCartesianTransformation_of_pushoutSquare
+  , ``IsQuasicategoryLeftAdjoint.hasCartesianArrowPushouts_of_leftExact
+  , ``functorSpaces_hasCartesianArrowPushouts
+  , ``isPushoutSquare_arrow_iff
+  , ``isCartesianTransformation_edge_iff
+  , ``arrowSquareHorizontal_eq
+  , ``arrowSquareVertical_eq
+  , ``HasCartesianArrowPushouts
+  , ``arrowSquareHorizontal
+  , ``arrowSquareVertical
+  , ``presheaves_admitsSmallColimits
+  , ``presheaves_hasSmallUniversalColimits
+  , ``presheaves_hasCartesianArrowPushouts
+  ]
 
 -- MarkedStraighteningEquivalenceCriterion (HTT Lemma 3.2.4.1)
 example : List Lean.Name := [
@@ -3786,6 +3805,278 @@ example : List Lean.Name :=
     ``KappaIdeal.mem_iff_of_isLUB,
     ``exists_categoricalEquivalences_indObjects_nerve_kappaIdeal]
 -- CellLikeANRMaps
+example : List Lean.Name :=
+  [``HigherToposTheory.IsAbsoluteNeighborhoodRetract,
+    ``HigherToposTheory.isAbsoluteNeighborhoodRetract_of_tietzeExtension,
+    ``HigherToposTheory.IsSectionsEquivalence,
+    ``HigherToposTheory.isFullyFaithful_sheafPullback_iff_forall_isSectionsEquivalence,
+    ``HigherToposTheory.hasTrivialSheafShape_fibre_of_isFullyFaithful_of_isAbsoluteNeighborhoodRetract,
+    ``HigherToposTheory.RestrictsToHomotopyEquivalences,
+    ``HigherToposTheory.cellLike_tfae]
+-- EssentiallySmallRealizationFibers
+example : List Lean.Name :=
+  [``isRegular_univ,
+    ``hasCardinalLT_univ_iff_small,
+    ``isKappaSmall_univ_iff,
+    ``isEssentiallyCardinalSmallSpace_univ_iff,
+    ``hasEssentiallyCardinalSmallComponents_univ_iff,
+    ``hasEssentiallyCardinalSmallFibers_univ_iff,
+    ``hasEssentiallySmallFibers_geometricRealization]
+-- PostnikovTowers (HTT Definition 5.5.6.23)
+example : List Lean.Name :=
+  [``HigherToposTheory.PostnikovTowers.towerPoset,
+   ``HigherToposTheory.PostnikovTowers.towerNerve,
+   ``HigherToposTheory.PostnikovTowers.towerIndex,
+   ``HigherToposTheory.PostnikovTowers.pretowerPoset,
+   ``HigherToposTheory.PostnikovTowers.pretowerNerve,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndex,
+   ``HigherToposTheory.PostnikovTowers.pretowerPosetIncl,
+   ``HigherToposTheory.PostnikovTowers.pretowerNerveIncl,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexIncl,
+   ``HigherToposTheory.PostnikovTowers.mono_pretowerNerveIncl,
+   ``HigherToposTheory.PostnikovTowers.mono_pretowerIndexIncl,
+   ``HigherToposTheory.PostnikovTowers.pretowerNerveVertex,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexVertex,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexVertexVal,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexVertexVal_of,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexVertexVal_eq_iff,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexIncl_app_vertex,
+   ``HigherToposTheory.PostnikovTowers.pretowerNerveEdge,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexEdge,
+   ``HigherToposTheory.PostnikovTowers.pretowerSuccEdge,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexEdge_comp_incl,
+   ``HigherToposTheory.PostnikovTowers.pretowerSuccEdge_comp_incl,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexEdge_app_zero,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexEdge_zero,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexEdge_one,
+   ``HigherToposTheory.PostnikovTowers.pretowerIndexEdge_refl,
+   ``HigherToposTheory.PostnikovTowers.eq_pretowerIndexEdge,
+   ``HigherToposTheory.PostnikovTowers.Tower,
+   ``HigherToposTheory.PostnikovTowers.Pretower,
+   ``HigherToposTheory.PostnikovTowers.towerCategory,
+   ``HigherToposTheory.PostnikovTowers.pretowerCategory,
+   ``HigherToposTheory.PostnikovTowers.pretowerVertexDiagram,
+   ``HigherToposTheory.PostnikovTowers.pretowerDiagramVertex,
+   ``HigherToposTheory.PostnikovTowers.pretowerVertexDiagram_pretowerDiagramVertex,
+   ``HigherToposTheory.PostnikovTowers.pretowerDiagramVertex_pretowerVertexDiagram,
+   ``HigherToposTheory.PostnikovTowers.towerRestriction,
+   ``HigherToposTheory.PostnikovTowers.pretowerVertexDiagram_towerRestriction,
+   ``HigherToposTheory.PostnikovTowers.towerRestriction_naturality,
+   ``HigherToposTheory.PostnikovTowers.IsPostnikovTower,
+   ``HigherToposTheory.PostnikovTowers.postnikovTowers,
+   ``HigherToposTheory.PostnikovTowers.IsPostnikovPretower,
+   ``HigherToposTheory.PostnikovTowers.IsPostnikovPretower.isTruncatedObject,
+   ``HigherToposTheory.PostnikovTowers.isLocalizationMorphism_const_iff,
+   ``HigherToposTheory.PostnikovTowers.IsPostnikovPretower.isLocalizationMorphism_le,
+   ``HigherToposTheory.PostnikovTowers.isPostnikovPretower_iff_forall_le,
+   ``HigherToposTheory.PostnikovTowers.IsPostnikovTower.isPostnikovPretower_restrict,
+   ``HigherToposTheory.PostnikovTowers.postnikovPretowerProperty,
+   ``HigherToposTheory.PostnikovTowers.postnikovPretowers,
+   ``HigherToposTheory.PostnikovTowers.postnikovTowerForget,
+   ``HigherToposTheory.PostnikovTowers.postnikovTowerForget_ι,
+   ``HigherToposTheory.PostnikovTowers.HasConvergentPostnikovTowers,
+   ``HigherToposTheory.PostnikovTowers.isPostnikovTower_const_iff,
+   ``HigherToposTheory.PostnikovTowers.isPostnikovPretower_const_iff,
+   ``HigherToposTheory.PostnikovTowers.isPostnikovTower_iff_of_iso,
+   ``HigherToposTheory.PostnikovTowers.isPostnikovPretower_iff_of_iso,
+   ``HigherToposTheory.PostnikovTowers.isClosedUnderIsomorphisms_postnikovTowerProperty,
+   ``HigherToposTheory.PostnikovTowers.isClosedUnderIsomorphisms_postnikovPretowerProperty,
+   ``HigherToposTheory.PostnikovTowers.isLocalizationMorphism_truncated_comp_iff_of_categoricalEquivalence,
+   ``HigherToposTheory.PostnikovTowers.isPostnikovTower_comp_iff_of_categoricalEquivalence,
+   ``HigherToposTheory.PostnikovTowers.isPostnikovPretower_comp_iff_of_categoricalEquivalence,
+   ``HigherToposTheory.PostnikovTowers.postnikovTowersMap,
+   ``HigherToposTheory.PostnikovTowers.postnikovTowersMap_ι,
+   ``HigherToposTheory.PostnikovTowers.postnikovPretowersMap,
+   ``HigherToposTheory.PostnikovTowers.postnikovPretowersMap_ι,
+   ``HigherToposTheory.PostnikovTowers.postnikovTowerForget_naturality_of_categoricalEquivalence,
+   ``HigherToposTheory.PostnikovTowers.categoricalEquivalences_postnikovTowersMap,
+   ``HigherToposTheory.PostnikovTowers.categoricalEquivalences_postnikovPretowersMap,
+   ``HigherToposTheory.PostnikovTowers.hasConvergentPostnikovTowers_iff_of_categoricalEquivalence,
+   ``HigherToposTheory.PostnikovTowers.hasConvergentPostnikovTowers_point]
+
+-- TruncationTowerFibration (HTT Remark 5.5.6.24)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.TruncationTowerFibration.ExtendedNat
+  , ``HigherToposTheory.TruncationTowerFibration.Index
+  , ``HigherToposTheory.TruncationTowerFibration.totalSubcomplex
+  , ``HigherToposTheory.TruncationTowerFibration.total
+  , ``HigherToposTheory.TruncationTowerFibration.proj
+  , ``HigherToposTheory.TruncationTowerFibration.PretowerNerve
+  , ``HigherToposTheory.TruncationTowerFibration.PretowerIndex
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerNerveInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerNerveVertex
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerVertex
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerIndexNat
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerEdge
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerTotal
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerProj
+  , ``HigherToposTheory.TruncationTowerFibration.innerFibration_proj
+  , ``HigherToposTheory.TruncationTowerFibration.isCartesianFibration_proj
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianEdge_of_nat_target_iff
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianEdge_of_top_target_iff
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_proj
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_proj_of_isInfinityTopos
+  , ``HigherToposTheory.TruncationTowerFibration.isCartesianFibration_pretowerProj
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_pretowerProj
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_pretowerProj_of_isInfinityTopos
+  , ``HigherToposTheory.TruncationTowerFibration.topFiberInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.topFiberIso
+  , ``HigherToposTheory.TruncationTowerFibration.natFiberInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.natFiberIso
+  , ``HigherToposTheory.TruncationTowerFibration.truncatedInclusion
+  , ``HigherToposTheory.TruncationTowerFibration.topToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isCartesianFibration_topToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedRight_topToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedLeft_topToNatCorrespondence_iff
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_topToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.natToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isCartesianFibration_natToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedRight_natToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedLeft_natToNatCorrespondence_iff
+  , ``HigherToposTheory.TruncationTowerFibration.isAssociatedLeft_natToNatCorrespondence_of_truncation
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianFibration_natToNatCorrespondence
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianSection_proj_iff_isPostnikovTower
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowersIsoCocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovEvalTop_comm_cocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.isCategoricalEquivalence_cocartesianSectionsEvaluation_top
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerCategory
+  , ``HigherToposTheory.TruncationTowerFibration.pretowerVertexDiagram
+  , ``HigherToposTheory.TruncationTowerFibration.IsPostnikovPretower
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovPretowerProperty
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovPretowers
+  , ``HigherToposTheory.TruncationTowerFibration.IsPostnikovPretower.isTruncatedObject
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianEdge_pretowerProj_iff
+  , ``HigherToposTheory.TruncationTowerFibration.IsPostnikovPretower.isLocalizationMorphism_natToNat
+  , ``HigherToposTheory.TruncationTowerFibration.isCocartesianSection_pretowerProj_iff_isPostnikovPretower
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovPretowersIsoCocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowerToPretower
+  , ``HigherToposTheory.TruncationTowerFibration.cocartesianSectionsToPretower
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowerForget_comm_cocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowerToPretower_comm_cocartesianSections
+  , ``HigherToposTheory.TruncationTowerFibration.postnikovTowerForget_eq_iso_comp_cocartesianSectionsToPretower
+  , ``HigherToposTheory.TruncationTowerFibration.hasConvergentPostnikovTowers_iff_categoricalEquivalences_cocartesianSectionsToPretower
+  ]
+-- EtaleSliceFibration (HTT Remarks 6.3.5.3 & 6.3.5.10)
+example : List Lean.Name :=
+  [``HigherToposTheory.EtaleSliceFibration.LeftGeometricMorphism,
+    ``HigherToposTheory.EtaleSliceFibration.leftRightEquiv,
+    ``HigherToposTheory.EtaleSliceFibration.geometricMorphismId,
+    ``HigherToposTheory.EtaleSliceFibration.LeftGeometricMorphism.id,
+    ``HigherToposTheory.EtaleSliceFibration.LeftGeometricMorphism.comp,
+    ``HigherToposTheory.EtaleSliceFibration.LeftGeometricMorphism.IsEtale,
+    ``HigherToposTheory.EtaleSliceFibration.IsRightGeometricMorphism,
+    ``HigherToposTheory.EtaleSliceFibration.IsLeftGeometricMorphism,
+    ``HigherToposTheory.EtaleSliceFibration.IsEtaleRightGeometricMorphism,
+    ``HigherToposTheory.EtaleSliceFibration.IsEtaleLeftGeometricMorphism,
+    ``HigherToposTheory.EtaleSliceFibration.isEtaleLeftGeometricMorphism_iff_isEtaleRightGeometricMorphism,
+    ``HigherToposTheory.EtaleSliceFibration.isEtaleLeftGeometricMorphism_iff_isEtaleInverseImage,
+    ``HigherToposTheory.EtaleSliceFibration.isEtaleRightGeometricMorphism_iff_factorization,
+    ``HigherToposTheory.EtaleSliceFibration.isEtale_geometricMorphismId,
+    ``HigherToposTheory.EtaleSliceFibration.LeftGeometricMorphism.isEtale_id,
+    ``HigherToposTheory.EtaleSliceFibration.GeometricMorphism.isEtale_of_categoricalEquivalences_inverseImage,
+    ``HigherToposTheory.EtaleSliceFibration.GeometricMorphism.isEtale_of_categoricalEquivalences_pushforward,
+    ``HigherToposTheory.EtaleSliceFibration.GeometricMorphism.IsEtale.comp,
+    ``HigherToposTheory.EtaleSliceFibration.LeftGeometricMorphism.IsEtale.comp,
+    ``HigherToposTheory.EtaleSliceFibration.LeftGeometricMorphism.isEtale_comp_iff,
+    ``HigherToposTheory.EtaleSliceFibration.etaleLeftGeometricSubcomplex,
+    ``HigherToposTheory.EtaleSliceFibration.etaleRightGeometricSubcomplex,
+    ``HigherToposTheory.EtaleSliceFibration.adjointFunctorEquivalence_of_section_restricts,
+    ``HigherToposTheory.EtaleSliceFibration.exists_adjointFunctorEquivalence_restricts,
+    ``HigherToposTheory.EtaleSliceFibration.etaleAdjointFunctorEquivalence_of_section,
+    ``HigherToposTheory.EtaleSliceFibration.exists_etaleAdjointFunctorEquivalence,
+    ``HigherToposTheory.EtaleSliceFibration.exists_etaleAdjointCoreEquivalence,
+    ``HigherToposTheory.EtaleSliceFibration.HomotopyRTop,
+    ``HigherToposTheory.EtaleSliceFibration.HomotopyLTop,
+    ``HigherToposTheory.EtaleSliceFibration.HomotopyRTopEt,
+    ``HigherToposTheory.EtaleSliceFibration.HomotopyLTopEt,
+    ``HigherToposTheory.EtaleSliceFibration.homotopyRTopEtInclusion,
+    ``HigherToposTheory.EtaleSliceFibration.homotopyLTopEtInclusion,
+    ``HigherToposTheory.EtaleSliceFibration.homotopyRTopEquivLTopOp,
+    ``HigherToposTheory.EtaleSliceFibration.homotopyRTopEtToLTopEtOp_comp_inclusion,
+    ``HigherToposTheory.EtaleSliceFibration.homotopyLTopEtOpToRTopEt_comp_inclusion,
+    ``HigherToposTheory.EtaleSliceFibration.homotopyRTopEtEquivLTopEtOp,
+    ``HigherToposTheory.EtaleSliceFibration.targetEval,
+    ``HigherToposTheory.EtaleSliceFibration.isCartesianFibration_targetEval,
+    ``HigherToposTheory.EtaleSliceFibration.isCocartesianFibration_targetEval,
+    ``HigherToposTheory.EtaleSliceFibration.isCartesianEdge_targetEval_iff_isPullbackSquare,
+    ``HigherToposTheory.EtaleSliceFibration.categoricalEquivalences_targetEvalFiber_comparison,
+    ``HigherToposTheory.EtaleSliceFibration.isInfinityTopos_targetEvalFiber,
+    ``HigherToposTheory.EtaleSliceFibration.exists_leftAdjoint_slicewiseEquivalence_slicePullback,
+    ``HigherToposTheory.EtaleSliceFibration.isEtaleInverseImage_slicePullback,
+    ``HigherToposTheory.EtaleSliceFibration.isInverseImageFunctor_slicePullback,
+    ``HigherToposTheory.EtaleSliceFibration.isEtaleLeftGeometricMorphism_slicePullback,
+    ``HigherToposTheory.EtaleSliceFibration.exists_etaleGeometricMorphism_slicePullback,
+    ``HigherToposTheory.EtaleSliceFibration.exists_etaleLeftGeometricMorphism_slicePullback,
+    ``HigherToposTheory.EtaleSliceFibration.areHomotopic_slicePullback_comp_sliceInverseImage,
+    ``HigherToposTheory.EtaleSliceFibration.exists_etaleGeometricMorphism_arrowPullback,
+    ``HigherToposTheory.EtaleSliceFibration.areHomotopic_slicePullback_const,
+    ``HigherToposTheory.EtaleSliceFibration.areHomotopic_slicePullback_comp,
+    ``HigherToposTheory.EtaleSliceFibration.areHomotopic_slicePullback_of_homMk_eq,
+    ``HigherToposTheory.EtaleSliceFibration.slicePullbackMorphism,
+    ``HigherToposTheory.EtaleSliceFibration.slicePullbackMorphism_isEtale,
+    ``HigherToposTheory.EtaleSliceFibration.sliceHomotopyFunctor,
+    ``HigherToposTheory.EtaleSliceFibration.sliceHomotopyRightFunctor,
+    ``HigherToposTheory.EtaleSliceFibration.exists_etaleEquivalence_sliceOverFinal,
+    ``HigherToposTheory.EtaleSliceFibration.nonempty_sliceHomotopyFunctor_finalIso,
+    ``HigherToposTheory.EtaleSliceFibration.areHomotopic_slicePullback_toFinal,
+    ``HigherToposTheory.EtaleSliceFibration.isEtale_of_comm_over_etale,
+    ``HigherToposTheory.EtaleSliceFibration.isEtale_of_comm_pushforward_over_etale,
+    ``HigherToposTheory.EtaleSliceFibration.isEtaleLeftGeometricMorphism_of_comm_over_etale,
+    ``HigherToposTheory.EtaleSliceFibration.exists_etaleSlice_mappingSpace_equivalence,
+    ``HigherToposTheory.EtaleSliceFibration.exists_sliceEquivalence_of_isEtale,
+    ``HigherToposTheory.EtaleSliceFibration.isEtale_iff_exists_sliceEquivalence]
+-- SpacesVsSetSheaves
+example : List Lean.Name :=
+  [ ``HigherToposTheory.SpacesVsSetSheaves.SetSheaves,
+    ``HigherToposTheory.SpacesVsSetSheaves.isDiscreteObject_nerve,
+    ``HigherToposTheory.SpacesVsSetSheaves.discretePresheavesFunctor,
+    ``HigherToposTheory.SpacesVsSetSheaves.discretePresheavesFunctor_vertex,
+    ``HigherToposTheory.SpacesVsSetSheaves.discretePresheavesFunctor_edge_evalAtVertex,
+    ``HigherToposTheory.SpacesVsSetSheaves.isSheaf_discreteSpacesDiagram_iff,
+    ``HigherToposTheory.SpacesVsSetSheaves.setSheavesInclusion,
+    ``HigherToposTheory.SpacesVsSetSheaves.setSheavesInclusion_ι,
+    ``HigherToposTheory.SpacesVsSetSheaves.sheafDiagram_setSheavesInclusion_vertex,
+    ``HigherToposTheory.SpacesVsSetSheaves.isDiscreteObject_setSheavesInclusion_vertex,
+    ``HigherToposTheory.SpacesVsSetSheaves.setSheavesToTruncated,
+    ``HigherToposTheory.SpacesVsSetSheaves.setSheavesToTruncated_comp_ι,
+    ``HigherToposTheory.SpacesVsSetSheaves.setSheavesToDiscreteObjects,
+    ``HigherToposTheory.SpacesVsSetSheaves.isEquivalence_setSheavesToDiscreteObjects,
+    ``HigherToposTheory.SpacesVsSetSheaves.setSheavesEquivalenceDiscreteObjects,
+    ``HigherToposTheory.SpacesVsSetSheaves.isCategoricalEquivalence_setSheavesToTruncated,
+    ``HigherToposTheory.SpacesVsSetSheaves.isFullyFaithful_setSheavesInclusion,
+    ``HigherToposTheory.SpacesVsSetSheaves.mem_essImage_setSheavesInclusion_iff,
+    ``HigherToposTheory.SpacesVsSetSheaves.kanComplex_nerve_singleObj,
+    ``HigherToposTheory.SpacesVsSetSheaves.classifyingSpace,
+    ``HigherToposTheory.SpacesVsSetSheaves.not_isHomotopyTruncated_zero_classifyingSpace,
+    ``HigherToposTheory.SpacesVsSetSheaves.ZMod2Group,
+    ``HigherToposTheory.SpacesVsSetSheaves.classifyingSpaceZMod2,
+    ``HigherToposTheory.SpacesVsSetSheaves.not_isHomotopyTruncated_zero_classifyingSpaceZMod2,
+    ``HigherToposTheory.SpacesVsSetSheaves.skyscraperSpaceDiagram,
+    ``HigherToposTheory.SpacesVsSetSheaves.skyscraperSpaceDiagram_vertex_of_mem,
+    ``HigherToposTheory.SpacesVsSetSheaves.skyscraperSpaceDiagram_vertex_of_notMem,
+    ``HigherToposTheory.SpacesVsSetSheaves.isSheaf_skyscraperSpaceDiagram,
+    ``HigherToposTheory.SpacesVsSetSheaves.skyscraperSpaceSheaf,
+    ``HigherToposTheory.SpacesVsSetSheaves.sheafValue_skyscraperSpaceSheaf_of_mem,
+    ``HigherToposTheory.SpacesVsSetSheaves.sheafValue_skyscraperSpaceSheaf_top,
+    ``HigherToposTheory.SpacesVsSetSheaves.not_isTruncatedObject_zero_skyscraperSpaceSheaf,
+    ``HigherToposTheory.SpacesVsSetSheaves.exists_not_isDiscreteObject_sheavesOfSpace,
+    ``HigherToposTheory.SpacesVsSetSheaves.not_essSurj_truncatedObjects_zero_ι,
+    ``HigherToposTheory.SpacesVsSetSheaves.not_isCategoricalEquivalence_truncatedObjects_zero_ι,
+    ``HigherToposTheory.SpacesVsSetSheaves.not_isCategoricalEquivalence_setSheavesInclusion,
+    ``HigherToposTheory.SpacesVsSetSheaves.not_exists_categoricalEquivalence_to_nerve,
+    ``HigherToposTheory.SpacesVsSetSheaves.not_exists_categoricalEquivalence_from_nerve,
+    ``HigherToposTheory.SpacesVsSetSheaves.not_exists_categoricalEquivalence_setSheaves,
+    ``HigherToposTheory.SpacesVsSetSheaves.isFinal_sheavesOfSpace_of_isEmpty,
+    ``HigherToposTheory.SpacesVsSetSheaves.isDiscreteObject_sheavesOfSpace_of_isEmpty,
+    ``HigherToposTheory.SpacesVsSetSheaves.truncatedObjects_zero_sheavesOfSpace_eq_top_of_isEmpty,
+    ``HigherToposTheory.SpacesVsSetSheaves.isCategoricalEquivalence_truncatedObjects_zero_ι_of_isEmpty,
+    ``HigherToposTheory.SpacesVsSetSheaves.isCategoricalEquivalence_setSheavesInclusion_of_isEmpty,
+    ``HigherToposTheory.SpacesVsSetSheaves.isCategoricalEquivalence_toTerminal_of_isEmpty,
+    ``HigherToposTheory.SpacesVsSetSheaves.isCategoricalEquivalence_truncatedObjects_zero_ι_iff_isEmpty,
+    ``HigherToposTheory.SpacesVsSetSheaves.isCategoricalEquivalence_setSheavesInclusion_iff_isEmpty,
+    ``HigherToposTheory.SpacesVsSetSheaves.exists_categoricalEquivalence_nerve_iff_isEmpty ]
+-- WielandProfiniteSite
 example : List Lean.Name :=
   [``HigherToposTheory.IsAbsoluteNeighborhoodRetract,
     ``HigherToposTheory.isAbsoluteNeighborhoodRetract_of_tietzeExtension,

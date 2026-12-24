@@ -1924,6 +1924,8 @@ public import HigherToposTheory.Chapter6.ConnectedObjects
 public import HigherToposTheory.Chapter7.EilenbergMacLaneObjects
 public import HigherToposTheory.Chapter5.ClassifiedRightExactness
 public import HigherToposTheory.Chapter5.LocalizationAtMorphisms
+public import HigherToposTheory.Chapter5.CompactYonedaInInd
+public import HigherToposTheory.Chapter6.ConnectiveProductMorphisms
 public import HigherToposTheory.Chapter5.IndKanExtension
 public import HigherToposTheory.Chapter6.CotopologicalEffectiveEpimorphisms
 public import HigherToposTheory.Chapter5.IndIdempotentCompletionEquivalence
