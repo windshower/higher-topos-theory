@@ -1354,6 +1354,7 @@ public import HigherToposTheory.Chapter5.SaturatedOrdinaryNerveWeakSaturation
 public import HigherToposTheory.Chapter5.StronglySaturatedPreimages
 public import HigherToposTheory.Chapter5.StronglySaturatedSpaceTensor
 public import HigherToposTheory.Chapter5.StronglySaturatedUndercategories
+public import HigherToposTheory.Chapter5.SaturatedUndercategories
 public import HigherToposTheory.Chapter5.StronglySaturatedEquivalences
 public import HigherToposTheory.Chapter5.StronglySaturatedClasses
 public import HigherToposTheory.Chapter5.SaturatedClassExamples
