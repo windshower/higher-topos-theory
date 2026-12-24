@@ -1726,6 +1726,7 @@ public import HigherToposTheory.Chapter7.StalkwiseEquivalences
 public import HigherToposTheory.Chapter5.IndObjects
 public import HigherToposTheory.Chapter6.HypercompleteProperBaseChangeCounterexample
 public import HigherToposTheory.Chapter6.HypercompleteProperBaseChangeStageSheaves
+public import HigherToposTheory.Chapter5.TruncationLeftAdjoints
 public import HigherToposTheory.Chapter7.BasisSheafEquivalence
 public import HigherToposTheory.Chapter7.RelativeSingularToposEquivalence
 public import HigherToposTheory.Chapter7.RelativeSingularToposCorollary
