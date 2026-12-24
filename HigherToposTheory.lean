@@ -670,6 +670,7 @@ public import HigherToposTheory.Chapter3.EnrichedModel.KanLocalFibrations
 public import HigherToposTheory.Chapter3.EnrichedModel.ExcellentModelCategory
 public import HigherToposTheory.Chapter3.EnrichedModel.KanInvertibility
 public import HigherToposTheory.Chapter3.EnrichedModel.KanExcellentModelCategory
+public import HigherToposTheory.Chapter3.EnrichedModel.RestrictionQuillenEquivalence
 public import HigherToposTheory.Chapter3.EnrichedModel.SquareZeroCofibrancyCounterexample
 public import HigherToposTheory.Chapter3.EnrichedModel.AllWeakModel
 public import HigherToposTheory.Chapter3.CartesianMappingSimplexOpposite
