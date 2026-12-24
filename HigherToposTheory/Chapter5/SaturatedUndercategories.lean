@@ -37,9 +37,6 @@ full subcategory on `S` (`IsSaturated.admitsSmallColimits_undercategoryFullSubca
 have all `w`-small colimits, and the inclusion preserves and reflects all `w`-small
 colimits (`IsSaturated.isColimitDiagram_undercategoryFullSubcategory_iff`,
 `IsSaturated.preservesSmallColimits_undercategoryFullSubcategory_ι`).
-
-The source uses the fat undercategory `C^{c/}`; the statement is for `C_{c/}`, which is
-equivalent to it by Proposition 4.2.1.5 (`categoricalEquivalences_fatUndercategoryComparison`).
 -/
 
 public section
