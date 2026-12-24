@@ -1487,7 +1487,7 @@ private theorem toSimplicialGeometricHomotopyCategory_map_postcomp
     Functor.LaxMonoidal.μ_natural_right_assoc, Functor.LaxMonoidal.right_unitality_inv_assoc]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Helper for `isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose`:
+/-- Helper for `isEquivalenceEdge_representedEdge_iff_isIso_precompose`:
 the 1-simplex `e1` of `coherentRealization Δ[1]` maps its endpoints to the canonical vertices
 and its edge to `homotopyEnrichmentEdge e_op` after functoriality along `g`. -/
 private theorem realizationEdgePoint_eq_homotopyEnrichmentEdge
@@ -1661,7 +1661,7 @@ private theorem realizationEdgePoint_eq_homotopyEnrichmentEdge
 set_option backward.isDefEq.respectTransparency false in
 /-- The `representedEdge` test of `LocalEquivalences.IsLocal` is equivalent to invertibility of
 enriched precomposition `homotopyHomPrecompose` in the geometric homotopy enrichment. -/
-private theorem isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose
+private theorem isEquivalenceEdge_representedEdge_iff_isIso_precompose
     {C : SSet.{u}} [C.Quasicategory] {x y : C _⦋0⦌} (e : Edge x y) (z : C _⦋0⦌) :
     IsEquivalenceEdge (representedEdge z (SSet.yonedaEquiv.symm e.edge)) ↔
       IsIso (homotopyHomPrecompose (homotopyEnrichmentEdge e)
@@ -3877,7 +3877,7 @@ theorem exists_hypercomplete_baseChange_not_isIso :
       (mem_hypercompletion_vertex_iff (vOf H).1).1 (vOf H).2
     have h := hloc (SSet.yonedaEquiv.symm (fG.map L').edge)
       (isNConnective_mk'_yonedaEquiv_symm (fG.map L') hconn)
-    rwa [isEquivalenceEdge_representedEdge_iff_isIso_homotopyHomPrecompose] at h
+    rwa [isEquivalenceEdge_representedEdge_iff_isIso_precompose] at h
   let preIso (H : (hypercompletion ShQ).toSSet.HomotopyCategory) :
       (SSet.HomotopyCategory.mk tQ ⟶ (SSet.mapHomotopyCategory iQ).obj H) ≃
         (SSet.HomotopyCategory.mk (L'.app (op ⦋0⦌) counterexampleSheaf.{u}) ⟶
