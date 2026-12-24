@@ -2200,3 +2200,4 @@ public import HigherToposTheory.Chapter6.LTopSlicesPreserveColimits
 public import HigherToposTheory.Chapter6.MonomorphismColimitFactorization
 public import HigherToposTheory.Chapter6.OvercategoryLifts
 public import HigherToposTheory.Chapter6.UniversalFiberTransport
+public import HigherToposTheory.Chapter5.AccKappaSubcategory

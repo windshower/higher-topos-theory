@@ -6008,3 +6008,41 @@ example : List Lean.Name :=
     ``isLocalizationMorphism_idempotentCompletion,
     ``isReflectiveSubcategory_catInfinityIdempotentComplete,
     ``exists_idempotentCompletionFunctor]
+-- AccKappaSubcategory (HTT Definition 5.4.2.14)
+example : List Lean.Name :=
+  [ ``HigherToposTheory.catInfinity.edgeFunctor
+  , ``HigherToposTheory.catInfinity.edgeOfFunctor
+  , ``HigherToposTheory.catInfinity.homMk_eq_iff_areHomotopic
+  , ``HigherToposTheory.catInfinity.homMk_comp_eq_iff_areHomotopic
+  , ``HigherToposTheory.catInfinity.isIso_homMk_iff_categoricalEquivalences
+  , ``HigherToposTheory.CatInfinitySubcategorySpec
+  , ``HigherToposTheory.CatInfinityHomotopySubcategory
+  , ``HigherToposTheory.catInfinitySubcategory
+  , ``HigherToposTheory.catInfinitySubcategory_homotopyCategory_equiv
+  , ``HigherToposTheory.IsAccKappaFunctor
+  , ``HigherToposTheory.IsAccessibleFunctor
+  , ``HigherToposTheory.exists_accKappa_of_simplex
+  , ``HigherToposTheory.exists_accKappa_of_isAccessibleFunctor
+  , ``HigherToposTheory.accKappa
+  , ``HigherToposTheory.innerFibration_accKappa_ι
+  , ``HigherToposTheory.quasicategory_accKappa
+  , ``HigherToposTheory.mem_accKappa_iff
+  , ``HigherToposTheory.mem_accKappa_vertex_iff
+  , ``HigherToposTheory.mem_accKappa_edge_iff
+  , ``HigherToposTheory.mem_accKappa_edgeOfFunctor_iff
+  , ``HigherToposTheory.mem_accKappa_vertex_of_iso
+  , ``HigherToposTheory.mem_accKappa_edge_of_isIso
+  , ``HigherToposTheory.accKappa_homotopyCategory_equiv
+  , ``HigherToposTheory.acc
+  , ``HigherToposTheory.accKappa_le_acc
+  , ``HigherToposTheory.acc_eq_catInfinitySubcategory
+  , ``HigherToposTheory.innerFibration_acc_ι
+  , ``HigherToposTheory.quasicategory_acc
+  , ``HigherToposTheory.mem_acc_iff
+  , ``HigherToposTheory.mem_acc_vertex_iff
+  , ``HigherToposTheory.mem_acc_edge_iff
+  , ``HigherToposTheory.mem_acc_edgeOfFunctor_iff
+  , ``HigherToposTheory.mem_acc_vertex_of_iso
+  , ``HigherToposTheory.mem_acc_edge_of_isIso
+  , ``HigherToposTheory.acc_homotopyCategory_equiv
+  ]
