@@ -4000,3 +4000,10 @@ open HigherToposTheory.FreeDiskReplacement in
 example : List Lean.Name :=
   [``nonempty_stab_of_isStablyFree, ``freeComplex, ``inclusion_projection, ``diskHomotopy,
     ``homotopyEquiv, ``exists_bounded_free_replacement]
+-- IndEquivalenceRecognition
+open HigherToposTheory in
+example : List Lean.Name :=
+  [``categoricalEquivalences_kappaContinuousFunctors_restriction,
+    ``isKappaCompactObject_indYonedaEmbedding_app,
+    ``isFullyFaithful_of_indYonedaEmbedding_comp,
+    ``categoricalEquivalences_iff_indYonedaEmbedding_comp]
