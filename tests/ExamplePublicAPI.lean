@@ -6017,7 +6017,7 @@ example : List Lean.Name :=
   , ``HigherToposTheory.catInfinity.isIso_homMk_iff_categoricalEquivalences
   , ``HigherToposTheory.CatInfinitySubcategorySpec
   , ``HigherToposTheory.CatInfinityHomotopySubcategory
-  , ``HigherToposTheory.catInfinitySubcategory
+  , ``HigherToposTheory.CatInfinitySubcategorySpec.catInfinitySubcategory
   , ``HigherToposTheory.catInfinitySubcategory_homotopyCategory_equiv
   , ``HigherToposTheory.IsAccKappaFunctor
   , ``HigherToposTheory.IsAccessibleFunctor

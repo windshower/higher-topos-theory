@@ -27,7 +27,7 @@ example : List Lean.Name :=
   , ``CatInfinityHomotopySubcategory.homProp_iff_forall
   , ``CatInfinityHomotopySubcategory.inclusion
   , ``CatInfinityHomotopySubcategory.inclusion_obj_injective
-  , ``catInfinitySubcategory
+  , ``CatInfinitySubcategorySpec.catInfinitySubcategory
   , ``innerFibration_catInfinitySubcategory_ι
   , ``quasicategory_catInfinitySubcategory
   , ``mem_catInfinitySubcategory_iff
@@ -50,7 +50,7 @@ example : List Lean.Name :=
   , ``IsAccessibleFunctor.id
   , ``IsAccessibleFunctor.comp
   , ``IsAccessibleFunctor.of_areHomotopic
-  , ``IsAccessibleFunctor.of_categoricalEquivalences
+  , ``IsAccessibleFunctor.of_categoricalEquivalences_of_isAccessible
   , ``IsKappaAccessibleQuasicategory.isLocallySmall
   , ``IsKappaAccessibleQuasicategory.isAccessible
   , ``isAccessibleQuasicategory_iff_exists_isKappaAccessible

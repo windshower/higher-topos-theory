@@ -5,6 +5,7 @@ public import HigherToposTheory.Chapter3.CatInfinity
 public import HigherToposTheory.Chapter3.CatInfinityTriangles
 public import HigherToposTheory.Chapter5.AdjointCompactObjects
 public import HigherToposTheory.Chapter5.FreeCocompletionUniqueness
+public import HigherToposTheory.Chapter5.PresentableSubcategories
 public import HigherToposTheory.Chapter6.SlicePresentability
 public import HigherToposTheory.Chapter6.ZeroToposClassification
 
@@ -837,8 +838,11 @@ instance inclusion_faithful : (inclusion S).Faithful :=
 end CatInfinityHomotopySubcategory
 
 /-- The HTT §1.2.11 subcategory of `catInfinity.{u}` associated to `S`. -/
-def catInfinitySubcategory (S : CatInfinitySubcategorySpec.{u}) : (catInfinity.{u}).Subcomplex :=
+def CatInfinitySubcategorySpec.catInfinitySubcategory (S : CatInfinitySubcategorySpec.{u}) :
+    (catInfinity.{u}).Subcomplex :=
   homotopySubcategory (CatInfinityHomotopySubcategory.inclusion S)
+
+open CatInfinitySubcategorySpec
 
 theorem innerFibration_catInfinitySubcategory_ι (S : CatInfinitySubcategorySpec.{u}) :
     InnerFibration (catInfinitySubcategory S).ι :=
@@ -1242,14 +1246,6 @@ end CatInfinitySubcategory
 
 section FunctorPredicates
 
-/-- Enlarging the regular cardinal preserves `IsSmallKappaContinuous`. -/
-theorem IsSmallKappaContinuous.of_le {C D : SSet.{u}} {F : C ⟶ D} {κ τ : Cardinal.{v}}
-    (hF : IsSmallKappaContinuous.{u, v, w} F κ) (hτ : τ.IsRegular) (h : κ ≤ τ) :
-    IsSmallKappaContinuous.{u, v, w} F τ where
-  domain := hF.domain.of_le hτ h
-  codomain := hF.codomain
-  preserves_colimit hK c hc := hF.preserves_colimit (hK.of_le hF.domain.isRegular h) c hc
-
 /-- The identity functor on a quasicategory with small `κ`-filtered colimits is `κ`-continuous. -/
 theorem IsSmallKappaContinuous.id {C : SSet.{u}} {κ : Cardinal.{v}}
     (hC : HasSmallKappaFilteredColimits.{u, v, w} C κ) :
@@ -1258,28 +1254,6 @@ theorem IsSmallKappaContinuous.id {C : SSet.{u}} {κ : Cardinal.{v}}
   codomain := hC.quasicategory
   preserves_colimit {K} _ _ c hc :=
     (congrArg (IsColimitDiagram (K := K)) (Category.comp_id c)).mpr hc
-
-/-- Composition of `κ`-continuous functors is `κ`-continuous. -/
-theorem IsSmallKappaContinuous.comp {C D E : SSet.{u}} {κ : Cardinal.{v}}
-    {F : C ⟶ D} {G : D ⟶ E}
-    (hF : IsSmallKappaContinuous.{u, v, w} F κ) (hG : IsSmallKappaContinuous.{u, v, w} G κ) :
-    IsSmallKappaContinuous.{u, v, w} (F ≫ G) κ where
-  domain := hF.domain
-  codomain := hG.codomain
-  preserves_colimit {K} _ hK c hc :=
-    (congrArg (IsColimitDiagram (K := K)) (Category.assoc c F G)).mp
-      (hG.preserves_colimit hK _ (hF.preserves_colimit hK c hc))
-
-/-- Functors continuous at possibly different regular cardinals compose at their maximum. -/
-theorem IsSmallKappaContinuous.comp_max {C D E : SSet.{u}} {κ τ : Cardinal.{v}}
-    {F : C ⟶ D} {G : D ⟶ E}
-    (hF : IsSmallKappaContinuous.{u, v, w} F κ) (hG : IsSmallKappaContinuous.{u, v, w} G τ) :
-    IsSmallKappaContinuous.{u, v, w} (F ≫ G) (max κ τ) := by
-  rcases le_total κ τ with h | h
-  · rw [max_eq_right h]
-    exact (hF.of_le hG.domain.isRegular h).comp hG
-  · rw [max_eq_left h]
-    exact hF.comp (hG.of_le hF.domain.isRegular h)
 
 /-- `IsSmallKappaContinuous` is invariant under homotopy of functors. -/
 theorem IsSmallKappaContinuous.of_areHomotopic {C D : SSet.{u}} {κ : Cardinal.{v}}
@@ -1375,33 +1349,22 @@ theorem IsAccKappaFunctor.of_categoricalEquivalences {C D : SSet.{u + 1}} [D.Qua
   exact ⟨IsSmallKappaContinuous.of_categoricalEquivalences hC he,
     fun _ hx ↦ isKappaCompactObject_of_categoricalEquivalences he hx⟩
 
-/-- **HTT Definition 5.4.2.5**: a functor `F : C ⟶ D` in `SSet.{u + 1}` is accessible if it is
-`κ`-continuous for some `u`-small regular cardinal `κ`. -/
-def IsAccessibleFunctor {C D : SSet.{u + 1}} (F : C ⟶ D) : Prop :=
-  ∃ κ : Cardinal.{u}, IsSmallKappaContinuous.{u + 1, u, u} F κ
-
 theorem IsAccessibleFunctor.id {C : SSet.{u + 1}} (hC : IsAccessibleQuasicategory.{u, u + 1} C) :
-    IsAccessibleFunctor.{u} (𝟙 C) :=
+    IsAccessibleFunctor.{u, u + 1} (𝟙 C) :=
   let ⟨κ, hκ⟩ := hC.2
   ⟨κ, IsSmallKappaContinuous.id hκ.1⟩
 
-theorem IsAccessibleFunctor.comp {C D E : SSet.{u + 1}} {F : C ⟶ D} {G : D ⟶ E}
-    (hF : IsAccessibleFunctor.{u} F) (hG : IsAccessibleFunctor.{u} G) :
-    IsAccessibleFunctor.{u} (F ≫ G) :=
-  let ⟨κ, hκ⟩ := hF
-  let ⟨τ, hτ⟩ := hG
-  ⟨max κ τ, hκ.comp_max hτ⟩
-
 theorem IsAccessibleFunctor.of_areHomotopic {C D : SSet.{u + 1}} {F G : C ⟶ D}
-    (h : AreHomotopic F G) (hF : IsAccessibleFunctor.{u} F) :
-    IsAccessibleFunctor.{u} G :=
+    (h : AreHomotopic F G) (hF : IsAccessibleFunctor.{u, u + 1} F) :
+    IsAccessibleFunctor.{u, u + 1} G :=
   let ⟨κ, hκ⟩ := hF
   ⟨κ, hκ.of_areHomotopic h⟩
 
-theorem IsAccessibleFunctor.of_categoricalEquivalences {C D : SSet.{u + 1}} [D.Quasicategory]
+theorem IsAccessibleFunctor.of_categoricalEquivalences_of_isAccessible
+    {C D : SSet.{u + 1}} [D.Quasicategory]
     (hC : IsAccessibleQuasicategory.{u, u + 1} C) {e : C ⟶ D}
     (he : SSet.categoricalEquivalences e) :
-    IsAccessibleFunctor.{u} e :=
+    IsAccessibleFunctor.{u, u + 1} e :=
   let ⟨κ, hκ⟩ := hC.2
   ⟨κ, IsSmallKappaContinuous.of_categoricalEquivalences hκ.1 he⟩
 
@@ -1510,7 +1473,8 @@ theorem exists_accKappa_of_simplex {n : SimplexCategoryᵒᵖ} (σ : (largeCatIn
     (hV : ∀ i : ⦋0⦌ ⟶ n.unop,
       IsAccessibleQuasicategory.{u, u + 1} (catInfinity.vertexEquiv (largeCatInfinity.{u}.map i.op σ)).1)
     (hE : ∀ θ : ⦋1⦌ ⟶ n.unop,
-      IsAccessibleFunctor.{u} (catInfinity.edgeFunctor (Edge.mk' (largeCatInfinity.{u}.map θ.op σ)))) :
+      IsAccessibleFunctor.{u, u + 1}
+        (catInfinity.edgeFunctor (Edge.mk' (largeCatInfinity.{u}.map θ.op σ)))) :
     ∃ κ : Cardinal.{u}, κ.IsRegular ∧
       (∀ i : ⦋0⦌ ⟶ n.unop,
         IsKappaAccessibleQuasicategory.{u + 1, u, u}
@@ -1633,7 +1597,7 @@ theorem exists_accKappa_of_simplex {n : SimplexCategoryᵒᵖ} (σ : (largeCatIn
 theorem exists_accKappa_of_isAccessibleFunctor {C D : SSet.{u + 1}}
     [C.Quasicategory] [D.Quasicategory]
     (hC : IsAccessibleQuasicategory.{u, u + 1} C) (hD : IsAccessibleQuasicategory.{u, u + 1} D)
-    {F : C ⟶ D} (hF : IsAccessibleFunctor.{u} F) :
+    {F : C ⟶ D} (hF : IsAccessibleFunctor.{u, u + 1} F) :
     ∃ κ : Cardinal.{u}, κ.IsRegular ∧
       IsKappaAccessibleQuasicategory.{u + 1, u, u} C κ ∧
       IsKappaAccessibleQuasicategory.{u + 1, u, u} D κ ∧
@@ -1694,6 +1658,8 @@ end UniformRank
 /-! ### Section 5: HTT Definition 5.4.2.14 (`accKappa` and `acc`) -/
 
 section AccKappaAndAcc
+
+open CatInfinitySubcategorySpec
 
 /-- Subcategory specification for `Acc_κ ⊆ \widehat{Cat}_∞` (HTT Definition 5.4.2.14). -/
 def accKappaSpec (κ : Cardinal.{u}) : CatInfinitySubcategorySpec.{u + 1} where
@@ -1832,7 +1798,7 @@ theorem acc_eq_iSup : acc.{u} = ⨆ κ : Cardinal.{u}, accKappa.{u} κ := by
 functors). -/
 def accSpec : CatInfinitySubcategorySpec.{u + 1} where
   obj C := IsAccessibleQuasicategory.{u, u + 1} C.1
-  hom F := IsAccessibleFunctor.{u} F
+  hom F := IsAccessibleFunctor.{u, u + 1} F
   hom_of_areHomotopic h hF := hF.of_areHomotopic h
   hom_id _ hC := IsAccessibleFunctor.id hC
   hom_comp _ _ _ hF hG := hF.comp hG
@@ -1880,7 +1846,7 @@ theorem mem_acc_iff {n : SimplexCategoryᵒᵖ} (σ : (largeCatInfinity.{u}).obj
         IsAccessibleQuasicategory.{u, u + 1}
           (catInfinity.vertexEquiv (largeCatInfinity.{u}.map i.op σ)).1) ∧
       (∀ θ : ⦋1⦌ ⟶ n.unop,
-        IsAccessibleFunctor.{u}
+        IsAccessibleFunctor.{u, u + 1}
           (catInfinity.edgeFunctor (Edge.mk' (largeCatInfinity.{u}.map θ.op σ)))) := by
   rw [acc_eq_catInfinitySubcategory, accDirectSubcategory, mem_catInfinitySubcategory_iff]
   exact Iff.rfl
@@ -1898,7 +1864,7 @@ theorem mem_acc_edge_iff {x y : largeCatInfinity.{u} _⦋0⦌}
     e.edge ∈ acc.{u}.obj (op ⦋1⦌) ↔
       IsAccessibleQuasicategory.{u, u + 1} (catInfinity.vertexEquiv x).1 ∧
       IsAccessibleQuasicategory.{u, u + 1} (catInfinity.vertexEquiv y).1 ∧
-      IsAccessibleFunctor.{u} (catInfinity.edgeFunctor e) := by
+      IsAccessibleFunctor.{u, u + 1} (catInfinity.edgeFunctor e) := by
   rw [acc_eq_catInfinitySubcategory, accDirectSubcategory, mem_catInfinitySubcategory_edge_iff]
   exact Iff.rfl
 
@@ -1927,7 +1893,8 @@ theorem mem_acc_edge_of_isIso {x y : largeCatInfinity.{u} _⦋0⦌}
   exact (mem_acc_edge_iff e).2
     ⟨(mem_acc_vertex_iff x).1 hx,
       (mem_acc_vertex_iff y).1 hy,
-      IsAccessibleFunctor.of_categoricalEquivalences ((mem_acc_vertex_iff x).1 hx) hCat⟩
+      IsAccessibleFunctor.of_categoricalEquivalences_of_isAccessible
+        ((mem_acc_vertex_iff x).1 hx) hCat⟩
 
 /-- The ordinary homotopy category of `Acc` is equivalent to the subcategory of
 `largeCatInfinity.{u}.HomotopyCategory` spanned by accessible ∞-categories and accessible
@@ -1973,7 +1940,7 @@ theorem mem_acc_edgeOfFunctor_iff {C D : SmallQuasicategory.{u + 1}} (f : C.1 �
     (catInfinity.edgeOfFunctor f).edge ∈ acc.{u}.obj (op ⦋1⦌) ↔
       IsAccessibleQuasicategory.{u} C.1 ∧
       IsAccessibleQuasicategory.{u} D.1 ∧
-      IsAccessibleFunctor.{u} f := by
+      IsAccessibleFunctor.{u, u + 1} f := by
   rw [mem_acc_edge_iff]
   exact eqToHom_catInfinity_apply (S := accSpec.{u}) f
 
