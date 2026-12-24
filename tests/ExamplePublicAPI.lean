@@ -2033,6 +2033,19 @@ example : List Lean.Name := [
   ``oneEfficientGroupoidSubcomplexIso,
   ``oneEfficientGroupoidNerveComparison,
   ``isCategoricalEquivalence_oneEfficientGroupoidNerveComparison]
+-- TopologicalLocalizations (HTT 6.2.1.6)
+example : List Lean.Name :=
+  [``HigherToposTheory.IsKappaAccessibleQuasicategory.exists_small_generators,
+    ``HigherToposTheory.IsTopologicalStronglySaturated.exists_small_monomorphism_generators_of_isKappaAccessible,
+    ``HigherToposTheory.isLeftExact_of_isTopologicalLocalization,
+    ``HigherToposTheory.isAccessible_of_isTopologicalLocalization,
+    ``HigherToposTheory.isAccessible_and_isLeftExact_of_isTopologicalLocalization,
+    ``HigherToposTheory.isAccessibleOfSize_and_isLeftExact_of_isTopologicalLocalization,
+    ``HigherToposTheory.isLocal_invertedArrows_iff_isIso_unit,
+    ``HigherToposTheory.isLocal_invertedArrows_iff_mem_essImage,
+    ``HigherToposTheory.isSmallKappaContinuous_of_isSmallGeneratedStronglySaturated,
+    ``HigherToposTheory.exists_isKappaCompactObject_of_isKappaAccessibleQuasicategory,
+    ``HigherToposTheory.exists_forall_isKappaCompactObject_of_small]
 
 -- LocalObjectsAndEquivalences (HTT Definition 5.5.4.1)
 example : List Lean.Name :=
@@ -4000,3 +4013,37 @@ open HigherToposTheory.FreeDiskReplacement in
 example : List Lean.Name :=
   [``nonempty_stab_of_isStablyFree, ``freeComplex, ``inclusion_projection, ``diskHomotopy,
     ``homotopyEquiv, ``exists_bounded_free_replacement]
+-- Topological localizations and sheaves on a site (HTT §6.2.2)
+example : List Lean.Name :=
+  [``IsTopologicalReflectiveSubcategory,
+    ``representableSubobjectClassesEquivSieve,
+    ``monoOfSieve,
+    ``coveringMonos,
+    ``IsSiteSheaf,
+    ``siteSheaves,
+    ``siteSheaves_eq_sheavesOnSite,
+    ``topologyOfClass,
+    ``stronglySaturatedClosure_coveringMonos_topologyOfClass,
+    ``mem_isLocalEquivalence_coveringMonos_monoOfSieve_iff,
+    ``mem_invertedArrows_iff_mem_sieves,
+    ``eq_of_isSiteSheaf_iff,
+    ``isLocalEquivalence_coveringMonos_iff_mem_stronglySaturatedClosure,
+    ``isLocalEquivalence_iff_mem_stronglySaturatedClosure_presheaves,
+    ``isLeftExact_plus]
+
+-- Accessibility through a compact generator and through an Ind-presentation
+example : List Lean.Name :=
+  [``isKappaAccessibleQuasicategory_iff_inAmbient,
+    ``isAccessibleQuasicategory_iff_isIndAccessibleQuasicategory, ``isAccessibleQuasicategory_ihom]
+
+-- Small limits in presheaves and in their reflective localizations
+example : List Lean.Name :=
+  [``PresheafAmbient.exists_limitDiagram, ``PresheafAmbient.AdmitsSmallColimits.ulift,
+    ``HasPresheafLocalization, ``HasPresheafLocalization.exists_limitDiagram,
+    ``HasPresheafLocalization.exists_limitDiagram_empty, ``HasPresheafLocalization.exists_final,
+    ``isFinal_apex_of_empty_limit]
+
+-- Small limits in presentable quasicategories (HTT 5.5.1.1, 5.5.2.4)
+example : List Lean.Name :=
+  [``isPresentableQuasicategory_tfae, ``IsPresentableQuasicategory.exists_limitDiagram,
+    ``IsPresentableQuasicategory.exists_final, ``isQuasicategoryLeftAdjoint_of_areHomotopic_id]

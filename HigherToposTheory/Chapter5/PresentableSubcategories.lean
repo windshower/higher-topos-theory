@@ -1,5 +1,6 @@
 module
 
+public import HigherToposTheory.Chapter5.AccessibleCompactRanks
 public import HigherToposTheory.Chapter6.UniversalColimitsClassification
 public import HigherToposTheory.Chapter6.GeometricMorphismComposition
 public import HigherToposTheory.Chapter5.AdjointColimitPreservation
@@ -157,24 +158,6 @@ private theorem hasSmallKappaFilteredColimits_of_le {C : SSet.{v}} {κ τ : Card
   quasicategory := hC.quasicategory
   isRegular := hτ
   exists_colimit hK p := hC.exists_colimit (hK.of_le hC.isRegular h) p
-
-theorem IsSmallKappaContinuous.of_le {C D : SSet.{v}} {F : C ⟶ D} {κ τ : Cardinal.{u}}
-    (hF : IsSmallKappaContinuous.{v, u, u} F κ) (hτ : τ.IsRegular) (h : κ ≤ τ) :
-    IsSmallKappaContinuous.{v, u, u} F τ where
-  domain := hasSmallKappaFilteredColimits_of_le hF.domain hτ h
-  codomain := hF.codomain
-  preserves_colimit hK c hc := hF.preserves_colimit (hK.of_le hF.domain.isRegular h) c hc
-
-theorem IsSmallKappaContinuous.comp {C D E : SSet.{v}} {κ : Cardinal.{u}}
-    {F : C ⟶ D} {G : D ⟶ E}
-    (hF : IsSmallKappaContinuous.{v, u, u} F κ)
-    (hG : IsSmallKappaContinuous.{v, u, u} G κ) :
-    IsSmallKappaContinuous.{v, u, u} (F ≫ G) κ where
-  domain := hF.domain
-  codomain := hG.codomain
-  preserves_colimit {K} _ hK c hc :=
-    (congrArg (IsColimitDiagram (K := K)) (Category.assoc c F G)).mp
-      (hG.preserves_colimit hK (c ≫ F) (hF.preserves_colimit hK c hc))
 
 theorem IsSmallKappaContinuous.comp_max {C D E : SSet.{v}} {κ τ : Cardinal.{u}}
     {F : C ⟶ D} {G : D ⟶ E}
