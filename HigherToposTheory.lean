@@ -2205,3 +2205,4 @@ public import HigherToposTheory.Chapter7.HilbertCubeNonHypercomplete
 public import HigherToposTheory.Chapter7.RelativeRealizationSheafUnit
 public import HigherToposTheory.Chapter7.RelativeSingularNotHypercomplete
 public import HigherToposTheory.Chapter5.CombinatorialModelPresentability
+public import HigherToposTheory.Chapter7.DiscreteGroupContinuousCohomology
