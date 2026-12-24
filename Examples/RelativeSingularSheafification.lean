@@ -1,6 +1,6 @@
 module
 
-import HigherToposTheory.Chapter7.RelativeSingularSheafification
+import HigherToposTheory.Chapter7.RelativeSingularSheafificationMapping
 import HigherToposTheory.Chapter1.RealizedOpenCells
 import HigherToposTheory.Chapter1.SingularWeakEquivalences
 import all HigherToposTheory.Chapter7.CoveringNerveSheafCriterion
@@ -9,16 +9,13 @@ import all HigherToposTheory.Chapter7.RealizedCoveringNerve
 /-!
 # Examples for HTT Lemma 7.1.4.2 and Theorem 7.1.4.3
 
-On the discrete two-point paracompact Hausdorff space `TwoPt`, we exhibit:
+Let `X` be the discrete space with two points.
 
-1. **Positive witness**: the projectively cofibrant representable presheaf `χ_⊤` on
-   `openFσBasis TwoPt` is a homotopy sheaf; HTT Lemma 7.1.4.2 shows its unit
-   `χ_⊤ ⟶ Sing_X(|χ_⊤|_X)` is a projective weak equivalence, and HTT Theorem 7.1.4.3
-   shows `Sing_X(|χ_⊤|_X)` is its sheafification.
-2. **Negative control**: the covering-nerve presheaf `N_s` of the open cover
-   `TwoPt = {left} ∪ {right}` is projectively cofibrant, yet `N_s(⊤) = ∅` while
-   `Sing_X(|N_s|_X)(⊤)` has a global section; hence the unit `N_s ⟶ Sing_X(|N_s|_X)` is
-   **not** a weak equivalence, and `N_s` is **not** a homotopy sheaf.
+* The presheaf `χ_⊤` represented by `X` is a sheaf. By HTT Lemma 7.1.4.2 its unit
+  `χ_⊤ ⟶ Sing_X(|χ_⊤|_X)` is a weak equivalence.
+* The covering nerve `F_cov` of `X = {left} ∪ {right}` is projectively cofibrant, but
+  `F_cov(X) = ∅`, while `Sing_X(|F_cov|_X)` has a global section. So the unit is not a weak
+  equivalence and `F_cov` is not a sheaf. By HTT Theorem 7.1.4.3 the unit is a sheafification.
 -/
 
 namespace HigherToposTheory.Examples.RelativeSingularSheafification
@@ -68,7 +65,7 @@ local instance : LinearOrder TwoPt where
   toDecidableLE := twoPtDecLe
 
 private abbrev X : TopCat.{0} := TopCat.of TwoPt
-private abbrev B : Set (Opens X) := openFσBasis X
+private abbrev B : Set (Opens X) := paracompactOpens X
 
 private def topB : B :=
   ⟨⊤, univ_mem_paracompactOpenBasis⟩
@@ -90,13 +87,13 @@ private theorem isCofibrant_F_top :
     letI := kanQuillenModelCategory.{0}
     letI := projectiveKanQuillenModelCategory Bᵒᵖ
     IsCofibrant F_top := by
-  let := basisOpensSemilatticeInf (inter_mem_openFσBasis X)
+  let := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
   exact isProjectivelyCofibrant_representableSimplicialPresheaf topB
 
 private theorem isHomotopySheaf_F_top :
-    letI := basisOpensSemilatticeInf (inter_mem_openFσBasis X)
+    letI := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
     IsHomotopySheaf (basisOpensCover (B := B)) F_top := by
-  let : SemilatticeInf B := basisOpensSemilatticeInf (inter_mem_openFσBasis X)
+  let : SemilatticeInf B := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
   have hUnique : ∀ (W : Bᵒᵖ) (n : SimplexCategoryᵒᵖ), Unique ((F_top.obj W).obj n) := by
     intro W n
     refine ⟨⟨ULift.up (PLift.up (fun _ _ ↦ trivial))⟩, fun a ↦ ?_⟩
@@ -145,33 +142,8 @@ theorem example_lemma_7_1_4_2_positive :
   let := kanQuillenModelCategory.{0}
   let := projectiveKanQuillenModelCategory Bᵒᵖ
   have : IsCofibrant F_top := isCofibrant_F_top
-  exact isWeakEquivalence_relativeRealization_unit_of_isHomotopySheaf_openFσBasis F_top
+  exact isWeakEquivalence_relativeRealization_unit_of_isHomotopySheaf_paracompactOpens F_top
     isHomotopySheaf_F_top
-
-/-- **Positive witness for HTT Theorem 7.1.4.3**: on `TwoPt`, `Sing_X(|F_top|_X)` is a sheaf
-and satisfies the sheafification universal property for every homotopy sheaf `G`. -/
-theorem example_theorem_7_1_4_3_positive :
-    letI := spacesOverBaseEnrichedOrdinaryCategory X
-    letI := simplicialPresheafEnrichedOrdinaryCategory B
-    letI := kanQuillenModelCategory.{0}
-    letI := projectiveKanQuillenModelCategory Bᵒᵖ
-    letI := basisOpensSemilatticeInf (inter_mem_openFσBasis X)
-    IsSimplicialPresheafSheaf (basisOpensCover (B := B))
-        (relativeSingularBasisPresheaf B (RelativeRealization.obj F_top)) ∧
-    ∀ (G : Bᵒᵖ ⥤ SSet.{0}),
-      IsHomotopySheaf (basisOpensCover (B := B)) G →
-      Function.Bijective
-        (fun φ :
-            (MorphismProperty.Q (weakEquivalences (Bᵒᵖ ⥤ SSet.{0}))).obj
-              ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X B)).obj
-                ((relativeRealizationFunctor X B).obj F_top)) ⟶
-            (MorphismProperty.Q (weakEquivalences (Bᵒᵖ ⥤ SSet.{0}))).obj G ↦
-          (MorphismProperty.Q (weakEquivalences (Bᵒᵖ ⥤ SSet.{0}))).map
-              ((relativeRealizationAdjunction X B).unit.app F_top) ≫ φ) := by
-  let := kanQuillenModelCategory.{0}
-  let := projectiveKanQuillenModelCategory Bᵒᵖ
-  have : IsCofibrant F_top := isCofibrant_F_top
-  exact relativeRealization_unit_sheafification_openFσBasis F_top
 
 /-! ### Negative control: covering-nerve presheaf `N_s` of `{left} ∪ {right} = TwoPt` -/
 
@@ -187,7 +159,7 @@ private theorem isCofibrant_F_cov :
     letI := kanQuillenModelCategory.{0}
     letI := projectiveKanQuillenModelCategory Bᵒᵖ
     IsCofibrant F_cov := by
-  let := basisOpensSemilatticeInf (inter_mem_openFσBasis X)
+  let := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
   exact isCofibrant_coveringNerve sTwo
 
 /-- **Negative control for HTT Lemma 7.1.4.2**: `F_cov = N_{left, right}` is projectively
@@ -199,14 +171,14 @@ theorem example_lemma_7_1_4_2_negative :
     letI := simplicialPresheafEnrichedOrdinaryCategory B
     letI := kanQuillenModelCategory.{0}
     letI := projectiveKanQuillenModelCategory Bᵒᵖ
-    letI := basisOpensSemilatticeInf (inter_mem_openFσBasis X)
+    letI := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
     ¬ WeakEquivalence ((relativeRealizationAdjunction X B).unit.app F_cov) ∧
     ¬ IsHomotopySheaf (basisOpensCover (B := B)) F_cov := by
   let := spacesOverBaseEnrichedOrdinaryCategory X
   let := simplicialPresheafEnrichedOrdinaryCategory B
   let := kanQuillenModelCategory.{0}
   let := projectiveKanQuillenModelCategory Bᵒᵖ
-  let : SemilatticeInf B := basisOpensSemilatticeInf (inter_mem_openFσBasis X)
+  let : SemilatticeInf B := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
   have hNotWeq : ¬ WeakEquivalence ((relativeRealizationAdjunction X B).unit.app F_cov) := by
     intro hW
     have hTop : simplicialGeometricWeakEquivalences
@@ -274,8 +246,55 @@ theorem example_lemma_7_1_4_2_negative :
     exact Quot.inductionOn x0 (fun x ↦ hEmptySrc.false x)
   refine ⟨hNotWeq, fun hSheaf ↦ ?_⟩
   have : IsCofibrant F_cov := isCofibrant_F_cov
-  exact hNotWeq (isWeakEquivalence_relativeRealization_unit_of_isHomotopySheaf_openFσBasis
+  exact hNotWeq (isWeakEquivalence_relativeRealization_unit_of_isHomotopySheaf_paracompactOpens
     F_cov hSheaf)
+
+/-- **HTT Theorem 7.1.4.3 for a presheaf which is not a sheaf**: the unit of `F_cov` is not a weak
+equivalence, but it induces isomorphisms on the derived mapping spaces into every fibrant sheaf,
+and `Sing_X(|F_cov|_X)` is a sheaf. -/
+theorem example_theorem_7_1_4_3 :
+    letI := spacesOverBaseEnrichedOrdinaryCategory X
+    letI := simplicialPresheafEnrichedOrdinaryCategory B
+    letI := projectiveKanQuillenModelCategory Bᵒᵖ
+    letI := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
+    ¬ WeakEquivalence ((relativeRealizationAdjunction X B).unit.app F_cov) ∧
+    IsSimplicialPresheafSheaf (basisOpensCover (B := B))
+      (relativeSingularBasisPresheaf B (RelativeRealization.obj F_cov)) ∧
+    ∀ (H : Bᵒᵖ ⥤ SSet.{0}) [IsFibrant H], IsHomotopySheaf (basisOpensCover (B := B)) H →
+      IsIso ((derivedMappingInto (simplicialPresheafSimplicialTensorCotensor B)
+        (projectiveKanQuillen_isModelCompatible B) H).map
+          ((MorphismProperty.Q (weakEquivalences (Bᵒᵖ ⥤ SSet.{0}))).map
+            ((relativeRealizationAdjunction X B).unit.app F_cov)).op) := by
+  let := projectiveKanQuillenModelCategory Bᵒᵖ
+  have : IsCofibrant F_cov := isCofibrant_F_cov
+  exact ⟨example_lemma_7_1_4_2_negative.1,
+    (relativeRealization_unit_sheafification_paracompactOpens F_cov).1,
+    fun H _ hH ↦ unit_mappingSpace_local (isTopologicalBasis_paracompactOpens X)
+      (intersection_mem_paracompactOpens X) empty_mem_paracompactOpenBasis
+      (fun W ↦ paracompactSpace_of_mem_paracompactOpenBasis W.2) F_cov H hH⟩
+
+/-- In the ∞-category of simplicial presheaves on the basis, `F_cov` has a localization with
+respect to the sheaves, although it is not a sheaf. The localization is given by the unit. -/
+example :
+    letI := spacesOverBaseEnrichedOrdinaryCategory X
+    letI := simplicialPresheafEnrichedOrdinaryCategory B
+    letI := projectiveKanQuillenModelCategory Bᵒᵖ
+    ∃ (x y : (bifibrantNerve (Bᵒᵖ ⥤ SSet.{0})) _⦋0⦌) (j : F_cov ⟶ BifibrantNerve.object x)
+      (e : Edge x y), WeakEquivalence j ∧
+      ¬ homotopySheafObjects (intersection_mem_paracompactOpens X) (HomotopyCategory.mk x) ∧
+      IsLocalizationMorphism (homotopySheafObjects (intersection_mem_paracompactOpens X))
+        (SSet.yonedaEquiv.symm e.edge) := by
+  let := spacesOverBaseEnrichedOrdinaryCategory X
+  let := simplicialPresheafEnrichedOrdinaryCategory B
+  let := projectiveKanQuillenModelCategory Bᵒᵖ
+  let := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
+  have : IsCofibrant F_cov := isCofibrant_F_cov
+  obtain ⟨x, y, j, _, e, hj, _, _, he⟩ := exists_edge_isLocalizationMorphism_unit F_cov
+  refine ⟨x, y, j, e, hj, fun hx ↦ example_lemma_7_1_4_2_negative.2 ?_, he⟩
+  have hjW : ∀ W, simplicialGeometricWeakEquivalences (j.app W) := by
+    have h := (weakEquivalence_iff j).1 hj
+    rwa [projectiveKanQuillenModelCategory_geometricWeakEquivalences] at h
+  exact (isHomotopySheaf_iff_of_weakEquivalence _ j hjW).2 hx
 
 end
 

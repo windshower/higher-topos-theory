@@ -5,7 +5,7 @@ public import HigherToposTheory.Chapter1.ProjectiveDiagramModel
 public import HigherToposTheory.Chapter1.QuillenEquivalenceCriterion
 public import HigherToposTheory.Chapter1.WeakContractibility
 public import HigherToposTheory.Chapter7.CoveringNerveSheafCriterion
-public import HigherToposTheory.Chapter7.ParacompactOpenBasis
+public import HigherToposTheory.Chapter7.RelativeSingularBasisSheaf
 public import HigherToposTheory.Chapter7.RelativeSingularSectionsSheaf
 public import HigherToposTheory.Chapter7.SpacesOverBaseModel
 
@@ -21,6 +21,8 @@ import all HigherToposTheory.Chapter7.CoveringNerveSheafCriterion
 import all HigherToposTheory.Chapter7.RealizedCoveringNerve
 import all HigherToposTheory.Chapter7.RelativeSingularSectionsSheaf
 import all HigherToposTheory.Chapter7.SpacesOverBaseModel
+import HigherToposTheory.Chapter7.ConstantSimplicialPresheaves
+import HigherToposTheory.Chapter7.RelativeSingularToposEquivalence
 import HigherToposTheory.Chapter7.SimplicialPresheafCellularModel
 import LeanFormalizations.Quasicategories.CylinderMappingFiberKan
 import LeanFormalizations.Quasicategories.KanPullbackHomotopyEquivalence
@@ -2014,19 +2016,22 @@ private theorem coveringNerveRestriction_comp_postcomp {B : Type u} [Preorder B]
   exact (ConcreteCategory.congr_hom (NatTrans.congr_app (η.naturality (homOfLE hWU).op) (op m))
     ((G₁.obj (op U)).map (stdSimplex.objEquiv c).op a)).symm
 
-private theorem mappingProbeEquiv_postcomp {B : Type u} [Preorder B]
+private theorem simplicialPresheafMappingHomEquiv_postcomp {B : Type u} [Preorder B]
     {J : Type u} [LinearOrder J] (s : J → B) {G₁ G₂ : Bᵒᵖ ⥤ SSet.{u}} (η : G₁ ⟶ G₂)
     (K : SSet.{u}) (a : K ⟶ coveringNerveEval G₁ s) :
-    mappingProbeEquiv (coveringNervePresheaf s) G₂ K (a ≫ coveringNerveEval_postcomp s η) =
-      mappingProbeEquiv (coveringNervePresheaf s) G₁ K a ≫ η :=
+    simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) G₂ K
+        (a ≫ coveringNerveEval_postcomp s η) =
+      simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) G₁ K a ≫ η :=
   rfl
 
-private theorem mappingProbeEquiv_comp_coveringNerveRestriction {B : Type u} [Preorder B]
+private theorem simplicialPresheafMappingHomEquiv_comp_coveringNerveRestriction
+    {B : Type u} [Preorder B]
     {J : Type u} [LinearOrder J] {s : J → B} {U : B} (hs : ∀ i, s i ≤ U)
     (G : Bᵒᵖ ⥤ SSet.{u}) {K : SSet.{u}} (a : K ⟶ G.obj (op U))
     (W : B) (m : SimplexCategory)
     (u : ((coveringNervePresheaf s).obj (op W)).obj (op m)) (α : K.obj (op m)) :
-    ((mappingProbeEquiv (coveringNervePresheaf s) G K (a ≫ coveringNerveRestriction G hs)).app
+    ((simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) G K
+      (a ≫ coveringNerveRestriction G hs)).app
         (op W)).app (op m) (u, α) =
       (G.map (homOfLE ((orderedSimplexEquiv m u 0).2.trans
         (hs (orderedSimplexEquiv m u 0).1))).op).app (op m) (a.app (op m) α) := by
@@ -2746,22 +2751,26 @@ private theorem simplicialGeometricWeakEquivalences_singRealToRelSing_cellular
           rw [(Classical.choose_spec (hGExists W₁.unop m.unop _ σ τ)) y t v,
             (Classical.choose_spec (hGExists W₂.unop m.unop u σ τ)) ⟨y.1, (leOfHom k.unop) y.2⟩ t v]
           rfl }
-  -- Step 8: Transport `Ψ_top`, `Ψ_side`, `Ψ_G` via `mappingProbeEquiv` and verify all 5 equations.
+  -- Step 8: Transport `Ψ_top`, `Ψ_side`, `Ψ_G` via
+  -- `simplicialPresheafMappingHomEquiv` and verify all 5 equations.
   let H_top : (Δ[n] : SSet.{u}) ⟶ A' :=
-    (mappingProbeEquiv (coveringNervePresheaf s) F_sing Δ[n]).symm Ψ_top
+    (simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) F_sing Δ[n]).symm Ψ_top
   let H_side : (∂Δ[n] : SSet.{u}) ⊗ (Δ[1] : SSet.{u}) ⟶ A' :=
-    (mappingProbeEquiv (coveringNervePresheaf s) F_sing ((∂Δ[n] : SSet.{u}) ⊗ Δ[1])).symm Ψ_side
+    (simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) F_sing
+      ((∂Δ[n] : SSet.{u}) ⊗ Δ[1])).symm Ψ_side
   let G_cyl : (Δ[n] : SSet.{u}) ⊗ (Δ[1] : SSet.{u}) ⟶ B' :=
-    (mappingProbeEquiv (coveringNervePresheaf s) R_sing ((Δ[n] : SSet.{u}) ⊗ Δ[1])).symm Ψ_G
+    (simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) R_sing
+      ((Δ[n] : SSet.{u}) ⊗ Δ[1])).symm Ψ_G
   refine ⟨A', B', hKanA', hKanB', r₁, r₂, p', hSqComm, hr₁, hr₂, H_top, H_side, G_cyl,
     ?_, ?_, ?_, ?_, ?_⟩
   · -- (1) `SSet.ι₀ ≫ H_side = f ≫ r₁`
-    apply (mappingProbeEquiv (coveringNervePresheaf s) F_sing (∂Δ[n] : SSet.{u})).injective
-    rw [mappingProbeEquiv_parameter, Equiv.apply_symm_apply]
+    apply (simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) F_sing
+      (∂Δ[n] : SSet.{u})).injective
+    rw [simplicialPresheafMappingHomEquiv_parameter, Equiv.apply_symm_apply]
     apply NatTrans.ext; funext W; rcases W with ⟨W⟩
     apply NatTrans.ext; funext m; rcases m with ⟨m⟩
     apply ConcreteCategory.hom_ext; rintro ⟨u, σb⟩
-    rw [mappingProbeEquiv_comp_coveringNerveRestriction hs F_sing f W m u σb]
+    rw [simplicialPresheafMappingHomEquiv_comp_coveringNerveRestriction hs F_sing f W m u σb]
     apply (TopCat.toSSetObjEquiv |F.obj (op W)| (op m)).injective
     ext t
     apply injective_orderedRealWeights_comp (ι.app (op W))
@@ -2780,8 +2789,9 @@ private theorem simplicialGeometricWeakEquivalences_singRealToRelSing_cellular
     rw [parameter_zero σb t]
     simp
   · -- (2) `SSet.ι₁ ≫ H_side = ∂Δ[n].ι ≫ H_top`
-    apply (mappingProbeEquiv (coveringNervePresheaf s) F_sing (∂Δ[n] : SSet.{u})).injective
-    rw [mappingProbeEquiv_parameter, mappingProbeEquiv_parameter,
+    apply (simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) F_sing
+      (∂Δ[n] : SSet.{u})).injective
+    rw [simplicialPresheafMappingHomEquiv_parameter, simplicialPresheafMappingHomEquiv_parameter,
       Equiv.apply_symm_apply, Equiv.apply_symm_apply]
     apply NatTrans.ext; funext W; rcases W with ⟨W⟩
     apply NatTrans.ext; funext m; rcases m with ⟨m⟩
@@ -2800,12 +2810,13 @@ private theorem simplicialGeometricWeakEquivalences_singRealToRelSing_cellular
     rw [parameter_one σb t]
     simp
   · -- (3) `SSet.ι₀ ≫ G_cyl = g ≫ r₂`
-    apply (mappingProbeEquiv (coveringNervePresheaf s) R_sing (Δ[n] : SSet.{u})).injective
-    rw [mappingProbeEquiv_parameter, Equiv.apply_symm_apply]
+    apply (simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) R_sing
+      (Δ[n] : SSet.{u})).injective
+    rw [simplicialPresheafMappingHomEquiv_parameter, Equiv.apply_symm_apply]
     apply NatTrans.ext; funext W; rcases W with ⟨W⟩
     apply NatTrans.ext; funext m; rcases m with ⟨m⟩
     apply ConcreteCategory.hom_ext; rintro ⟨u, σ⟩
-    rw [mappingProbeEquiv_comp_coveringNerveRestriction hs R_sing g W m u σ]
+    rw [simplicialPresheafMappingHomEquiv_comp_coveringNerveRestriction hs R_sing g W m u σ]
     apply Subtype.ext; ext ⟨y, t⟩
     apply relSpace_ext ι hInter2
     · exact ((Classical.choose (hGExists W m u σ _)).property (y, t)).trans
@@ -2821,11 +2832,13 @@ private theorem simplicialGeometricWeakEquivalences_singRealToRelSing_cellular
         rw [hgEq, SSet.yonedaEquiv_symm_app]; rfl
       rw [hgApp]; simp
   · -- (4) `SSet.ι₁ ≫ G_cyl = H_top ≫ p'`
-    apply (mappingProbeEquiv (coveringNervePresheaf s) R_sing (Δ[n] : SSet.{u})).injective
-    rw [mappingProbeEquiv_parameter]
+    apply (simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) R_sing
+      (Δ[n] : SSet.{u})).injective
+    rw [simplicialPresheafMappingHomEquiv_parameter]
     change presheafTensorMapRight (coveringNervePresheaf s) SSet.ι₁ ≫
-        mappingProbeEquiv (coveringNervePresheaf s) R_sing ((Δ[n] : SSet.{u}) ⊗ Δ[1]) G_cyl =
-      mappingProbeEquiv (coveringNervePresheaf s) F_sing (Δ[n] : SSet.{u}) H_top ≫ η
+        simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) R_sing
+          ((Δ[n] : SSet.{u}) ⊗ Δ[1]) G_cyl =
+      simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) F_sing (Δ[n] : SSet.{u}) H_top ≫ η
     rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
     apply NatTrans.ext; funext W; rcases W with ⟨W⟩
     apply NatTrans.ext; funext m; rcases m with ⟨m⟩
@@ -2854,11 +2867,14 @@ private theorem simplicialGeometricWeakEquivalences_singRealToRelSing_cellular
       rw [hEqTop, (Classical.choose_spec (hTopExists W m u σ)) t v]
       ring
   · -- (5) `(∂Δ[n].ι ▷ Δ[1]) ≫ G_cyl = H_side ≫ p'`
-    apply (mappingProbeEquiv (coveringNervePresheaf s) R_sing ((∂Δ[n] : SSet.{u}) ⊗ Δ[1])).injective
-    rw [mappingProbeEquiv_parameter]
+    apply (simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) R_sing
+      ((∂Δ[n] : SSet.{u}) ⊗ Δ[1])).injective
+    rw [simplicialPresheafMappingHomEquiv_parameter]
     change presheafTensorMapRight (coveringNervePresheaf s) ((∂Δ[n]).ι ▷ (Δ[1] : SSet.{u})) ≫
-        mappingProbeEquiv (coveringNervePresheaf s) R_sing ((Δ[n] : SSet.{u}) ⊗ Δ[1]) G_cyl =
-      mappingProbeEquiv (coveringNervePresheaf s) F_sing ((∂Δ[n] : SSet.{u}) ⊗ Δ[1]) H_side ≫ η
+        simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) R_sing
+          ((Δ[n] : SSet.{u}) ⊗ Δ[1]) G_cyl =
+      simplicialPresheafMappingHomEquiv (coveringNervePresheaf s) F_sing
+        ((∂Δ[n] : SSet.{u}) ⊗ Δ[1]) H_side ≫ η
     rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
     apply NatTrans.ext; funext W; rcases W with ⟨W⟩
     apply NatTrans.ext; funext m; rcases m with ⟨m⟩
@@ -2889,7 +2905,7 @@ private theorem simplicialGeometricWeakEquivalences_singRealToRelSing_cellular
 
 end CellularSheafification
 
-/-! ### Section 4: Homotopy sheaves, projective invariance, and the open `F_σ` basis -/
+/-! ### Section 4: Homotopy sheaves and projective invariance -/
 
 section HomotopySheaves
 
@@ -2916,183 +2932,6 @@ locality criterion `IsSimplicialPresheafSheaf` of HTT Corollary 7.1.3.12. -/
     (∀ W, (G.obj W).KanComplex) ∧
     (∀ W, simplicialGeometricWeakEquivalences (w.app W)) ∧
     IsSimplicialPresheafSheaf covers G
-
-/-- Postcomposition with a morphism of simplicial presheaves acts on `simplicialPresheafMappingSpace`. -/
-private def simplicialPresheafMappingPostcomp {B : Type u} [Preorder B]
-    (P : Bᵒᵖ ⥤ SSet.{u}) {G₁ G₂ : Bᵒᵖ ⥤ SSet.{u}} (w : G₁ ⟶ G₂) :
-    simplicialPresheafMappingSpace P G₁ ⟶ simplicialPresheafMappingSpace P G₂ where
-  app n := ↾fun α ↦ α ≫ w
-  naturality _ _ f := by
-    apply ConcreteCategory.hom_ext; intro α
-    exact (Category.assoc (presheafTensorMapRight P (stdSimplex.map f.unop)) α w).symm
-
-private theorem simplicialPresheafMappingPrecomp_comp_postcomp {B : Type u} [Preorder B]
-    {P Q G₁ G₂ : Bᵒᵖ ⥤ SSet.{u}} (f : P ⟶ Q) (w : G₁ ⟶ G₂) :
-    simplicialPresheafMappingPrecomp G₁ f ≫ simplicialPresheafMappingPostcomp P w =
-      simplicialPresheafMappingPostcomp Q w ≫ simplicialPresheafMappingPrecomp G₂ f := by
-  apply NatTrans.ext; funext n; apply ConcreteCategory.hom_ext; intro α
-  exact Category.assoc (presheafTensorMapLeft f (stdSimplex.obj n.unop)) α w
-
-private theorem rlp_monomorphisms_mappingPostcomp_of_trivialFibration {B : Type u} [Preorder B]
-    (P : Bᵒᵖ ⥤ SSet.{u}) [hP : letI := kanQuillenModelCategory.{u}
-      letI := projectiveKanQuillenModelCategory Bᵒᵖ; IsCofibrant P]
-    {G₁ G₂ : Bᵒᵖ ⥤ SSet.{u}} (p : G₁ ⟶ G₂)
-    (hp : letI := kanQuillenModelCategory.{u}
-      letI := projectiveKanQuillenModelCategory Bᵒᵖ; trivialFibrations (Bᵒᵖ ⥤ SSet.{u}) p) :
-    (monomorphisms SSet.{u}).rlp (simplicialPresheafMappingPostcomp P p) := by
-  let := kanQuillenModelCategory.{u}
-  let := projectiveKanQuillenModelCategory Bᵒᵖ
-  rw [SSet.rlp_monomorphisms]
-  rintro _ _ _ ⟨m⟩
-  constructor
-  intro a b sq
-  let j : (∂Δ[m] : SSet.{u}) ⟶ Δ[m] := (∂Δ[m] : (Δ[m] : SSet.{u}).Subcomplex).ι
-  let sqPb := Functor.PullbackObjObj.ofHasPullback (presheafCotensorBifunctor B) j p
-  have hTrivFib : trivialFibrations (Bᵒᵖ ⥤ SSet.{u}) sqPb.π := by
-    rw [trivialFibrations, projectiveKanQuillenModelCategory_fibrations_eq_hornRlp,
-      projectiveKanQuillenModelCategory_geometricWeakEquivalences] at hp ⊢
-    have hV : ∀ V : Bᵒᵖ, (monomorphisms SSet.{u}).rlp (sqPb.π.app V) := by
-      intro V
-      let ev := (evaluation Bᵒᵖ SSet.{u}).obj V
-      let sqV : MonoidalClosed.internalHom.PullbackObjObj j (p.app V) :=
-        { pt := sqPb.pt.obj V
-          fst := sqPb.fst.app V
-          snd := sqPb.snd.app V
-          isPullback := sqPb.isPullback.map ev
-          π := sqPb.π.app V
-          π_fst := NatTrans.congr_app sqPb.π_fst V
-          π_snd := NatTrans.congr_app sqPb.π_snd V }
-      have : Fibration (p.app V) := (SSet.modelCategoryQuillen.fibration_iff _).2 (hp.1 V)
-      have hpV_rlp : (monomorphisms SSet.{u}).rlp (p.app V) :=
-        (rlp_monomorphisms_iff_simplicialGeometricWeakEquivalences_of_fibration _).2 (hp.2 V)
-      exact rlp_monomorphisms_pullbackObjObjπ_of_mono_of_rlp hpV_rlp sqV
-    refine ⟨fun V ↦ antitone_rlp SSet.modelCategoryQuillen.J_le_monomorphisms _ (hV V), fun V ↦ ?_⟩
-    have : Fibration (sqPb.π.app V) :=
-      (SSet.modelCategoryQuillen.fibration_iff _).2
-        (antitone_rlp SSet.modelCategoryQuillen.J_le_monomorphisms _ (hV V))
-    exact (rlp_monomorphisms_iff_simplicialGeometricWeakEquivalences_of_fibration _).1 (hV V)
-  have hCof : cofibrations (Bᵒᵖ ⥤ SSet.{u}) (initial.to P) :=
-    (cofibration_iff _).1 ((isCofibrant_iff P).1 hP)
-  rw [← trivialFibrations_llp] at hCof
-  have := hCof _ hTrivFib
-  let a' : P ⟶ ((presheafCotensorBifunctor B).obj (op (∂Δ[m] : SSet.{u}))).obj G₁ :=
-    mappingCotensorEquiv P G₁ ∂Δ[m] a
-  let b' : P ⟶ ((presheafCotensorBifunctor B).obj (op (Δ[m] : SSet.{u}))).obj G₂ :=
-    mappingCotensorEquiv P G₂ Δ[m] b
-  have hComm : a' ≫ ((presheafCotensorBifunctor B).obj (op (∂Δ[m] : SSet.{u}))).map p =
-      b' ≫ ((presheafCotensorBifunctor B).map j.op).app G₂ := by
-    have h1 : a' ≫ ((presheafCotensorBifunctor B).obj (op (∂Δ[m] : SSet.{u}))).map p =
-        mappingCotensorEquiv P G₂ ∂Δ[m] (a ≫ simplicialPresheafMappingPostcomp P p) := by
-      apply NatTrans.ext; funext V
-      change MonoidalClosed.curry _ ≫ (ihom (∂Δ[m] : SSet.{u})).map (p.app V) =
-        MonoidalClosed.curry _
-      rw [← MonoidalClosed.curry_natural_right]; rfl
-    have h2 : b' ≫ ((presheafCotensorBifunctor B).map j.op).app G₂ =
-        mappingCotensorEquiv P G₂ ∂Δ[m] (j ≫ b) :=
-      (mappingCotensorEquiv_parameter j b).symm
-    rw [h1, h2, sq.w]
-  let pbMap : P ⟶ sqPb.pt := sqPb.isPullback.lift a' b' hComm
-  have hSq : CommSq (initial.to _) (initial.to P) sqPb.π pbMap := ⟨initial.hom_ext _ _⟩
-  let l' : P ⟶ G₁ ⋙ ihom (Δ[m] : SSet.{u}) := hSq.lift
-  let l : (Δ[m] : SSet.{u}) ⟶ simplicialPresheafMappingSpace P G₁ :=
-    (mappingCotensorEquiv P G₁ Δ[m]).symm l'
-  refine ⟨⟨l, ?_, ?_⟩⟩
-  · apply (mappingCotensorEquiv P G₁ ∂Δ[m]).injective
-    dsimp only [l]
-    rw [mappingCotensorEquiv_parameter, Equiv.apply_symm_apply]
-    change hSq.lift ≫ ((presheafCotensorBifunctor B).map j.op).app G₁ = a'
-    rw [← sqPb.π_fst, ← Category.assoc, hSq.fac_right]
-    exact sqPb.isPullback.lift_fst a' b' hComm
-  · apply (mappingCotensorEquiv P G₂ Δ[m]).injective
-    have hPost : mappingCotensorEquiv P G₂ Δ[m] (l ≫ simplicialPresheafMappingPostcomp P p) =
-        hSq.lift ≫ ((presheafCotensorBifunctor B).obj (op (Δ[m] : SSet.{u}))).map p := by
-      have hl : mappingCotensorEquiv P G₁ Δ[m] l = l' :=
-        Equiv.apply_symm_apply (mappingCotensorEquiv P G₁ Δ[m]) l'
-      apply NatTrans.ext; funext V
-      have hlV := NatTrans.congr_app hl V
-      change MonoidalClosed.curry _ =
-        (l'.app V) ≫ (ihom (Δ[m] : SSet.{u})).map (p.app V)
-      rw [← hlV]
-      change MonoidalClosed.curry _ =
-        MonoidalClosed.curry _ ≫ (ihom (Δ[m] : SSet.{u})).map (p.app V)
-      rw [← MonoidalClosed.curry_natural_right]; rfl
-    rw [hPost, ← sqPb.π_snd, ← Category.assoc, hSq.fac_right]
-    exact sqPb.isPullback.lift_snd a' b' hComm
-
-private theorem weakEquivalence_mappingPostcomp {B : Type u} [SemilatticeInf B]
-    (P : Bᵒᵖ ⥤ SSet.{u})
-    (hP : letI := kanQuillenModelCategory.{u}
-      letI := projectiveKanQuillenModelCategory Bᵒᵖ; IsCofibrant P)
-    {G₁ G₂ : Bᵒᵖ ⥤ SSet.{u}}
-    (hG₁ : ∀ W, (G₁.obj W).KanComplex) (hG₂ : ∀ W, (G₂.obj W).KanComplex)
-    (w : G₁ ⟶ G₂) (hw : ∀ W, simplicialGeometricWeakEquivalences (w.app W)) :
-    simplicialGeometricWeakEquivalences (simplicialPresheafMappingPostcomp P w) := by
-  let := kanQuillenModelCategory.{u}
-  let := projectiveKanQuillenModelCategory Bᵒᵖ
-  have : IsCofibrant P := hP
-  have : IsFibrant G₁ := (isProjectivelyFibrant_iff_kanValues G₁).2 hG₁
-  have : IsFibrant G₂ := (isProjectivelyFibrant_iff_kanValues G₂).2 hG₂
-  have : WeakEquivalence w := by
-    rw [weakEquivalence_iff, projectiveKanQuillenModelCategory_geometricWeakEquivalences]
-    exact hw
-  obtain ⟨h⟩ := (inferInstance : Nonempty (FibrantBrownFactorization w))
-  have hMapTrivFib : ∀ {E₁ E₂ : Bᵒᵖ ⥤ SSet.{u}} (q : E₁ ⟶ E₂),
-      trivialFibrations (Bᵒᵖ ⥤ SSet.{u}) q →
-      simplicialGeometricWeakEquivalences (simplicialPresheafMappingPostcomp P q) := by
-    intro E₁ E₂ q hq
-    have hRlp := rlp_monomorphisms_mappingPostcomp_of_trivialFibration P q hq
-    rw [← SSet.modelCategoryQuillen.cofibrations_eq, cofibrations_rlp] at hRlp
-    exact hRlp.2
-  have hp : simplicialGeometricWeakEquivalences (simplicialPresheafMappingPostcomp P h.p) :=
-    hMapTrivFib h.p ((mem_trivialFibrations_iff _).2 ⟨(fibration_iff _).2 h.hp, inferInstance⟩)
-  have hr : simplicialGeometricWeakEquivalences (simplicialPresheafMappingPostcomp P h.r) :=
-    hMapTrivFib h.r (mem_trivialFibrations h.r)
-  have hi : simplicialGeometricWeakEquivalences (simplicialPresheafMappingPostcomp P h.i) := by
-    have hcomp : simplicialPresheafMappingPostcomp P h.i ≫
-        simplicialPresheafMappingPostcomp P h.r = 𝟙 _ := by
-      apply NatTrans.ext; funext n; apply ConcreteCategory.hom_ext; intro α
-      let α' : presheafTensor P (stdSimplex.obj n.unop) ⟶ G₁ := α
-      change (α' ≫ h.i) ≫ h.r = α'
-      rw [Category.assoc, h.i_r, Category.comp_id]
-    exact simplicialGeometricWeakEquivalences.of_postcomp _ _ hr (by
-      rw [hcomp]; exact simplicialGeometricWeakEquivalences.id_mem _)
-  have hfac : simplicialPresheafMappingPostcomp P w =
-      simplicialPresheafMappingPostcomp P h.i ≫ simplicialPresheafMappingPostcomp P h.p := by
-    apply NatTrans.ext; funext n; apply ConcreteCategory.hom_ext; intro α
-    let α' : presheafTensor P (stdSimplex.obj n.unop) ⟶ G₁ := α
-    change α' ≫ w = (α' ≫ h.i) ≫ h.p
-    rw [Category.assoc, h.fac]
-  rw [hfac]
-  exact simplicialGeometricWeakEquivalences.comp_mem _ _ hi hp
-
-/-- The sheaf condition on objectwise Kan presheaves is invariant under objectwise weak
-equivalences. -/
-theorem isSimplicialPresheafSheaf_iff_of_weakEquivalence {B : Type u} [SemilatticeInf B]
-    (covers : B → Set B → Prop) {G₁ G₂ : Bᵒᵖ ⥤ SSet.{u}}
-    (hG₁ : ∀ W, (G₁.obj W).KanComplex) (hG₂ : ∀ W, (G₂.obj W).KanComplex)
-    (w : G₁ ⟶ G₂) (hw : ∀ W, simplicialGeometricWeakEquivalences (w.app W)) :
-    IsSimplicialPresheafSheaf covers G₁ ↔ IsSimplicialPresheafSheaf covers G₂ := by
-  let := kanQuillenModelCategory.{u}
-  let := projectiveKanQuillenModelCategory Bᵒᵖ
-  have hLocal : ∀ (U : B) (S : Set B) (hS : IsLowerSet S) (hU : ∀ V ∈ S, V ≤ U),
-      IsLocalAtCoveringSieve G₁ hS hU ↔ IsLocalAtCoveringSieve G₂ hS hU := by
-    intro U S hS hU
-    constructor <;> intro hLoc R r hR hr
-    · have h1 := hLoc R r hR hr
-      have hSq := simplicialPresheafMappingPrecomp_comp_postcomp (r ≫ sieveInclusion hS hU) w
-      have hwR := weakEquivalence_mappingPostcomp R hR hG₁ hG₂ w hw
-      have hwU := weakEquivalence_mappingPostcomp (representableSimplicialPresheaf U)
-        (isProjectivelyCofibrant_representableSimplicialPresheaf U) hG₁ hG₂ w hw
-      exact simplicialGeometricWeakEquivalences.of_precomp _ _ hwU
-        (hSq ▸ simplicialGeometricWeakEquivalences.comp_mem _ _ h1 hwR)
-    · have h2 := hLoc R r hR hr
-      have hSq := simplicialPresheafMappingPrecomp_comp_postcomp (r ≫ sieveInclusion hS hU) w
-      have hwR := weakEquivalence_mappingPostcomp R hR hG₁ hG₂ w hw
-      have hwU := weakEquivalence_mappingPostcomp (representableSimplicialPresheaf U)
-        (isProjectivelyCofibrant_representableSimplicialPresheaf U) hG₁ hG₂ w hw
-      exact simplicialGeometricWeakEquivalences.of_postcomp _ _ hwR
-        (hSq.symm ▸ simplicialGeometricWeakEquivalences.comp_mem _ _ hwU h2)
-  exact forall₅_congr fun U S hS hU _ ↦ hLocal U S hS hU
 
 /-- A simplicial presheaf `F` is a homotopy sheaf if and only if its canonical Kan fibrant
 replacement `Sing(|F|)` satisfies `IsSimplicialPresheafSheaf`. -/
@@ -3264,50 +3103,7 @@ theorem isWeaklyContractible_bot_of_isHomotopySheaf
 
 end HomotopySheaves
 
-/-! ### Section 5: The open `F_σ` basis `openFσBasis X` (HTT Proposition 7.1.1.1) -/
-
-section OpenFσBasis
-
-/-- The collection `ℬ` of open `F_σ` subsets of a topological space `X` viewed as a subset of
-`Opens X` (HTT Proposition 7.1.1.1 and §7.1.4). -/
-@[expose] def openFσBasis (X : TopCat.{u}) : Set (Opens X) :=
-  Set.ofPred fun U : Opens X ↦ (U : Set X) ∈ paracompactOpenBasis X
-
-/-- The open `F_σ` sets of a paracompact Hausdorff space form a topological basis of `X`. -/
-theorem isTopologicalBasis_openFσBasis (X : TopCat.{u}) [T2Space X] [ParacompactSpace X] :
-    IsTopologicalBasis (Set.range fun W : openFσBasis X ↦ (W.1 : Set X)) := by
-  have hEq : (Set.range fun W : openFσBasis X ↦ (W.1 : Set X)) = paracompactOpenBasis X := by
-    ext U
-    constructor
-    · rintro ⟨W, rfl⟩; exact W.2
-    · intro hU; exact ⟨⟨⟨U, hU.1⟩, hU⟩, rfl⟩
-  rw [hEq]
-  exact isTopologicalBasis_paracompactOpenBasis
-
-/-- The open `F_σ` basis is closed under all finite intersections (including the empty
-intersection `⊤`). -/
-theorem inter_mem_openFσBasis (X : TopCat.{u}) (S : Finset (openFσBasis X)) :
-    RealizedCoveringNerve.intersection (id : openFσBasis X → openFσBasis X) S ∈ openFσBasis X := by
-  have hEq : ((RealizedCoveringNerve.intersection (id : openFσBasis X → openFσBasis X) S : Opens X) :
-      Set X) = ⋂ W ∈ S, (W.1 : Set X) := by
-    ext x; simp [RealizedCoveringNerve.mem_intersection]
-  change ((RealizedCoveringNerve.intersection (id : openFσBasis X → openFσBasis X) S : Opens X) :
-      Set X) ∈ paracompactOpenBasis X
-  rw [hEq]
-  exact biInter_finset_mem_paracompactOpenBasis S (fun W ↦ (W.1 : Set X)) (fun W _ ↦ W.2)
-
-/-- The empty open `⊥` belongs to `openFσBasis X`. -/
-theorem bot_mem_openFσBasis (X : TopCat.{u}) : (⊥ : Opens X) ∈ openFσBasis X :=
-  empty_mem_paracompactOpenBasis
-
-/-- Every open `F_σ` subset of a paracompact Hausdorff space is paracompact as a subspace. -/
-theorem paracompactSpace_openFσBasis (X : TopCat.{u}) [T2Space X] [ParacompactSpace X]
-    (W : openFσBasis X) : ParacompactSpace W.1 :=
-  paracompactSpace_of_mem_paracompactOpenBasis W.2
-
-end OpenFσBasis
-
-/-! ### Section 6: HTT Lemma 7.1.4.2 -/
+/-! ### Section 5: HTT Lemma 7.1.4.2 -/
 
 section Lemma7142
 
@@ -3433,75 +3229,30 @@ theorem isWeakEquivalence_relativeRealization_unit_of_isHomotopySheaf
   exact (weakEquivalence_precomp_iff w₂ ((relativeRealizationAdjunction X B).unit.app F)).1
     (by rw [hNat₂]; infer_instance)
 
-/-- **HTT Lemma 7.1.4.2** for the canonical open `F_σ` basis `openFσBasis X` of a paracompact
+/-- **HTT Lemma 7.1.4.2** for the canonical open `F_σ` basis `paracompactOpens X` of a paracompact
 Hausdorff space `X`. -/
-theorem isWeakEquivalence_relativeRealization_unit_of_isHomotopySheaf_openFσBasis
+theorem isWeakEquivalence_relativeRealization_unit_of_isHomotopySheaf_paracompactOpens
     {X : TopCat.{u}} [T2Space X] [ParacompactSpace X]
-    (F : (openFσBasis X)ᵒᵖ ⥤ SSet.{u})
+    (F : (paracompactOpens X)ᵒᵖ ⥤ SSet.{u})
     [_hCof : letI := kanQuillenModelCategory.{u}
-      letI := projectiveKanQuillenModelCategory (openFσBasis X)ᵒᵖ; IsCofibrant F]
-    (hSheaf : letI := basisOpensSemilatticeInf (inter_mem_openFσBasis X)
-      IsHomotopySheaf (basisOpensCover (B := openFσBasis X)) F) :
+      letI := projectiveKanQuillenModelCategory (paracompactOpens X)ᵒᵖ; IsCofibrant F]
+    (hSheaf : letI := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
+      IsHomotopySheaf (basisOpensCover (B := paracompactOpens X)) F) :
     letI := spacesOverBaseEnrichedOrdinaryCategory X
-    letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+    letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
     letI := kanQuillenModelCategory.{u}
-    letI := projectiveKanQuillenModelCategory (openFσBasis X)ᵒᵖ
-    WeakEquivalence ((relativeRealizationAdjunction X (openFσBasis X)).unit.app F) :=
+    letI := projectiveKanQuillenModelCategory (paracompactOpens X)ᵒᵖ
+    WeakEquivalence ((relativeRealizationAdjunction X (paracompactOpens X)).unit.app F) :=
   isWeakEquivalence_relativeRealization_unit_of_isHomotopySheaf
-    (isTopologicalBasis_openFσBasis X) (inter_mem_openFσBasis X)
-    (bot_mem_openFσBasis X) (paracompactSpace_openFσBasis X) F hSheaf
+    (isTopologicalBasis_paracompactOpens X) (intersection_mem_paracompactOpens X)
+    empty_mem_paracompactOpenBasis (fun W ↦ paracompactSpace_of_mem_paracompactOpenBasis W.2)
+    F hSheaf
 
 end Lemma7142
 
-/-! ### Section 7: HTT Theorem 7.1.4.3 -/
+/-! ### Section 6: HTT Theorem 7.1.4.3 -/
 
 section Theorem7143
-
-/-- Every space `Y : Over X` is fibrant in the model structure `spacesOverBaseModelCategory X B`
-of HTT Proposition 7.1.2.1. -/
-theorem isFibrant_spacesOverBase {X : TopCat.{u}} {B : Set (Opens X)} (Y : Over X) :
-    letI := spacesOverBaseModelCategory X B
-    IsFibrant Y := by
-  let := spacesOverBaseModelCategory X B
-  rw [isFibrant_iff, fibration_iff, spacesOverBaseModelCategory_fibrations]
-  intro U
-  have hKan : (relativeSingularSet Y U.1).KanComplex := relativeSingularSet_kanComplex Y U.1
-  have hTerm : IsTerminal (relativeSingularSet (⊤_ (Over X)) U.1) := by
-    let eTop : (⊤_ (Over X)) ≅ Over.mk (𝟙 X) :=
-      terminalIsTerminal.uniqueUpToIso (Over.mkIdTerminal (X := X))
-    refine IsTerminal.ofUniqueHom (fun K ↦
-      { app n := ↾fun _ ↦
-          ⟨⟨fun z ↦ eTop.inv.left z.1.1,
-            eTop.inv.left.hom.continuous.comp (continuous_subtype_val.comp continuous_fst)⟩,
-            fun z ↦ ConcreteCategory.congr_hom (Over.w eTop.inv) z.1.1⟩
-        naturality _ _ _ := by
-          ext _; apply Subtype.ext; ext z; rfl }) ?_
-    intro K f
-    apply NatTrans.ext; funext n; apply ConcreteCategory.hom_ext; intro x
-    apply Subtype.ext; ext z
-    apply (TopCat.homeoOfIso ((Over.forget X).mapIso eTop)).injective
-    have hw₁ := (f.app n x).property z
-    have hw₂ : ((⊤_ (Over X)).hom) (eTop.inv.left z.1.1) = z.1.1 :=
-      ConcreteCategory.congr_hom (Over.w eTop.inv) z.1.1
-    change eTop.hom.left ((f.app n x).val z) = eTop.hom.left (eTop.inv.left z.1.1)
-    have hL : eTop.hom.left ((f.app n x).val z) = z.1.1 := by
-      have h := ConcreteCategory.congr_hom (Over.w eTop.hom) ((f.app n x).val z)
-      exact h.trans hw₁
-    have hR : eTop.hom.left (eTop.inv.left z.1.1) = z.1.1 := by
-      have h := ConcreteCategory.congr_hom (Over.w eTop.hom) (eTop.inv.left z.1.1)
-      exact h.trans hw₂
-    exact hL.trans hR.symm
-  have hFib : Fibration (relativeSingularPostcomp (terminal.from Y) U.1) := by
-    let e : relativeSingularSet (⊤_ (Over X)) U.1 ≅ ⊤_ SSet.{u} :=
-      hTerm.uniqueUpToIso terminalIsTerminal
-    have hEq : relativeSingularPostcomp (terminal.from Y) U.1 =
-        terminal.from (relativeSingularSet Y U.1) ≫ e.inv :=
-      hTerm.hom_ext _ _
-    rw [hEq]
-    have : Fibration (terminal.from (relativeSingularSet Y U.1)) :=
-      (isFibrant_iff (relativeSingularSet Y U.1)).1 (inferInstance : IsFibrant _)
-    infer_instance
-  exact (SSet.modelCategoryQuillen.fibration_iff _).1 hFib
 
 /-- **HTT Theorem 7.1.4.3 (derived counit weak equivalence).** For any space `Y : Over X`, any
 projectively cofibrant presheaf `F : Bᵒᵖ ⥤ SSet.{u}`, and any projective weak equivalence
@@ -3589,7 +3340,7 @@ theorem isIso_derivedCounit_relativeRealization
   let Q_Psh := MorphismProperty.Q (weakEquivalences (Bᵒᵖ ⥤ SSet.{u}))
   let Q_Over := MorphismProperty.Q (weakEquivalences (Over X))
   let Y : Over X := Q_Over.objPreimage Z
-  have : IsFibrant Y := isFibrant_spacesOverBase Y
+  have : IsFibrant Y := isFibrant_spacesOverBaseModelCategory X B Y
   have hAtY : IsIso (hQ.derivedAdjunction.counit.app (Q_Over.obj Y)) := by
     let g := CofibrantObject.HoCat.pResolutionObj
       ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X B)).obj Y)
@@ -3671,7 +3422,7 @@ theorem mem_essImage_rightDerived_iff_isHomotopySheaf
   constructor
   · rintro ⟨Z, ⟨eZ⟩⟩
     let Y : Over X := Q_Over.objPreimage Z
-    have : IsFibrant Y := isFibrant_spacesOverBase Y
+    have : IsFibrant Y := isFibrant_spacesOverBaseModelCategory X B Y
     let e : Q_Psh.obj ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X B)).obj Y) ≅
         Q_Psh.obj F :=
       asIso (hQ.rightComparison.app Y) ≪≫
@@ -3693,7 +3444,7 @@ theorem mem_essImage_rightDerived_iff_isHomotopySheaf
       isWeakEquivalence_relativeRealization_unit_of_isHomotopySheaf
         hBasis hInter hBot hParacompact Q hSheafQ
     let Y : Over X := (relativeRealizationFunctor X B).obj Q
-    have : IsFibrant Y := isFibrant_spacesOverBase Y
+    have : IsFibrant Y := isFibrant_spacesOverBaseModelCategory X B Y
     have : IsIso (Q_Psh.map pQ) := localization_isIso pQ
     have : IsIso (Q_Psh.map ((relativeRealizationAdjunction X B).unit.app Q)) :=
       localization_isIso _
@@ -3746,7 +3497,8 @@ theorem relativeRealization_unit_sheafification
   let adj := relativeRealizationAdjunction X B
   let Q_Psh := MorphismProperty.Q (weakEquivalences (Bᵒᵖ ⥤ SSet.{u}))
   let Q_Over := MorphismProperty.Q (weakEquivalences (Over X))
-  have : IsFibrant ((relativeRealizationFunctor X B).obj F) := isFibrant_spacesOverBase _
+  have : IsFibrant ((relativeRealizationFunctor X B).obj F) :=
+    isFibrant_spacesOverBaseModelCategory X B _
   -- Identify `Q_Psh.map (adj.unit.app F)` with `hQ.derivedAdjunction.unit.app (Q_Psh.obj F)` up to iso.
   have hUnitEq :
       hQ.derivedAdjunction.unit.app (Q_Psh.obj F) ≫ hQ.rightDerived.map (hQ.leftComparison.app F) =
@@ -3815,34 +3567,35 @@ theorem relativeRealization_unit_sheafification
   rw [hFactor]
   exact postE.bijective.comp (hBijDerived.comp transport.bijective)
 
-/-- **HTT Theorem 7.1.4.3** for the canonical open `F_σ` basis `openFσBasis X` of a paracompact
-Hausdorff space `X`. For every projectively cofibrant `F : (openFσBasis X)ᵒᵖ ⥤ SSet.{u}`, the
+/-- **HTT Theorem 7.1.4.3** for the canonical open `F_σ` basis `paracompactOpens X` of a paracompact
+Hausdorff space `X`. For every projectively cofibrant `F : (paracompactOpens X)ᵒᵖ ⥤ SSet.{u}`, the
 unit map `F ⟶ Sing_X(|F|_X)` exhibits `Sing_X(|F|_X)` as a sheafification of `F`. -/
-theorem relativeRealization_unit_sheafification_openFσBasis
+theorem relativeRealization_unit_sheafification_paracompactOpens
     {X : TopCat.{u}} [T2Space X] [ParacompactSpace X]
-    (F : (openFσBasis X)ᵒᵖ ⥤ SSet.{u})
+    (F : (paracompactOpens X)ᵒᵖ ⥤ SSet.{u})
     [_hCof : letI := kanQuillenModelCategory.{u}
-      letI := projectiveKanQuillenModelCategory (openFσBasis X)ᵒᵖ; IsCofibrant F] :
+      letI := projectiveKanQuillenModelCategory (paracompactOpens X)ᵒᵖ; IsCofibrant F] :
     letI := spacesOverBaseEnrichedOrdinaryCategory X
-    letI := simplicialPresheafEnrichedOrdinaryCategory (openFσBasis X)
+    letI := simplicialPresheafEnrichedOrdinaryCategory (paracompactOpens X)
     letI := kanQuillenModelCategory.{u}
-    letI := projectiveKanQuillenModelCategory (openFσBasis X)ᵒᵖ
-    letI := basisOpensSemilatticeInf (inter_mem_openFσBasis X)
-    IsSimplicialPresheafSheaf (basisOpensCover (B := openFσBasis X))
-        (relativeSingularBasisPresheaf (openFσBasis X) (RelativeRealization.obj F)) ∧
-    ∀ (G : (openFσBasis X)ᵒᵖ ⥤ SSet.{u}),
-      IsHomotopySheaf (basisOpensCover (B := openFσBasis X)) G →
+    letI := projectiveKanQuillenModelCategory (paracompactOpens X)ᵒᵖ
+    letI := basisOpensSemilatticeInf (intersection_mem_paracompactOpens X)
+    IsSimplicialPresheafSheaf (basisOpensCover (B := paracompactOpens X))
+        (relativeSingularBasisPresheaf (paracompactOpens X) (RelativeRealization.obj F)) ∧
+    ∀ (G : (paracompactOpens X)ᵒᵖ ⥤ SSet.{u}),
+      IsHomotopySheaf (basisOpensCover (B := paracompactOpens X)) G →
       Function.Bijective
         (fun φ :
-            (MorphismProperty.Q (weakEquivalences ((openFσBasis X)ᵒᵖ ⥤ SSet.{u}))).obj
-              ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X (openFσBasis X))).obj
-                ((relativeRealizationFunctor X (openFσBasis X)).obj F)) ⟶
-            (MorphismProperty.Q (weakEquivalences ((openFσBasis X)ᵒᵖ ⥤ SSet.{u}))).obj G ↦
-          (MorphismProperty.Q (weakEquivalences ((openFσBasis X)ᵒᵖ ⥤ SSet.{u}))).map
-              ((relativeRealizationAdjunction X (openFσBasis X)).unit.app F) ≫ φ) :=
+            (MorphismProperty.Q (weakEquivalences ((paracompactOpens X)ᵒᵖ ⥤ SSet.{u}))).obj
+              ((enrichedUnderlying (relativeSingularOnBasisEnrichedFunctor X
+                (paracompactOpens X))).obj
+                ((relativeRealizationFunctor X (paracompactOpens X)).obj F)) ⟶
+            (MorphismProperty.Q (weakEquivalences ((paracompactOpens X)ᵒᵖ ⥤ SSet.{u}))).obj G ↦
+          (MorphismProperty.Q (weakEquivalences ((paracompactOpens X)ᵒᵖ ⥤ SSet.{u}))).map
+              ((relativeRealizationAdjunction X (paracompactOpens X)).unit.app F) ≫ φ) :=
   relativeRealization_unit_sheafification
-    (isTopologicalBasis_openFσBasis X) (inter_mem_openFσBasis X)
-    (bot_mem_openFσBasis X) (paracompactSpace_openFσBasis X) F
+    (isTopologicalBasis_paracompactOpens X) (intersection_mem_paracompactOpens X)
+    empty_mem_paracompactOpenBasis (fun W ↦ paracompactSpace_of_mem_paracompactOpenBasis W.2) F
 
 end Theorem7143
 
