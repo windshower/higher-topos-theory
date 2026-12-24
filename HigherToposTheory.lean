@@ -1579,6 +1579,7 @@ public import HigherToposTheory.Chapter7.PresheafHomotopyDimension
 public import HigherToposTheory.Chapter1.HomotopyPullback
 public import HigherToposTheory.Chapter5.JoyalHomotopyPullbacks
 public import HigherToposTheory.Chapter7.KSheafLocality
+public import HigherToposTheory.Chapter7.PointSheaves
 public import HigherToposTheory.Chapter7.OpenInfSheaves
 public import HigherToposTheory.Chapter7.SpacesPointClasses
 public import HigherToposTheory.Chapter7.ArrowsOverEdge
@@ -2004,6 +2005,7 @@ public import HigherToposTheory.Chapter7.ToposShape.ProSpaceMorphisms
 public import HigherToposTheory.Chapter7.ToposShape.ShapeMorphism
 public import HigherToposTheory.Chapter7.ToposShape.ShapeEquivalence
 public import HigherToposTheory.Chapter7.ToposShape.SheafShape
+public import HigherToposTheory.Chapter7.ToposShape.TrivialShape
 public import HigherToposTheory.Chapter7.ToposShape.PowerShape
 public import HigherToposTheory.Chapter5.CompactSpacesFiniteRetracts
 public import HigherToposTheory.Chapter5.FiniteKanComplexLoops
