@@ -1,0 +1,55 @@
+Book 49aa15618acb953ee3f1f2df92f300e5260f7d8f
+Combined source tree 4aab753e3401ba18dffced1f8a3e4d743ff1948c
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS Applied
+PASS WielandConstantLoopStalk
+PASS WielandEvaluation
+PASS WielandConclusion
+PASS PointedWitness
+PASS LevelZero
+PASS GlobalDimension
+PASS GlobalWitness
+'HigherToposTheory.homotopyGroupEquivOfPath_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupMulEquivOfPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupMulEquivOfPath_toEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupEquivOfPath_pow_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.pPowerTorsion_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.pPowerTorsion_all_basepoints_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BasepointTorsion
+PASS WielandResult
+'HigherToposTheory.WielandProfiniteSite.isInfinityConnective_circleLoopConstant_of_colim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HigherToposTheory.WielandProfiniteSite.isIso_spaceStalk_circleLoopConstant_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WielandDimensionTest.geometric_zeroSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandDimensionTest.globalDimensionWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandDimensionTest.isFinal_orbitZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandDimensionTest.isIso_zeroSections_of_globalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandDimensionTest.not_hasFiniteHomotopyDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandDimensionTest.not_hasHomotopyDimensionLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandDimensionTest.orbitZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandDimensionTest.zeroSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandDimensionTest.zeroSections_iso_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandFiberTest.constant_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandFiberTest.loopInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandFiberTest.loopTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandFiberTest.loopTower_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandFiberTest.not_hypercomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandFiberTest.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandFiberTest.originalEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandFiberTest.originalEval_fibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandFiberTest.original_colimit_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandResult.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandReview.discrete_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandReview.pointed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandReview.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupEquivOfPath_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupMulEquivOfPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupMulEquivOfPath_toEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupEquivOfPath_pow_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.pPowerTorsion_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.pPowerTorsion_all_basepoints_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Check
+PASS 30 named declarations with only standard axioms

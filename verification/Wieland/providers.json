@@ -1,0 +1,61 @@
+{
+  "repository": "higher-category-formalization/higher-topos-theory",
+  "base": "49aa15618acb953ee3f1f2df92f300e5260f7d8f",
+  "providers": [
+    {
+      "issue": 4258,
+      "pr": 2166,
+      "sha": "a2dda486674606a45244b6e3ccd0395ca7488170",
+      "base": "bc43403cd19af649d796949ebb1c4121d042bc77"
+    },
+    {
+      "issue": 4313,
+      "pr": 2183,
+      "sha": "82c17531362e53d2edd098806bfbf6593c5dea1e",
+      "base": "49aa15618acb953ee3f1f2df92f300e5260f7d8f"
+    },
+    {
+      "issue": 4323,
+      "pr": 2187,
+      "sha": "91772b57c72cfa69065a80922b05af9d88e36986",
+      "base": "49aa15618acb953ee3f1f2df92f300e5260f7d8f"
+    },
+    {
+      "issue": 4304,
+      "pr": 2193,
+      "sha": "7ede3c6158a0abb5c239cfa7a6e0b78fcda91c74",
+      "base": "49aa15618acb953ee3f1f2df92f300e5260f7d8f"
+    },
+    {
+      "issue": 4371,
+      "pr": 2204,
+      "sha": "5895ca693560278ca0f773c84689906c963c88e2",
+      "base": "49aa15618acb953ee3f1f2df92f300e5260f7d8f"
+    },
+    {
+      "issue": 4383,
+      "pr": 2211,
+      "sha": "5044b2e00ef491682822d177daf8bab8f4042b3f",
+      "base": "49aa15618acb953ee3f1f2df92f300e5260f7d8f"
+    },
+    {
+      "issue": 4387,
+      "pr": 2209,
+      "sha": "cb49c4e258f966e78585c28765404c78c802fb41",
+      "base": "49aa15618acb953ee3f1f2df92f300e5260f7d8f"
+    },
+    {
+      "issue": 4396,
+      "pr": 2208,
+      "sha": "a5b8722a3ac00ac98a312d85af510dcffebb548e",
+      "base": "49aa15618acb953ee3f1f2df92f300e5260f7d8f"
+    },
+    {
+      "issue": 4406,
+      "pr": 2210,
+      "sha": "26c350d2fb96487cb69f6f13a529d150e349ec47",
+      "base": "49aa15618acb953ee3f1f2df92f300e5260f7d8f"
+    }
+  ],
+  "tree_with_provider_sources": "4aab753e3401ba18dffced1f8a3e4d743ff1948c"
+}

@@ -1,0 +1,32 @@
+import WielandResult
+
+#print axioms HigherToposTheory.WielandProfiniteSite.isInfinityConnective_circleLoopConstant_of_colim
+#print axioms HigherToposTheory.WielandProfiniteSite.isIso_spaceStalk_circleLoopConstant_iff
+#print axioms WielandDimensionTest.geometric_zeroSections
+#print axioms WielandDimensionTest.globalDimensionWitness
+#print axioms WielandDimensionTest.isFinal_orbitZero
+#print axioms WielandDimensionTest.isIso_zeroSections_of_globalBound
+#print axioms WielandDimensionTest.not_hasFiniteHomotopyDimension
+#print axioms WielandDimensionTest.not_hasHomotopyDimensionLE
+#print axioms WielandDimensionTest.orbitZero
+#print axioms WielandDimensionTest.zeroSections
+#print axioms WielandDimensionTest.zeroSections_iso_iff
+#print axioms WielandFiberTest.constant_descent
+#print axioms WielandFiberTest.loopInclusion
+#print axioms WielandFiberTest.loopTower
+#print axioms WielandFiberTest.loopTower_contractible
+#print axioms WielandFiberTest.not_hypercomplete
+#print axioms WielandFiberTest.obstruction
+#print axioms WielandFiberTest.originalEval
+#print axioms WielandFiberTest.originalEval_fibration
+#print axioms WielandFiberTest.original_colimit_weak
+#print axioms WielandResult.obstruction
+#print axioms WielandReview.discrete_iff
+#print axioms WielandReview.pointed_iff
+#print axioms WielandReview.witness
+#print axioms HigherToposTheory.homotopyGroupEquivOfPath_mul
+#print axioms HigherToposTheory.homotopyGroupMulEquivOfPath
+#print axioms HigherToposTheory.homotopyGroupMulEquivOfPath_toEquiv
+#print axioms HigherToposTheory.homotopyGroupEquivOfPath_pow_eq_one_iff
+#print axioms HigherToposTheory.pPowerTorsion_of_path
+#print axioms HigherToposTheory.pPowerTorsion_all_basepoints_iff
