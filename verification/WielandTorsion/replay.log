@@ -1,0 +1,95 @@
+PIN book 1f55f727094b2c10a0e7e1d434c695c6996ac0a0 tree=610005c811e7a79a805b7b9a08960e03a2033c63
+PIN pkg lean-formalizations 7f93e240f06e3ad2e648cc2f813b50bb5a2bf00c
+PIN pkg mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+PIN pkg plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+PIN pkg LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+PIN pkg importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+PIN pkg proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+PIN pkg aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+PIN pkg Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+PIN pkg batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+PIN pkg Cli 50810f72af7618bee62fe9800dc26e806c188703
+LEAN Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+VERIFIED public-providers.json (10 entries, sibling:public-providers.json)
+VERIFIED all 44 module sources (exact SHA-256 match)
+PASS HigherToposTheory.Chapter7.AcyclicFiberHomology [book-2445-1f55f727] sha256=61f8185de7c6369a061f63fa33a4a36eaaf19e8101c53ec1c92d944c71d4b00a (4.6s)
+PASS LeanFormalizations.Topology.PathCoverCompression [shared-1177-7f93e240] sha256=ded51344bcd99e3bf9109e17bc362c200241a9471d31d97514e13381a720453c (1.2s)
+PASS LeanFormalizations.Topology.OpenCoverSimplyConnected [shared-4749-363e7f7b] sha256=c74e4c558f690c0635ac05ef13b136261000fcdbe8db28de4fa7979c52db0fa8 (1.0s)
+PASS LeanFormalizations.Topology.TwoSphereSimplyConnected [shared-4749-363e7f7b] sha256=6a99be22d1e7377b741b9090883d80f7cdcd7c7095f76794d3c966144ea90f37 (1.5s)
+PASS HigherToposTheory.Chapter1.EuclideanSpherePower [book-32171d4a] sha256=2a999a7d610e296e0153ec1ad767cc28354aecc92044a350e16245357e1ea748 (1.5s)
+PASS HigherToposTheory.Chapter1.SphereClassExtension [book-32171d4a] sha256=39d028ed790606bb9d51cbe7944f5f5cff2d4ba69cb7be5869495d46a1cc21b2 (1.4s)
+PASS HigherToposTheory.Chapter7.WielandPowerAttachment [book-32171d4a] sha256=3d21d25b92d812f2cb229b8c86e68988a95dbd6bd120cc23a589bd28f27e4da9 (1.3s)
+PASS HigherToposTheory.Chapter7.WielandAttachmentTopology [book-34de170f] sha256=5d77fb29844f1a8f475afd807f40870c281f287d16b0f06677e6d7e0ab7202e1 (1.7s)
+PASS HigherToposTheory.Chapter7.WielandAttachmentCW [book-6337b51b] sha256=328b4ca1d2ba57c2ed115e99115e86a0e16dad911c66f64000238935f6393608 (1.7s)
+PASS HigherToposTheory.Chapter7.WielandAttachmentCollar [book-65a8a176] sha256=3289c5d8e456452e8be92b3f0e5dfd485262e09a4ea940eb5d4cf855fb78b442 (2.0s)
+PASS HigherToposTheory.Chapter1.SingularPointedHomotopyComparison [book-32171d4a] sha256=e3ff1a8599461cdbb24025d338e97f4d66f91c2e11ed53a814c58803920c4bc3 (2.2s)
+PASS HigherToposTheory.Chapter1.SingularHomotopyGroupComparison [book-32171d4a] sha256=04e04beb38ca7d747b6956961753c8b5370f86fdeb4d7287c163961e5fadb192 (1.7s)
+PASS HigherToposTheory.Chapter1.KanRealizationHomotopyGroupComparison [book-32171d4a] sha256=ed098162338ce70ca661b740d1404439747c9869c7dc62e5e445d77cddc21534 (1.5s)
+PASS HigherToposTheory.Chapter7.WielandPowerAttachmentOrder [book-32171d4a] sha256=df57dfbee69901f80346fad198300e11f00ff2ae0602b2f1342400a42bcb680b (1.7s)
+PASS HigherToposTheory.Chapter3.LeftFibrationMappingEquivalence [book-pr2187-91772b57] sha256=00840917cf3ca8ffdfdf5930cbcf07919a71a3ac6df883248998aaef02b0f16a (2.1s)
+PASS HigherToposTheory.Chapter4.PointedCompactOpenComparison [book-pr2183-82c17531] sha256=cfacb7b456829b4e34038ea8dd4243b4ae8f9d3b1d0336dc7c638515e6e81986 (1.7s)
+PASS HigherToposTheory.Chapter4.StrictConstantSections [book-pr2166-a2dda486] sha256=d49b46dbba5f5fa31b4952ebc69af7e47cc80332e31329f48daaefaf46a62ac0 (1.7s)
+PASS HigherToposTheory.Chapter7.WielandCoveringSieveLimits [book-pr2166-a2dda486] sha256=8edf84d5c6eae070c16571a34fbf1cfd38489dc6449eea438f0040d45acfe57e (2.4s)
+PASS HigherToposTheory.Chapter6.RepresentedSiteLimits [book-pr2166-a2dda486] sha256=536bb89bf10462a1c3d2a9f27390cd2dfd2ed2e9771446682ed389bad8d396c9 (6.9s)
+PASS HigherToposTheory.Chapter7.WielandNativeCoverComparison [book-pr2166-a2dda486] sha256=fc18534ea3f53dfa71cd2079306945ac16aac845b422d1dbefcc037079521406 (20.4s)
+PASS HigherToposTheory.Chapter7.WielandLoopSpaceSheaf [book-pr2166-a2dda486] sha256=4a9ce94552b46351992549cc01e90181850906fffd1ee5102692dcd8d3ee1ff9 (13.2s)
+PASS HigherToposTheory.Chapter7.WielandConstantSpaceSheaf [book-pr2166-a2dda486] sha256=909a49bc54d7bfe7df1403cfa37f1bbc622e8a2f69d2c240d1a61d3231e9ba8b (2.7s)
+PASS HigherToposTheory.Chapter7.WielandCyclicInduction [book-pr2187-91772b57] sha256=375dbd605452230984b13a280b7f43a8437f8635496a21ad3a470da8f9782ac8 (1.9s)
+PASS HigherToposTheory.Chapter7.WielandPointedMapping [book-pr2183-82c17531] sha256=ef10eb8f4ada3313b8e8a1072198a707146ff6222a4bb1a5a6729f1d26669378 (1.3s)
+PASS Applied [book-1ecccd10] sha256=b155323366d89ca3ddc9f104802c4fc89d38fb9f58aa79aaba37022bd1801a61 (2.6s)
+PASS WielandConstantLoopStalk [book-1ecccd10] sha256=993dca23204b70df32a3ec4852b6796e02cf69537f039329a8dffb0d15368351 (2.2s)
+PASS WielandEvaluation [book-1ecccd10] sha256=e1e76ac9577091463f746249c60c0b010c053ed787f3ff81667df7f9637dd407 (3.9s)
+PASS WielandConclusion [book-1ecccd10] sha256=8c6dc01ea75bf0eaa9e0dd272d449e59734ea63d2773e6305ba2ab95e93e986d (2.2s)
+PASS PointedWitness [book-1ecccd10] sha256=f16ac8eb654fc287fa3e7bf80440958edf2704fbf615a21287d3ac28f0e24d2c (2.3s)
+PASS LevelZero [book-1ecccd10] sha256=2e8cea8dab3399888a8d1677b9f2dfb82864e4dfb2b38d095fa55415b85fb794 (1.5s)
+PASS GlobalDimension [book-1ecccd10] sha256=b46f7c596007f0ef6ab0f9aea010dd38d50a71ec2effce06acf9704abb6125d9 (2.5s)
+PASS GlobalWitness [book-1ecccd10] sha256=39ee3d1d5c644a8b7b49e389fe23e2b05a2aa41dc4555e79b706167eadd22211 (2.3s)
+'HigherToposTheory.homotopyGroupEquivOfPath_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupMulEquivOfPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupMulEquivOfPath_toEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.homotopyGroupEquivOfPath_pow_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.pPowerTorsion_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherToposTheory.pPowerTorsion_all_basepoints_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BasepointTorsion [book-1ecccd10] sha256=0255ada4936a1fbd795a6e25dac605210f53b51283ca4f7ffd7cf2b43dcd47e4 (1.1s)
+PASS WielandResult [book-1ecccd10] sha256=7a629853044a345c17c0d5f0a98827329013e96148e3cf5c19738ce425a5b2f3 (2.3s)
+PASS Integration [fork-a6497dbe (sibling:Integration.lean)] sha256=73b81a37a2c2bb464b37c4fb0bdd5f3ae273fc8b6b6eb8eba9abb680c9d1a67a (2.6s)
+PASS FiniteStage [included:proofs/FiniteStage.lean] sha256=55f2d5750c3d534037db42ecdac61bc27987973c73632bfdf4ce6f3d5ff0023d (3.4s)
+PASS EMLocalized [included:proofs/EMLocalized.lean] sha256=0bb058f9f74badc064da27283c1a77e18f6eae39bf644e881d90fd1aab09ec98 (3.9s)
+PASS FirstStage [included:proofs/FirstStage.lean] sha256=53175f97577faadb02c0e6ddfbe50a952e5a5ef7a329136207637a08bc409d13 (3.2s)
+PASS WhiteheadTower [included:proofs/WhiteheadTower.lean] sha256=0c8cdd4417a688d0a8e243d123867b6fccedd38c092efb1e0985d7ed4e9fcfd2 (4.1s)
+PASS AttachmentHomology [included:proofs/AttachmentHomology.lean] sha256=ed64ff944934fe385433f683736c670113ccc19c6a50f2177aef04cb80a6f909 (6.6s)
+PASS LocalizedAugmentation [included:proofs/LocalizedAugmentation.lean] sha256=340cf86b5f6474c6d996bb4332c876ca725a38423c70026fff2c2c049e82988a (2.2s)
+PASS PowerCompatibility [included:proofs/PowerCompatibility.lean] sha256=bc22f04d6533ab08646a5a247ce461653548c739984a6e33c2cdefc9b0b88ca9 (4.4s)
+PASS JointTorsionConsumer [included:proofs/JointTorsionConsumer.lean] sha256=e5569193b4753e6a725eb48f38e7d51198589738a0b3c218a7edc6e538f68413 (3.6s)
+PASS TorsionBatchAssembly [included:TorsionBatchAssembly.lean] sha256=48c585616ad4145e6017eeb0798ee16ba4e33715e54fd29689103f26386c88df (2.9s)
+'TorsionBatchAssembly.localizedEMAcyclicity_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionBatchAssembly.allDegrees_simplicial_pPowerTorsion_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorsionBatchAssembly.wieland_localized_augmentation_with_H0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionBatchAssembly.wieland_allDegrees_simplicial_pPowerTorsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorsionBatchAssembly.wieland_cgSingular_allDegrees_simplicial_pPowerTorsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorsionBatchAssembly.wieland_singularHomotopyGroupMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionBatchAssembly.wieland_hx_ge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionBatchAssembly.wieland_hx_ge2_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionBatchAssembly.wieland_allDegrees_top_pPowerTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionBatchAssembly.wieland_fundamentalGroup_genLoop_pPowerTorsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorsionBatchAssembly.obstruction_of_sullivan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionBatchAssembly.obstruction_two_of_sullivan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionBatchAssembly.jointConsumer_both_torsion_interfaces_discharged' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorsionBatchAssembly.wieland_nonvacuity_bottomClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorsionBatchAssembly.wieland_nonvacuity_composite_order_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorsionBatchAssembly.wieland_nonvacuity_not_integrally_acyclic_p2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS axiom audit (16 declarations, standard axioms only; total 141.4s)

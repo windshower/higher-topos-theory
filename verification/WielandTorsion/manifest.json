@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "supplement_path": "verification/WielandTorsion",
+  "target_fork": {
+    "repository": "https://github.com/windshower/higher-topos-theory.git",
+    "commit": "a6497dbea01cb43a3def00db237a35cd36653f4e",
+    "shipped_siblings": {
+      "integration_lean": {
+        "path": "verification/WielandCoefficient/Integration.lean",
+        "sha256": "73b81a37a2c2bb464b37c4fb0bdd5f3ae273fc8b6b6eb8eba9abb680c9d1a67a"
+      },
+      "public_providers_json": {
+        "path": "verification/WielandCoefficient/public-providers.json",
+        "sha256": "ff31c76227492b99a29cbb742b0455cbc8ecb177c3a4127a0bc3b428d2232202"
+      }
+    }
+  },
+  "book_anchor": {
+    "pr": "https://github.com/higher-category-formalization/higher-topos-theory/pull/2445",
+    "repository": "https://github.com/windshower/higher-topos-theory.git",
+    "commit": "1f55f727094b2c10a0e7e1d434c695c6996ac0a0",
+    "tree": "610005c811e7a79a805b7b9a08960e03a2033c63",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "pinned_packages": {
+      "lean-formalizations": {
+        "url": "https://github.com/higher-category-formalization/lean-formalizations.git",
+        "pr": "https://github.com/higher-category-formalization/lean-formalizations/pull/1177",
+        "rev": "7f93e240f06e3ad2e648cc2f813b50bb5a2bf00c"
+      },
+      "mathlib": {
+        "url": "https://github.com/leanprover-community/mathlib4",
+        "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      "plausible": {
+        "url": "https://github.com/leanprover-community/plausible",
+        "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      "LeanSearchClient": {
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      "importGraph": {
+        "url": "https://github.com/leanprover-community/import-graph",
+        "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      "proofwidgets": {
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      "aesop": {
+        "url": "https://github.com/leanprover-community/aesop",
+        "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      "Qq": {
+        "url": "https://github.com/leanprover-community/quote4",
+        "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      "batteries": {
+        "url": "https://github.com/leanprover-community/batteries",
+        "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      "Cli": {
+        "url": "https://github.com/leanprover/lean4-cli",
+        "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    }
+  },
+  "mathematical_scope": {
+    "target_warning": "HTT Warning 7.2.2.31",
+    "torsion_quantification": "elementwise (for each degree j and each element gamma, there exists k depending on j and gamma with gamma ^ (p ^ k) = 1)",
+    "uniform_exponent_claimed": false,
+    "pointed_sullivan_settled": false,
+    "discharged_prior_premise": "hx_ge2 in WielandCoefficientIntegration.obstruction (and obstruction_two)",
+    "new_hypotheses_introduced": [],
+    "remaining_open_premise": "hS: IsWeakHomotopyEquivalence (TopCat.const (X := basedMaps (PointedCompactOpen.realizedVertex (B p) (b p)) (basepoint p)) (Y := TopCat.of PUnit.{1}) PUnit.unit).hom"
+  },
+  "modules": [
+    {
+      "module": "HigherToposTheory.Chapter7.AcyclicFiberHomology",
+      "source_kind": "book_anchor_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2445 (Hub #4778)",
+      "commit": "1f55f727094b2c10a0e7e1d434c695c6996ac0a0",
+      "git_path": "HigherToposTheory/Chapter7/AcyclicFiberHomology.lean",
+      "sha256": "61f8185de7c6369a061f63fa33a4a36eaaf19e8101c53ec1c92d944c71d4b00a"
+    },
+    {
+      "module": "LeanFormalizations.Topology.PathCoverCompression",
+      "source_kind": "shared_pin_git",
+      "repository": "https://github.com/higher-category-formalization/lean-formalizations.git",
+      "reference": "Shared PR #1177 (Hub #4768)",
+      "commit": "7f93e240f06e3ad2e648cc2f813b50bb5a2bf00c",
+      "git_path": "LeanFormalizations/Topology/PathCoverCompression.lean",
+      "sha256": "ded51344bcd99e3bf9109e17bc362c200241a9471d31d97514e13381a720453c"
+    },
+    {
+      "module": "LeanFormalizations.Topology.OpenCoverSimplyConnected",
+      "source_kind": "public_shared_git",
+      "repository": "https://github.com/windshower/lean-formalizations.git",
+      "reference": "Hub #4749",
+      "commit": "363e7f7b0b52d7128c22b93b1d5aedd327d2d382",
+      "git_path": "LeanFormalizations/Topology/OpenCoverSimplyConnected.lean",
+      "sha256": "c74e4c558f690c0635ac05ef13b136261000fcdbe8db28de4fa7979c52db0fa8"
+    },
+    {
+      "module": "LeanFormalizations.Topology.TwoSphereSimplyConnected",
+      "source_kind": "public_shared_git",
+      "repository": "https://github.com/windshower/lean-formalizations.git",
+      "reference": "Hub #4749",
+      "commit": "363e7f7b0b52d7128c22b93b1d5aedd327d2d382",
+      "git_path": "LeanFormalizations/Topology/TwoSphereSimplyConnected.lean",
+      "sha256": "6a99be22d1e7377b741b9090883d80f7cdcd7c7095f76794d3c966144ea90f37"
+    },
+    {
+      "module": "HigherToposTheory.Chapter1.EuclideanSpherePower",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2444 (Hub #4776)",
+      "commit": "32171d4aecdd77c0ef8e44a66fe60b150e6cbb4c",
+      "git_path": "HigherToposTheory/Chapter1/EuclideanSpherePower.lean",
+      "sha256": "2a999a7d610e296e0153ec1ad767cc28354aecc92044a350e16245357e1ea748"
+    },
+    {
+      "module": "HigherToposTheory.Chapter1.SphereClassExtension",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2444 (Hub #4776)",
+      "commit": "32171d4aecdd77c0ef8e44a66fe60b150e6cbb4c",
+      "git_path": "HigherToposTheory/Chapter1/SphereClassExtension.lean",
+      "sha256": "39d028ed790606bb9d51cbe7944f5f5cff2d4ba69cb7be5869495d46a1cc21b2"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandPowerAttachment",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2444 (Hub #4776)",
+      "commit": "32171d4aecdd77c0ef8e44a66fe60b150e6cbb4c",
+      "git_path": "HigherToposTheory/Chapter7/WielandPowerAttachment.lean",
+      "sha256": "3d21d25b92d812f2cb229b8c86e68988a95dbd6bd120cc23a589bd28f27e4da9"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandAttachmentTopology",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2350",
+      "commit": "34de170ff8ad397afbea06c41c5b6d7b1be97a66",
+      "git_path": "HigherToposTheory/Chapter7/WielandAttachmentTopology.lean",
+      "sha256": "5d77fb29844f1a8f475afd807f40870c281f287d16b0f06677e6d7e0ab7202e1"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandAttachmentCW",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2365",
+      "commit": "6337b51b466e8322ed1aa1085c5976ca19f792c1",
+      "git_path": "HigherToposTheory/Chapter7/WielandAttachmentCW.lean",
+      "sha256": "328b4ca1d2ba57c2ed115e99115e86a0e16dad911c66f64000238935f6393608"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandAttachmentCollar",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2427 (Hub #4750)",
+      "commit": "65a8a17680979c07b536f62d6ab483c5b947b377",
+      "git_path": "HigherToposTheory/Chapter7/WielandAttachmentCollar.lean",
+      "sha256": "3289c5d8e456452e8be92b3f0e5dfd485262e09a4ea940eb5d4cf855fb78b442"
+    },
+    {
+      "module": "HigherToposTheory.Chapter1.SingularPointedHomotopyComparison",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2444 (Hub #4776; identical to PR #2436 f6596507)",
+      "commit": "32171d4aecdd77c0ef8e44a66fe60b150e6cbb4c",
+      "git_path": "HigherToposTheory/Chapter1/SingularPointedHomotopyComparison.lean",
+      "sha256": "e3ff1a8599461cdbb24025d338e97f4d66f91c2e11ed53a814c58803920c4bc3"
+    },
+    {
+      "module": "HigherToposTheory.Chapter1.SingularHomotopyGroupComparison",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2444 (Hub #4776)",
+      "commit": "32171d4aecdd77c0ef8e44a66fe60b150e6cbb4c",
+      "git_path": "HigherToposTheory/Chapter1/SingularHomotopyGroupComparison.lean",
+      "sha256": "04e04beb38ca7d747b6956961753c8b5370f86fdeb4d7287c163961e5fadb192"
+    },
+    {
+      "module": "HigherToposTheory.Chapter1.KanRealizationHomotopyGroupComparison",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2444 (Hub #4776)",
+      "commit": "32171d4aecdd77c0ef8e44a66fe60b150e6cbb4c",
+      "git_path": "HigherToposTheory/Chapter1/KanRealizationHomotopyGroupComparison.lean",
+      "sha256": "ed098162338ce70ca661b740d1404439747c9869c7dc62e5e445d77cddc21534"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandPowerAttachmentOrder",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Book PR #2444 (Hub #4776)",
+      "commit": "32171d4aecdd77c0ef8e44a66fe60b150e6cbb4c",
+      "git_path": "HigherToposTheory/Chapter7/WielandPowerAttachmentOrder.lean",
+      "sha256": "df57dfbee69901f80346fad198300e11f00ff2ae0602b2f1342400a42bcb680b"
+    },
+    {
+      "module": "HigherToposTheory.Chapter3.LeftFibrationMappingEquivalence",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2187 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "91772b57c72cfa69065a80922b05af9d88e36986",
+      "blob": "aaac1ce3ce63c2fdd67e4cd85b4b20f8361d45e1",
+      "git_path": "HigherToposTheory/Chapter3/LeftFibrationMappingEquivalence.lean",
+      "sha256": "00840917cf3ca8ffdfdf5930cbcf07919a71a3ac6df883248998aaef02b0f16a"
+    },
+    {
+      "module": "HigherToposTheory.Chapter4.PointedCompactOpenComparison",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2183 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "82c17531362e53d2edd098806bfbf6593c5dea1e",
+      "blob": "b7c536968e0cc2a5fa6439d4f51930eb9c684759",
+      "git_path": "HigherToposTheory/Chapter4/PointedCompactOpenComparison.lean",
+      "sha256": "cfacb7b456829b4e34038ea8dd4243b4ae8f9d3b1d0336dc7c638515e6e81986"
+    },
+    {
+      "module": "HigherToposTheory.Chapter4.StrictConstantSections",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2166 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+      "blob": "7ea542e7061f671439b438640d67ba6fa8f5450c",
+      "git_path": "HigherToposTheory/Chapter4/StrictConstantSections.lean",
+      "sha256": "d49b46dbba5f5fa31b4952ebc69af7e47cc80332e31329f48daaefaf46a62ac0"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandCoveringSieveLimits",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2166 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+      "blob": "d81439171387679cd5b622ec6b4f362ef3c525a7",
+      "git_path": "HigherToposTheory/Chapter7/WielandCoveringSieveLimits.lean",
+      "sha256": "8edf84d5c6eae070c16571a34fbf1cfd38489dc6449eea438f0040d45acfe57e"
+    },
+    {
+      "module": "HigherToposTheory.Chapter6.RepresentedSiteLimits",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2166 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+      "blob": "6ab76167cfc69de280d736656a1e2388d2734f5c",
+      "git_path": "HigherToposTheory/Chapter6/RepresentedSiteLimits.lean",
+      "sha256": "536bb89bf10462a1c3d2a9f27390cd2dfd2ed2e9771446682ed389bad8d396c9"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandNativeCoverComparison",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2166 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+      "blob": "ac51a80a5a2cc1f0f6fac958bf9c23695d6e156a",
+      "git_path": "HigherToposTheory/Chapter7/WielandNativeCoverComparison.lean",
+      "sha256": "fc18534ea3f53dfa71cd2079306945ac16aac845b422d1dbefcc037079521406"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandLoopSpaceSheaf",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2166 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+      "blob": "42c27b86d09fda4dc6fad0ead98bfdd08b0f92b3",
+      "git_path": "HigherToposTheory/Chapter7/WielandLoopSpaceSheaf.lean",
+      "sha256": "4a9ce94552b46351992549cc01e90181850906fffd1ee5102692dcd8d3ee1ff9"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandConstantSpaceSheaf",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2166 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+      "blob": "eaeb767455b1ee732be534a599dc68dfb20694c4",
+      "git_path": "HigherToposTheory/Chapter7/WielandConstantSpaceSheaf.lean",
+      "sha256": "909a49bc54d7bfe7df1403cfa37f1bbc622e8a2f69d2c240d1a61d3231e9ba8b"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandCyclicInduction",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2187 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "91772b57c72cfa69065a80922b05af9d88e36986",
+      "blob": "752019fc3642f85f6f75f30c687d14e38e4726f4",
+      "git_path": "HigherToposTheory/Chapter7/WielandCyclicInduction.lean",
+      "sha256": "375dbd605452230984b13a280b7f43a8437f8635496a21ad3a470da8f9782ac8"
+    },
+    {
+      "module": "HigherToposTheory.Chapter7.WielandPointedMapping",
+      "source_kind": "public_provider_json",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Book PR #2183 (via verification/WielandCoefficient/public-providers.json)",
+      "commit": "82c17531362e53d2edd098806bfbf6593c5dea1e",
+      "blob": "dba20beaf471a376045aabd0ec9b776704bbe426",
+      "git_path": "HigherToposTheory/Chapter7/WielandPointedMapping.lean",
+      "sha256": "ef10eb8f4ada3313b8e8a1072198a707146ff6222a4bb1a5a6729f1d26669378"
+    },
+    {
+      "module": "Applied",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/Applied.lean",
+      "sha256": "b155323366d89ca3ddc9f104802c4fc89d38fb9f58aa79aaba37022bd1801a61"
+    },
+    {
+      "module": "WielandConstantLoopStalk",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/WielandConstantLoopStalk.lean",
+      "sha256": "993dca23204b70df32a3ec4852b6796e02cf69537f039329a8dffb0d15368351"
+    },
+    {
+      "module": "WielandEvaluation",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/WielandEvaluation.lean",
+      "sha256": "e1e76ac9577091463f746249c60c0b010c053ed787f3ff81667df7f9637dd407"
+    },
+    {
+      "module": "WielandConclusion",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/WielandConclusion.lean",
+      "sha256": "8c6dc01ea75bf0eaa9e0dd272d449e59734ea63d2773e6305ba2ab95e93e986d"
+    },
+    {
+      "module": "PointedWitness",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/PointedWitness.lean",
+      "sha256": "f16ac8eb654fc287fa3e7bf80440958edf2704fbf615a21287d3ac28f0e24d2c"
+    },
+    {
+      "module": "LevelZero",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/LevelZero.lean",
+      "sha256": "2e8cea8dab3399888a8d1677b9f2dfb82864e4dfb2b38d095fa55415b85fb794"
+    },
+    {
+      "module": "GlobalDimension",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/GlobalDimension.lean",
+      "sha256": "b46f7c596007f0ef6ab0f9aea010dd38d50a71ec2effce06acf9704abb6125d9"
+    },
+    {
+      "module": "GlobalWitness",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/GlobalWitness.lean",
+      "sha256": "39ee3d1d5c644a8b7b49e389fe23e2b05a2aa41dc4555e79b706167eadd22211"
+    },
+    {
+      "module": "BasepointTorsion",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/BasepointTorsion.lean",
+      "sha256": "0255ada4936a1fbd795a6e25dac605210f53b51283ca4f7ffd7cf2b43dcd47e4"
+    },
+    {
+      "module": "WielandResult",
+      "source_kind": "public_book_git",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Wieland obstruction supplement (1ecccd10)",
+      "commit": "1ecccd10c7a1e0cb238d7e990de4c6376080ccbc",
+      "git_path": "verification/Wieland/proofs/WielandResult.lean",
+      "sha256": "7a629853044a345c17c0d5f0a98827329013e96148e3cf5c19738ce425a5b2f3"
+    },
+    {
+      "module": "Integration",
+      "source_kind": "fork_shipped",
+      "repository": "https://github.com/windshower/higher-topos-theory.git",
+      "reference": "Personal fork commit a6497dbe (sibling verification/WielandCoefficient/Integration.lean)",
+      "commit": "a6497dbea01cb43a3def00db237a35cd36653f4e",
+      "git_path": "verification/WielandCoefficient/Integration.lean",
+      "sha256": "73b81a37a2c2bb464b37c4fb0bdd5f3ae273fc8b6b6eb8eba9abb680c9d1a67a"
+    },
+    {
+      "module": "FiniteStage",
+      "source_kind": "included_source",
+      "local_path": "proofs/FiniteStage.lean",
+      "bytes": 44393,
+      "sha256": "55f2d5750c3d534037db42ecdac61bc27987973c73632bfdf4ce6f3d5ff0023d",
+      "description": "Simplicial transfer and localized acyclicity of classifying nerves of finite p-groups"
+    },
+    {
+      "module": "EMLocalized",
+      "source_kind": "included_source",
+      "local_path": "proofs/EMLocalized.lean",
+      "bytes": 49000,
+      "sha256": "0bb058f9f74badc064da27283c1a77e18f6eae39bf644e881d90fd1aab09ec98",
+      "description": "All-degree Z[1/p]-acyclicity of cocycle Eilenberg-MacLane spaces K(A, m + 1) for elementwise p-primary abelian groups A"
+    },
+    {
+      "module": "FirstStage",
+      "source_kind": "included_source",
+      "local_path": "proofs/FirstStage.lean",
+      "bytes": 20759,
+      "sha256": "53175f97577faadb02c0e6ddfbe50a952e5a5ef7a329136207637a08bc409d13",
+      "description": "First-nonvanishing simplicial Hurewicz p-primary torsion extraction and connected-cover interface to AcyclicFiberHomology"
+    },
+    {
+      "module": "WhiteheadTower",
+      "source_kind": "included_source",
+      "local_path": "proofs/WhiteheadTower.lean",
+      "bytes": 60045,
+      "sha256": "0c8cdd4417a688d0a8e243d123867b6fccedd38c092efb1e0985d7ed4e9fcfd2",
+      "description": "All-degree simplicial Whitehead tower induction yielding elementwise p-primary torsion on simply-connected Z[1/p]-acyclic Kan complexes"
+    },
+    {
+      "module": "AttachmentHomology",
+      "source_kind": "included_source",
+      "local_path": "proofs/AttachmentHomology.lean",
+      "bytes": 105883,
+      "sha256": "ed64ff944934fe385433f683736c670113ccc19c6a50f2177aef04cb80a6f909",
+      "description": "Singular homology computation and Z[1/p]-acyclicity of WielandPowerAttachment.space p"
+    },
+    {
+      "module": "LocalizedAugmentation",
+      "source_kind": "included_source",
+      "local_path": "proofs/LocalizedAugmentation.lean",
+      "bytes": 30962,
+      "sha256": "340cf86b5f6474c6d996bb4332c876ca725a38423c70026fff2c2c049e82988a",
+      "description": "Literal Z[1/p]-augmentation quasi-isomorphism including H0 on WielandPowerAttachment.space p"
+    },
+    {
+      "module": "PowerCompatibility",
+      "source_kind": "included_source",
+      "local_path": "proofs/PowerCompatibility.lean",
+      "bytes": 59956,
+      "sha256": "bc22f04d6533ab08646a5a247ce461653548c739984a6e33c2cdefc9b0b88ca9",
+      "description": "Multiplicative group isomorphism (MulEquiv) between SimplicialHomotopyGroup and Mathlib topological pi_(n + 2) in all degrees >= 2"
+    },
+    {
+      "module": "JointTorsionConsumer",
+      "source_kind": "included_source",
+      "local_path": "proofs/JointTorsionConsumer.lean",
+      "bytes": 30180,
+      "sha256": "e5569193b4753e6a725eb48f38e7d51198589738a0b3c218a7edc6e538f68413",
+      "description": "Interoperability consumer bridging WielandPowerAttachment, LocalizedAugmentation, FirstStage, and EMLocalized"
+    },
+    {
+      "module": "TorsionBatchAssembly",
+      "source_kind": "included_source",
+      "local_path": "TorsionBatchAssembly.lean",
+      "bytes": 17951,
+      "sha256": "48c585616ad4145e6017eeb0798ee16ba4e33715e54fd29689103f26386c88df",
+      "description": "Final assembly unconditionally discharging WielandCoefficientIntegration.obstruction's hx_ge2 premise and exposing obstruction_of_sullivan / obstruction_two_of_sullivan"
+    }
+  ],
+  "audited_declarations": [
+    "TorsionBatchAssembly.localizedEMAcyclicity_of_prime",
+    "TorsionBatchAssembly.allDegrees_simplicial_pPowerTorsion_unconditional",
+    "TorsionBatchAssembly.wieland_localized_augmentation_with_H0",
+    "TorsionBatchAssembly.wieland_allDegrees_simplicial_pPowerTorsion",
+    "TorsionBatchAssembly.wieland_cgSingular_allDegrees_simplicial_pPowerTorsion",
+    "TorsionBatchAssembly.wieland_singularHomotopyGroupMulEquiv",
+    "TorsionBatchAssembly.wieland_hx_ge2",
+    "TorsionBatchAssembly.wieland_hx_ge2_two",
+    "TorsionBatchAssembly.wieland_allDegrees_top_pPowerTorsion",
+    "TorsionBatchAssembly.wieland_fundamentalGroup_genLoop_pPowerTorsion",
+    "TorsionBatchAssembly.obstruction_of_sullivan",
+    "TorsionBatchAssembly.obstruction_two_of_sullivan",
+    "TorsionBatchAssembly.jointConsumer_both_torsion_interfaces_discharged",
+    "TorsionBatchAssembly.wieland_nonvacuity_bottomClass",
+    "TorsionBatchAssembly.wieland_nonvacuity_composite_order_four",
+    "TorsionBatchAssembly.wieland_nonvacuity_not_integrally_acyclic_p2"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "propext",
+    "Quot.sound"
+  ]
+}
