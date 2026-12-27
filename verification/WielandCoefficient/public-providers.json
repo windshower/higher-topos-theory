@@ -1,0 +1,62 @@
+[
+  {
+    "module": "HigherToposTheory.Chapter3.LeftFibrationMappingEquivalence",
+    "pr": 2187,
+    "commit": "91772b57c72cfa69065a80922b05af9d88e36986",
+    "blob": "aaac1ce3ce63c2fdd67e4cd85b4b20f8361d45e1"
+  },
+  {
+    "module": "HigherToposTheory.Chapter4.PointedCompactOpenComparison",
+    "pr": 2183,
+    "commit": "82c17531362e53d2edd098806bfbf6593c5dea1e",
+    "blob": "b7c536968e0cc2a5fa6439d4f51930eb9c684759"
+  },
+  {
+    "module": "HigherToposTheory.Chapter4.StrictConstantSections",
+    "pr": 2166,
+    "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+    "blob": "7ea542e7061f671439b438640d67ba6fa8f5450c"
+  },
+  {
+    "module": "HigherToposTheory.Chapter7.WielandCoveringSieveLimits",
+    "pr": 2166,
+    "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+    "blob": "d81439171387679cd5b622ec6b4f362ef3c525a7"
+  },
+  {
+    "module": "HigherToposTheory.Chapter6.RepresentedSiteLimits",
+    "pr": 2166,
+    "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+    "blob": "6ab76167cfc69de280d736656a1e2388d2734f5c"
+  },
+  {
+    "module": "HigherToposTheory.Chapter7.WielandNativeCoverComparison",
+    "pr": 2166,
+    "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+    "blob": "ac51a80a5a2cc1f0f6fac958bf9c23695d6e156a"
+  },
+  {
+    "module": "HigherToposTheory.Chapter7.WielandLoopSpaceSheaf",
+    "pr": 2166,
+    "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+    "blob": "42c27b86d09fda4dc6fad0ead98bfdd08b0f92b3"
+  },
+  {
+    "module": "HigherToposTheory.Chapter7.WielandConstantSpaceSheaf",
+    "pr": 2166,
+    "commit": "a2dda486674606a45244b6e3ccd0395ca7488170",
+    "blob": "eaeb767455b1ee732be534a599dc68dfb20694c4"
+  },
+  {
+    "module": "HigherToposTheory.Chapter7.WielandCyclicInduction",
+    "pr": 2187,
+    "commit": "91772b57c72cfa69065a80922b05af9d88e36986",
+    "blob": "752019fc3642f85f6f75f30c687d14e38e4726f4"
+  },
+  {
+    "module": "HigherToposTheory.Chapter7.WielandPointedMapping",
+    "pr": 2183,
+    "commit": "82c17531362e53d2edd098806bfbf6593c5dea1e",
+    "blob": "dba20beaf471a376045aabd0ec9b776704bbe426"
+  }
+]
