@@ -1,0 +1,10 @@
+Checked LeanFormalizations.Topology.PathCoverCompression at 47b7eaff35cf
+Checked LeanFormalizations.Topology.OpenCoverSimplyConnected at 363e7f7b0b52
+Checked LeanFormalizations.Topology.TwoSphereSimplyConnected at 363e7f7b0b52
+Checked HigherToposTheory.Chapter1.EuclideanSpherePower at 5d0b9636a3fd
+Checked HigherToposTheory.Chapter1.SphereClassExtension at 5d0b9636a3fd
+Checked HigherToposTheory.Chapter7.WielandPowerAttachment at 5d0b9636a3fd
+Checked HigherToposTheory.Chapter7.WielandAttachmentTopology at 34de170ff8ad
+Checked HigherToposTheory.Chapter7.WielandAttachmentCW at 6337b51b466e
+Checked HigherToposTheory.Chapter7.WielandAttachmentCollar at 65a8a1768097
+Combined consumer passed
