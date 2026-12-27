@@ -2976,7 +2976,7 @@ theorem evalSuspAlt_suspBarCocycle2 (m r : ℕ) :
   rw [Finset.sum_eq_single S₀]
   · rw [dite_pos' hS₀, suspCocycle_app_val]
     dsimp only [shuffleSimplex]
-    rw [Category.comp_id, Category.comp_id, barCocycle2_app_val]
+    rw [Category.id_comp, Equiv.apply_symm_apply, barCocycle2_app_val]
     have hBack : backFace r m ≫ shuffleSnd S₀ hS₀ = 𝟙 ⦋m⦌ := by
       ext j
       change ((Finset.univ \ S₀).filter fun t : Fin (r + m) ↦ t.1 < r + j.1).card = j.1
@@ -3008,7 +3008,7 @@ theorem evalSuspAlt_suspBarCocycle2 (m r : ℕ) :
     by_cases hS : S.card = r
     · rw [dite_pos' hS, suspCocycle_app_val]
       dsimp only [shuffleSimplex]
-      rw [Category.comp_id, Category.comp_id]
+      rw [Category.id_comp, Equiv.apply_symm_apply]
       have hBackNe : backFace r m ≫ shuffleSnd S hS ≠ 𝟙 ⦋m⦌ := by
         intro hEq
         have h0 := congrArg (fun g : ⦋m⦌ ⟶ ⦋m⦌ ↦ (g.toOrderHom ⟨0, by omega⟩).1) hEq
@@ -3039,7 +3039,8 @@ def relBoundaryHomotopy_postcomp {m d d' : ℕ}
     (hg0 : zeroCocycle ((B2 ⊗ (boundary.{0} m : SSet.{0})) ⊗ (Δ[1] : SSet.{0})) d ≫ g =
       zeroCocycle _ d') :
     RelBoundaryHomotopy m d' (z₀ ≫ g) (z₁ ≫ g) where
-  homotopy := homotopyPostcomp H.homotopy g
+  homotopy := SSet.RelativeMorphism.Homotopy.postcomp H.homotopy
+    (SSet.RelativeMorphism.botEquiv.symm g) (by simp)
   relBoundary := by
     change ((𝟙 B2 ⊗ₘ (boundary.{0} m).ι) ⊗ₘ 𝟙 (Δ[1] : SSet.{0})) ≫ H.homotopy.h ≫ g = _
     rw [← Category.assoc, H.relBoundary, hg0]
@@ -3172,7 +3173,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
         have hd0 : ((SimplexCategory.δ j.succ.castSucc).toOrderHom j.castSucc).1 = j.1 := by
           rw [delta_val]; dsimp only [Fin.val_castSucc, Fin.val_succ]; rw [ite_pos' (by omega)]
         have hd1 : ((SimplexCategory.δ j.succ.castSucc).toOrderHom j.succ).1 = j.1 + 2 := by
-          rw [delta_val]; dsimp only [Fin.val_castSucc, Fin.val_succ]; rw [ite_neg' (by omega)]; omega
+          rw [delta_val]; dsimp only [Fin.val_castSucc, Fin.val_succ]; rw [ite_neg' (by omega)]
         -- Check the three coordinates on `{j, j + 1}` of `face`!
         have hFstDiff : ((SimplexCategory.δ j.succ.castSucc ≫ sh3Fst p.1 hp'.1).toOrderHom j.succ).1 -
             ((SimplexCategory.δ j.succ.castSucc ≫ sh3Fst p.1 hp'.1).toOrderHom j.castSucc).1 = 2 := by
@@ -3190,8 +3191,8 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
                 · exact Or.inr (Or.inl h0)
                 · exact Or.inr (Or.inr ⟨hx, by omega⟩)
             · rintro (h1 | h0 | ⟨hx, hlt⟩)
-              · exact ⟨Fin.ext h1 ▸ hx1S, by omega⟩
-              · exact ⟨Fin.ext h0 ▸ hx0S, by omega⟩
+              · exact ⟨(Fin.ext h1 : x = x₁) ▸ hx1S, by omega⟩
+              · exact ⟨(Fin.ext h0 : x = x₀) ▸ hx0S, by omega⟩
               · exact ⟨hx, by omega⟩
           rw [hSplit, Finset.card_insert_of_notMem (by simp [Fin.ext_iff, x₀, x₁]),
             Finset.card_insert_of_notMem (by simp [x₀])]; omega
@@ -3208,8 +3209,8 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
           · rintro ⟨⟨hne, hxS⟩, hlt⟩; exact ⟨⟨hne, hxS⟩, by omega⟩
           · rintro ⟨⟨hne, hxS⟩, hlt⟩
             refine ⟨⟨hne, hxS⟩, ?_⟩
-            have hne0 : x.1 ≠ j.1 := fun h ↦ hxS (Fin.ext h ▸ hx0S)
-            have hne1 : x.1 ≠ j.1 + 1 := fun h ↦ hxS (Fin.ext h ▸ hx1S)
+            have hne0 : x.1 ≠ j.1 := fun h ↦ hxS ((Fin.ext h : x = x₀) ▸ hx0S)
+            have hne1 : x.1 ≠ j.1 + 1 := fun h ↦ hxS ((Fin.ext h : x = x₁) ▸ hx1S)
             omega
         have hTrdEq : (SimplexCategory.δ j.succ.castSucc ≫ sh3Trd p.2).toOrderHom j.castSucc =
             (SimplexCategory.δ j.succ.castSucc ≫ sh3Trd p.2).toOrderHom j.succ := by
@@ -3288,10 +3289,11 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
           change r + m ≤ d at this; omega
       · -- `x₀ ∉ p.1`, so `col p x₀ ≠ 0`. Since `col p x₀ = col p x₁` and `x₀ ≠ x₁`, both must be `2`!
         have hx0ne : x₀ ≠ p.2 := by
-          intro hEq; subst hEq
-          have h1 : col p x₀ = 1 := by simp [col, hx0S]
+          intro hEq
+          have h1 : col p x₀ = 1 := by simp [col, hx0S, hEq]
           have h2 : col p x₁ ≠ 1 := by
-            simp only [col, Ne.symm hx01, ↓reduceIte]; split_ifs <;> decide
+            have hne' : x₁ ≠ p.2 := fun h ↦ hx01 (hEq.trans h.symm)
+            simp only [col, hne', ↓reduceIte]; split_ifs <;> decide
           exact h2 (hcol.symm.trans h1)
         have hx1S : x₁ ∉ p.1 := by
           intro hIn
@@ -3301,7 +3303,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
         have hx1ne : x₁ ≠ p.2 := by
           intro hEq
           have h1 : col p x₀ = 2 := by simp [col, hx0S, hx0ne]
-          have h2 : col p x₁ = 1 := by simp [col, hx1S, hEq]
+          have h2 : col p x₁ = 1 := by simp [col, hEq, hp'.2]
           exact absurd (h1.symm.trans (hcol.trans h2)) (by decide)
         -- Thus BOTH `x₀` and `x₁` are in `(univ \ p.1).erase p.2` (`Δ[m]`-steps)!
         -- So `sh3Snd` increases by 2 across `{j, j + 2}` and misses the intermediate vertex of `⦋m⦌`!
@@ -3346,9 +3348,9 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
                 x.1 < ((SimplexCategory.δ j.succ.castSucc).toOrderHom w).1) := by
             intro x hx
             rcases Finset.mem_insert.1 hx with rfl | h1
-            · exact Finset.mem_filter.2 ⟨hx1M, by dsimp [x₁]; omega⟩
+            · exact Finset.mem_filter.2 ⟨hx1M, by change j.1 + 1 < _; omega⟩
             · rcases Finset.mem_insert.1 h1 with rfl | h2
-              · exact Finset.mem_filter.2 ⟨hx0M, by dsimp [x₀]; omega⟩
+              · exact Finset.mem_filter.2 ⟨hx0M, by change j.1 < _; omega⟩
               · exact Finset.mem_filter.2 ⟨(Finset.mem_filter.1 h2).1, by
                   have := (Finset.mem_filter.1 h2).2; omega⟩
           have hCard := Finset.card_le_card hSub
@@ -3423,10 +3425,12 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
             x.1 < ((SimplexCategory.δ j.succ.castSucc).toOrderHom w).1 := by
         intro w x
         have hne := hNotJ w
+        have hx0v : x₀.1 = j.1 := rfl
+        have hx1v : x₁.1 = j.1 + 1 := rfl
         by_cases h0 : x = x₀
-        · subst h0; rw [Equiv.swap_apply_left]; dsimp [x₀, x₁]; omega
+        · subst h0; rw [Equiv.swap_apply_left, hx0v, hx1v]; omega
         · by_cases h1 : x = x₁
-          · subst h1; rw [Equiv.swap_apply_right]; dsimp [x₀, x₁]; omega
+          · subst h1; rw [Equiv.swap_apply_right, hx0v, hx1v]; omega
           · rw [Equiv.swap_apply_of_ne_of_ne h0 h1]
       refine Prod.ext (Prod.ext ?_ ?_) ?_
       · change B2.map (SimplexCategory.δ j.succ.castSucc).op
@@ -3434,7 +3438,8 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
           B2.map (SimplexCategory.δ j.succ.castSucc).op
             (B2.map (sh3Fst p.1 hp1.1).op (altSimplex r))
         rw [sset_map_comp, sset_map_comp, ← op_comp, ← op_comp]
-        congr 2; ext w
+        refine congrArg (fun φ : ⦋r + m⦌ ⟶ ⦋r⦌ ↦ B2.map φ.op (altSimplex r)) ?_
+        ext w
         change ((p.1.map sw.toEmbedding).filter fun x : Fin N ↦
             x.1 < ((SimplexCategory.δ j.succ.castSucc).toOrderHom w).1).card =
           (p.1.filter fun x : Fin N ↦
@@ -3478,10 +3483,12 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
         have hIff : ((SimplexCategory.δ j.succ.castSucc).toOrderHom w).1 ≤ (sw p.2).1 ↔
             ((SimplexCategory.δ j.succ.castSucc).toOrderHom w).1 ≤ p.2.1 := by
           have hne := hNotJ w
+          have hx0v : x₀.1 = j.1 := rfl
+          have hx1v : x₁.1 = j.1 + 1 := rfl
           by_cases h0 : p.2 = x₀
-          · rw [h0, Equiv.swap_apply_left]; dsimp [x₀, x₁]; omega
+          · rw [h0, Equiv.swap_apply_left, hx0v, hx1v]; omega
           · by_cases h1 : p.2 = x₁
-            · rw [h1, Equiv.swap_apply_right]; dsimp [x₀, x₁]; omega
+            · rw [h1, Equiv.swap_apply_right, hx0v, hx1v]; omega
             · rw [Equiv.swap_apply_of_ne_of_ne h0 h1]
         simp only [hIff]
     -- A fixed-point-free involution preserving `f` on `diffSet` forces `∑ f = 0` in `ZMod 2`!
@@ -3493,7 +3500,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
       simp only [half, Finset.mem_union, Finset.mem_filter, Finset.mem_image]
       constructor
       · intro hp
-        rcases lt_or_gt_of_ne (fun hEq ↦ hSwapNe p hp (e.injective hEq)) with hlt | hgt
+        rcases lt_or_gt_of_ne (fun hEq ↦ hSwapNe p hp (e.injective hEq.symm)) with hlt | hgt
         · exact Or.inl ⟨hp, hlt⟩
         · exact Or.inr ⟨swapPair p, ⟨hSwapMem p hp, by rw [hSwapInvol]; exact hgt⟩, hSwapInvol p⟩
       · rintro (⟨hp, _⟩ | ⟨q, ⟨hq, _⟩, rfl⟩)
@@ -3528,7 +3535,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
       refine Finset.mem_filter.2 ⟨Finset.mem_erase.2 ⟨Ne.symm h0t,
         Finset.mem_sdiff.2 ⟨Finset.mem_univ _, h0S⟩⟩, ?_⟩
       have hd : ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1 = w.1 + 1 := by
-        rw [delta_val]; dsimp; rw [ite_neg' (by omega)]
+        rw [delta_val]; dsimp
       rw [hd]; simp
     exact absurd (Finset.card_pos.2 ⟨0, h0Mem⟩) (by omega)
   have hOuterL_Bdry : ∀ p ∈ valid, Fin.last (r + m) ∉ p.1 → p.2 ≠ Fin.last (r + m) →
@@ -3555,6 +3562,13 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
     rw [Finset.card_erase_of_mem (Finset.mem_erase.2 ⟨Ne.symm hLt, Finset.mem_sdiff.2 ⟨Finset.mem_univ _, hLS⟩⟩),
       Finset.card_erase_of_mem (Finset.mem_sdiff.2 ⟨Finset.mem_univ _, hp'.2⟩),
       Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin, hp'.1] at hCard
+    have hmpos : 1 ≤ m := by
+      have h0 : 0 < ((Finset.univ \ p.1).erase p.2).card :=
+        Finset.card_pos.2 ⟨Fin.last (r + m), Finset.mem_erase.2 ⟨Ne.symm hLt,
+          Finset.mem_sdiff.2 ⟨Finset.mem_univ _, hLS⟩⟩⟩
+      rw [Finset.card_erase_of_mem (Finset.mem_sdiff.2 ⟨Finset.mem_univ _, hp'.2⟩),
+        Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin, hp'.1] at h0
+      omega
     omega
   -- Rotation cancellation between `{p ∈ valid | 0 ∈ p.1}` at `j = 0` and `{p ∈ valid | last ∈ p.1}` at `j = last`!
   have hOuterCancel :
@@ -3590,17 +3604,11 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
         have hq' := (Finset.mem_filter.1 hqV).2
         let unrot : Fin N → Fin N := fun x ↦ if hx : x.1 = r + m then 0 else ⟨x.1 + 1, by omega⟩
         have hLR : ∀ x, rot (unrot x) = x := fun x ↦ by
-          dsimp [rot, unrot]; split_ifs with h1 h2
-          · exact Fin.ext (by simp [h1])
-          · exfalso; exact h2 rfl
-          · exfalso; dsimp at h2; omega
-          · exact Fin.ext (by dsimp; omega)
-        have hRL : ∀ x, unrot (rot x) = x := fun x ↦ by
-          dsimp [rot, unrot]; split_ifs with h1 h2
-          · exact Fin.ext h1.symm
-          · exfalso; exact h2 (by simp)
-          · exfalso; dsimp at h2; have := x.2; omega
-          · exact Fin.ext (by dsimp; omega)
+          by_cases hx : x.1 = r + m
+          · dsimp [rot, unrot]; rw [dite_pos' hx, ite_pos' (Fin.val_zero _)]
+            exact Fin.ext (by simp [hx])
+          · dsimp [rot, unrot]; rw [dite_neg' hx, ite_neg' (by dsimp; omega)]
+            exact Fin.ext (by dsimp; omega)
         have hUnrotInj : Function.Injective unrot := Function.LeftInverse.injective hLR
         let p : Finset (Fin N) × Fin N := (q.1.map ⟨unrot, hUnrotInj⟩, unrot q.2)
         refine ⟨p, Finset.mem_filter.2 ⟨Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_, ?_⟩, ?_⟩, ?_⟩
@@ -3610,7 +3618,9 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
         · exact Finset.mem_map.2 ⟨Fin.last (r + m), hLS, by simp [unrot]⟩
         · refine Prod.ext ?_ (hLR q.2)
           ext x; simp only [p, Finset.mem_map, Function.Embedding.coeFn_mk]
-          exact ⟨fun ⟨a, ⟨b, hb, ha⟩, hx⟩ ↦ by rw [← hx, ← ha, hLR]; exact hb,
+          exact ⟨fun ⟨a, ⟨b, hb, ha⟩, hx⟩ ↦ by
+              dsimp only [rotEmb, Function.Embedding.coeFn_mk] at hx
+              rw [← hx, ← ha, hLR]; exact hb,
             fun hx ↦ ⟨unrot x, ⟨x, hx, rfl⟩, hLR x⟩⟩)
       (fun p hp ↦ by
         obtain ⟨hpV, h0S⟩ := Finset.mem_filter.1 hp
@@ -3634,7 +3644,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
             change (p.1.filter fun x : Fin N ↦ x.1 < ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1).card =
               ((p.1.map rotEmb).filter fun x : Fin N ↦ x.1 < ((SimplexCategory.δ (Fin.last N)).toOrderHom w).1).card + 1
             have hd0 : ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1 = w.1 + 1 := by
-              rw [delta_val]; dsimp; rw [ite_neg' (by omega)]
+              rw [delta_val]; dsimp
             have hdL : ((SimplexCategory.δ (Fin.last N)).toOrderHom w).1 = w.1 := by
               rw [delta_val]; dsimp; rw [ite_pos' w.2]
             rw [hd0, hdL]
@@ -3647,15 +3657,16 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
                 obtain ⟨hxS, hlt⟩ := Finset.mem_filter.1 hxF
                 refine Finset.mem_filter.2 ⟨Finset.mem_map.2 ⟨x, hxS, rfl⟩, ?_⟩
                 have hne' : x.1 ≠ 0 := fun h ↦ hne (Fin.ext h)
-                dsimp [rot]; rw [dite_neg' hne']; dsimp; omega)
+                dsimp [rot]; rw [ite_neg' hne']; dsimp; omega)
               (fun _ _ _ _ h ↦ hRotInj h)
               (fun y hy ↦ by
-                obtain ⟨⟨x, hxS, rfl⟩, hlt⟩ := Finset.mem_filter.1 hy
+                obtain ⟨hyM, hlt⟩ := Finset.mem_filter.1 hy
+                obtain ⟨x, hxS, rfl⟩ := Finset.mem_map.1 hyM
                 have hxne0 : x.1 ≠ 0 := fun h0 ↦ by
-                  dsimp [rotEmb, rot] at hlt; rw [dite_pos' h0] at hlt; simp at hlt; have := w.2; omega
+                  dsimp [rotEmb, rot] at hlt; rw [ite_pos' h0] at hlt; simp at hlt; have := w.2; omega
                 refine ⟨x, Finset.mem_erase.2 ⟨fun h ↦ hxne0 (congrArg Fin.val h),
                   Finset.mem_filter.2 ⟨hxS, ?_⟩⟩, rfl⟩
-                dsimp [rotEmb, rot] at hlt; rw [dite_neg' hxne0] at hlt; dsimp at hlt; omega)
+                dsimp [rotEmb, rot] at hlt; rw [ite_neg' hxne0] at hlt; dsimp at hlt; omega)
           change ((((SimplexCategory.δ (0 : Fin (N + 1)) ≫ sh3Fst p.1 hp'.1).toOrderHom i.succ).1 -
             ((SimplexCategory.δ (0 : Fin (N + 1)) ≫ sh3Fst p.1 hp'.1).toOrderHom i.castSucc).1 : ℕ) : ZMod 2) =
             ((((SimplexCategory.δ (Fin.last N) ≫ sh3Fst (p.1.map rotEmb) hq'.1).toOrderHom i.succ).1 -
@@ -3663,7 +3674,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
           rw [hShift i.succ, hShift i.castSucc, Nat.add_sub_add_right]
         · apply stdSimplex.objEquiv.injective; ext w
           have hd0 : ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1 = w.1 + 1 := by
-            rw [delta_val]; dsimp; rw [ite_neg' (by omega)]
+            rw [delta_val]; dsimp
           have hdL : ((SimplexCategory.δ (Fin.last N)).toOrderHom w).1 = w.1 := by
             rw [delta_val]; dsimp; rw [ite_pos' w.2]
           change (((Finset.univ \ p.1).erase p.2).filter fun x : Fin N ↦
@@ -3675,35 +3686,36 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
             (fun x hx ↦ by
               obtain ⟨hx1, hlt⟩ := Finset.mem_filter.1 hx
               obtain ⟨hne, hxS⟩ := Finset.mem_erase.1 hx1
-              have hxne0 : x.1 ≠ 0 := fun h0 ↦ (Finset.mem_sdiff.1 hxS).2 (Fin.ext h0 ▸ h0S)
+              have hxne0 : x.1 ≠ 0 := fun h0 ↦ (Finset.mem_sdiff.1 hxS).2 ((Fin.ext h0 : x = 0) ▸ h0S)
               have hNotM : rot x ∉ p.1.map rotEmb := fun hIn ↦ by
                 obtain ⟨a, ha, hEq⟩ := Finset.mem_map.1 hIn
                 exact (Finset.mem_sdiff.1 hxS).2 (hRotInj hEq ▸ ha)
               refine Finset.mem_filter.2 ⟨Finset.mem_erase.2 ⟨fun h ↦ hne (hRotInj h),
                 Finset.mem_sdiff.2 ⟨Finset.mem_univ _, hNotM⟩⟩, ?_⟩
-              dsimp [rot]; rw [dite_neg' hxne0]; dsimp; omega)
+              dsimp [rot]; rw [ite_neg' hxne0]; dsimp; omega)
             (fun _ _ _ _ h ↦ hRotInj h)
             (fun y hy ↦ by
               obtain ⟨hy1, hlt⟩ := Finset.mem_filter.1 hy
               obtain ⟨hne, hyS⟩ := Finset.mem_erase.1 hy1
-              have hyneL : y.1 ≠ r + m := fun hL ↦ by have := w.2; omega
+              have hyneL : y.1 ≠ r + m := fun hL ↦ by
+                have hw2 : w.1 < r + m + 1 := w.2; omega
               let x : Fin N := ⟨y.1 + 1, by omega⟩
               have hrx : rot x = y := by
-                dsimp [rot, x]; rw [dite_neg' (by omega)]; exact Fin.ext (by dsimp; omega)
+                dsimp [rot, x]; rw [ite_neg' (by omega)]; exact Fin.ext (by dsimp; omega)
               refine ⟨x, Finset.mem_filter.2 ⟨Finset.mem_erase.2 ⟨fun h ↦ hne (hrx ▸ congrArg rot h),
                 Finset.mem_sdiff.2 ⟨Finset.mem_univ _, fun hxIn ↦
                   (Finset.mem_sdiff.1 hyS).2 (Finset.mem_map.2 ⟨x, hxIn, hrx⟩)⟩⟩, ?_⟩, hrx⟩
               dsimp [x]; omega)
         · apply stdSimplex.objEquiv.injective; ext w
           have hd0 : ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1 = w.1 + 1 := by
-            rw [delta_val]; dsimp; rw [ite_neg' (by omega)]
+            rw [delta_val]; dsimp
           have hdL : ((SimplexCategory.δ (Fin.last N)).toOrderHom w).1 = w.1 := by
             rw [delta_val]; dsimp; rw [ite_pos' w.2]
           change (if ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1 ≤ p.2.1 then (0 : Fin 2) else 1).1 =
             (if ((SimplexCategory.δ (Fin.last N)).toOrderHom w).1 ≤ (rot p.2).1 then (0 : Fin 2) else 1).1
           rw [hd0, hdL]
           have hp2ne0' : p.2.1 ≠ 0 := fun h ↦ hp2ne0 (Fin.ext h)
-          have hrotVal : (rot p.2).1 = p.2.1 - 1 := by dsimp [rot]; rw [dite_neg' hp2ne0']
+          have hrotVal : (rot p.2).1 = p.2.1 - 1 := by dsimp [rot]; rw [ite_neg' hp2ne0']
           rw [hrotVal]
           by_cases hle : w.1 + 1 ≤ p.2.1
           · rw [ite_pos' hle, ite_pos' (by omega)]
@@ -3719,7 +3731,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
           have hp' := (Finset.mem_filter.1 hpV).2
           have h0Not : (0 : Fin N) ∉ p.1 := ht0 ▸ hp'.2
           refine Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩
-          rw [← hp'.1]
+          refine Eq.trans ?_ hp'.1
           refine Finset.card_bij (fun x _ ↦ x.succ)
             (fun _ hx ↦ (Finset.mem_filter.1 hx).2)
             (fun _ _ _ _ h ↦ Fin.succ_injective _ h)
@@ -3751,7 +3763,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
           have h0Not : (0 : Fin N) ∉ p.1 := ht0 ▸ hp'.2
           let S : Finset (Fin (r + m)) := Finset.univ.filter fun x ↦ x.succ ∈ p.1
           have hSc : S.card = r := by
-            rw [← hp'.1]
+            refine Eq.trans ?_ hp'.1
             refine Finset.card_bij (fun x _ ↦ x.succ)
               (fun _ hx ↦ (Finset.mem_filter.1 hx).2)
               (fun _ _ _ _ h ↦ Fin.succ_injective _ h)
@@ -3759,7 +3771,8 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
                 have hne0 : y ≠ 0 := fun h ↦ h0Not (h ▸ hy)
                 exact ⟨y.pred hne0, Finset.mem_filter.2 ⟨Finset.mem_univ _,
                   by rwa [Fin.succ_pred]⟩, Fin.succ_pred y hne0⟩)
-          simp only [F, dite_pos' hp', dite_pos' hSc]
+          simp only [F, dite_pos' hp']
+          rw [dite_pos' (show (Finset.univ.filter fun x : Fin (r + m) ↦ x.succ ∈ p.1).card = r from hSc)]
           have hFaceEq : ((B2 ⊗ (Δ[m] : SSet.{0})) ⊗ (Δ[1] : SSet.{0})).map (SimplexCategory.δ 0).op
               ((B2.map (sh3Fst p.1 hp'.1).op (altSimplex r),
                 stdSimplex.objEquiv.symm (sh3Snd p.1 p.2 hp'.1 hp'.2)),
@@ -3768,9 +3781,11 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
             refine Prod.ext (Prod.ext ?_ ?_) ?_
             · change B2.map (SimplexCategory.δ 0).op (B2.map (sh3Fst p.1 hp'.1).op (altSimplex r)) =
                 B2.map (shuffleFst S hSc).op (altSimplex r)
-              rw [sset_map_comp, ← op_comp]; congr 2; ext w
+              rw [sset_map_comp, ← op_comp]
+              refine congrArg (fun φ : ⦋r + m⦌ ⟶ ⦋r⦌ ↦ B2.map φ.op (altSimplex r)) ?_
+              ext w
               have hd0 : ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1 = w.1 + 1 := by
-                rw [delta_val]; dsimp; rw [ite_neg' (by omega)]
+                rw [delta_val]; dsimp
               change (p.1.filter fun x : Fin N ↦ x.1 < ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1).card =
                 (S.filter fun x : Fin (r + m) ↦ x.1 < w.1).card
               rw [hd0]
@@ -3788,7 +3803,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
                     Fin.pred_succ y⟩)
             · apply stdSimplex.objEquiv.injective; ext w
               have hd0 : ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1 = w.1 + 1 := by
-                rw [delta_val]; dsimp; rw [ite_neg' (by omega)]
+                rw [delta_val]; dsimp
               change (((Finset.univ \ p.1).erase p.2).filter fun x : Fin N ↦
                   x.1 < ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1).card =
                 ((Finset.univ \ S).filter fun x : Fin (r + m) ↦ x.1 < w.1).card
@@ -3811,7 +3826,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
                     by simp; omega⟩, Fin.pred_succ y⟩)
             · apply stdSimplex.objEquiv.injective; ext w
               have hd0 : ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1 = w.1 + 1 := by
-                rw [delta_val]; dsimp; rw [ite_neg' (by omega)]
+                rw [delta_val]; dsimp
               change (if ((SimplexCategory.δ (0 : Fin (N + 1))).toOrderHom w).1 ≤ p.2.1 then (0 : Fin 2) else 1).1 = (1 : Fin 2).1
               rw [hd0, ht0, ite_neg' (by simp)]
           rw [hFaceEq]
@@ -3831,7 +3846,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
           have hp' := (Finset.mem_filter.1 hpV).2
           have hLNot : Fin.last (r + m) ∉ p.1 := htL ▸ hp'.2
           refine Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩
-          rw [← hp'.1]
+          refine Eq.trans ?_ hp'.1
           refine Finset.card_bij (fun x _ ↦ x.castSucc)
             (fun _ hx ↦ (Finset.mem_filter.1 hx).2)
             (fun _ _ _ _ h ↦ Fin.castSucc_injective _ h)
@@ -3865,7 +3880,7 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
           have hLNot : Fin.last (r + m) ∉ p.1 := htL ▸ hp'.2
           let S : Finset (Fin (r + m)) := Finset.univ.filter fun x ↦ x.castSucc ∈ p.1
           have hSc : S.card = r := by
-            rw [← hp'.1]
+            refine Eq.trans ?_ hp'.1
             refine Finset.card_bij (fun x _ ↦ x.castSucc)
               (fun _ hx ↦ (Finset.mem_filter.1 hx).2)
               (fun _ _ _ _ h ↦ Fin.castSucc_injective _ h)
@@ -3873,7 +3888,8 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
                 have hneL : y ≠ Fin.last (r + m) := fun h ↦ hLNot (h ▸ hy)
                 exact ⟨y.castPred hneL, Finset.mem_filter.2 ⟨Finset.mem_univ _,
                   by rwa [Fin.castSucc_castPred]⟩, Fin.castSucc_castPred y hneL⟩)
-          simp only [F, dite_pos' hp', dite_pos' hSc]
+          simp only [F, dite_pos' hp']
+          rw [dite_pos' (show (Finset.univ.filter fun x : Fin (r + m) ↦ x.castSucc ∈ p.1).card = r from hSc)]
           have hFaceEq : ((B2 ⊗ (Δ[m] : SSet.{0})) ⊗ (Δ[1] : SSet.{0})).map (SimplexCategory.δ (Fin.last N)).op
               ((B2.map (sh3Fst p.1 hp'.1).op (altSimplex r),
                 stdSimplex.objEquiv.symm (sh3Snd p.1 p.2 hp'.1 hp'.2)),
@@ -3882,7 +3898,9 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
             refine Prod.ext (Prod.ext ?_ ?_) ?_
             · change B2.map (SimplexCategory.δ (Fin.last N)).op (B2.map (sh3Fst p.1 hp'.1).op (altSimplex r)) =
                 B2.map (shuffleFst S hSc).op (altSimplex r)
-              rw [sset_map_comp, ← op_comp]; congr 2; ext w
+              rw [sset_map_comp, ← op_comp]
+              refine congrArg (fun φ : ⦋r + m⦌ ⟶ ⦋r⦌ ↦ B2.map φ.op (altSimplex r)) ?_
+              ext w
               have hdL : ((SimplexCategory.δ (Fin.last N)).toOrderHom w).1 = w.1 := by
                 rw [delta_val]; dsimp; rw [ite_pos' w.2]
               change (p.1.filter fun x : Fin N ↦ x.1 < ((SimplexCategory.δ (Fin.last N)).toOrderHom w).1).card =
@@ -3927,7 +3945,8 @@ theorem evalSuspAlt_eq_of_relBoundaryHomotopy {m r : ℕ}
               have hdL : ((SimplexCategory.δ (Fin.last N)).toOrderHom w).1 = w.1 := by
                 rw [delta_val]; dsimp; rw [ite_pos' w.2]
               change (if ((SimplexCategory.δ (Fin.last N)).toOrderHom w).1 ≤ p.2.1 then (0 : Fin 2) else 1).1 = (0 : Fin 2).1
-              rw [hdL, htL, ite_pos' (by simp; have := w.2; omega)]
+              have hw2 : w.1 < r + m + 1 := w.2
+              rw [hdL, htL, ite_pos' (by simp; omega)]
           rw [hFaceEq]
           exact congrArg (fun z ↦ z.1.1 (𝟙 ⦋r + m⦌))
             (ConcreteCategory.congr_hom (NatTrans.congr_app H.homotopy.h₀ (op ⦋r + m⦌))
@@ -4017,7 +4036,8 @@ theorem bounded_cohomology_susp_not_relHomotopic {X : SSet.{0}} (D : ℕ)
       -- Pull back `H0 : c' ≃ 0` along `f`; since `r' + m ≥ 2`, `K(ℤ/2, r' + m) _⦋1⦌` is subsingleton,
       -- so `(f ⊗ 𝟙 Δ[1]) ≫ H0` is AUTOMATICALLY zero on `(B2 ⊗ ∂Δ[m]) ⊗ Δ[1]`!
       have hRel0 : RelBoundaryHomotopy m (r' + m) (f ≫ c') (zeroCocycle _ (r' + m)) := by
-        refine ⟨homotopyPrecomp f H0, ?_⟩
+        refine ⟨SSet.RelativeMorphism.Homotopy.precomp H0
+          (SSet.RelativeMorphism.botEquiv.symm f) (by simp), ?_⟩
         refine NatTrans.ext (funext fun k ↦ ConcreteCategory.hom_ext _ _ fun p ↦ ?_)
         obtain ⟨k⟩ := k
         apply Subtype.ext; apply Subtype.ext; funext β
