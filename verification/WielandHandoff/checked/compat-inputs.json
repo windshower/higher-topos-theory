@@ -1,0 +1,11 @@
+{
+  "base": "36c6b0a9c1919b6f95c89b6ee4eea07977246dda",
+  "comparisonFromMain": "216d3e0c7a702096b411429ecd0a5c5a79e688af",
+  "pr2433": "b2468841e5dc2a4f19bf18495f6ffe1e8c4e2614",
+  "files": {
+    "HigherToposTheory/Chapter7/ToposClassicalCohomologyComparison.lean": "6f475eb3176a26c7f8a033cc5c6f931fe29f33f06dcb871fee03e3c12d75757d",
+    "HigherToposTheory/Chapter7/CohomologicalDimensionComparison.lean": "cde664546e4a0894124b77a76731963e7de32a3c88a36cac4c06b7849734d2fd",
+    "WielandCohomologicalDimensionConsumer.lean": "4550882bd675213c40420b737ed5bbb0bf013205bf41269b93711d7d98d1a3ca",
+    "CheckAxioms.lean": "8d42a5f470e7ce9b0ffbf7590e69b0bdbebb3eace675636d025269bed30eb556"
+  }
+}

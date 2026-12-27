@@ -1,0 +1,44 @@
+Using the PR provider compiled by the preceding independent run
+Compiling HigherToposTheory/Chapter7/CohomologicalDimensionComparison.lean
+
+Compiling WielandCohomologicalDimensionConsumer.lean
+
+Compiling CheckAxioms.lean
+'WielandCohomologicalDimensionConsumer.wielandInfinitySheaves_eq_siteSheafTopos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WielandCohomologicalDimensionConsumer.wielandInfinitySheavesCohomologyIsoContinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WielandCohomologicalDimensionConsumer.wielandInfinitySheavesCohomologyEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WielandCohomologicalDimensionConsumer.hasAbelianCohomologicalDimensionLE_two_wielandInfinitySheaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WielandCohomologicalDimensionConsumer.not_hasAbelianCohomologicalDimensionLE_one_wielandInfinitySheaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WielandCohomologicalDimensionConsumer.hasCohomologicalDimensionLE_two_wielandInfinitySheaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WielandCohomologicalDimensionConsumer.not_hasCohomologicalDimensionLE_one_wielandInfinitySheaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WielandCohomologicalDimensionConsumer.hasEilenbergMacLaneCohomologicalDimLE_two_and_not_one_wielandInfinitySheaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WielandCohomologicalDimensionConsumer.exists_isFinal_exact_cohomologicalDimension_two_wielandInfinitySheaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WielandCohomologicalDimensionConsumer.exists_isFinal_exact_cohomologicalDimension_two_wielandInfinitySheaves : ∀ (p : ℕ)
+  [inst : Fact (Nat.Prime p)],
+  ∃ t,
+    LeanFormalizations.Quasicategories.IsFinal (HigherToposTheory.WielandProfiniteSite.wielandInfinitySheaves p).toSSet
+        t ∧
+      HigherToposTheory.HasCohomologicalDimensionLE
+          (HigherToposTheory.WielandProfiniteSite.wielandInfinitySheaves p).toSSet t ↑2 ∧
+        ¬HigherToposTheory.HasCohomologicalDimensionLE
+            (HigherToposTheory.WielandProfiniteSite.wielandInfinitySheaves p).toSSet t ↑1
+
+PASS clean public-source specialization and axiom audit 9 declarations

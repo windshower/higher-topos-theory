@@ -1,0 +1,46 @@
+# Verified single-thread warnings-fatal build log for verification/WielandDimension
+# Toolchain: Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# Flags: lean -j1 -M6900 -DwarningAsError=true (LEAN_NUM_THREADS=1)
+# Mode: clean tracked-only filtered overlay over Book PR #2445 cache (tree 610005c811e7a79a805b7b9a08960e03a2033c63)
+#       + 16 exact unmodified Book main@216d3e0c7a702096b411429ecd0a5c5a79e688af modules
+#       + open Book PR #2433@b2468841e5dc2a4f19bf18495f6ffe1e8c4e2614 (ToposClassicalCohomologyComparison.lean)
+#       + WielandCohomologicalDimension.lean
+# Overlay artifacts: HTT=59150 tracked files, LF=6942 tracked files (zero untracked leakage)
+
+PASS HigherToposTheory.Chapter4.UndercategoryVertexChange [main:216d3e0c7a70] (1.0s)
+PASS HigherToposTheory.Chapter4.RelativeColimits [main:216d3e0c7a70] (4.9s)
+PASS HigherToposTheory.Chapter4.PushoutPasting [main:216d3e0c7a70] (17.2s)
+PASS HigherToposTheory.Chapter4.WeaklyContractibleColimits [main:216d3e0c7a70] (11.6s)
+PASS HigherToposTheory.Chapter4.LeftKanExtensionAtObject [main:216d3e0c7a70] (4.6s)
+PASS HigherToposTheory.Chapter6.ConnectivityUniverseLift [main:216d3e0c7a70] (15.5s)
+PASS HigherToposTheory.Chapter6.SheafPlusCounitMate [main:216d3e0c7a70] (28.0s)
+PASS HigherToposTheory.Chapter7.WielandOrbitCharts [main:216d3e0c7a70] (2.5s)
+PASS HigherToposTheory.Chapter7.WielandSieveFactorizationLimits [main:216d3e0c7a70] (3.3s)
+PASS HigherToposTheory.Chapter7.WielandSieveRightKanIndex [main:216d3e0c7a70] (5.2s)
+PASS HigherToposTheory.Chapter7.WielandFiniteSheafRightExtensionUnit [main:216d3e0c7a70] (14.9s)
+PASS HigherToposTheory.Chapter7.WielandNativeRightKanSheafDescent [main:216d3e0c7a70] (15.3s)
+PASS HigherToposTheory.Chapter7.WielandOrbitRestrictionSheaves [main:216d3e0c7a70] (1.6s)
+PASS HigherToposTheory.Chapter7.WielandRightExtensionCounit [main:216d3e0c7a70] (10.8s)
+PASS HigherToposTheory.Chapter7.WielandOriginalSpaceSheafEquivalence [main:216d3e0c7a70] (4.0s)
+PASS HigherToposTheory.Chapter7.CohomologicalDimensionComparison [main:216d3e0c7a70] (1.4s)
+PASS HigherToposTheory.Chapter7.ToposClassicalCohomologyComparison [git:b2468841e5dc] sha256=6f475eb3176a26c7f8a033cc5c6f931fe29f33f06dcb871fee03e3c12d75757d (406.0s)
+PASS WielandCohomologicalDimension [included:WielandCohomologicalDimension.lean] bytes=29262 sha256=cf9bcdd54f0713727ee23fbcb701b6363016f97f7ef47ea65868266bd21ad65a (4.8s)
+
+'WielandCohomologicalDimension.wielandInfinitySheaves_eq_siteSheafTopos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.isInfinityTopos_wielandInfinitySheaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.wielandInfinitySheavesCohomologyIsoContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.wielandInfinitySheavesCohomologyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.hasAbelianCohomologicalDimensionLE_two_wielandInfinitySheaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.not_hasAbelianCohomologicalDimensionLE_one_wielandInfinitySheaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.hasCohomologicalDimensionLE_two_wielandInfinitySheaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.not_hasCohomologicalDimensionLE_one_wielandInfinitySheaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.hasEilenbergMacLaneCohomologicalDimLE_two_and_not_one_wielandInfinitySheaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.exists_isFinal_exact_cohomologicalDimension_two_wielandInfinitySheaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.unconditional_warning_7_2_2_31_topos_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.originalOrbitSite_distinguished_from_finiteSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.wielandInfinitySheaves_nontrivial_H2_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.punctualComparisonTopos_hasCohomologicalDimensionLE_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.nonSheafWielandPresheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.nonSheafWielandPresheaf_not_isSheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WielandCohomologicalDimension.warning_7_2_2_31_topos_clauses_primes_2_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS WielandCohomologicalDimension axiom audit (17 decls, standard axioms only)

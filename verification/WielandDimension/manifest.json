@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "supplement_path": "verification/WielandDimension",
+  "target_fork": {
+    "repository": "https://github.com/windshower/higher-topos-theory.git",
+    "previous_head": "f5f3c8b7d8ef43ff40c6778298b02bf0d1a59cca",
+    "duplicated_fork_files": []
+  },
+  "book_anchor": {
+    "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+    "branch": "main",
+    "commit": "216d3e0c7a702096b411429ecd0a5c5a79e688af",
+    "tree": "55ca13fda7019930ff34deda942989c590cf73eb",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "upstream_clause_1_module": "HigherToposTheory.Chapter7.WielandOriginalSpaceSheafEquivalence",
+    "pinned_packages": {
+      "mathlib": {
+        "url": "https://github.com/leanprover-community/mathlib4",
+        "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      "lean-formalizations": {
+        "url": "https://github.com/higher-category-formalization/lean-formalizations.git",
+        "rev": "47b7eaff35cff1cfbdd199064181d5cf44f5fbb3"
+      },
+      "plausible": {
+        "url": "https://github.com/leanprover-community/plausible",
+        "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      "LeanSearchClient": {
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      "importGraph": {
+        "url": "https://github.com/leanprover-community/import-graph",
+        "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      "proofwidgets": {
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      "aesop": {
+        "url": "https://github.com/leanprover-community/aesop",
+        "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      "Qq": {
+        "url": "https://github.com/leanprover-community/quote4",
+        "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      "batteries": {
+        "url": "https://github.com/leanprover-community/batteries",
+        "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      "Cli": {
+        "url": "https://github.com/leanprover/lean4-cli",
+        "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    }
+  },
+  "mathematical_scope": {
+    "target_warning": "HTT Warning 7.2.2.31",
+    "upstream_clauses_consumed_from_main": [
+      "IsLocalic.{0, 1} 1 (wielandInfinitySheaves p) via HigherToposTheory.Chapter7.WielandOriginalSpaceSheafEquivalence.isLocalic_wielandInfinitySheaves",
+      "SSet.categoricalEquivalences (finiteSheafOrbitRestriction p)",
+      "h tau_{<= 0} Shv(N(C_p)) equiv Sheaf (wielandTopology p) (Type 0) equiv ContinuousZpSet.{0} p via WielandFiniteSiteSheaves",
+      "wielandOrdinarySheafCohomologicalDimensionTwo and wielandSheafContinuousCohomologyNatIso"
+    ],
+    "newly_verified_clause": "Exact cohomological dimension 2 (HasCohomologicalDimensionLE <= 2 and not <= 1, HasAbelianCohomologicalDimensionLE, HasEilenbergMacLaneCohomologicalDimLE) and all-degree natural continuous cohomology isomorphism on the literal original receiver wielandInfinitySheaves p, directly specializing open Book PR #2433",
+    "open_pr_dependency": {
+      "pr": "https://github.com/higher-category-formalization/higher-topos-theory/pull/2433",
+      "commit": "b2468841e5dc2a4f19bf18495f6ffe1e8c4e2614",
+      "status": "open PR (not yet merged into Book main 216d3e0c7)",
+      "external_review": "PASS for local correctness and scoped PASS for all-site cohomology comparison (#4631)"
+    },
+    "remaining_open_premise_for_full_warning": "Pointed Sullivan mapping-space weak contractibility hS for coefficient p (WielandPowerAttachment.space p), handled separately from this cohomological-dimension supplement"
+  },
+  "modules": [
+    {
+      "module": "HigherToposTheory.Chapter7.ToposClassicalCohomologyComparison",
+      "source_kind": "public_book_pr_git",
+      "repository": "https://github.com/higher-category-formalization/higher-topos-theory.git",
+      "reference": "Open Book PR #2433 (Hub #4631)",
+      "commit": "b2468841e5dc2a4f19bf18495f6ffe1e8c4e2614",
+      "git_path": "HigherToposTheory/Chapter7/ToposClassicalCohomologyComparison.lean",
+      "bytes": 878810,
+      "sha256": "6f475eb3176a26c7f8a033cc5c6f931fe29f33f06dcb871fee03e3c12d75757d"
+    },
+    {
+      "module": "WielandCohomologicalDimension",
+      "source_kind": "included_source",
+      "local_path": "WielandCohomologicalDimension.lean",
+      "bytes": 29262,
+      "sha256": "cf9bcdd54f0713727ee23fbcb701b6363016f97f7ef47ea65868266bd21ad65a",
+      "description": "Direct specialization of open Book PR #2433 to wielandInfinitySheaves p, unconditional assembly with upstream Clause 1 from Book main 216d3e0c7, and discriminating comparison-model tests"
+    }
+  ],
+  "audited_declarations": [
+    "WielandCohomologicalDimension.wielandInfinitySheaves_eq_siteSheafTopos",
+    "WielandCohomologicalDimension.isInfinityTopos_wielandInfinitySheaves",
+    "WielandCohomologicalDimension.wielandInfinitySheavesCohomologyIsoContinuous",
+    "WielandCohomologicalDimension.wielandInfinitySheavesCohomologyEquiv",
+    "WielandCohomologicalDimension.hasAbelianCohomologicalDimensionLE_two_wielandInfinitySheaves",
+    "WielandCohomologicalDimension.not_hasAbelianCohomologicalDimensionLE_one_wielandInfinitySheaves",
+    "WielandCohomologicalDimension.hasCohomologicalDimensionLE_two_wielandInfinitySheaves",
+    "WielandCohomologicalDimension.not_hasCohomologicalDimensionLE_one_wielandInfinitySheaves",
+    "WielandCohomologicalDimension.hasEilenbergMacLaneCohomologicalDimLE_two_and_not_one_wielandInfinitySheaves",
+    "WielandCohomologicalDimension.exists_isFinal_exact_cohomologicalDimension_two_wielandInfinitySheaves",
+    "WielandCohomologicalDimension.unconditional_warning_7_2_2_31_topos_clauses",
+    "WielandCohomologicalDimension.originalOrbitSite_distinguished_from_finiteSite",
+    "WielandCohomologicalDimension.wielandInfinitySheaves_nontrivial_H2_witness",
+    "WielandCohomologicalDimension.punctualComparisonTopos_hasCohomologicalDimensionLE_zero",
+    "WielandCohomologicalDimension.nonSheafWielandPresheaf",
+    "WielandCohomologicalDimension.nonSheafWielandPresheaf_not_isSheaf",
+    "WielandCohomologicalDimension.warning_7_2_2_31_topos_clauses_primes_2_3_5"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "propext",
+    "Quot.sound"
+  ]
+}
